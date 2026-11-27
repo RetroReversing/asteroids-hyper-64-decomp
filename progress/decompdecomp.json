@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795821914.516052,
- "revision": 2579,
+ "saved_at": 1795821990.8671901,
+ "revision": 2580,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -3267,8 +3267,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "272888:2147753464": {
    "vram": 2147753464,
@@ -5730,7 +5729,7 @@
   },
   "50684:2147531260": {
    "vram": 2147531260,
-   "function": "func_8000B9FC",
+   "function": "appendFrameSetupCommands",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5926,22 +5925,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "72640:2147553216": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "playSceneSound",
-   "vram": 2147553216
   }
  },
  "instructions": "",
@@ -6163,8 +6146,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_8000F114": "common_code_8000F114.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -6367,10 +6349,10 @@
    "matched_by": "manual-a4aa9e1ce1ec468b",
    "readable": true
   },
-  "func_8000B9FC": {
+  "appendFrameSetupCommands": {
    "vram": 2147531260,
    "matched_by": "manual-d377078f002946cc",
-   "readable": false
+   "readable": true
   },
   "func_8000BB2C": {
    "vram": 2147531564,
@@ -6764,8 +6746,8 @@
   },
   "func_80012A0C": {
    "vram": 2147559948,
-   "best_score": 6441,
-   "best_by": "permuter-103079215227"
+   "best_score": 40,
+   "best_by": "manual-df5d4cfe4b2541f4"
   },
   "func_80012C58": {
    "vram": 2147560536,
@@ -7449,8 +7431,8 @@
   },
   "func_80023B08": {
    "vram": 2147629832,
-   "best_score": 60,
-   "best_by": "manual-62030ce5bcdf4c6c"
+   "matched_by": "manual-62030ce5bcdf4c6c",
+   "readable": false
   },
   "func_80023D88": {
    "vram": 2147630472,
@@ -12493,7 +12475,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000B9FC",
+   "name": "appendFrameSetupCommands",
    "vram": 2147531260,
    "size": 304,
    "status": "open"
@@ -19938,6 +19920,12 @@
    "name": "loadBootDataBlock",
    "address": 2147530992,
    "size": 268,
+   "kind": "func"
+  },
+  {
+   "name": "appendFrameSetupCommands",
+   "address": 2147531260,
+   "size": 304,
    "kind": "func"
   },
   {
