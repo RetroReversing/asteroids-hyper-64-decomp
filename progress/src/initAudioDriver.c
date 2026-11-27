@@ -1,0 +1,128 @@
+/* Partial candidate from function #184683594999 in project #43; rechecked locally. */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+M2C_UNK MusSetMasterVolume(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK func_80065A54(s32, s32);                    /* extern */
+M2C_UNK func_80065C1C(s32);                         /* extern */
+M2C_UNK func_80065DD0(s32);                         /* extern */
+M2C_UNK resetSeqChannel(s32);                         /* extern */
+M2C_UNK func_8006D570(s32);                         /* extern */
+M2C_UNK setupAudioSynthThread(void *, s32, M2C_UNK);        /* extern */
+M2C_UNK func_8006DCA0(s32, s32);                    /* extern */
+s32 func_8006DCEC(s32);                             /* extern */
+M2C_UNK func_8006DD1C();                            /* extern */
+M2C_UNK alSynAddPlayer(M2C_UNK *, s32 *);            /* extern */
+M2C_UNK alSynAllocVoice(M2C_UNK *, s32, s16 *);       /* extern */
+extern s32 D_80000300;
+extern s32 D_800FD870;
+extern s32 *D_800FD874;
+extern M2C_UNK *D_800FD878;
+extern s32 gAudioVoiceCount;
+extern s32 gAudioSynVoiceBase;
+extern s32 gAudioVoices;
+extern s32 gAudioDynVoices;
+extern s32 D_800FD894;
+extern s32 gAudioFrameUsec;
+extern s32 D_800FD8A0;
+extern s32 D_800FD8A4;
+extern s32 D_800FD8A8;
+extern s32 D_800FD8AC;
+extern s32 D_800FD8B4;
+extern s32 D_800FD8B8;
+extern s32 D_800FD8BC;
+extern s32 D_800FD8C0;
+extern s32 D_800FD8E0;
+extern s32 D_800FD960;
+extern M2C_UNK gAudioSynth;
+extern M2C_UNK updateAudioVoices;
+
+/* Sets up the audio driver from a config block: voice pools, master volume, and the synth player. */
+void initAudioDriver(void *config) {
+    struct {
+        s16 f10;
+        s16 f12;
+        s8 f14;
+    } __repair_frame;
+    s32 *playerHandle;
+    s32 tableA;
+    s32 tableB;
+    s32 tableC;
+    s32 voiceBlock;
+    s32 voiceIndex;
+    s32 voiceOffset;
+    s32 synVoiceOffset;
+
+    D_800FD960 = M2C_FIELD(config, const s32 *, 0x40);
+    D_800FD8E0 = M2C_FIELD(config, const s32 *, 0);
+    gAudioVoiceCount = M2C_FIELD(config, const s32 *, 4) + 4;
+    if (D_80000300 == 0) {
+        D_800FD894 = 0x32;
+    } else {
+        D_800FD894 = 0x3C;
+    }
+    gAudioFrameUsec = 0xF4240 / (s32) D_800FD894;
+    func_8006DCA0(M2C_FIELD(config, const s32 *, 0x10), M2C_FIELD(config, const s32 *, 0x14));
+    func_8006D570(M2C_FIELD(config, const s32 *, 8));
+    gAudioSynVoiceBase = func_8006DCEC((gAudioVoiceCount - 4) * 0x1C);
+    voiceBlock = func_8006DCEC(gAudioVoiceCount * 0x13C);
+    gAudioVoices = voiceBlock;
+    gAudioDynVoices = voiceBlock + 0x4F0;
+    func_80065DD0(M2C_FIELD(config, const s32 *, 0x24));
+    tableA = M2C_FIELD(config, const s32 *, 0x18);
+    D_800FD8A8 = 0;
+    D_800FD8AC = 0;
+    if (tableA != 0) {
+        tableB = M2C_FIELD(config, const s32 *, 0x1C);
+        if (tableB != 0) {
+            func_80065A54(tableA, tableB);
+        }
+    }
+    tableC = M2C_FIELD(config, const s32 *, 0x20);
+    D_800FD8BC = 0;
+    D_800FD8B8 = 0;
+    if (tableC != 0) {
+        func_80065C1C(tableC);
+    }
+    D_800FD8C0 = 0;
+    D_800FD8B4 = 2;
+    setupAudioSynthThread(config, D_800FD894, 2);
+    MusSetMasterVolume(3, 0x7FFF);
+    D_800FD8A0 = 1;
+    D_800FD8A4 = 0x12345678;
+    playerHandle = &D_800FD870;
+    (*playerHandle) = 0;
+    D_800FD878 = &updateAudioVoices;
+    D_800FD874 = playerHandle;
+    voiceIndex = 0;
+    alSynAddPlayer(&gAudioSynth, playerHandle);
+    if (voiceIndex < gAudioVoiceCount) {
+        synVoiceOffset = -0x70;
+        voiceOffset = 0;
+        do {
+            M2C_FIELD((voiceOffset + gAudioVoices), s8 *, 0xC9) = 0;
+            resetSeqChannel(gAudioVoices + voiceOffset);
+            __repair_frame.f14 = 0;
+            __repair_frame.f10 = (s16) M2C_FIELD(config, const s32 *, 0xC);
+            __repair_frame.f12 = 0;
+            if (voiceIndex >= 4) {
+                alSynAllocVoice(&gAudioSynth, gAudioSynVoiceBase + synVoiceOffset, &__repair_frame);
+            }
+            synVoiceOffset += 0x1C;
+            voiceIndex += 1;
+            voiceOffset += 0x13C;
+        } while (voiceIndex < gAudioVoiceCount);
+    }
+    func_8006DD1C();
+}

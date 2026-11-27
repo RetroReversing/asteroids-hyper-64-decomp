@@ -1,0 +1,125 @@
+typedef struct {
+    s16 x, y;
+    char pad4[8];
+    s16 scaleX, scaleY, scaleZ;
+    char pad12[0x2A];
+    s32 unk3C;
+    char pad40[0x24];
+    s16 unk64;
+    char pad66[4];
+    s16 type;
+    u8 unk6C;
+    u8 pad6D;
+    u8 unk6E;
+    u8 pad6F[2];
+    u8 r, g, b, unk74;
+    u8 unk75;
+    u8 pad76[2];
+    u8 unk78;
+} Obj;
+void playSoundEffect(s16);
+void func_8000DB84(s32);
+void func_800453E8(void);
+void updateEffectSprite(Obj *);
+void func_800533AC(Obj *);
+void func_800536B8(Obj *);
+extern s32 D_8007280C, D_80072804, D_80072808, D_8007FC88, D_8006DFA0, sSoundPage, D_8006DF60;
+extern u8 D_8006DFA8, sTwoPlayerMode;
+extern s32 D_8007FC90, D_8007FC94, D_8007FC98, D_8007FC9C, D_8007FCA0, D_8007FCA4, D_8007FCA8, sAltCooldownActive, D_8007FCB0, D_8007FCB4, sCooldownActive, D_8007FCBC, D_8007FB60, D_8007FB64, D_8007FB68, D_8007FB6C, D_8007FC84;
+
+/* Per-frame update for state 0: clears the frame counters, places the object at its player slot's screen position, and sets its colour and scale. */ void updateSlotPlacement(Obj *obj) {
+    D_8007FC90 = 0;
+    D_8007FC94 = 0;
+    D_8007FC98 = 0;
+    D_8007FC9C = 0;
+    D_8007FCA0 = 0;
+    D_8007FCA4 = 0;
+    D_8007FCA8 = 0;
+    sAltCooldownActive = 0;
+    D_8007FCB0 = 0;
+    D_8007FCB4 = 0;
+    sCooldownActive = 0;
+    D_8007FCBC = 0;
+    D_8007FB60 = 0;
+    D_8007FB64 = 0;
+    D_8007FB68 = 0;
+    D_8007FB6C = 0;
+    D_8007FC84 = 0;
+    if (obj->unk64 < 5 && obj->unk6C == 1) {
+        obj->unk64++;
+        return;
+    }
+    if (D_8007280C == 0) {
+        if (obj->unk3C == 0 && obj->unk6E == 0) {
+            func_800453E8();
+        }
+    } else {
+        if (obj->unk3C == 0 && obj->unk6E == 0 && D_8007FC88 == 0) {
+            func_800453E8();
+            D_8007FC88 = 1;
+        }
+        if (obj->unk3C == 0 && obj->unk6E == 1 && D_8007FC88 == 0) {
+            func_800453E8();
+            D_8007FC88 = 1;
+        }
+        if (obj->unk3C == 0 && obj->unk6E == 2 && D_8007FC88 == 0) {
+            func_800453E8();
+            D_8007FC88 = 1;
+        }
+        if (D_80072808 == 0 && obj->unk3C == 0 && obj->unk6E == 3 && D_8007FC88 == 0) {
+            func_800453E8();
+            D_8007FC88 = 1;
+        }
+    }
+    obj->unk74 = 2;
+    obj->type = 0x10;
+    if (D_8006DFA0 != 0 && D_8006DFA8 == 6) {
+        func_8000DB84(0);
+    } else {
+        playSoundEffect(5);
+    }
+    if (sSoundPage == 2) {
+        obj->x = 0x2710;
+        obj->y = 0x1770;
+    }
+    if (sTwoPlayerMode != 0) {
+        if (D_80072804 != 0) {
+            if (obj->unk6E == 0) {
+                obj->x = -0x2710;
+            } else {
+                obj->x = 0x2710;
+            }
+        } else if (D_8007280C != 0) {
+            if (obj->unk6E == 0) {
+                obj->x = -0x2710;
+                obj->y = -0xDAC;
+            } else if (obj->unk6E == 1) {
+                obj->x = 0x2710;
+                obj->y = -0xDAC;
+            } else if (obj->unk6E == 2) {
+                if (D_80072808 == 0) {
+                    obj->x = -0x2710;
+                    obj->y = 0xDAC;
+                } else {
+                    obj->x = 0;
+                    obj->y = 0xDAC;
+                }
+            } else if (obj->unk6E == 3) {
+                obj->x = 0x2710;
+                obj->y = 0xDAC;
+            }
+        }
+    }
+    obj->r = obj->g = obj->b = 0x20;
+    obj->unk78 = 1;
+    obj->unk75 = 0;
+    obj->scaleX = obj->scaleY = obj->scaleZ = 0x400;
+    if (D_8006DFA0 != 0 && D_8006DFA8 == 6) {
+        obj->unk78 = 7;
+    }
+    if (D_8006DF60 != 0) {
+        func_800533AC(obj);
+        updateEffectSprite(obj);
+        func_800536B8(obj);
+    }
+}

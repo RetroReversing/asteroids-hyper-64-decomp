@@ -1,0 +1,31 @@
+s32 func_8003DE64();
+s32 func_8003E3AC(void *);
+void func_80041960(void *);
+extern s32 sActorUpdateParam;
+
+/* Per-frame actor update: while state is 4, counts the countdown down, steps the output value, and when it ends sets state 1 and restores the base value. */
+void updateActorCountdown(void *actor) {
+    s32 remaining;
+    s32 prevValue;
+    s32 result;
+
+    func_8003DE64(actor, 0x11, 0, sActorUpdateParam);
+    func_80041960(actor);
+    if (*(u8 *)((u8 *)actor + 0x78) == 4) {
+        remaining = *(s32 *)((u8 *)actor + 0x44) - 1;
+        *(s32 *)((u8 *)actor + 0x44) = remaining;
+        prevValue = *(s32 *)((u8 *)actor + 0x34);
+        *(u16 *)((u8 *)actor + 0x6A) = (u16)(*(u16 *)((u8 *)actor + 0x3A) + (remaining >> 2));
+        *(s32 *)((u8 *)actor + 0x34) = prevValue - 0xC0;
+        if (*(s32 *)((u8 *)actor + 0x44) <= 0) {
+            *(u8 *)((u8 *)actor + 0x78) = 1;
+            *(s32 *)((u8 *)actor + 0x44) = 0;
+            *(u16 *)((u8 *)actor + 0x6A) = *(u16 *)((u8 *)actor + 0x3A);
+            result = func_8003E3AC(actor);
+            if (result == 0) {
+                result = 0x3000;
+            }
+            *(s32 *)((u8 *)actor + 0x34) = result;
+        }
+    }
+}

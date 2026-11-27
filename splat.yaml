@@ -1,0 +1,1481 @@
+name: Asteroids Hyper 64 (North America)
+sha1: 329f4d560b0ba7da622edd9b84523e86e265fffe
+options:
+  disassemble_all: true
+  auto_decompile_empty_functions: false
+  basename: asteroidshyper64
+  target_path: baserom.z64
+  elf_path: build/asteroidshyper64.elf
+  base_path: .
+  platform: n64
+  compiler: KMC
+  ld_script_path: asteroidshyper64.ld
+  ld_dependencies: true
+  find_file_boundaries: true
+  header_encoding: ASCII
+  o_as_suffix: true
+  use_legacy_include_asm: false
+  mips_abi_float_regs: o32
+  symbol_addrs_path:
+  - symbol_addrs.txt
+  reloc_addrs_path:
+  - reloc_addrs.txt
+  extensions_path: tools/splat_ext
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+  create_bss_pads: false
+segments:
+- name: header
+  type: header
+  start: 0
+- name: ipl3
+  type: bin
+  start: 64
+- name: entry
+  type: code
+  start: 4096
+  vram: 2147484672
+  subsegments:
+  - - 4096
+    - hasm
+  - - 4200
+    - data
+- name: main
+  type: code
+  start: 8448
+  vram: 2147489024
+  follows_vram: entry
+  subsegments:
+  - - 8448
+    - c
+    - main
+- type: bin
+  start: 9140
+  follows_vram: main
+- name: code_80009510
+  type: code
+  start: 41232
+  vram: 2147521808
+  subsegments:
+  - - 41232
+    - c
+    - code_80009510
+- name: code_8000D810
+  type: code
+  start: 58384
+  vram: 2147538960
+  subsegments:
+  - - 58384
+    - c
+    - code_8000D810
+- name: code_8000F114
+  type: code
+  start: 64788
+  vram: 2147545364
+  subsegments:
+  - - 64788
+    - c
+    - code_8000F114
+- name: code_80019FCC
+  type: code
+  start: 109516
+  vram: 2147590092
+  subsegments:
+  - - 109516
+    - c
+    - code_80019FCC
+- name: code_800214C4
+  type: code
+  start: 139460
+  vram: 2147620036
+  subsegments:
+  - - 139460
+    - c
+    - code_800214C4
+- name: code_80027A58
+  type: code
+  start: 165464
+  vram: 2147646040
+  subsegments:
+  - - 165464
+    - c
+    - code_80027A58
+- name: code_8002D944
+  type: code
+  start: 189764
+  vram: 2147670340
+  subsegments:
+  - - 189764
+    - c
+    - code_8002D944
+- name: code_80036BD0
+  type: code
+  start: 227280
+  vram: 2147707856
+  subsegments:
+  - - 227280
+    - c
+    - code_80036BD0
+- name: code_8004FF70
+  type: code
+  start: 330608
+  vram: 2147811184
+  subsegments:
+  - - 330608
+    - c
+    - code_8004FF70
+- name: code_80051EDC
+  type: code
+  start: 338652
+  vram: 2147819228
+  subsegments:
+  - - 338652
+    - c
+    - code_80051EDC
+  - - 339688
+    - c
+    - code_80051EDC_052EE8
+  - - 340092
+    - c
+    - code_80051EDC_05307C
+  - - 341144
+    - c
+    - code_80051EDC_053498
+  - - 341380
+    - c
+    - code_80051EDC_053584
+  - - 341532
+    - c
+    - code_80051EDC_05361C
+  - - 341908
+    - c
+    - code_80051EDC_053794
+  - - 342024
+    - c
+    - code_80051EDC_053808
+  - - 342032
+    - c
+    - code_80051EDC_053810
+  - - 342040
+    - c
+    - code_80051EDC_053818
+  - - 342048
+    - c
+    - code_80051EDC_053820
+  - - 342056
+    - c
+    - code_80051EDC_053828
+  - - 342064
+    - c
+    - code_80051EDC_053830
+  - - 343004
+    - c
+    - code_80051EDC_053BDC
+  - - 343284
+    - c
+    - code_80051EDC_053CF4
+  - - 343980
+    - c
+    - code_80051EDC_053FAC
+  - - 344272
+    - c
+    - code_80051EDC_0540D0
+  - - 344448
+    - c
+    - code_80051EDC_054180
+  - - 344760
+    - c
+    - code_80051EDC_0542B8
+  - - 345812
+    - c
+    - code_80051EDC_0546D4
+  - - 346376
+    - c
+    - code_80051EDC_054908
+  - - 346572
+    - c
+    - code_80051EDC_0549CC
+  - - 346576
+    - c
+    - code_80051EDC_0549D0
+  - - 346680
+    - c
+    - code_80051EDC_054A38
+  - - 346920
+    - c
+    - code_80051EDC_054B28
+  - - 348464
+    - c
+    - code_80051EDC_055130
+  - - 348508
+    - c
+    - code_80051EDC_05515C
+  - - 348512
+    - c
+    - code_80051EDC_055160
+  - - 348616
+    - c
+    - code_80051EDC_0551C8
+  - - 348812
+    - c
+    - code_80051EDC_05528C
+  - - 349344
+    - c
+    - code_80051EDC_0554A0
+  - - 349428
+    - c
+    - code_80051EDC_0554F4
+  - - 362880
+    - c
+    - code_80051EDC_058980
+  - - 362896
+    - c
+    - code_80051EDC_058990
+  - - 363052
+    - c
+    - code_80051EDC_058A2C
+  - - 363080
+    - c
+    - code_80051EDC_058A48
+  - - 363108
+    - c
+    - code_80051EDC_058A64
+  - - 363120
+    - c
+    - code_80051EDC_058A70
+  - - 363132
+    - c
+    - code_80051EDC_058A7C
+  - - 364424
+    - c
+    - code_80051EDC_058F88
+  - - 364620
+    - c
+    - code_80051EDC_05904C
+  - - 366832
+    - c
+    - code_80051EDC_0598F0
+  - - 366880
+    - c
+    - code_80051EDC_059920
+  - - 366932
+    - c
+    - code_80051EDC_059954
+  - - 366944
+    - c
+    - code_80051EDC_059960
+  - - 366976
+    - c
+    - code_80051EDC_059980
+  - - 367048
+    - c
+    - code_80051EDC_0599C8
+  - - 367056
+    - c
+    - code_80051EDC_0599D0
+  - - 367132
+    - c
+    - code_80051EDC_059A1C
+  - - 367136
+    - c
+    - code_80051EDC_059A20
+  - - 367148
+    - c
+    - code_80051EDC_059A2C
+  - - 367220
+    - c
+    - code_80051EDC_059A74
+  - - 367232
+    - c
+    - code_80051EDC_059A80
+  - - 367284
+    - c
+    - code_80051EDC_059AB4
+  - - 367296
+    - c
+    - code_80051EDC_059AC0
+  - - 367352
+    - c
+    - code_80051EDC_059AF8
+  - - 367360
+    - c
+    - code_80051EDC_059B00
+  - - 367652
+    - c
+    - code_80051EDC_059C24
+  - - 367664
+    - c
+    - code_80051EDC_059C30
+  - - 367936
+    - c
+    - code_80051EDC_059D40
+  - - 367968
+    - c
+    - code_80051EDC_059D60
+  - - 368428
+    - c
+    - code_80051EDC_059F2C
+  - - 368432
+    - c
+    - code_80051EDC_059F30
+  - - 368440
+    - c
+    - code_80051EDC_059F38
+  - - 368448
+    - c
+    - code_80051EDC_059F40
+  - - 368600
+    - c
+    - code_80051EDC_059FD8
+  - - 368768
+    - c
+    - code_80051EDC_05A080
+  - - 369088
+    - c
+    - code_80051EDC_05A1C0
+  - - 369344
+    - c
+    - code_80051EDC_05A2C0
+  - - 369564
+    - c
+    - code_80051EDC_05A39C
+  - - 370176
+    - c
+    - code_80051EDC_05A600
+  - - 370632
+    - c
+    - code_80051EDC_05A7C8
+  - - 370640
+    - c
+    - code_80051EDC_05A7D0
+  - - 370944
+    - c
+    - code_80051EDC_05A900
+  - - 371344
+    - c
+    - code_80051EDC_05AA90
+  - - 371944
+    - c
+    - code_80051EDC_05ACE8
+  - - 372424
+    - c
+    - code_80051EDC_05AEC8
+  - - 372432
+    - c
+    - code_80051EDC_05AED0
+  - - 372608
+    - c
+    - code_80051EDC_05AF80
+  - - 372704
+    - c
+    - code_80051EDC_05AFE0
+  - - 372772
+    - c
+    - code_80051EDC_05B024
+  - - 372784
+    - c
+    - code_80051EDC_05B030
+  - - 372900
+    - c
+    - code_80051EDC_05B0A4
+  - - 372912
+    - c
+    - code_80051EDC_05B0B0
+  - - 372948
+    - c
+    - code_80051EDC_05B0D4
+  - - 372960
+    - c
+    - code_80051EDC_05B0E0
+  - - 373168
+    - c
+    - code_80051EDC_05B1B0
+  - - 373300
+    - c
+    - code_80051EDC_05B234
+  - - 373312
+    - c
+    - code_80051EDC_05B240
+  - - 373324
+    - c
+    - code_80051EDC_05B24C
+  - - 373328
+    - c
+    - code_80051EDC_05B250
+  - - 373620
+    - c
+    - code_80051EDC_05B374
+  - - 373632
+    - c
+    - code_80051EDC_05B380
+  - - 373936
+    - c
+    - code_80051EDC_05B4B0
+  - - 374136
+    - c
+    - code_80051EDC_05B578
+  - - 374144
+    - c
+    - code_80051EDC_05B580
+  - - 374424
+    - c
+    - code_80051EDC_05B698
+  - - 374432
+    - c
+    - code_80051EDC_05B6A0
+  - - 374484
+    - c
+    - code_80051EDC_05B6D4
+  - - 374496
+    - c
+    - code_80051EDC_05B6E0
+  - - 374580
+    - c
+    - code_80051EDC_05B734
+  - - 374896
+    - c
+    - code_80051EDC_05B870
+  - - 374992
+    - c
+    - code_80051EDC_05B8D0
+  - - 375256
+    - c
+    - code_80051EDC_05B9D8
+  - - 375264
+    - c
+    - code_80051EDC_05B9E0
+  - - 375276
+    - c
+    - code_80051EDC_05B9EC
+  - - 375280
+    - c
+    - code_80051EDC_05B9F0
+  - - 375364
+    - c
+    - code_80051EDC_05BA44
+  - - 375376
+    - c
+    - code_80051EDC_05BA50
+  - - 375560
+    - c
+    - code_80051EDC_05BB08
+  - - 375568
+    - c
+    - code_80051EDC_05BB10
+  - - 375644
+    - c
+    - code_80051EDC_05BB5C
+  - - 375648
+    - c
+    - code_80051EDC_05BB60
+  - - 375908
+    - c
+    - code_80051EDC_05BC64
+  - - 375920
+    - c
+    - code_80051EDC_05BC70
+  - - 375988
+    - c
+    - code_80051EDC_05BCB4
+  - - 376000
+    - c
+    - code_80051EDC_05BCC0
+  - - 376092
+    - c
+    - code_80051EDC_05BD1C
+  - - 376096
+    - c
+    - code_80051EDC_05BD20
+  - - 376508
+    - c
+    - code_80051EDC_05BEBC
+  - - 376688
+    - c
+    - code_80051EDC_05BF70
+  - - 376876
+    - c
+    - code_80051EDC_05C02C
+  - - 376880
+    - c
+    - code_80051EDC_05C030
+  - - 377028
+    - c
+    - code_80051EDC_05C0C4
+  - - 377040
+    - c
+    - code_80051EDC_05C0D0
+  - - 377124
+    - c
+    - code_80051EDC_05C124
+  - - 377232
+    - c
+    - code_80051EDC_05C190
+  - - 377272
+    - c
+    - code_80051EDC_05C1B8
+  - - 377280
+    - c
+    - code_80051EDC_05C1C0
+  - - 377660
+    - c
+    - code_80051EDC_05C33C
+  - - 377824
+    - c
+    - code_80051EDC_05C3E0
+  - - 378004
+    - c
+    - code_80051EDC_05C494
+  - - 378016
+    - c
+    - code_80051EDC_05C4A0
+  - - 378184
+    - c
+    - code_80051EDC_05C548
+  - - 378192
+    - c
+    - code_80051EDC_05C550
+  - - 378500
+    - c
+    - code_80051EDC_05C684
+  - - 378512
+    - c
+    - code_80051EDC_05C690
+  - - 378544
+    - c
+    - code_80051EDC_05C6B0
+  - - 378704
+    - c
+    - code_80051EDC_05C750
+  - - 378844
+    - c
+    - code_80051EDC_05C7DC
+  - - 378848
+    - c
+    - code_80051EDC_05C7E0
+  - - 380240
+    - c
+    - code_80051EDC_05CD50
+  - - 381452
+    - c
+    - code_80051EDC_05D20C
+  - - 381456
+    - c
+    - code_80051EDC_05D210
+  - - 381508
+    - c
+    - code_80051EDC_05D244
+  - - 381520
+    - c
+    - code_80051EDC_05D250
+  - - 382100
+    - c
+    - code_80051EDC_05D494
+  - - 382112
+    - c
+    - code_80051EDC_05D4A0
+  - - 383380
+    - c
+    - code_80051EDC_05D994
+  - - 383392
+    - c
+    - code_80051EDC_05D9A0
+  - - 383524
+    - c
+    - code_80051EDC_05DA24
+  - - 383832
+    - c
+    - code_80051EDC_05DB58
+  - - 383840
+    - c
+    - code_80051EDC_05DB60
+  - - 385360
+    - c
+    - code_80051EDC_05E150
+  - - 386448
+    - c
+    - code_80051EDC_05E590
+  - - 386600
+    - c
+    - code_80051EDC_05E628
+  - - 388040
+    - c
+    - code_80051EDC_05EBC8
+  - - 388048
+    - c
+    - code_80051EDC_05EBD0
+  - - 388088
+    - c
+    - code_80051EDC_05EBF8
+  - - 388096
+    - c
+    - code_80051EDC_05EC00
+  - - 388424
+    - c
+    - code_80051EDC_05ED48
+  - - 388656
+    - c
+    - code_80051EDC_05EE30
+  - - 388924
+    - c
+    - code_80051EDC_05EF3C
+  - - 389180
+    - c
+    - code_80051EDC_05F03C
+  - - 389452
+    - c
+    - code_80051EDC_05F14C
+  - - 389760
+    - c
+    - code_80051EDC_05F280
+  - - 389936
+    - c
+    - code_80051EDC_05F330
+  - - 390108
+    - c
+    - code_80051EDC_05F3DC
+  - - 390416
+    - c
+    - code_80051EDC_05F510
+  - - 390472
+    - c
+    - code_80051EDC_05F548
+  - - 391004
+    - c
+    - code_80051EDC_05F75C
+  - - 391008
+    - c
+    - code_80051EDC_05F760
+  - - 391168
+    - c
+    - code_80051EDC_05F800
+  - - 391208
+    - c
+    - code_80051EDC_05F828
+  - - 391216
+    - c
+    - code_80051EDC_05F830
+  - - 391224
+    - c
+    - code_80051EDC_05F838
+  - - 391232
+    - c
+    - code_80051EDC_05F840
+  - - 391384
+    - c
+    - code_80051EDC_05F8D8
+  - - 391392
+    - c
+    - code_80051EDC_05F8E0
+  - - 391416
+    - c
+    - code_80051EDC_05F8F8
+  - - 391424
+    - c
+    - code_80051EDC_05F900
+  - - 391948
+    - c
+    - code_80051EDC_05FB0C
+  - - 391992
+    - c
+    - code_80051EDC_05FB38
+  - - 392000
+    - c
+    - code_80051EDC_05FB40
+  - - 392024
+    - c
+    - code_80051EDC_05FB58
+  - - 392032
+    - c
+    - code_80051EDC_05FB60
+  - - 392048
+    - c
+    - code_80051EDC_05FB70
+  - - 392096
+    - c
+    - code_80051EDC_05FBA0
+  - - 392124
+    - c
+    - code_80051EDC_05FBBC
+  - - 392128
+    - c
+    - code_80051EDC_05FBC0
+  - - 392204
+    - c
+    - code_80051EDC_05FC0C
+  - - 392208
+    - c
+    - code_80051EDC_05FC10
+  - - 392224
+    - c
+    - code_80051EDC_05FC20
+  - - 392280
+    - c
+    - code_80051EDC_05FC58
+  - - 392288
+    - c
+    - code_80051EDC_05FC60
+  - - 392344
+    - c
+    - code_80051EDC_05FC98
+  - - 392352
+    - c
+    - code_80051EDC_05FCA0
+  - - 392440
+    - c
+    - code_80051EDC_05FCF8
+  - - 392448
+    - c
+    - code_80051EDC_05FD00
+  - - 392516
+    - c
+    - code_80051EDC_05FD44
+  - - 392528
+    - c
+    - code_80051EDC_05FD50
+  - - 393324
+    - c
+    - code_80051EDC_06006C
+  - - 393328
+    - c
+    - code_80051EDC_060070
+  - - 393464
+    - c
+    - code_80051EDC_0600F8
+  - - 393620
+    - c
+    - code_80051EDC_060194
+  - - 393804
+    - c
+    - code_80051EDC_06024C
+  - - 393808
+    - c
+    - code_80051EDC_060250
+  - - 394132
+    - c
+    - code_80051EDC_060394
+  - - 394716
+    - c
+    - code_80051EDC_0605DC
+  - - 394720
+    - c
+    - code_80051EDC_0605E0
+  - - 395228
+    - c
+    - code_80051EDC_0607DC
+  - - 395232
+    - c
+    - code_80051EDC_0607E0
+  - - 395340
+    - c
+    - code_80051EDC_06084C
+  - - 395464
+    - c
+    - code_80051EDC_0608C8
+  - - 395472
+    - c
+    - code_80051EDC_0608D0
+  - - 396252
+    - c
+    - code_80051EDC_060BDC
+  - - 396596
+    - c
+    - code_80051EDC_060D34
+  - - 396664
+    - c
+    - code_80051EDC_060D78
+  - - 397412
+    - c
+    - code_80051EDC_061064
+  - - 397768
+    - c
+    - code_80051EDC_0611C8
+  - - 398228
+    - c
+    - code_80051EDC_061394
+  - - 398412
+    - c
+    - code_80051EDC_06144C
+  - - 399236
+    - c
+    - code_80051EDC_061784
+  - - 399248
+    - c
+    - code_80051EDC_061790
+  - - 399520
+    - c
+    - code_80051EDC_0618A0
+  - - 400060
+    - c
+    - code_80051EDC_061ABC
+  - - 400064
+    - c
+    - code_80051EDC_061AC0
+  - - 400492
+    - c
+    - code_80051EDC_061C6C
+  - - 400596
+    - c
+    - code_80051EDC_061CD4
+  - - 400608
+    - c
+    - code_80051EDC_061CE0
+  - - 401004
+    - c
+    - code_80051EDC_061E6C
+  - - 401008
+    - c
+    - code_80051EDC_061E70
+  - - 401276
+    - c
+    - code_80051EDC_061F7C
+  - - 401280
+    - c
+    - code_80051EDC_061F80
+  - - 401520
+    - c
+    - code_80051EDC_062070
+  - - 401668
+    - c
+    - code_80051EDC_062104
+  - - 401796
+    - c
+    - code_80051EDC_062184
+  - - 401808
+    - c
+    - code_80051EDC_062190
+  - - 402312
+    - c
+    - code_80051EDC_062388
+  - - 402516
+    - c
+    - code_80051EDC_062454
+  - - 402528
+    - c
+    - code_80051EDC_062460
+  - - 403648
+    - c
+    - code_80051EDC_0628C0
+  - - 403992
+    - c
+    - code_80051EDC_062A18
+  - - 404352
+    - c
+    - code_80051EDC_062B80
+  - - 404600
+    - c
+    - code_80051EDC_062C78
+  - - 404608
+    - c
+    - code_80051EDC_062C80
+  - - 405684
+    - c
+    - code_80051EDC_0630B4
+  - - 405696
+    - c
+    - code_80051EDC_0630C0
+  - - 405784
+    - c
+    - code_80051EDC_063118
+  - - 405792
+    - c
+    - code_80051EDC_063120
+  - - 406192
+    - c
+    - code_80051EDC_0632B0
+  - - 406208
+    - c
+    - code_80051EDC_0632C0
+  - - 406308
+    - c
+    - code_80051EDC_063324
+  - - 406320
+    - c
+    - code_80051EDC_063330
+  - - 406720
+    - c
+    - code_80051EDC_0634C0
+  - - 406744
+    - c
+    - code_80051EDC_0634D8
+  - - 406752
+    - c
+    - code_80051EDC_0634E0
+  - - 406836
+    - c
+    - code_80051EDC_063534
+  - - 406944
+    - c
+    - code_80051EDC_0635A0
+  - - 407944
+    - c
+    - code_80051EDC_063988
+  - - 407952
+    - c
+    - code_80051EDC_063990
+  - - 408024
+    - c
+    - code_80051EDC_0639D8
+  - - 408032
+    - c
+    - code_80051EDC_0639E0
+  - - 408096
+    - c
+    - code_80051EDC_063A20
+  - - 408668
+    - c
+    - code_80051EDC_063C5C
+  - - 408672
+    - c
+    - code_80051EDC_063C60
+  - - 409032
+    - c
+    - code_80051EDC_063DC8
+  - - 409040
+    - c
+    - code_80051EDC_063DD0
+  - - 409616
+    - c
+    - code_80051EDC_064010
+  - - 409780
+    - c
+    - code_80051EDC_0640B4
+  - - 409792
+    - c
+    - code_80051EDC_0640C0
+  - - 409932
+    - c
+    - code_80051EDC_06414C
+  - - 409936
+    - c
+    - code_80051EDC_064150
+  - - 410760
+    - c
+    - code_80051EDC_064488
+  - - 410768
+    - c
+    - code_80051EDC_064490
+  - - 410780
+    - c
+    - code_80051EDC_06449C
+  - - 410784
+    - c
+    - code_80051EDC_0644A0
+  - - 411140
+    - c
+    - code_80051EDC_064604
+  - - 411152
+    - c
+    - code_80051EDC_064610
+  - - 411928
+    - c
+    - code_80051EDC_064918
+  - - 411936
+    - c
+    - code_80051EDC_064920
+  - - 413388
+    - c
+    - code_80051EDC_064ECC
+  - - 413628
+    - c
+    - code_80051EDC_064FBC
+  - - 413892
+    - c
+    - code_80051EDC_0650C4
+  - - 413964
+    - c
+    - code_80051EDC_06510C
+  - - 413980
+    - c
+    - code_80051EDC_06511C
+  - - 414372
+    - c
+    - code_80051EDC_0652A4
+  - - 414384
+    - c
+    - code_80051EDC_0652B0
+  - - 414588
+    - c
+    - code_80051EDC_06537C
+  - - 414592
+    - c
+    - code_80051EDC_065380
+  - - 415144
+    - c
+    - code_80051EDC_0655A8
+  - - 415328
+    - c
+    - code_80051EDC_065660
+  - - 415340
+    - c
+    - code_80051EDC_06566C
+  - - 415344
+    - c
+    - code_80051EDC_065670
+  - - 415356
+    - c
+    - code_80051EDC_06567C
+  - - 415360
+    - c
+    - code_80051EDC_065680
+  - - 415476
+    - c
+    - code_80051EDC_0656F4
+  - - 415488
+    - c
+    - code_80051EDC_065700
+  - - 415504
+    - c
+    - code_80051EDC_065710
+  - - 415520
+    - c
+    - code_80051EDC_065720
+  - - 415608
+    - c
+    - code_80051EDC_065778
+  - - 415616
+    - c
+    - code_80051EDC_065780
+  - - 415692
+    - c
+    - code_80051EDC_0657CC
+  - - 415696
+    - c
+    - code_80051EDC_0657D0
+  - - 415720
+    - c
+    - code_80051EDC_0657E8
+  - - 415728
+    - c
+    - code_80051EDC_0657F0
+  - - 415800
+    - c
+    - code_80051EDC_065838
+  - - 415808
+    - c
+    - code_80051EDC_065840
+  - - 415920
+    - c
+    - code_80051EDC_0658B0
+  - - 415948
+    - c
+    - code_80051EDC_0658CC
+  - - 415952
+    - c
+    - code_80051EDC_0658D0
+  - - 416460
+    - c
+    - code_80051EDC_065ACC
+  - - 417124
+    - c
+    - code_80051EDC_065D64
+  - - 417168
+    - c
+    - code_80051EDC_065D90
+  - - 417808
+    - c
+    - code_80051EDC_066010
+  - - 418216
+    - c
+    - code_80051EDC_0661A8
+  - - 418420
+    - c
+    - code_80051EDC_066274
+  - - 418548
+    - c
+    - code_80051EDC_0662F4
+  - - 418816
+    - c
+    - code_80051EDC_066400
+  - - 419412
+    - c
+    - code_80051EDC_066654
+  - - 419472
+    - c
+    - code_80051EDC_066690
+  - - 419688
+    - c
+    - code_80051EDC_066768
+  - - 419868
+    - c
+    - code_80051EDC_06681C
+  - - 420020
+    - c
+    - code_80051EDC_0668B4
+  - - 420044
+    - c
+    - code_80051EDC_0668CC
+  - - 420304
+    - c
+    - code_80051EDC_0669D0
+  - - 420404
+    - c
+    - code_80051EDC_066A34
+  - - 420532
+    - c
+    - code_80051EDC_066AB4
+  - - 421444
+    - c
+    - code_80051EDC_066E44
+  - - 422832
+    - c
+    - code_80051EDC_0673B0
+  - - 422972
+    - c
+    - code_80051EDC_06743C
+  - - 423328
+    - c
+    - code_80051EDC_0675A0
+  - - 423604
+    - c
+    - code_80051EDC_0676B4
+  - - 423716
+    - c
+    - code_80051EDC_067724
+  - - 424192
+    - c
+    - code_80051EDC_067900
+  - - 424220
+    - c
+    - code_80051EDC_06791C
+  - - 424404
+    - c
+    - code_80051EDC_0679D4
+  - - 424492
+    - c
+    - code_80051EDC_067A2C
+  - - 424592
+    - c
+    - code_80051EDC_067A90
+  - - 424788
+    - c
+    - code_80051EDC_067B54
+  - - 425064
+    - c
+    - code_80051EDC_067C68
+  - - 425468
+    - c
+    - code_80051EDC_067DFC
+  - - 425876
+    - c
+    - code_80051EDC_067F94
+  - - 426024
+    - c
+    - code_80051EDC_068028
+  - - 426340
+    - c
+    - code_80051EDC_068164
+  - - 426796
+    - c
+    - code_80051EDC_06832C
+  - - 426852
+    - c
+    - code_80051EDC_068364
+  - - 427028
+    - c
+    - code_80051EDC_068414
+  - - 427452
+    - c
+    - code_80051EDC_0685BC
+  - - 428072
+    - c
+    - code_80051EDC_068828
+  - - 430688
+    - c
+    - code_80051EDC_069260
+  - - 430768
+    - c
+    - code_80051EDC_0692B0
+  - - 431064
+    - c
+    - code_80051EDC_0693D8
+  - - 431340
+    - c
+    - code_80051EDC_0694EC
+  - - 431372
+    - c
+    - code_80051EDC_06950C
+  - - 431420
+    - c
+    - code_80051EDC_06953C
+  - - 431424
+    - c
+    - code_80051EDC_069540
+  - - 431432
+    - c
+    - code_80051EDC_069548
+  - - 431440
+    - c
+    - code_80051EDC_069550
+  - - 431564
+    - c
+    - code_80051EDC_0695CC
+  - - 431568
+    - c
+    - code_80051EDC_0695D0
+  - - 431716
+    - c
+    - code_80051EDC_069664
+  - - 431728
+    - c
+    - code_80051EDC_069670
+  - - 431872
+    - c
+    - code_80051EDC_069700
+  - - 432056
+    - c
+    - code_80051EDC_0697B8
+  - - 432064
+    - c
+    - code_80051EDC_0697C0
+  - - 432208
+    - c
+    - code_80051EDC_069850
+  - - 432368
+    - c
+    - code_80051EDC_0698F0
+  - - 433084
+    - c
+    - code_80051EDC_069BBC
+  - - 433516
+    - c
+    - code_80051EDC_069D6C
+  - - 433560
+    - c
+    - code_80051EDC_069D98
+  - - 433584
+    - c
+    - code_80051EDC_069DB0
+  - - 433668
+    - c
+    - code_80051EDC_069E04
+  - - 433732
+    - c
+    - code_80051EDC_069E44
+  - - 433804
+    - c
+    - code_80051EDC_069E8C
+  - - 433880
+    - c
+    - code_80051EDC_069ED8
+  - - 435984
+    - c
+    - code_80051EDC_06A710
+  - - 436412
+    - c
+    - code_80051EDC_06A8BC
+  - - 437020
+    - c
+    - code_80051EDC_06AB1C
+  - - 437392
+    - c
+    - code_80051EDC_06AC90
+  - - 437932
+    - c
+    - code_80051EDC_06AEAC
+  - - 438124
+    - c
+    - code_80051EDC_06AF6C
+  - - 438128
+    - c
+    - code_80051EDC_06AF70
+  - - 438200
+    - c
+    - code_80051EDC_06AFB8
+  - - 438208
+    - c
+    - code_80051EDC_06AFC0
+  - - 438260
+    - c
+    - code_80051EDC_06AFF4
+  - - 438272
+    - c
+    - code_80051EDC_06B000
+  - - 438420
+    - c
+    - code_80051EDC_06B094
+  - - 438432
+    - c
+    - code_80051EDC_06B0A0
+  - - 438596
+    - c
+    - code_80051EDC_06B144
+  - - 439772
+    - c
+    - code_80051EDC_06B5DC
+  - - 439956
+    - c
+    - code_80051EDC_06B694
+  - - 440132
+    - c
+    - code_80051EDC_06B744
+  - - 440272
+    - c
+    - code_80051EDC_06B7D0
+  - - 440364
+    - c
+    - code_80051EDC_06B82C
+  - - 440456
+    - c
+    - code_80051EDC_06B888
+  - - 440524
+    - c
+    - code_80051EDC_06B8CC
+  - - 440528
+    - c
+    - code_80051EDC_06B8D0
+  - - 441840
+    - c
+    - code_80051EDC_06BDF0
+  - - 442052
+    - c
+    - code_80051EDC_06BEC4
+  - - 443036
+    - c
+    - code_80051EDC_06C29C
+  - - 443676
+    - c
+    - code_80051EDC_06C51C
+  - - 444692
+    - c
+    - code_80051EDC_06C914
+  - - 445208
+    - c
+    - code_80051EDC_06CB18
+  - - 445744
+    - c
+    - code_80051EDC_06CD30
+  - - 446112
+    - c
+    - code_80051EDC_06CEA0
+  - - 446480
+    - c
+    - code_80051EDC_06D010
+  - - 446636
+    - c
+    - code_80051EDC_06D0AC
+  - - 446952
+    - c
+    - code_80051EDC_06D1E8
+  - - 446992
+    - c
+    - code_80051EDC_06D210
+  - - 447080
+    - c
+    - code_80051EDC_06D268
+  - - 447796
+    - c
+    - code_80051EDC_06D534
+  - - 447944
+    - c
+    - code_80051EDC_06D5C8
+  - - 448276
+    - c
+    - code_80051EDC_06D714
+  - - 449012
+    - c
+    - code_80051EDC_06D9F4
+  - - 449036
+    - c
+    - code_80051EDC_06DA0C
+  - - 449104
+    - c
+    - code_80051EDC_06DA50
+  - - 449172
+    - c
+    - code_80051EDC_06DA94
+  - - 449264
+    - c
+    - code_80051EDC_06DAF0
+  - - 449636
+    - c
+    - code_80051EDC_06DC64
+  - - 449964
+    - c
+    - code_80051EDC_06DDAC
+  - - 450376
+    - c
+    - code_80051EDC_06DF48
+  - - 450384
+    - c
+    - code_80051EDC_06DF50
+  - - 450532
+    - c
+    - code_80051EDC_06DFE4
+  - - 450544
+    - c
+    - code_80051EDC_06DFF0
+  - - 450920
+    - c
+    - code_80051EDC_06E168
+  - - 450928
+    - c
+    - code_80051EDC_06E170
+  - - 451356
+    - c
+    - code_80051EDC_06E31C
+  - - 451360
+    - c
+    - code_80051EDC_06E320
+  - - 452052
+    - c
+    - code_80051EDC_06E5D4
+  - - 452064
+    - c
+    - code_80051EDC_06E5E0
+  - - 452080
+    - c
+    - code_80051EDC_06E5F0
+  - - 452096
+    - c
+    - code_80051EDC_06E600
+  - - 452244
+    - c
+    - code_80051EDC_06E694
+  - - 452256
+    - c
+    - code_80051EDC_06E6A0
+  - - 452276
+    - c
+    - code_80051EDC_06E6B4
+  - - 452288
+    - c
+    - code_80051EDC_06E6C0
+  - - 452568
+    - c
+    - code_80051EDC_06E7D8
+  - - 452576
+    - c
+    - code_80051EDC_06E7E0
+  - - 452696
+    - c
+    - code_80051EDC_06E858
+  - - 452760
+    - c
+    - code_80051EDC_06E898
+  - - 452768
+    - c
+    - code_80051EDC_06E8A0
+  - - 452844
+    - c
+    - code_80051EDC_06E8EC
+  - - 452892
+    - c
+    - code_80051EDC_06E91C
+  - - 452916
+    - c
+    - code_80051EDC_06E934
+  - - 452928
+    - c
+    - code_80051EDC_06E940
+  - - 452972
+    - c
+    - code_80051EDC_06E96C
+  - - 453088
+    - c
+    - code_80051EDC_06E9E0
+  - - 453140
+    - c
+    - code_80051EDC_06EA14
+- type: bin
+  start: 453152
+- - 4194304

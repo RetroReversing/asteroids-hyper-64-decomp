@@ -1,0 +1,1396 @@
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 absS32(s32); /* matched callee */
+void * allocEntity(void); /* matched callee */
+s16 angleCos(s16); /* matched callee */
+s16 angleSin(s16); /* matched callee */
+void applyVelocity(void *); /* matched callee */
+s32 func_800170B4();
+s32 func_80017280();
+s32 func_800172FC();
+s32 func_800173AC();
+s32 func_8001749C();
+s32 func_80017570();
+s32 func_800175EC();
+s32 func_80017660();
+s32 func_800176C8();
+s32 func_80017764();
+s32 func_800177EC();
+s32 func_8001785C();
+s32 func_800178CC();
+s32 func_80017918();
+s32 func_80017950();
+s32 func_80017988();
+s32 func_800179D8();
+s32 func_80017AD0();
+s32 func_80010AA0();
+s32 func_80017B40();
+s32 func_80017B8C();
+s32 func_80017BC4();
+s32 func_80017BFC();
+s32 func_80017C4C();
+s32 func_80017D4C();
+s32 func_80017DC4();
+s32 func_80017E10();
+s32 func_80017E48();
+s32 func_80017E80();
+s32 func_80027DE8();
+s32 func_80027E24();
+s32 func_80027E34();
+s32 func_80027E44();
+void *findHitInKindRange();
+s32 setOrbitVelocity();
+s32 vectorLength();
+s32 vectorToAngle();
+void *func_800494E0();
+s32 func_8004FD00();
+s32 func_8004FDB8();
+s32 func_8004FE10();
+s16 nextRandom();
+s32 isAltEntryFlagSet();
+s32 isCurrentEntryFlagSet();
+s32 isThirdEntryFlagSet();
+s32 playSoundEffect();
+s32 pollAltEntryCooldown();
+s32 pollThirdEntryCooldown();
+extern f64 D_80008968;
+extern s32 D_8006DF60;
+extern s32 D_8006DF70;
+extern s32 D_8006DF74;
+extern s32 D_8006DFA0;
+extern s32 D_80072894;
+extern u16 D_80075E1C;
+extern u8 D_80075FA8;
+extern s32 D_80078DA0;
+extern char sSpriteSlotUsed[];
+extern char D_8007F890[];
+extern char D_8007F8A0[];
+extern char D_8007F90C[];
+extern u8 D_8007FA31;
+extern char D_8007FA80[];
+extern char D_8007FAD0[];
+extern char D_8007FAD8[];
+extern u8 D_8007FB10;
+extern void *D_8007FB14;
+extern s32 D_8007FB18;
+extern u8 sTwoPlayerMode;
+extern s32 D_8007FB20;
+extern s32 D_8007FB24;
+extern s32 D_8007FB28;
+extern s32 D_8007FB2C;
+extern s32 D_8007FB30;
+extern s32 D_8007FB34;
+extern s32 D_8007FB38;
+extern s32 D_8007FB3C;
+extern s32 D_8007FB40;
+extern s32 D_8007FB44;
+extern s32 D_8007FB48;
+extern s32 D_8007FB4C;
+extern s32 D_8007FB50;
+extern s32 D_8007FB54;
+extern s32 D_8007FB58;
+extern s32 D_8007FB5C;
+extern s32 D_8007FB70;
+extern s32 D_8007FB74;
+extern s32 D_8007FB80;
+extern s32 D_8007FB84;
+extern s32 D_8007FB90;
+extern s32 D_8007FB94;
+extern char D_8007FBA0[];
+extern char D_8007FBA4[];
+extern char D_8007FBE4[];
+extern char D_8007FC04[];
+extern s32 D_8007FC2C;
+extern char D_8007FC68[];
+extern s32 D_8007FC90;
+extern s32 D_8007FC94;
+extern s32 D_8007FC98;
+extern s32 D_8007FC9C;
+extern s32 D_8007FCA0;
+extern s32 D_8007FCA4;
+extern s32 D_8007FCA8;
+extern s32 D_8007FCB0;
+extern s32 D_8007FCB4;
+extern s32 D_8007FCBC;
+extern s32 D_800F2120;
+extern char D_800F9EC0[];
+extern s32 sAltCooldownActive;
+extern s32 sCooldownActive;
+extern s32 sSoundPage;
+extern s32 sStateCounter;
+
+void func_8004FF70(void *arg0) {
+    s16 sp16;
+    s16 sp1E;
+    u16 sp26;
+    s32 sp28;
+    s32 sp2C;
+    s32 sp30;
+    s32 sp34;
+    s32 var_a0;
+    s32 var_a0_10;
+    s32 var_a0_2;
+    s32 var_a0_4;
+    s32 var_a0_6;
+    s32 var_a0_8;
+    s32 var_a0_9;
+    f64 temp_fs0;
+    f64 temp_fv0;
+    s16 temp_a0_5;
+    s16 temp_s0;
+    s16 temp_s0_2;
+    s16 temp_s0_3;
+    s16 temp_s0_4;
+    s16 temp_s0_5;
+    s16 temp_s0_6;
+    s16 temp_s1;
+    s16 temp_s1_2;
+    s16 temp_s5;
+    s16 temp_s6_2;
+    s16 temp_s7;
+    s16 temp_v0_16;
+    s16 temp_v0_3;
+    s16 temp_v0_6;
+    s16 var_a0_3;
+    s16 var_a0_5;
+    s16 var_a0_7;
+    s16 var_s2_3;
+    s32 *temp_a0_12;
+    s32 *temp_a0_4;
+    s32 *temp_v1_22;
+    s32 *temp_v1_29;
+    s32 temp_a0;
+    s32 temp_a0_10;
+    s32 temp_a0_11;
+    s32 temp_a0_3;
+    s32 temp_a0_6;
+    s32 temp_a0_7;
+    s32 temp_a0_8;
+    s32 temp_a0_9;
+    s32 temp_a1;
+    s32 temp_lo;
+    s32 temp_lo_2;
+    s32 temp_s0_7;
+    s32 temp_s1_3;
+    s32 temp_s2;
+    s32 temp_s6;
+    s32 temp_v0;
+    s32 temp_v0_17;
+    s32 temp_v0_2;
+    s32 temp_v0_4;
+    s32 temp_v1_11;
+    s32 temp_v1_12;
+    s32 temp_v1_13;
+    s32 temp_v1_14;
+    s32 temp_v1_17;
+    s32 temp_v1_19;
+    s32 temp_v1_21;
+    s32 temp_v1_23;
+    s32 temp_v1_24;
+    s32 temp_v1_30;
+    s32 temp_v1_31;
+    s32 temp_v1_5;
+    s32 temp_v1_6;
+    s32 var_a1;
+    s32 var_a1_2;
+    s32 var_fp;
+    s32 var_s0;
+    s32 var_s0_2;
+    s32 var_s0_3;
+    s32 var_s0_4;
+    s32 var_s0_5;
+    s32 var_s0_6;
+    s32 var_s1;
+    s32 var_s1_3;
+    s32 var_s2;
+    s32 var_s2_2;
+    s32 var_s3;
+    s32 var_s3_2;
+    s32 var_s5;
+    s32 var_s7;
+    s32 var_v0;
+    s32 var_v0_2;
+    s32 var_v0_3;
+    s32 var_v0_4;
+    s32 var_v0_5;
+    s32 var_v0_6;
+    s32 var_v0_7;
+    s32 var_v1_2;
+    s8 temp_a0_13;
+    s8 temp_a0_2;
+    s8 temp_s2_2;
+    s8 var_s3_3;
+    u16 *temp_v1_27;
+    u8 *temp_v1_28;
+    u8 temp_a0_14;
+    u8 temp_v1;
+    u8 temp_v1_15;
+    u8 temp_v1_16;
+    u8 temp_v1_18;
+    u8 temp_v1_25;
+    u8 temp_v1_2;
+    u8 temp_v1_32;
+    u8 temp_v1_33;
+    u8 temp_v1_34;
+    u8 temp_v1_3;
+    u8 temp_v1_4;
+    u8 temp_v1_8;
+    u8 temp_v1_9;
+    void *temp_v0_10;
+    void *temp_v0_11;
+    void *temp_v0_12;
+    void *temp_v0_13;
+    void *temp_v0_14;
+    void *temp_v0_15;
+    void *temp_v0_18;
+    void *temp_v0_5;
+    void *temp_v0_7;
+    void *temp_v0_8;
+    void *temp_v0_9;
+    void *temp_v1_10;
+    void *temp_v1_20;
+    void *temp_v1_26;
+    void *temp_v1_7;
+    void *var_s1_2;
+    void *var_s1_4;
+    void *var_s1_5;
+    void *var_v1;
+
+    D_8007FB18 = 7;
+    if (D_8006DF60 != 0) {
+        D_8007FB18 = 4;
+    }
+    if (sTwoPlayerMode != 0) {
+        D_8007FB18 = 4;
+    }
+    D_8007FC2C = 0;
+    temp_v1 = M2C_FIELD(arg0, u8 *, 0x6E);
+    var_fp = 0;
+    if (temp_v1 == 0) {
+        var_fp = func_80027DE8(&D_8007FB18);
+        goto block_12;
+    }
+    if (temp_v1 == 1) {
+        var_fp = func_80027E24(&D_8007FB18);
+        goto block_12;
+    }
+    if (temp_v1 == 2) {
+        var_fp = func_80027E34(&D_8007FB18);
+        goto block_12;
+    }
+    var_s2 = 0;
+    if (temp_v1 == 3) {
+        var_fp = func_80027E44(&D_8007FB18);
+block_12:
+        var_s2 = 0;
+    }
+    D_8007FB80 = 0;
+    D_8007FB84 = 0;
+    *((M2C_FIELD(arg0, u8 *, 0x6E) * 4) + D_8007FA80) = arg0;
+    temp_v1_2 = M2C_FIELD(arg0, u8 *, 0x6E);
+    var_s1 = 0;
+    if (temp_v1_2 == 0) {
+        if (func_80017280() != 0) {
+            var_s2 = 1;
+        } else {
+            var_v0 = func_800172FC();
+            goto block_32;
+        }
+    } else if (temp_v1_2 == 1) {
+        if (func_80017764() != 0) {
+            var_s2 = 1;
+        } else {
+            var_v0 = isCurrentEntryFlagSet();
+            goto block_32;
+        }
+    } else if (temp_v1_2 == 2) {
+        if (func_800179D8() != 0) {
+            var_s2 = 1;
+        } else {
+            var_v0 = isAltEntryFlagSet();
+            goto block_32;
+        }
+    } else if (temp_v1_2 == 3) {
+        if (func_80017C4C() != 0) {
+            var_s2 = 1;
+        } else {
+            var_v0 = isThirdEntryFlagSet();
+block_32:
+            if (var_v0 != 0) {
+                var_s1 = 1;
+            }
+        }
+    }
+    if (var_s2 != 0) {
+        D_8007FC2C = 1;
+        temp_v1_3 = M2C_FIELD(arg0, u8 *, 0x6E);
+        if (temp_v1_3 == 0) {
+            var_a0 = 4;
+            goto block_43;
+        }
+        if (temp_v1_3 == 1) {
+            var_a0 = 0x9B;
+            goto block_43;
+        }
+        if (temp_v1_3 == 2) {
+            var_a0 = 0x9E;
+            goto block_43;
+        }
+        if (temp_v1_3 == 3) {
+            var_a0 = 0xA1;
+block_43:
+            playSoundEffect(var_a0);
+        }
+        temp_a0 = M2C_FIELD(arg0, s32 *, 0x18);
+        M2C_FIELD(arg0, s32 *, 0x1C) -= *(s32 *)(((var_fp & 0xFF) * 4) + D_8007FBA4);
+        if (temp_a0 < 0x100) {
+            M2C_FIELD(arg0, s32 *, 0x18) = (s32) (temp_a0 + 8);
+        }
+        var_v1 = M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x48), s32 **, 0x48);
+        if (var_v1 != NULL) {
+            var_v0_2 = M2C_FIELD(var_v1, s32 *, 0x3C) + 0xE;
+            goto block_64;
+        }
+    } else if (var_s1 != 0) {
+        D_8007FC2C = 1;
+        temp_v1_4 = M2C_FIELD(arg0, u8 *, 0x6E);
+        if (temp_v1_4 == 0) {
+            var_a0_2 = 4;
+            goto block_56;
+        }
+        if (temp_v1_4 == 1) {
+            var_a0_2 = 0x9B;
+            goto block_56;
+        }
+        if (temp_v1_4 == 2) {
+            var_a0_2 = 0x9E;
+            goto block_56;
+        }
+        var_a0_2 = 0xA1;
+        if (temp_v1_4 == 3) {
+block_56:
+            playSoundEffect(var_a0_2);
+        }
+        temp_v1_5 = M2C_FIELD(arg0, s32 *, 0x18);
+        var_v0_3 = temp_v1_5 - 0x10;
+        if (temp_v1_5 < 0xF01) {
+            if (temp_v1_5 == 0) {
+                var_v0_3 = temp_v1_5 - 0x10;
+                goto block_60;
+            }
+        } else {
+block_60:
+            M2C_FIELD(arg0, s32 *, 0x18) = var_v0_3;
+            if (var_v0_3 < 0) {
+                M2C_FIELD(arg0, s32 *, 0x18) = (s32) (temp_v1_5 + 0xFF0);
+            }
+        }
+        M2C_FIELD(arg0, s32 *, 0x1C) += *(s32 *)(((var_fp & 0xFF) * 4) + D_8007FBA4);
+        var_v1 = M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x48), s32 **, 0x48);
+        if (var_v1 != NULL) {
+            var_v0_2 = M2C_FIELD(var_v1, s32 *, 0x3C) + 7;
+block_64:
+            M2C_FIELD(var_v1, s32 *, 0x40) = var_v0_2;
+            M2C_FIELD(var_v1, s16 *, 0x6A) = (s16) var_v0_2;
+            M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x48), s32 **, 0x48), s32 *, 0x34) = 0;
+        }
+    } else {
+        if (M2C_FIELD(arg0, s16 *, 0x64) == 0) {
+            var_a0_3 = 4;
+            if (sTwoPlayerMode != 0) {
+                if (M2C_FIELD(arg0, u8 *, 0x6E) == 0) {
+                    func_800170B4(4);
+                }
+                if (M2C_FIELD(arg0, u8 *, 0x6E) == 1) {
+                    func_800170B4(0x9B);
+                }
+                if (M2C_FIELD(arg0, u8 *, 0x6E) == 2) {
+                    func_800170B4(0x9E);
+                }
+                var_a0_3 = 0xA1;
+                if (M2C_FIELD(arg0, u8 *, 0x6E) == 3) {
+                    goto block_74;
+                }
+            } else {
+block_74:
+                func_800170B4(var_a0_3);
+            }
+        }
+        temp_v1_6 = M2C_FIELD(arg0, s32 *, 0x18);
+        temp_v0 = temp_v1_6 - 0x20;
+        if ((u32) (temp_v1_6 - 1) < 0x100U) {
+            M2C_FIELD(arg0, s32 *, 0x18) = temp_v0;
+            if (temp_v0 < 0) {
+                M2C_FIELD(arg0, s32 *, 0x18) = 0;
+            }
+        } else {
+            temp_v0_2 = temp_v1_6 + 0x20;
+            if (temp_v1_6 >= 0xF00) {
+                M2C_FIELD(arg0, s32 *, 0x18) = temp_v0_2;
+                if (temp_v0_2 > 0) {
+                    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+                }
+            }
+        }
+    }
+    if (M2C_FIELD(arg0, u8 *, 0x6E) == 1) {
+        if (sStateCounter != 1) {
+            goto block_84;
+        }
+    } else {
+block_84:
+        temp_a0_2 = M2C_FIELD(*(s32 *)((M2C_FIELD(arg0, u8 *, 0x6E) * 4) + D_800F2120), s8 *, 2);
+        if ((temp_a0_2 != 0) && (D_8006DFA0 == 0)) {
+            temp_a0_3 = (s32) ((temp_a0_2 * *(s32 *)(((var_fp & 0xFF) * 4) + D_8007FBA4)) << 0x10) >> 0x15;
+            if ((absS32(temp_a0_3) >= 4) && ((var_s1 | var_s2) == 0)) {
+                var_a1 = temp_a0_3 << 0x10;
+                if (M2C_FIELD(arg0, s16 *, 0x64) == 0) {
+                    var_a0_4 = 4;
+                    if (sTwoPlayerMode != 0) {
+                        if (M2C_FIELD(arg0, u8 *, 0x6E) == 0) {
+                            playSoundEffect(4, var_a1);
+                        }
+                        if (M2C_FIELD(arg0, u8 *, 0x6E) == 1) {
+                            playSoundEffect(0x9B);
+                        }
+                        if (M2C_FIELD(arg0, u8 *, 0x6E) == 2) {
+                            playSoundEffect(0x9E);
+                        }
+                        if (M2C_FIELD(arg0, u8 *, 0x6E) == 3) {
+                            var_a0_4 = 0xA1;
+                            goto block_98;
+                        }
+                    } else {
+block_98:
+                        playSoundEffect(var_a0_4);
+                    }
+                    M2C_FIELD(arg0, s16 *, 0x64) = 2;
+                    var_a1 = temp_a0_3 << 0x10;
+                }
+                M2C_FIELD(arg0, s32 *, 0x1C) += (var_a1 >> 0x11);
+                temp_v1_7 = M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x48), s32 **, 0x48);
+                if (temp_v1_7 != NULL) {
+                    if ((var_a1 >> 0x10) < 0) {
+                        var_v0_4 = M2C_FIELD(temp_v1_7, s32 *, 0x3C) + 0xE;
+                    } else {
+                        var_v0_4 = M2C_FIELD(temp_v1_7, s32 *, 0x3C) + 7;
+                    }
+                    M2C_FIELD(temp_v1_7, s32 *, 0x40) = var_v0_4;
+                    M2C_FIELD(temp_v1_7, s16 *, 0x6A) = (s16) var_v0_4;
+                    M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x48), s32 **, 0x48), s32 *, 0x34) = 0;
+                }
+            } else if (M2C_FIELD(arg0, s16 *, 0x64) != 0) {
+                M2C_FIELD(arg0, s16 *, 0x64) = 0;
+                if (sTwoPlayerMode == 0) {
+                    var_a0_5 = 4;
+                    goto block_119;
+                }
+                goto block_112;
+            }
+        } else if ((M2C_FIELD(arg0, s16 *, 0x64) != 0) && (D_8007FC2C == 0)) {
+            M2C_FIELD(arg0, s16 *, 0x64) = 0;
+            if (sTwoPlayerMode == 0) {
+                var_a0_5 = 4;
+                goto block_119;
+            }
+block_112:
+            if (M2C_FIELD(arg0, u8 *, 0x6E) == 0) {
+                func_800170B4(4);
+            }
+            if (M2C_FIELD(arg0, u8 *, 0x6E) == 1) {
+                func_800170B4(0x9B);
+            }
+            if (M2C_FIELD(arg0, u8 *, 0x6E) == 2) {
+                func_800170B4(0x9E);
+            }
+            var_a0_5 = 0xA1;
+            if (M2C_FIELD(arg0, u8 *, 0x6E) == 3) {
+block_119:
+                func_800170B4(var_a0_5);
+            }
+        }
+    }
+    var_s0 = 0;
+    sp16 = angleSin(M2C_FIELD(arg0, s16 *, 0x1E));
+    temp_v0_3 = angleCos(M2C_FIELD(arg0, s16 *, 0x1E));
+    D_8007FB70 = 0;
+    D_8007FB74 = 0;
+    sp1E = temp_v0_3;
+    temp_v1_8 = M2C_FIELD(arg0, u8 *, 0x6E);
+    if (temp_v1_8 == 0) {
+        var_s0 = func_800173AC() != 0;
+    } else {
+        if (temp_v1_8 == 1) {
+            var_v0_5 = func_800177EC();
+            goto block_128;
+        }
+        if (temp_v1_8 == 2) {
+            var_v0_5 = pollAltEntryCooldown();
+            goto block_128;
+        }
+        if (temp_v1_8 == 3) {
+            var_v0_5 = pollThirdEntryCooldown();
+block_128:
+            if (var_v0_5 != 0) {
+                var_s0 = 1;
+            }
+        }
+    }
+    if ((0 != 0) || (var_s0 != 0) || (D_8007FA31 != 0)) {
+        var_a0_6 = 0xA;
+        if ((sTwoPlayerMode != 0) && (temp_v1_9 = M2C_FIELD(arg0, u8 *, 0x6E), (temp_v1_9 != 0))) {
+            if (temp_v1_9 == 1) {
+                var_a0_6 = 0x9A;
+                goto block_141;
+            }
+            if (temp_v1_9 == 2) {
+                var_a0_6 = 0x9D;
+                goto block_141;
+            }
+            if (temp_v1_9 == 3) {
+                var_a0_6 = 0xA0;
+                goto block_141;
+            }
+        } else {
+block_141:
+            playSoundEffect(var_a0_6);
+        }
+        if (D_8006DF60 != 0) {
+            M2C_FIELD(arg0, s32 *, 0x20) += ((s32) ((s16) (u16) sp1E * 0x133) >> 0xC);
+            M2C_FIELD(arg0, s32 *, 0x24) -= ((s32) ((s16) (u16) sp16 * 0x133) >> 0xC);
+        } else {
+            temp_a0_4 = ((var_fp & 0xFF) * 4) + D_8007FC04;
+            M2C_FIELD(arg0, s32 *, 0x20) += ((s32) ((s16) (u16) sp1E * *temp_a0_4) >> 0xC);
+            M2C_FIELD(arg0, s32 *, 0x24) -= ((s32) ((s16) (u16) sp16 * *temp_a0_4) >> 0xC);
+        }
+        temp_v1_10 = M2C_FIELD(arg0, s32 **, 0x48);
+        if (temp_v1_10 != NULL) {
+            temp_v0_4 = M2C_FIELD(temp_v1_10, s32 *, 0x3C);
+            M2C_FIELD(temp_v1_10, s32 *, 0x40) = temp_v0_4;
+            M2C_FIELD(temp_v1_10, s16 *, 0x6A) = (s16) temp_v0_4;
+            M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x48), s32 *, 0x34) = 0;
+        }
+        if (sTwoPlayerMode == 0) {
+            var_s5 = 0;
+            sp26 = M2C_FIELD(arg0, u16 *, 0) + ((s32) (angleSin((s16) ((u16) M2C_FIELD(arg0, s16 *, 0x1E) + 0x400)) << 0x10) >> 0x12);
+            temp_s7 = M2C_FIELD(arg0, u16 *, 2) + ((s32) (angleCos((s16) ((u16) M2C_FIELD(arg0, s16 *, 0x1E) + 0x400)) << 0x10) >> 0x12);
+            temp_s6 = vectorToAngle(M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x24)) + 0x400;
+loop_149:
+            if ((u32) (var_s5 & 0xFFFF) < 2U) {
+                temp_v0_5 = func_800494E0(arg0);
+                if (temp_v0_5 == NULL) {
+                    var_s5 += 1;
+                } else {
+                    temp_v0_6 = nextRandom();
+                    temp_s0 = temp_s6 - (((u32) (temp_v0_6 & 0xFFFF) >> 7) - 0x80);
+                    temp_a0_5 = temp_s0;
+                    temp_s2 = temp_v0_6 & 0x1F;
+                    M2C_FIELD(temp_v0_5, s32 *, 0x18) = 5;
+                    temp_s1 = angleCos(temp_a0_5);
+                    M2C_FIELD(temp_v0_5, s32 *, 8) = (s32) -((s32) (temp_s1 * ((nextRandom() >> 3) + 0x1000)) >> 0xB);
+                    temp_s0_2 = angleSin(temp_s0);
+                    temp_s2_2 = temp_s2 + 0x20;
+                    temp_lo = temp_s0_2 * ((nextRandom() >> 3) + 0x1000);
+                    M2C_FIELD(temp_v0_5, s16 *, 2) = temp_s7;
+                    M2C_FIELD(temp_v0_5, s8 *, 0x16) = temp_s2_2;
+                    M2C_FIELD(temp_v0_5, s8 *, 0x15) = temp_s2_2;
+                    M2C_FIELD(temp_v0_5, s8 *, 0x14) = temp_s2_2;
+                    M2C_FIELD(temp_v0_5, u16 *, 0) = sp26;
+                    M2C_FIELD(temp_v0_5, s32 *, 0xC) = (s32) (temp_lo >> 0xB);
+                    var_s5 += 1;
+                }
+                goto loop_149;
+            }
+        }
+    } else {
+        if (M2C_FIELD(arg0, s16 *, 0x64) == 1) {
+            M2C_FIELD(arg0, s16 *, 0x64) = 0;
+        }
+        var_a0_7 = 0xA;
+        if (sTwoPlayerMode != 0) {
+            if (M2C_FIELD(arg0, u8 *, 0x6E) == 0) {
+                func_800170B4(0xA);
+            }
+            if (M2C_FIELD(arg0, u8 *, 0x6E) == 1) {
+                func_800170B4(0x9A);
+            }
+            if (M2C_FIELD(arg0, u8 *, 0x6E) == 2) {
+                func_800170B4(0x9D);
+            }
+            if (M2C_FIELD(arg0, u8 *, 0x6E) == 3) {
+                var_a0_7 = 0xA0;
+                goto block_165;
+            }
+        } else {
+block_165:
+            func_800170B4(var_a0_7);
+        }
+        temp_a0_6 = M2C_FIELD(arg0, s32 *, 0x20);
+        temp_v1_11 = *(s32 *)(((var_fp & 0xFF) * 4) + D_8007FBE4);
+        if (temp_v1_11 < temp_a0_6) {
+            M2C_FIELD(arg0, s32 *, 0x20) = (s32) (temp_a0_6 - temp_v1_11);
+        } else if (temp_a0_6 > 0) {
+            M2C_FIELD(arg0, s32 *, 0x20) = 0;
+        }
+        temp_v1_12 = *(s32 *)(((var_fp & 0xFF) * 4) + D_8007FBE4);
+        temp_a0_7 = M2C_FIELD(arg0, s32 *, 0x20);
+        if (temp_a0_7 < -temp_v1_12) {
+            M2C_FIELD(arg0, s32 *, 0x20) = (s32) (temp_a0_7 + temp_v1_12);
+        } else if (temp_a0_7 < 0) {
+            M2C_FIELD(arg0, s32 *, 0x20) = 0;
+        }
+        temp_a0_8 = M2C_FIELD(arg0, s32 *, 0x24);
+        temp_v1_13 = *(s32 *)(((var_fp & 0xFF) * 4) + D_8007FBE4);
+        if (temp_v1_13 < temp_a0_8) {
+            M2C_FIELD(arg0, s32 *, 0x24) = (s32) (temp_a0_8 - temp_v1_13);
+        } else if (temp_a0_8 > 0) {
+            M2C_FIELD(arg0, s32 *, 0x24) = 0;
+        }
+        temp_v1_14 = *(s32 *)(((var_fp & 0xFF) * 4) + D_8007FBE4);
+        temp_a0_9 = M2C_FIELD(arg0, s32 *, 0x24);
+        if (temp_a0_9 < -temp_v1_14) {
+            M2C_FIELD(arg0, s32 *, 0x24) = (s32) (temp_a0_9 + temp_v1_14);
+        } else if (temp_a0_9 < 0) {
+            M2C_FIELD(arg0, s32 *, 0x24) = 0;
+        }
+    }
+    setOrbitVelocity(arg0, 0xF424);
+    temp_v1_15 = M2C_FIELD(arg0, u8 *, 0x6E);
+    var_s0_2 = 0;
+    if (temp_v1_15 == 0) {
+        if (func_800176C8() != 0) {
+            if (D_8007FB2C == 0) {
+                D_8007FB2C = 1;
+                var_s0_2 = 1;
+            }
+        } else {
+            D_8007FB2C = 0;
+        }
+    } else if (temp_v1_15 == 1) {
+        if (func_80017988() != 0) {
+            var_s0_2 = 0;
+            if (D_8007FB3C == 0) {
+                D_8007FB3C = 1;
+                var_s0_2 = 1;
+            }
+        } else {
+            D_8007FB3C = 0;
+        }
+    } else if (temp_v1_15 == 2) {
+        if (func_80017BFC() != 0) {
+            var_s0_2 = 0;
+            if (D_8007FB4C == 0) {
+                D_8007FB4C = 1;
+                var_s0_2 = 1;
+            }
+        } else {
+            D_8007FB4C = 0;
+        }
+    } else if (temp_v1_15 == 3) {
+        if (func_80017E80() != 0) {
+            var_s0_2 = 0;
+            if (D_8007FB5C == 0) {
+                D_8007FB5C = 1;
+                var_s0_2 = 1;
+            }
+        } else {
+            D_8007FB5C = 0;
+        }
+    }
+    if (var_s0_2 == 1) {
+        M2C_FIELD(arg0, s32 *, 0x1C) += 0x800;
+    }
+    temp_v1_16 = M2C_FIELD(arg0, u8 *, 0x6E);
+    var_s0_3 = 0;
+    if (temp_v1_16 == 0) {
+        if (func_80017660() != 0) {
+            if (D_8007FB28 == 0) {
+                D_8007FB28 = 1;
+                var_s0_3 = 1;
+            }
+        } else {
+            D_8007FB28 = 0;
+        }
+    } else if (temp_v1_16 == 1) {
+        if (func_80017950() != 0) {
+            if (D_8007FB38 == 0) {
+                D_8007FB38 = 1;
+                var_s0_3 = 1;
+            }
+        } else {
+            D_8007FB38 = 0;
+        }
+    } else if (temp_v1_16 == 2) {
+        if (func_80017BC4() != 0) {
+            if (D_8007FB48 == 0) {
+                D_8007FB48 = 1;
+                var_s0_3 = 1;
+            }
+        } else {
+            D_8007FB48 = 0;
+        }
+    } else if (temp_v1_16 == 3) {
+        if (func_80017E48() != 0) {
+            if (D_8007FB58 == 0) {
+                D_8007FB58 = 1;
+                var_s0_3 = 1;
+            }
+        } else {
+            D_8007FB58 = 0;
+        }
+    }
+    if (var_s0_3 != 0) {
+        if (M2C_FIELD(arg0, u8 *, 0x6C) == 0) {
+            if (M2C_FIELD(arg0, u8 *, 0x76) == 0) {
+                M2C_FIELD(arg0, u16 *, 0) = (u16) (0x4000 - nextRandom(arg0));
+                M2C_FIELD(arg0, u16 *, 2) = (u16) (0x4000 - nextRandom());
+                func_8004FDB8(arg0);
+                *((M2C_FIELD(arg0, u8 *, 0x6E) * 2) + D_8007FC68) = 0;
+                M2C_FIELD(arg0, s8 *, 0x78) = 4;
+                func_8004FE10(arg0);
+                return;
+            }
+            goto block_230;
+        }
+        goto block_232;
+    }
+block_230:
+    if (M2C_FIELD(arg0, u8 *, 0x6C) == 0) {
+        applyVelocity(arg0);
+    }
+block_232:
+    temp_v0_7 = findHitInKindRange(arg0, 0x12C, 0x257);
+    if (temp_v0_7 != NULL) {
+        if (((M2C_FIELD(temp_v0_7, s32 *, 0x80) != 0x1C2) || (M2C_FIELD(temp_v0_7, u8 *, 0x78) != 0xE)) && (((D_80078DA0 == 1) && (*((M2C_FIELD(arg0, u8 *, 0x6E) * 2) + D_8007FAD8) == 0)) || (M2C_FIELD(temp_v0_7, s32 *, 0x80) == 0x1F4))) {
+            if (M2C_FIELD(temp_v0_7, s32 *, 0x80) == 0x12D) {
+                M2C_FIELD(temp_v0_7, u16 *, 6) = (u16) M2C_FIELD(arg0, u16 *, 0);
+                M2C_FIELD(temp_v0_7, u16 *, 8) = (u16) M2C_FIELD(arg0, u16 *, 2);
+            }
+            M2C_FIELD(temp_v0_7, s8 *, 0x76) = 1;
+            M2C_FIELD(temp_v0_7, u8 *, 0x6E) = (u8) M2C_FIELD(arg0, u8 *, 0x6E);
+        } else {
+            M2C_FIELD(arg0, u8 *, 0x76) = 0U;
+        }
+        if (M2C_FIELD(temp_v0_7, s32 *, 0x80) == 0x13F) {
+            if ((u8) M2C_FIELD(temp_v0_7, u8 *, 0x71) < 0xDCU) {
+                M2C_FIELD(arg0, u8 *, 0x76) = 0U;
+            }
+        }
+    }
+    if ((u16) D_80075E1C >= 0x15U) {
+        M2C_FIELD(arg0, u8 *, 0x76) = 1U;
+        D_80075E1C = 0;
+        *((M2C_FIELD(arg0, u8 *, 0x6E) * 4) + D_8007F90C) = 0;
+        if (D_80078DA0 == 0) {
+            M2C_FIELD(arg0, u8 *, 0x76) = 0U;
+        }
+    } else if ((temp_v0_7 == NULL) && ((temp_v1_17 = M2C_FIELD(arg0, u8 *, 0x6E) * 2, (*(s32 *)(temp_v1_17 + D_8007FAD8) != 0)) || (D_80078DA0 == 0) || (*(s32 *)(temp_v1_17 + D_8007FAD0) == 1))) {
+        if (M2C_FIELD(arg0, u8 *, 0x76) != 0) {
+            M2C_FIELD(arg0, u8 *, 0x76) = 0U;
+        }
+    }
+    if ((D_8007FA31 == 1) && (M2C_FIELD(arg0, u8 *, 0x76) == D_8007FA31)) {
+        M2C_FIELD(arg0, u8 *, 0x76) = 0U;
+    }
+    if (M2C_FIELD(arg0, u8 *, 0x76) != 0) {
+        var_a1_2 = 0;
+        if (D_80078DA0 != 0) {
+            D_8007FC90 = 0;
+            D_8007FC94 = 0;
+            D_8007FC98 = 0;
+            D_8007FC9C = 0;
+            D_8007FCA0 = 0;
+            D_8007FCA4 = 0;
+            D_8007FCA8 = 0;
+            sAltCooldownActive = 0;
+            D_8007FCB0 = 0;
+            D_8007FCB4 = 0;
+            sCooldownActive = 0;
+            D_8007FCBC = 0;
+            if (temp_v0_7 != NULL) {
+                temp_a0_10 = M2C_FIELD(temp_v0_7, s32 *, 0x80);
+                if ((temp_a0_10 == 0x1F4) || ((var_v0_6 = 0 & 0xFFFF, (*((M2C_FIELD(arg0, u8 *, 0x6E) * 2) + D_8007FAD0) == 1)) && (var_v0_6 = 0 & 0xFFFF, (temp_a0_10 != 0x12D)))) {
+                    var_a1_2 = 1;
+                    goto block_267;
+                }
+            } else {
+block_267:
+                var_v0_6 = var_a1_2 & 0xFFFF;
+            }
+            if (var_v0_6 == 0) {
+                var_s1_2 = M2C_FIELD(arg0, s32 **, 0x48);
+                M2C_FIELD(arg0, u8 *, 0x76) = 0U;
+                M2C_FIELD(arg0, s8 *, 0x74) = 1;
+                M2C_FIELD(arg0, s32 *, 0x34) = 0;
+                if (M2C_FIELD(var_s1_2, s32 *, 0x80) != 3) {
+                    do {
+                        var_s1_2 = M2C_FIELD(var_s1_2, s32 **, 0x48);
+                    } while (M2C_FIELD(var_s1_2, s32 *, 0x80) != 3);
+                }
+                M2C_FIELD(var_s1_2, s8 *, 0x78) = 0x63;
+                M2C_FIELD(var_s1_2, s32 *, 0x34) = 0;
+                playSoundEffect(0xC, var_a1_2);
+                if (sTwoPlayerMode == 0) {
+                    temp_v0_8 = allocEntity();
+                    if (temp_v0_8 != NULL) {
+                        M2C_FIELD(temp_v0_8, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0);
+                        M2C_FIELD(temp_v0_8, s32 *, 0x80) = 0x406;
+                        M2C_FIELD(temp_v0_8, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 2);
+                    }
+                }
+                M2C_FIELD(arg0, s8 *, 0x78) = 2;
+                temp_v0_9 = allocEntity();
+                if (temp_v0_9 != NULL) {
+                    M2C_FIELD(temp_v0_9, s32 *, 0x80) = 0x412;
+                    M2C_FIELD(temp_v0_9, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0);
+                    M2C_FIELD(temp_v0_9, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 2);
+                    M2C_FIELD(temp_v0_9, u8 *, 0x6E) = (u8) M2C_FIELD(arg0, u8 *, 0x6E);
+                }
+                D_80072894 += 1;
+                D_8006DF70 += 1;
+            }
+            func_80010AA0(M2C_FIELD(arg0, u8 *, 0x6E), 1, 0);
+            return;
+        }
+    }
+    func_8004FD00(arg0);
+    var_s7 = 0;
+    if (D_8007F8A0 != NULL) {
+        temp_v1_18 = M2C_FIELD(arg0, u8 *, 0x6E);
+        var_s0_4 = 0;
+        if (temp_v1_18 == 0) {
+            if (func_80017570() != 0) {
+                if (D_8007FB24 == 0) {
+                    D_8007FB24 = 1;
+                    var_s0_4 = 1;
+                }
+            } else {
+                D_8007FB24 = 0;
+            }
+        } else if (temp_v1_18 == 1) {
+            if (func_800178CC() != 0) {
+                if (D_8007FB34 == 0) {
+                    D_8007FB34 = 1;
+                    var_s0_4 = 1;
+                }
+            } else {
+                goto block_296;
+            }
+        } else if (temp_v1_18 == 2) {
+            if (func_80017B40() != 0) {
+                if (D_8007FB44 == 0) {
+                    D_8007FB44 = 1;
+                    var_s0_4 = 1;
+                }
+            } else {
+                goto block_296;
+            }
+        } else if (temp_v1_18 == 3) {
+            if (func_80017DC4() != 0) {
+                if (D_8007FB54 == 0) {
+                    D_8007FB54 = 1;
+                    var_s0_4 = 1;
+                }
+            } else {
+block_296:
+                D_8007FB34 = 0;
+            }
+        }
+        var_s7 = 0;
+        if (var_s0_4 == 1) {
+            temp_v1_19 = *((M2C_FIELD(arg0, u8 *, 0x6E) * 4) + D_8007F890);
+            if ((temp_v1_19 == var_s0_4) || (temp_v1_19 == 6)) {
+                M2C_FIELD(arg0, s8 *, 0x78) = 3;
+                M2C_FIELD(arg0, s32 *, 0x34) = (s32) M2C_FIELD(arg0, s32 *, 0x1C);
+                M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x48), s16 *, 0x6A) = 7;
+                M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x48), s32 *, 0x34) = 0;
+                M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x48), s8 *, 0x77) = 0;
+                temp_v1_20 = M2C_FIELD(arg0, s32 **, 0x48);
+                M2C_FIELD(temp_v1_20, s16 *, 0x10) = 0x333;
+                M2C_FIELD(temp_v1_20, s16 *, 0xE) = 0x333;
+                M2C_FIELD(temp_v1_20, s16 *, 0xC) = 0x333;
+                var_a0_8 = 0x19;
+                if (*((M2C_FIELD(arg0, u8 *, 0x6E) * 4) + D_8007F890) == 6) {
+                    M2C_FIELD(arg0, s8 *, 0x70) = (s8) var_s0_4;
+                    var_a0_8 = 0x8D;
+                }
+                playSoundEffect(var_a0_8);
+                goto block_334;
+            }
+            if (temp_v1_19 == 2) {
+                temp_v0_10 = allocEntity();
+                if (temp_v0_10 != NULL) {
+                    playSoundEffect(0x1B);
+                    M2C_FIELD(temp_v0_10, s32 *, 0x80) = 0x65;
+                    M2C_FIELD(temp_v0_10, s32 *, 0x20) = (s32) -((s32) ((u16) sp1E << 0x10) >> 0xE);
+                    M2C_FIELD(temp_v0_10, s32 *, 0x24) = (s32) ((s32) ((u16) sp16 << 0x10) >> 0xE);
+                    M2C_FIELD(temp_v0_10, s32 *, 0x28) = 0x32000;
+                    M2C_FIELD(temp_v0_10, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0);
+                    M2C_FIELD(temp_v0_10, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 2);
+                    M2C_FIELD(temp_v0_10, u16 *, 4) = (u16) M2C_FIELD(arg0, u16 *, 4);
+                }
+                D_8006DF74 = var_s0_4;
+                goto block_335;
+            }
+            if (temp_v1_19 != 0) {
+                if (temp_v1_19 != 0xD) {
+                    temp_v0_11 = allocEntity();
+                    if (temp_v0_11 != NULL) {
+                        temp_a0_11 = M2C_FIELD(arg0, u8 *, 0x6E) * 4;
+                        temp_v1_21 = *(s32 *)(temp_a0_11 + D_8007F890);
+                        if (temp_v1_21 == 4) {
+                            if (D_80075FA8 == 0) {
+                                playSoundEffect(1);
+                                playSoundEffect(0x1A);
+                                M2C_FIELD(temp_v0_11, s32 *, 0x80) = 0xC9;
+                                D_80075FA8 += 1;
+                            } else {
+                                goto block_327;
+                            }
+                        } else {
+                            if (temp_v1_21 == 3) {
+                                playSoundEffect(1);
+                                var_a0_9 = 0x4F;
+                                M2C_FIELD(temp_v0_11, s32 *, 0x80) = 0x66;
+                                M2C_FIELD(temp_v0_11, s8 *, 0x7F) = (s8) var_s0_4;
+                                goto block_332;
+                            }
+                            if (temp_v1_21 == 7) {
+                                playSoundEffect(1);
+                                M2C_FIELD(temp_v0_11, s32 *, 0x80) = 0x3F8;
+                                D_8007FB14 = temp_v0_11;
+                            } else {
+                                if (temp_v1_21 == 8) {
+                                    playSoundEffect(1);
+                                    M2C_FIELD(temp_v0_11, s32 *, 0x80) = 0x3F9;
+                                    var_a0_9 = 0x55;
+                                    goto block_332;
+                                }
+                                if (temp_v1_21 == 9) {
+                                    playSoundEffect(1);
+                                    M2C_FIELD(temp_v0_11, s32 *, 0x80) = 0x3FA;
+                                } else {
+                                    if (temp_v1_21 == 0xA) {
+                                        playSoundEffect(1);
+                                        M2C_FIELD(temp_v0_11, s32 *, 0x80) = 0x3FB;
+                                        var_a0_9 = 0x52;
+                                        goto block_332;
+                                    }
+                                    if (temp_v1_21 == 0xB) {
+                                        if ((u8) D_8007FB10 < 6U) {
+                                            playSoundEffect(1);
+                                            M2C_FIELD(temp_v0_11, s32 *, 0x80) = 0x3FC;
+                                            playSoundEffect(0x70);
+                                            D_8007FB10 += 1;
+                                        } else {
+block_327:
+                                            temp_v1_22 = temp_a0_11 + D_8007F8A0;
+                                            *temp_v1_22 += 1;
+                                        }
+                                    } else {
+                                        if (temp_v1_21 == 0xC) {
+                                            playSoundEffect(1);
+                                            M2C_FIELD(temp_v0_11, s32 *, 0x80) = 0x3FD;
+                                            var_a0_9 = 0x58;
+                                            goto block_332;
+                                        }
+                                        if (temp_v1_21 == 5) {
+                                            playSoundEffect(1);
+                                            M2C_FIELD(temp_v0_11, s32 *, 0x80) = 0x3F7;
+                                            var_a0_9 = 0x13;
+block_332:
+                                            playSoundEffect(var_a0_9);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        M2C_FIELD(temp_v0_11, u8 *, 0x6E) = (u8) M2C_FIELD(arg0, u8 *, 0x6E);
+                        M2C_FIELD(temp_v0_11, s32 *, 0x20) = (s32) (((s32) ((u16) sp1E << 0x10) >> 0xC) + M2C_FIELD(arg0, s32 *, 0x20));
+                        temp_v1_23 = M2C_FIELD(arg0, s32 *, 0x24) - ((s32) ((u16) sp16 << 0x10) >> 0xC);
+                        M2C_FIELD(temp_v0_11, s32 *, 0x24) = temp_v1_23;
+                        M2C_FIELD(temp_v0_11, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0);
+                        M2C_FIELD(temp_v0_11, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 2);
+                        M2C_FIELD(temp_v0_11, u16 *, 4) = (u16) M2C_FIELD(arg0, u16 *, 4);
+                        M2C_FIELD(temp_v0_11, s32 *, 0x40) = vectorLength((s32) M2C_FIELD(temp_v0_11, s32 *, 0x20) >> 4, temp_v1_23 >> 4);
+                        M2C_FIELD(temp_v0_11, s8 *, 0x75) = (s8) (M2C_FIELD(arg0, u8 *, 0x75) - 1);
+                        M2C_FIELD(temp_v0_11, u8 *, 0x73) = 0x80;
+                        M2C_FIELD(temp_v0_11, u8 *, 0x72) = 0x80;
+                        M2C_FIELD(temp_v0_11, u8 *, 0x71) = 0x80;
+                        M2C_FIELD(temp_v0_11, s16 *, 0x6A) = 2;
+                        M2C_FIELD(temp_v0_11, s32 *, 0x1C) = (s32) M2C_FIELD(arg0, s32 *, 0x1C);
+                    }
+block_334:
+                    D_8006DF74 = 1;
+                    goto block_335;
+                }
+            } else {
+block_335:
+                temp_a1 = M2C_FIELD(arg0, u8 *, 0x6E) * 4;
+                if (*(s32 *)(temp_a1 + D_8007F890) != 0xD) {
+                    temp_a0_12 = temp_a1 + D_8007F8A0;
+                    D_8006DF74 = 1;
+                    *temp_a0_12 -= 1;
+                }
+            }
+            temp_v1_24 = M2C_FIELD(arg0, u8 *, 0x6E) * 4;
+            if (*(s32 *)(temp_v1_24 + D_8007F8A0) == 0) {
+                *(s32 *)(temp_v1_24 + D_8007F890) = 0;
+            }
+        } else {
+            goto block_340;
+        }
+    } else {
+block_340:
+        var_s0_5 = 0;
+        var_s1_3 = 0;
+        var_s2_2 = 0;
+        sp28 = 0;
+        sp2C = 0;
+        sp30 = 0;
+        temp_v1_25 = M2C_FIELD(arg0, u8 *, 0x6E);
+        var_s3 = 0;
+        sp34 = 0;
+        if (temp_v1_25 == 0) {
+            if (func_8001749C() != 0) {
+                sp28 = 1;
+                if (D_8007FB20 == 0) {
+                    D_8007FB20 = 1;
+                    var_s7 = 1;
+                } else {
+                    goto block_368;
+                }
+            } else {
+                D_8007FB20 = 0;
+                if ((u8) M2C_FIELD(arg0, u8 *, 0x79) >= 0x97U) {
+                    var_s0_5 = 1;
+                }
+            }
+        } else if (temp_v1_25 == 1) {
+            if (func_8001785C() != 0) {
+                sp2C = 1;
+                if (D_8007FB30 == 0) {
+                    D_8007FB30 = 1;
+                    var_s7 = 1;
+                } else {
+                    goto block_368;
+                }
+            } else {
+                D_8007FB30 = 0;
+                if ((u8) M2C_FIELD(arg0, u8 *, 0x79) >= 0x97U) {
+                    var_s1_3 = 1;
+                }
+            }
+        } else if (temp_v1_25 == 2) {
+            if (func_80017AD0() != 0) {
+                sp30 = 1;
+                if (D_8007FB40 == 0) {
+                    D_8007FB40 = 1;
+                    var_s7 = 1;
+                } else {
+                    goto block_368;
+                }
+            } else {
+                D_8007FB40 = 0;
+                if ((u8) M2C_FIELD(arg0, u8 *, 0x79) >= 0x97U) {
+                    var_s2_2 = 1;
+                }
+            }
+        } else if (temp_v1_25 == 3) {
+            if (func_80017D4C() != 0) {
+                sp34 = 1;
+                if (D_8007FB50 == 0) {
+                    D_8007FB50 = 1;
+                    var_s7 = 1;
+                } else {
+block_368:
+                    var_s7 = 0;
+                }
+            } else {
+                D_8007FB50 = 0;
+                if ((u8) M2C_FIELD(arg0, u8 *, 0x79) >= 0x97U) {
+                    var_s3 = 1;
+                }
+            }
+        }
+        if ((var_s7 == 1) || (var_s0_5 == 1) || (var_s1_3 == 1) || (var_s2_2 == 1) || (var_s3 == 1)) {
+            if ((u8) M2C_FIELD(arg0, u8 *, 0x79) >= 0x97U) {
+                temp_a0_13 = var_fp & 0xFF;
+                if ((temp_a0_13 != 4) && (temp_a0_13 != 5) && (temp_a0_13 != 6) && (temp_a0_13 != 7)) {
+                    if (temp_a0_13 == 2) {
+                        if (sTwoPlayerMode == 0) {
+                            temp_v0_12 = allocEntity();
+                            if (temp_v0_12 != NULL) {
+                                playSoundEffect(0x1B);
+                                M2C_FIELD(temp_v0_12, s32 *, 0x80) = 0x65;
+                                M2C_FIELD(temp_v0_12, s32 *, 0x20) = (s32) -((s32) ((u16) sp1E << 0x10) >> 0xE);
+                                M2C_FIELD(temp_v0_12, s32 *, 0x24) = (s32) ((s32) ((u16) sp16 << 0x10) >> 0xE);
+                                M2C_FIELD(temp_v0_12, s32 *, 0x28) = 0x32000;
+                                M2C_FIELD(temp_v0_12, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0);
+                                M2C_FIELD(temp_v0_12, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 2);
+                                M2C_FIELD(temp_v0_12, u16 *, 4) = (u16) M2C_FIELD(arg0, u16 *, 4);
+                            }
+                        }
+                        goto block_409;
+                    }
+                    if (temp_a0_13 == 3) {
+                        if (sTwoPlayerMode == 0) {
+                            M2C_FIELD(arg0, s8 *, 0x78) = temp_a0_13;
+                            M2C_FIELD(arg0, s32 *, 0x34) = (s32) M2C_FIELD(arg0, s32 *, 0x1C);
+                            M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x48), s16 *, 0x6A) = 7;
+                            M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x48), s32 *, 0x34) = 0;
+                            M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x48), s8 *, 0x77) = 0;
+                            temp_v1_26 = M2C_FIELD(arg0, s32 **, 0x48);
+                            M2C_FIELD(temp_v1_26, s16 *, 0x10) = 0x333;
+                            M2C_FIELD(temp_v1_26, s16 *, 0xE) = 0x333;
+                            M2C_FIELD(temp_v1_26, s16 *, 0xC) = 0x333;
+                            playSoundEffect(0x19, 7);
+                            M2C_FIELD(arg0, u8 *, 0x79) = 0U;
+                        } else {
+                            goto block_409;
+                        }
+                    } else {
+                        goto block_389;
+                    }
+                } else {
+                    goto block_409;
+                }
+            } else {
+block_389:
+                if ((s32) *(M2C_FIELD(arg0, u8 *, 0x6E) + sSpriteSlotUsed) < D_8007FB18) {
+                    temp_v0_13 = allocEntity();
+                    if (temp_v0_13 != NULL) {
+                        temp_v1_27 = (M2C_FIELD(arg0, u8 *, 0x6E) * 2) + D_800F9EC0;
+                        *temp_v1_27 += 1;
+                        playSoundEffect(1);
+                        temp_v1_28 = M2C_FIELD(arg0, u8 *, 0x6E) + sSpriteSlotUsed;
+                        *temp_v1_28 += 1;
+                        M2C_FIELD(temp_v0_13, s32 *, 0x80) = 0x64;
+                        M2C_FIELD(temp_v0_13, u8 *, 0x6E) = (u8) M2C_FIELD(arg0, u8 *, 0x6E);
+                        M2C_FIELD(temp_v0_13, s32 *, 0x20) = (s32) (((s32) ((u16) sp1E << 0x10) >> 0xC) + M2C_FIELD(arg0, s32 *, 0x20));
+                        M2C_FIELD(temp_v0_13, s32 *, 0x24) = (s32) (M2C_FIELD(arg0, s32 *, 0x24) - ((s32) ((u16) sp16 << 0x10) >> 0xC));
+                        if (D_8006DF60 != 0) {
+                            M2C_FIELD(temp_v0_13, s32 *, 0x20) = (s32) ((s32) M2C_FIELD(temp_v0_13, s32 *, 0x20) >> 1);
+                            M2C_FIELD(temp_v0_13, s32 *, 0x24) = (s32) ((s32) M2C_FIELD(temp_v0_13, s32 *, 0x24) >> 1);
+                        }
+                        M2C_FIELD(temp_v0_13, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0);
+                        M2C_FIELD(temp_v0_13, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 2);
+                        M2C_FIELD(temp_v0_13, u16 *, 4) = (u16) M2C_FIELD(arg0, u16 *, 4);
+                        M2C_FIELD(temp_v0_13, s32 *, 0x40) = vectorLength((s32) M2C_FIELD(temp_v0_13, s32 *, 0x20) >> 4, (s32) M2C_FIELD(temp_v0_13, s32 *, 0x24) >> 4);
+                        M2C_FIELD(temp_v0_13, s8 *, 0x75) = (s8) (M2C_FIELD(arg0, u8 *, 0x75) - 1);
+                        M2C_FIELD(temp_v0_13, s16 *, 0x10) = 0x733;
+                        M2C_FIELD(temp_v0_13, s16 *, 0xE) = 0x733;
+                        M2C_FIELD(temp_v0_13, s16 *, 0xC) = 0x733;
+                        M2C_FIELD(temp_v0_13, u8 *, 0x73) = 0x80;
+                        M2C_FIELD(temp_v0_13, u8 *, 0x72) = 0x80;
+                        M2C_FIELD(temp_v0_13, u8 *, 0x71) = 0x80;
+                        M2C_FIELD(temp_v0_13, s16 *, 0x6A) = 2;
+                        M2C_FIELD(temp_v0_13, s32 *, 0x1C) = (s32) M2C_FIELD(arg0, s32 *, 0x1C);
+                    }
+                    if (*(M2C_FIELD(arg0, u8 *, 0x6E) + D_8007FBA0) == 0) {
+                        if ((var_fp & 0xFF) != 1) {
+                            M2C_FIELD(arg0, u8 *, 0x79) = 0U;
+                        } else {
+                            if ((u8) M2C_FIELD(arg0, u8 *, 0x79) >= 0x97U) {
+                                goto block_400;
+                            }
+                            goto block_409;
+                        }
+                    } else {
+block_400:
+                        if (sTwoPlayerMode == 0) {
+                            playSoundEffect(0x77);
+                            var_s3_2 = 0;
+                            var_s2_3 = (u16) M2C_FIELD(arg0, s16 *, 0x1E) - 0x55;
+                            do {
+                                temp_v0_14 = allocEntity();
+                                if (temp_v0_14 != NULL) {
+                                    M2C_FIELD(temp_v0_14, s32 *, 0x80) = 0x64;
+                                    M2C_FIELD(temp_v0_14, s32 *, 0x20) = (s32) ((angleCos(var_s2_3) * 0xE) + M2C_FIELD(arg0, s32 *, 0x20));
+                                    M2C_FIELD(temp_v0_14, s32 *, 0x24) = (s32) (M2C_FIELD(arg0, s32 *, 0x24) - (angleSin(var_s2_3) * 0xE));
+                                    M2C_FIELD(temp_v0_14, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0);
+                                    M2C_FIELD(temp_v0_14, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 2);
+                                    M2C_FIELD(temp_v0_14, s32 *, 0x40) = vectorLength((s32) M2C_FIELD(temp_v0_14, s32 *, 0x20) >> 4, (s32) M2C_FIELD(temp_v0_14, s32 *, 0x24) >> 4);
+                                    M2C_FIELD(temp_v0_14, s8 *, 0x75) = (s8) (M2C_FIELD(arg0, u8 *, 0x75) - 1);
+                                    M2C_FIELD(temp_v0_14, s16 *, 0x6A) = 2;
+                                    M2C_FIELD(temp_v0_14, s16 *, 0x10) = 0x733;
+                                    M2C_FIELD(temp_v0_14, s16 *, 0xE) = 0x733;
+                                    M2C_FIELD(temp_v0_14, s16 *, 0xC) = 0x733;
+                                    M2C_FIELD(temp_v0_14, u8 *, 0x73) = 0x80;
+                                    M2C_FIELD(temp_v0_14, u8 *, 0x72) = 0x80;
+                                    M2C_FIELD(temp_v0_14, u8 *, 0x71) = 0x80;
+                                    M2C_FIELD(temp_v0_14, s16 *, 0x66) = 1;
+                                    M2C_FIELD(temp_v0_14, s32 *, 0x1C) = (s32) M2C_FIELD(arg0, s32 *, 0x1C);
+                                }
+                                var_s3_2 += 1;
+                                var_s2_3 += 0xAA;
+                            } while ((u32) (var_s3_2 & 0xFFFF) < 2U);
+                            if (((var_fp & 0xFF) != 1) || ((u8) M2C_FIELD(arg0, u8 *, 0x79) < 0x97U)) {
+                                temp_v1_29 = (M2C_FIELD(arg0, u8 *, 0x6E) * 4) + D_8007F8A0;
+                                *temp_v1_29 -= 1;
+                                temp_v1_30 = M2C_FIELD(arg0, u8 *, 0x6E) * 4;
+                                if (*(s32 *)(temp_v1_30 + D_8007F8A0) == 0) {
+                                    *(s32 *)(temp_v1_30 + D_8007F890) = 0;
+                                    *(M2C_FIELD(arg0, u8 *, 0x6E) + D_8007FBA0) = 0;
+                                }
+                            }
+                        }
+                        goto block_409;
+                    }
+                } else {
+block_409:
+                    M2C_FIELD(arg0, u8 *, 0x79) = 0U;
+                }
+            }
+        }
+        if (var_s7 != 1) {
+            var_v1_2 = var_fp & 0xFF;
+            if ((sp28 != 1) && (sp2C != 1) && (sp30 != 1)) {
+                if (sp34 == 1) {
+                    var_v1_2 = var_fp & 0xFF;
+                    goto block_417;
+                }
+                goto block_429;
+            }
+block_417:
+            if ((var_v1_2 != 0) && (var_v1_2 != 4) && (var_v1_2 != 5) && (var_v1_2 != 6) && (var_v1_2 != 7)) {
+                goto block_422;
+            }
+block_429:
+            M2C_FIELD(arg0, u8 *, 0x79) = 0U;
+        } else {
+block_422:
+            temp_s6_2 = M2C_FIELD(arg0, u16 *, 0) - ((s32) (angleSin((s16) ((u16) M2C_FIELD(arg0, s16 *, 0x1E) + 0x400)) << 0x10) >> 0x12);
+            temp_s5 = M2C_FIELD(arg0, u16 *, 2) - ((s32) (angleCos((s16) ((u16) M2C_FIELD(arg0, s16 *, 0x1E) + 0x400)) << 0x10) >> 0x12);
+            temp_v0_15 = func_800494E0();
+            if (temp_v0_15 != NULL) {
+                temp_v0_16 = nextRandom();
+                temp_a0_14 = M2C_FIELD(arg0, u8 *, 0x79);
+                temp_v1_31 = temp_v0_16 & 0x1F;
+                if (temp_a0_14 < 0xC0U) {
+                    var_s3_3 = temp_a0_14 + (temp_v1_31 + 0x20);
+                } else {
+                    var_s3_3 = temp_v1_31 | 0xE0;
+                }
+                M2C_FIELD(temp_v0_15, s32 *, 0x18) = 7;
+                temp_s0_3 = angleCos(temp_v0_16);
+                M2C_FIELD(temp_v0_15, s32 *, 8) = (s32) ((s32) (temp_s0_3 * ((nextRandom() >> 3) + 0x1000)) >> 0xA);
+                temp_s0_4 = angleSin(temp_v0_16);
+                temp_lo_2 = temp_s0_4 * ((nextRandom() >> 3) + 0x1000);
+                M2C_FIELD(temp_v0_15, s16 *, 0) = temp_s6_2;
+                M2C_FIELD(temp_v0_15, s16 *, 2) = temp_s5;
+                M2C_FIELD(temp_v0_15, s8 *, 0x16) = var_s3_3;
+                M2C_FIELD(temp_v0_15, s8 *, 0x15) = var_s3_3;
+                M2C_FIELD(temp_v0_15, s8 *, 0x14) = var_s3_3;
+                M2C_FIELD(temp_v0_15, s32 *, 0xC) = (s32) -(temp_lo_2 >> 0xA);
+            }
+            temp_v1_32 = M2C_FIELD(arg0, u8 *, 0x79);
+            if (temp_v1_32 < 0xFFU) {
+                M2C_FIELD(arg0, u8 *, 0x79) = (u8) (temp_v1_32 + 1);
+            }
+        }
+        D_8007FB90 = 0;
+        D_8007FB94 = 0;
+        temp_v1_33 = M2C_FIELD(arg0, u8 *, 0x6E);
+        var_s0_6 = 0;
+        if (temp_v1_33 == 0) {
+            var_s0_6 = func_800175EC() != 0;
+        } else {
+            if (temp_v1_33 == 1) {
+                var_v0_7 = func_80017918();
+                goto block_438;
+            }
+            if (temp_v1_33 == 2) {
+                var_v0_7 = func_80017B8C();
+                goto block_438;
+            }
+            if (temp_v1_33 == 3) {
+                var_v0_7 = func_80017E10();
+block_438:
+                if (var_v0_7 != 0) {
+                    var_s0_6 = 1;
+                }
+            }
+        }
+        if (var_s0_6 != 0) {
+            var_s1_4 = M2C_FIELD(arg0, s32 **, 0x48);
+            if (M2C_FIELD(var_s1_4, s32 *, 0x80) != 3) {
+                do {
+                    var_s1_4 = M2C_FIELD(var_s1_4, s32 **, 0x48);
+                } while (M2C_FIELD(var_s1_4, s32 *, 0x80) != 3);
+            }
+            if (M2C_FIELD(var_s1_4, u8 *, 0x78) != 1) {
+                M2C_FIELD(var_s1_4, s32 *, 0x44) = (s32) D_80078DA0;
+                temp_v1_34 = M2C_FIELD(arg0, u8 *, 0x6E);
+                if (temp_v1_34 == 0) {
+                    var_a0_10 = 7;
+                    goto block_452;
+                }
+                if (temp_v1_34 == 1) {
+                    var_a0_10 = 0x9C;
+                    goto block_452;
+                }
+                if (temp_v1_34 == 2) {
+                    var_a0_10 = 0x9F;
+                    goto block_452;
+                }
+                if (temp_v1_34 == 3) {
+                    var_a0_10 = 0xA2;
+block_452:
+                    playSoundEffect(var_a0_10);
+                }
+                M2C_FIELD(var_s1_4, u8 *, 0x78) = 1U;
+            }
+        }
+        if (sSoundPage == 2) {
+            var_s1_5 = M2C_FIELD(arg0, s32 **, 0x48);
+            if (M2C_FIELD(var_s1_5, s32 *, 0x80) != 3) {
+                do {
+                    var_s1_5 = M2C_FIELD(var_s1_5, s32 **, 0x48);
+                } while (M2C_FIELD(var_s1_5, s32 *, 0x80) != 3);
+            }
+            if (M2C_FIELD(var_s1_5, u8 *, 0x78) != 3) {
+                temp_s0_5 = (s16) M2C_FIELD(arg0, u16 *, 0);
+                temp_s1_2 = (s16) M2C_FIELD(arg0, u16 *, 2);
+                temp_s0_6 = vectorToAngle((s32) temp_s0_5, (s32) temp_s1_2) + 0xC00;
+                temp_v0_17 = vectorLength((s32) temp_s0_5, (s32) temp_s1_2);
+                if (temp_v0_17 >= 0x1F5) {
+                    temp_s1_3 = 0x9C40 - temp_v0_17;
+                    temp_fs0 = D_80008968;
+                    temp_s0_7 = (s32) ((f64) (angleCos(temp_s0_6) * temp_s1_3) * temp_fs0) >> 4;
+                    temp_fv0 = (f64) (angleSin(temp_s0_6) * temp_s1_3) * temp_fs0;
+                    M2C_FIELD(arg0, s32 *, 0x20) += temp_s0_7;
+                    M2C_FIELD(arg0, s32 *, 0x24) -= ((s32) temp_fv0 >> 4);
+                    return;
+                }
+                if (vectorLength(M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x24)) < 0x800U) {
+                    if ((D_80078DA0 == 1) && (*((M2C_FIELD(arg0, u8 *, 0x6E) * 2) + D_8007FAD8) == 0)) {
+                        playSoundEffect(0x50);
+                        temp_v0_18 = allocEntity();
+                        if (temp_v0_18 != NULL) {
+                            M2C_FIELD(temp_v0_18, s32 *, 0x80) = 0x3EC;
+                            M2C_FIELD(temp_v0_18, s8 *, 0x78) = 2;
+                        }
+                    }
+                    M2C_FIELD(arg0, u8 *, 0x76) = 1U;
+                }
+            }
+        }
+    }
+}

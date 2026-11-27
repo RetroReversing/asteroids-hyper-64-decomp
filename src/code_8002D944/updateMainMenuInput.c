@@ -1,0 +1,179 @@
+#include "common.h"
+
+void func_80012EB0(s32);
+void func_80013168(void);
+void func_800171AC(s32);
+void func_80017238(void);
+void func_8002F00C(void);
+void func_80030874(void);
+void func_80030938(void);
+s32 func_800309A0(void);
+void func_800219F8(s32);
+void func_80047ED0(s32);
+extern s32 D_80072800, D_8006DF78, D_8006DEFC, D_80075D68, D_8006DF38, D_8006DF14, D_8006DF34, D_80075D50, D_80075D54;
+extern s32 D_80075D5C, D_80075D4C, D_8007288C, D_80075D60, D_800728A4, D_80078DA0, D_8006DF60, D_8006DF28, D_8006DF24, D_80078DC4;
+extern u16 **D_800F21B0;
+extern u8 D_80075D3C[];
+
+/* Reads the pad and analog stick, moves the menu cursor, and handles confirm and start for the main menu. */ void updateMainMenuInput(void) {
+    u32 itemCount;
+    s32 analogStick;
+    s32 up;
+    s32 down;
+    s32 left;
+    s32 right;
+    s32 confirmPressed;
+    s32 startPressed;
+    u16 buttons;
+
+    itemCount = 7;
+    up = 0;
+    down = 0;
+    left = 0;
+    right = 0;
+    confirmPressed = 0;
+    startPressed = 0;
+    analogStick = func_800309A0();
+    if (D_80072800 != 0) {
+        itemCount = 5;
+    }
+    if (D_8006DF78 == 0) {
+        buttons = *D_800F21B0[D_8006DEFC];
+        if ((buttons & 0x800) || (analogStick & 1)) {
+            up = 1;
+        } else if ((buttons & 0x400) || (analogStick & 2)) {
+            down = 1;
+        }
+        buttons = *D_800F21B0[D_8006DEFC];
+        if ((buttons & 0x200) || (analogStick & 8)) {
+            left = 1;
+        } else if ((buttons & 0x100) || (analogStick & 4)) {
+            right = 1;
+        }
+        buttons = *D_800F21B0[D_8006DEFC];
+        if (buttons & 0x8000) {
+            confirmPressed = 1;
+        }
+        if ((buttons & 0x1000) && (D_80075D68 == 0)) {
+            startPressed = 1;
+        }
+        D_80075D68 = 0;
+        if (startPressed != 0 && D_8006DF38 == 0) {
+            D_8006DF14 = 2;
+            func_800171AC(0);
+            D_8006DF34 = 0;
+            return;
+        }
+        if (up != 0) {
+            func_80012EB0(0);
+            if (D_80075D50 != 0) {
+                D_80075D50 = ((D_80075D50 - 1) ^ 1) + 1;
+            } else if (D_80075D54 != 0) {
+                D_80075D54 = ((D_80075D54 - 1) ^ 1) + 1;
+            } else {
+                D_80075D5C += D_80075D3C[D_80075D4C] - 1;
+                if (D_8006DF38 == 0) {
+                    D_80075D5C %= D_80075D3C[D_80075D4C];
+                    if (D_80075D5C == 0) {
+                        D_80075D5C = D_80075D3C[D_80075D4C] - 1;
+                    }
+                }
+            }
+        } else if (down != 0) {
+            func_80012EB0(0);
+            if (D_80075D50 != 0) {
+                D_80075D50 = ((D_80075D50 - 1) ^ 1) + 1;
+            } else if (D_80075D54 != 0) {
+                D_80075D54 = ((D_80075D54 - 1) ^ 1) + 1;
+            } else {
+                D_80075D5C += 1;
+            }
+        }
+        D_80075D5C %= D_80075D3C[D_80075D4C];
+        if (D_8007288C != 0) {
+            if (left != 0) {
+                if (D_80075D5C == 1) {
+                    func_80012EB0(3);
+                    D_80075D60 -= 1;
+                    if (D_80075D60 <= 0) {
+                        D_80075D60 = itemCount - 1;
+                        if (D_800728A4 != 0) {
+                            D_80075D60 = 4;
+                        }
+                    }
+                } else if (D_80075D5C == 4) {
+                    func_80012EB0(3);
+                    D_80078DA0 ^= 1;
+                }
+            } else if (right != 0) {
+                if (D_80075D5C == 1) {
+                    func_80012EB0(3);
+                    D_80075D60 += 1;
+                    if ((u32) D_80075D60 >= itemCount) {
+                        D_80075D60 = 1;
+                    }
+                    if (D_800728A4 != 0) {
+                        if (D_80075D60 >= 5) {
+                            D_80075D60 = 1;
+                        }
+                    }
+                } else if (D_80075D5C == 4) {
+                    func_80012EB0(3);
+                    D_80078DA0 ^= 1;
+                }
+            }
+        }
+        if (confirmPressed != 0 || startPressed != 0) {
+            func_80012EB0(1);
+            switch (D_80075D5C) {
+            case 0:
+                if (D_8006DF38 != 0 && D_8006DF60 == 0) {
+                    D_8006DF14 = 2;
+                    func_800171AC(0);
+                    D_8006DF34 = 0;
+                    if (D_8006DF60 == 0 && D_8006DF38 != 0) {
+                        D_8006DF38 = 0;
+                        D_80078DC4 -= 1;
+                        func_80047ED0(1);
+                    }
+                }
+                break;
+            case 1:
+                if (D_8006DF60 != 0) {
+                    func_8002F00C();
+                } else {
+                    if (D_8007288C != 0) {
+                        func_800219F8(D_80075D60);
+                    }
+                    if (D_8006DF38 == 0) {
+                        if (D_8007288C != 0) {
+                            D_8006DF14 = 2;
+                            D_8006DF28 = 1;
+                            D_8006DF34 = 0;
+                            D_8006DF24 = 1;
+                            func_80017238();
+                            func_80013168();
+                        } else {
+                            func_80030938();
+                        }
+                    } else {
+                        func_80030874();
+                    }
+                }
+                break;
+            case 2:
+                if (D_8006DF60 == 0) {
+                    if (D_8007288C != 0) {
+                        func_80030938();
+                    } else {
+                        func_80030874();
+                    }
+                }
+                break;
+            case 3:
+                func_80030874();
+                break;
+            }
+        }
+    }
+}
