@@ -40,7 +40,7 @@ extern s32 D_80075E04;
 extern s32 D_80075E08;
 extern s32 D_80075E0C;
 extern u32 D_80075E10;
-extern u16 D_80075E1C;
+extern u16 gEarthHitCount;
 extern s32 sActorUpdateTag;
 extern M2C_UNK playerScores;
 extern M2C_UNK sEnemyCounts;
@@ -612,7 +612,7 @@ block_146:
                     (((Rec_func_80035DDC_temp_v0_15 *) temp_v0_15)->m2) = (u16) M2C_FIELD(arg0, u16 *, 2);
                     (((Rec_func_80035DDC_temp_v0_15 *) temp_v0_15)->m4) = (u16) M2C_FIELD(arg0, u16 *, 4);
                     (((Rec_func_80035DDC_temp_v0_15 *) temp_v0_15)->m75) = (u8) M2C_FIELD(arg0, u8 *, 0x75);
-                    D_80075E1C += 1;
+                    gEarthHitCount += 1;
                     playSoundEffect(0xC);
                 }
 block_167:

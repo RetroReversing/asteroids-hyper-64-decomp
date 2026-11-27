@@ -3297,5 +3297,14 @@
   "created_at": 1795820853.5739992,
   "score_before": 6374,
   "score_after": 5342
+ },
+ {
+  "function": "loadAudioBanks",
+  "text": "Matched. The only non-obvious step: size = ((entry.size + 0xF) >> 4) << 4 (40 -> 0; /16*16 and >>4 *0x10 compute in the saved register). The two address tables are struct copies from data; func_80065A54 is passed a second argument (a ROM address) although its matched C declares one.",
+  "by": "manual-df5d4cfe4b2541f4",
+  "created_at": 1795822346.832533,
+  "score_before": 7291,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:bf3cc6cadf2c6eaa523f84e3124b22a0d1a2b48944d41306de73d38b797d043c"
  }
 ]

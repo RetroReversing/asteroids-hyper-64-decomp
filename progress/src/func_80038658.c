@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 D_80075E1C;
+extern u16 gEarthHitCount;
 
 void func_80038658(void *arg0) {
     s32 temp_a1;
@@ -23,7 +23,7 @@ void func_80038658(void *arg0) {
     s32 var_v0;
     u32 temp_v1;
 
-    temp_v1 = (u16) D_80075E1C >> 1;
+    temp_v1 = (u16) gEarthHitCount >> 1;
     temp_a1 = M2C_FIELD(arg0, s32 *, 0x34) + (M2C_FIELD(arg0, s32 *, 0x3C) * temp_v1);
     temp_v1_2 = (temp_v1 * 0xA) + 0x30;
     M2C_FIELD(arg0, s32 *, 0x34) = temp_a1;

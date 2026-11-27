@@ -153,8 +153,8 @@ block_58:
                         func_8001A620(temp_s0, &sModelHandles, 0, 1, 0);
                         func_8003DDA8(arg0, temp_s0);
                     }
-                    temp_v1_7 = M2C_FIELD(temp_s0, s32 *, 0x80);
-                    if (((temp_v1_7 == 0x3EB) || (temp_v1_7 == 0x3F1) || (temp_v1_7 == 0x3E9) || (temp_v1_7 == 0x3F3) || (temp_v1_7 == 0x3F2)) && ((u32) D_8007DB10 >= (u32) D_80078DE8)) {
+                    temp_v1_5 = M2C_FIELD(temp_s0, s32 *, 0x80);
+                    if (((temp_v1_5 == 0x3EB) || (temp_v1_5 == 0x3F1) || (temp_v1_5 == 0x3E9) || (temp_v1_5 == 0x3F3) || (temp_v1_5 == 0x3F2)) && ((u32) D_8007DB10 >= (u32) D_80078DE8)) {
                         if ((u32) (sSoundPage - 5) < 2U) {
                             D_8007DB10 = D_80078DE8 - 1;
                         } else {

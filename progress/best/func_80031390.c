@@ -130,7 +130,7 @@ void func_80031390(void *arg0, void *arg1, s32 arg2, void *arg3) {
     s32 temp_v1_3;
     s32 temp_v1_5;
     s32 var_a1;
-    u16 temp_v1_6;
+    s32 temp_v1_6 ;
     u32 var_s2;
     u8 temp_v1_4;
     void *temp_a0;

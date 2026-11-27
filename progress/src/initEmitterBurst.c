@@ -1,6 +1,6 @@
 void *allocEntity();
 extern s32 D_80071778;
-extern s16 D_80075E1C;
+extern s16 gEarthHitCount;
 extern u16 sEmitterSerial;
 typedef struct Ent {
     u16 x;
@@ -33,7 +33,7 @@ typedef struct Ent {
     Ent *child;
 
     D_80071778 = 0;
-    D_80075E1C = 0;
+    gEarthHitCount = 0;
     entity->x6A = sEmitterSerial;
     entity->x78 = 4;
     entity->x7A = 2;

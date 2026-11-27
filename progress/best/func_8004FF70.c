@@ -75,7 +75,7 @@ extern s32 D_8006DF70;
 extern s32 D_8006DF74;
 extern s32 D_8006DFA0;
 extern s32 D_80072894;
-extern u16 D_80075E1C;
+extern u16 gEarthHitCount;
 extern u8 D_80075FA8;
 extern s32 D_80078DA0;
 extern char gSelectedWeapon[];
@@ -793,9 +793,9 @@ block_232:
             }
         }
     }
-    if ((u16) D_80075E1C >= 0x15U) {
+    if ((u16) gEarthHitCount >= 0x15U) {
         M2C_FIELD(arg0, u8 *, 0x76) = 1U;
-        D_80075E1C = 0;
+        gEarthHitCount = 0;
         *((M2C_FIELD(arg0, u8 *, 0x6E) * 4) + D_8007F90C) = 0;
         if (D_80078DA0 == 0) {
             M2C_FIELD(arg0, u8 *, 0x76) = 0U;

@@ -21,7 +21,7 @@ void func_80022BD4(s32, s32, s32, s32, s32, s32); /* matched callee */
 void * memSet(void *, s32, u32); /* matched callee */
 M2C_UNK drawTextString(M2C_UNK, M2C_UNK *, f32 *);   /* extern */
 M2C_UNK func_80015630(M2C_UNK *, f32 *, s32 *, s32 *); /* extern */
-M2C_UNK loadModelViewMatrix(M2C_UNK);                     /* extern */
+M2C_UNK func_800156C4(M2C_UNK);                     /* extern */
 M2C_UNK sprintf(M2C_UNK *, M2C_UNK *, u32);         /* extern */
 extern M2C_UNK D_800038E4;
 extern M2C_UNK D_800038E8;
@@ -101,7 +101,7 @@ void func_8002E3E8(void) {
         M2C_FIELD(temp_t0, s32 *, 4) = 0;
         sp50 = D_80004290;
         func_80015630(sp58, &sp48, &sp68, temp_a3);
-        loadModelViewMatrix(0);
+        func_800156C4(0);
         var_s3_2 = 0x32;
         temp_v0_2 = gDisplayListPtr + 8;
         M2C_FIELD(gDisplayListPtr, s32 *, 0) = 0xFA000000;

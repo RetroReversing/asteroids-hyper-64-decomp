@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 D_80075E1C;
+extern u16 gEarthHitCount;
 
 /* Ages the emitter by one step: its level at +0x34 moves by its rate at +0x3C, clamped to 0x30 and a maximum set by the global; a clamp flips the direction at +0x3C, and the volume byte at +0x71 follows the level. */ void rampSoundEmitterLevel(void *emitter) {
     s32 level;
@@ -23,7 +23,7 @@ extern u16 D_80075E1C;
     s32 direction;
     u32 step;
 
-    step = (u16) D_80075E1C >> 1;
+    step = (u16) gEarthHitCount >> 1;
     M2C_FIELD(emitter, s32 *, 0x18) = (s32) (M2C_FIELD(emitter, s32 *, 0x18) + 1);
     maxLevel = (step * 0xA) + 0x30;
     level = M2C_FIELD(emitter, s32 *, 0x34) + (M2C_FIELD(emitter, s32 *, 0x3C) * step);

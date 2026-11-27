@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795822163.6402502,
- "revision": 2583,
+ "saved_at": 1795822443.993845,
+ "revision": 2588,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -3271,7 +3271,7 @@
   },
   "272888:2147753464": {
    "vram": 2147753464,
-   "function": "func_80041DF8",
+   "function": "dispatchActorState",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5925,22 +5925,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "149256:2147629832": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "drawWeaponLabel",
-   "vram": 2147629832
   }
  },
  "instructions": "",
@@ -6162,8 +6146,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_800214C4": "common_code_800214C4.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -7313,8 +7296,8 @@
   },
   "func_8001D9CC": {
    "vram": 2147604940,
-   "best_score": 17134,
-   "best_by": "autopilot"
+   "best_score": 16901,
+   "best_by": "permuter-103079215338"
   },
   "multiplyFixedMatrices": {
    "vram": 2147606472,
@@ -7323,8 +7306,8 @@
   },
   "func_8001E0B0": {
    "vram": 2147606704,
-   "best_score": 9004,
-   "best_by": "autopilot"
+   "best_score": 25,
+   "best_by": "manual-2a02f7dad1fe436c"
   },
   "func_8001E440": {
    "vram": 2147607616,
@@ -7461,10 +7444,10 @@
    "best_score": 20371,
    "best_by": "permuter-103079215370"
   },
-  "func_80024FCC": {
+  "drawEarthWarnings": {
    "vram": 2147635148,
-   "best_score": 3819,
-   "best_by": "permuter-103079215371"
+   "matched_by": "manual-290b84eb3f9c4e9a",
+   "readable": true
   },
   "initSessionState": {
    "vram": 2147635488,
@@ -7518,8 +7501,8 @@
   },
   "func_8002D944": {
    "vram": 2147670340,
-   "best_score": 22356,
-   "best_by": "autopilot"
+   "best_score": 22062,
+   "best_by": "permuter-103079215382"
   },
   "drawMenuIconColumn": {
    "vram": 2147672088,
@@ -7534,7 +7517,7 @@
   "func_8002E3E8": {
    "vram": 2147673064,
    "best_score": 15175,
-   "best_by": "autopilot"
+   "best_by": "permuter-103079215385"
   },
   "func_8002E7FC": {
    "vram": 2147674108,
@@ -7616,10 +7599,10 @@
    "best_score": 6374,
    "best_by": "autopilot"
   },
-  "func_8002F300": {
+  "drawDotMeter": {
    "vram": 2147676928,
-   "best_score": 3895,
-   "best_by": "autopilot"
+   "matched_by": "manual-c643956301a8434b",
+   "readable": true
   },
   "func_8002F4C8": {
    "vram": 2147677384,
@@ -7678,8 +7661,8 @@
   },
   "func_80031390": {
    "vram": 2147685264,
-   "best_score": 43825,
-   "best_by": "autopilot"
+   "best_score": 43715,
+   "best_by": "permuter-103079216337"
   },
   "func_80031E90": {
    "vram": 2147688080,
@@ -8706,10 +8689,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80040A7C": {
+  "spawnHandoffEntity": {
    "vram": 2147748476,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80040B00": {
    "vram": 2147748608,
@@ -8741,10 +8724,10 @@
    "matched_by": "manual-d3ebce6741de493e",
    "readable": true
   },
-  "func_80040F80": {
+  "spawnAltHandoffEntity": {
    "vram": 2147749760,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80041004": {
    "vram": 2147749892,
@@ -8831,10 +8814,10 @@
    "matched_by": "manual-55dab9e199c9443c",
    "readable": true
   },
-  "func_80041DF8": {
+  "dispatchActorState": {
    "vram": 2147753464,
    "matched_by": "permuter-103079215646",
-   "readable": false
+   "readable": true
   },
   "launchEdgeHazard": {
    "vram": 2147753596,
@@ -9518,8 +9501,8 @@
   },
   "func_800485C8": {
    "vram": 2147780040,
-   "best_score": 8460,
-   "best_by": "autopilot"
+   "best_score": 7210,
+   "best_by": "permuter-103079215783"
   },
   "func_80048A6C": {
    "vram": 2147781228,
@@ -10058,8 +10041,8 @@
   },
   "func_8004F378": {
    "vram": 2147808120,
-   "best_score": 10685,
-   "best_by": "autopilot"
+   "best_score": 90,
+   "best_by": "manual-e56a9285fa6348f5"
   },
   "func_8004F75C": {
    "vram": 2147809116,
@@ -12138,7 +12121,7 @@
   "setVelocityFromAngle": "local_source_103079215640",
   "updateEnemyChase": "local_source_103079215642",
   "updateActorLaunchPhase": "local_source_103079215644",
-  "func_80041DF8": "local_source_103079215646",
+  "dispatchActorState": "local_source_103079215646",
   "triggerAltBurst": "local_source_103079215648",
   "setVelocityFromAltSpeed": "local_source_103079215649",
   "updateActorHoming": "local_source_103079215653",
@@ -13842,7 +13825,7 @@
    "status": "open"
   },
   {
-   "name": "func_80024FCC",
+   "name": "drawEarthWarnings",
    "vram": 2147635148,
    "size": 336,
    "status": "open"
@@ -14028,7 +14011,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002F300",
+   "name": "drawDotMeter",
    "vram": 2147676928,
    "size": 456,
    "status": "open"
@@ -15336,7 +15319,7 @@
    "status": "open"
   },
   {
-   "name": "func_80040A7C",
+   "name": "spawnHandoffEntity",
    "vram": 2147748476,
    "size": 132,
    "status": "open"
@@ -15378,7 +15361,7 @@
    "status": "open"
   },
   {
-   "name": "func_80040F80",
+   "name": "spawnAltHandoffEntity",
    "vram": 2147749760,
    "size": 132,
    "status": "open"
@@ -15486,7 +15469,7 @@
    "status": "open"
   },
   {
-   "name": "func_80041DF8",
+   "name": "dispatchActorState",
    "vram": 2147753464,
    "size": 132,
    "status": "open"
@@ -20492,6 +20475,12 @@
    "kind": "func"
   },
   {
+   "name": "drawEarthWarnings",
+   "address": 2147635148,
+   "size": 336,
+   "kind": "func"
+  },
+  {
    "name": "initSessionState",
    "address": 2147635488,
    "size": 820,
@@ -20537,6 +20526,12 @@
    "name": "initControllerState",
    "address": 2147675912,
    "size": 224,
+   "kind": "func"
+  },
+  {
+   "name": "drawDotMeter",
+   "address": 2147676928,
+   "size": 456,
    "kind": "func"
   },
   {
@@ -21440,6 +21435,12 @@
    "kind": "func"
   },
   {
+   "name": "spawnHandoffEntity",
+   "address": 2147748476,
+   "size": 132,
+   "kind": "func"
+  },
+  {
    "name": "updateAimedShotState",
    "address": 2147748700,
    "size": 140,
@@ -21461,6 +21462,12 @@
    "name": "updateTimedSpawner",
    "address": 2147749452,
    "size": 308,
+   "kind": "func"
+  },
+  {
+   "name": "spawnAltHandoffEntity",
+   "address": 2147749760,
+   "size": 132,
    "kind": "func"
   },
   {
@@ -21551,6 +21558,12 @@
    "name": "updateActorCountdown",
    "address": 2147753300,
    "size": 164,
+   "kind": "func"
+  },
+  {
+   "name": "dispatchActorState",
+   "address": 2147753464,
+   "size": 132,
    "kind": "func"
   },
   {
@@ -24284,6 +24297,18 @@
    "kind": "data"
   },
   {
+   "name": "gEarthCriticalFlag",
+   "address": 2147952608,
+   "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "gEarthHitsWarningFlag",
+   "address": 2147952609,
+   "size": 1,
+   "kind": "data"
+  },
+  {
    "name": "sSoundOverrideMode",
    "address": 2147952656,
    "size": 4,
@@ -24353,6 +24378,12 @@
    "name": "sScoreTable",
    "address": 2147966484,
    "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gEarthHitCount",
+   "address": 2147966492,
+   "size": 2,
    "kind": "data"
   },
   {
@@ -25314,7 +25345,7 @@
   },
   {
    "address": 2147933968,
-   "type": "Cmd_156C4 *",
+   "type": "Gfx *",
    "source": "match"
   },
   {
@@ -25483,6 +25514,16 @@
    "source": "match"
   },
   {
+   "address": 2147952608,
+   "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 2147952609,
+   "type": "u8",
+   "source": "match"
+  },
+  {
    "address": 2147952656,
    "type": "s32",
    "source": "match"
@@ -25515,6 +25556,11 @@
   {
    "address": 2147966484,
    "type": "u16[]",
+   "source": "match"
+  },
+  {
+   "address": 2147966492,
+   "type": "u16",
    "source": "match"
   },
   {

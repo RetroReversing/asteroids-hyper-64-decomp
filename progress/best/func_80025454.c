@@ -39,7 +39,7 @@ M2C_UNK func_8002E3E8();                            /* extern */
 M2C_UNK func_8002EA54(s32);                         /* extern */
 M2C_UNK drawLatestMessageLine();                            /* extern */
 M2C_UNK func_8002F0C0(M2C_UNK *);                   /* extern */
-M2C_UNK func_8002F300(M2C_UNK, M2C_UNK, s16);       /* extern */
+M2C_UNK drawDotMeter(M2C_UNK, M2C_UNK, s16);       /* extern */
 M2C_UNK func_8002F4C8();                            /* extern */
 s32 strCompare(s32, M2C_UNK *);                  /* extern */
 M2C_UNK memSet(f32 *, M2C_UNK, M2C_UNK);     /* extern */
@@ -925,8 +925,8 @@ block_205:
                         }
                     }
                     if (D_8007282C == 0x12) {
-                        func_8002F300(0x69, 0x64, D_800728B0);
-                        func_8002F300(0x69, 0x82, D_800728B2);
+                        drawDotMeter(0x69, 0x64, D_800728B0);
+                        drawDotMeter(0x69, 0x82, D_800728B2);
                     }
                     temp_s1 = D_800728B8;
                     if ((temp_s1 == 1) && (D_80072890 == 0)) {

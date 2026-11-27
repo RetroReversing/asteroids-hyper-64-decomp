@@ -13,17 +13,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK playSoundEffect(M2C_UNK);                     /* extern */
-extern s8 D_800727E0;
-extern s8 D_800727E1;
-extern u16 D_80075E1C;
+extern s8 gEarthCriticalFlag;
+extern s8 gEarthHitsWarningFlag;
+extern u16 gEarthHitCount;
 
 /* Ping-pongs a timer between 0x30 and 0xC8 each frame while the level counter is past 0x10; plays a sound on first use and clears the flags when the counter is low. */ void updatePulseTimer(void *self) {
     s32 timer;
     s32 step;
 
-    if ((u16) D_80075E1C < 0x10U) {
-        D_800727E0 = 0;
-        D_800727E1 = 0;
+    if ((u16) gEarthHitCount < 0x10U) {
+        gEarthCriticalFlag = 0;
+        gEarthHitsWarningFlag = 0;
         M2C_FIELD(self, u16 *, 0x66) = 0U;
         return;
     }
@@ -48,6 +48,6 @@ extern u16 D_80075E1C;
 block_10:
         M2C_FIELD(self, s32 *, 0x3C) = step;
     }
-    D_800727E0 = 1;
-    D_800727E1 = 1;
+    gEarthCriticalFlag = 1;
+    gEarthHitsWarningFlag = 1;
 }

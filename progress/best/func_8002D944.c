@@ -20,7 +20,7 @@ M2C_UNK drawFontString(); /* extern */
 M2C_UNK drawFontStringAlt(M2C_UNK *, s32, s32, M2C_UNK, s32); /* extern */
 M2C_UNK drawTextString(M2C_UNK, M2C_UNK *, f32 *);   /* extern */
 M2C_UNK func_80015630(f32 *, f32 *, s32 *, void *); /* extern */
-M2C_UNK loadModelViewMatrix(M2C_UNK);                     /* extern */
+M2C_UNK func_800156C4(M2C_UNK);                     /* extern */
 M2C_UNK func_80022BD4(); /* extern */
 M2C_UNK func_80023340(void *, s32, s32, M2C_UNK, s8 *, s32); /* extern */
 M2C_UNK drawMenuIconColumn();                            /* extern */
@@ -124,7 +124,7 @@ void func_8002D944(void *arg0) {
         M2C_FIELD(temp_t0, s32 *, 4) = 0;
         sp30 = D_80004248;
         func_80015630(&sp38, &sp28, &sp48, temp_a3);
-        loadModelViewMatrix(0);
+        func_800156C4(0);
         if (D_80072834 == 0) {
             var_s0 = (0 * 8 * 8) + arg0;
 loop_11:
@@ -234,11 +234,11 @@ block_56:
                 } else {
 block_58:
                     var_a1 = M2C_FIELD(var_s0_2, s32 *, 0x40);
-                    var_a2 = M2C_FIELD(var_s0_2, s32 *, 0x44);
+                    temp_a2 = M2C_FIELD(var_s0_2, s32 *, 0x44);
                     var_a0_2 = var_s0_2;
 block_59:
                     var_s0_2 += 18;
-                    func_80022BD4(var_a0_2, var_a1, var_a2, 0x3F800000);
+                    func_80022BD4(var_a0_2, var_a1, temp_a2, 0x3F800000);
                 }
             }
             var_s2 += 1;

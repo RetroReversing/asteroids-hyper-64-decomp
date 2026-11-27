@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK updateDelayedAimedShot();                            /* extern */
 M2C_UNK func_80040A28();                            /* extern */
-M2C_UNK func_80040A7C();                            /* extern */
+M2C_UNK spawnHandoffEntity();                            /* extern */
 M2C_UNK func_80040B00();                            /* extern */
 
 /* Runs one frame of an aimed shot, chosen by its state byte at +0x78. */
@@ -27,7 +27,7 @@ void updateAimedShotState(void *arg0) {
         updateDelayedAimedShot();
         return;
     case 2:
-        func_80040A7C();
+        spawnHandoffEntity();
         return;
     case 1:
         func_80040A28();

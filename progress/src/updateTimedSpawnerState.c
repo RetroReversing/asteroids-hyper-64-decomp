@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK updateEnemyWaitState();                            /* extern */
 M2C_UNK updateTimedSpawner();                            /* extern */
-M2C_UNK func_80040F80();                            /* extern */
+M2C_UNK spawnAltHandoffEntity();                            /* extern */
 M2C_UNK func_80041004();                            /* extern */
 
 /* Runs one frame of a timed spawner, chosen by its state byte at +0x78. */
@@ -27,7 +27,7 @@ void updateTimedSpawnerState(void *arg0) {
         updateEnemyWaitState();
         return;
     case 2:
-        func_80040F80();
+        spawnAltHandoffEntity();
         return;
     case 1:
         updateTimedSpawner();

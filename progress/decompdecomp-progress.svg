@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title desc">
-<title id="title">1,029 / 1,139 functions matched (90.3%)</title>
+<title id="title">1,031 / 1,139 functions matched (90.5%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="340" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">n64</text>
-<text x="20" y="59" font-size="16">1,029 / 1,139 functions matched (90.3%)</text>
+<text x="20" y="59" font-size="16">1,031 / 1,139 functions matched (90.5%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="722.739" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="724.144" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 1,029</text>
+<text x="36" y="118" font-size="13">Matched: 1,031</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 110</text>
+<text x="236" y="118" font-size="13">Attempt: 108</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 0</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -803,8 +803,8 @@
 <g><title>func_80024724: {&#x27;attempt&#x27;: 1}</title>
 <rect x="230.000" y="190" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80024FCC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="240.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>drawEarthWarnings: {&#x27;matched&#x27;: 1}</title>
+<rect x="240.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initSessionState: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="190" width="8.000" height="8" fill="#238636"/>
@@ -896,8 +896,8 @@
 <g><title>func_8002F0C0: {&#x27;attempt&#x27;: 1}</title>
 <rect x="540.000" y="190" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8002F300: {&#x27;attempt&#x27;: 1}</title>
-<rect x="550.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>drawDotMeter: {&#x27;matched&#x27;: 1}</title>
+<rect x="550.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8002F4C8: {&#x27;attempt&#x27;: 1}</title>
 <rect x="560.000" y="190" width="8.000" height="8" fill="#bf8700"/>
@@ -1550,7 +1550,7 @@
 <g><title>func_80040A28: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80040A7C: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnHandoffEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80040B00: {&#x27;matched&#x27;: 1}</title>
@@ -1571,7 +1571,7 @@
 <g><title>updateTimedSpawner: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80040F80: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnAltHandoffEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80041004: {&#x27;matched&#x27;: 1}</title>
@@ -1625,7 +1625,7 @@
 <g><title>updateActorCountdown: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80041DF8: {&#x27;matched&#x27;: 1}</title>
+<g><title>dispatchActorState: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>launchEdgeHazard: {&#x27;matched&#x27;: 1}</title>

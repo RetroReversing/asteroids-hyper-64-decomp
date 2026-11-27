@@ -52,7 +52,7 @@ void func_8001D9CC(void *arg0) {
     M2C_UNK32 sp20[3];
     s32 sp30[3];
     f32 sp40[3];
-    u16 sp50;
+    s32 sp50 ;
     u16 sp52;
     u16 sp54;
     u16 sp56;
