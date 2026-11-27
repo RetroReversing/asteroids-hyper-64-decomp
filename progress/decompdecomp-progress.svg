@@ -1754,7 +1754,7 @@
 <g><title>moveActorAndAwardHit: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800443E4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateActorCycleFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>destroyEnemyEntity: {&#x27;matched&#x27;: 1}</title>
@@ -2099,7 +2099,7 @@
 <g><title>placeOnOpenEdge: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80049AB8: {&#x27;matched&#x27;: 1}</title>
+<g><title>setSpawnRandomOffset: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateSpawnPoint: {&#x27;matched&#x27;: 1}</title>

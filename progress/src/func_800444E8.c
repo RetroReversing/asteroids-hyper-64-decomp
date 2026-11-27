@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK activateEnemy();                            /* extern */
-M2C_UNK func_800443E4();                            /* extern */
+M2C_UNK updateActorCycleFrame();                            /* extern */
 M2C_UNK destroyEnemyEntity();                            /* extern */
 
 void func_800444E8(void *arg0) {
@@ -28,7 +28,7 @@ void func_800444E8(void *arg0) {
         destroyEnemyEntity();
         return;
     case 1:
-        func_800443E4();
+        updateActorCycleFrame();
         return;
     }
 }

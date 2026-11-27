@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795823422.409647,
- "revision": 2619,
+ "saved_at": 1795823527.426965,
+ "revision": 2621,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -4897,8 +4897,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "227584:2147708160": {
    "vram": 2147708160,
@@ -4932,7 +4931,7 @@
   },
   "282596:2147763172": {
    "vram": 2147763172,
-   "function": "func_800443E4",
+   "function": "updateActorCycleFrame",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5037,7 +5036,7 @@
   },
   "304824:2147785400": {
    "vram": 2147785400,
-   "function": "func_80049AB8",
+   "function": "setSpawnRandomOffset",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5926,22 +5925,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "242448:2147723024": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "updateShipUnlockEntity",
-   "vram": 2147723024
   }
  },
  "instructions": "",
@@ -6163,8 +6146,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80036BD0": "common_code_80036BD0.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -9047,10 +9029,10 @@
    "matched_by": "permuter-103079215688",
    "readable": true
   },
-  "func_800443E4": {
+  "updateActorCycleFrame": {
    "vram": 2147763172,
    "matched_by": "manual-2e67ed12cf724640",
-   "readable": false
+   "readable": true
   },
   "destroyEnemyEntity": {
    "vram": 2147763300,
@@ -9622,7 +9604,7 @@
    "matched_by": "manual-55dab9e199c9443c",
    "readable": true
   },
-  "func_80049AB8": {
+  "setSpawnRandomOffset": {
    "vram": 2147785400,
    "matched_by": "manual-2668a8222ff24d0a",
    "readable": false
@@ -12161,7 +12143,7 @@
   "activateEnemy": "local_source_103079215686",
   "awardTargetHitScore": "local_source_103079215687",
   "moveActorAndAwardHit": "local_source_103079215688",
-  "func_800443E4": "local_source_103079215689",
+  "updateActorCycleFrame": "local_source_103079215689",
   "destroyEnemyEntity": "local_source_103079215690",
   "updateChargeBurst": "local_source_103079215698",
   "updateSaucerMotion": "local_source_103079215699",
@@ -12178,7 +12160,7 @@
   "clearEntitiesByType": "local_source_103079215789",
   "func_8004952C": "local_source_103079215791",
   "updateFlashParticle": "local_source_103079215795",
-  "func_80049AB8": "local_source_103079215805",
+  "setSpawnRandomOffset": "local_source_103079215805",
   "updatePlayerHudEntry": "local_source_103079215815",
   "updateLevelMessageFade": "local_source_103079215819",
   "func_8004B2FC": "local_source_103079215824",
@@ -15745,7 +15727,7 @@
    "status": "open"
   },
   {
-   "name": "func_800443E4",
+   "name": "updateActorCycleFrame",
    "vram": 2147763172,
    "size": 128,
    "status": "open"
@@ -16435,7 +16417,7 @@
    "status": "open"
   },
   {
-   "name": "func_80049AB8",
+   "name": "setSpawnRandomOffset",
    "vram": 2147785400,
    "size": 128,
    "status": "open"
@@ -21861,6 +21843,12 @@
    "kind": "func"
   },
   {
+   "name": "updateActorCycleFrame",
+   "address": 2147763172,
+   "size": 128,
+   "kind": "func"
+  },
+  {
    "name": "destroyEnemyEntity",
    "address": 2147763300,
    "size": 132,
@@ -22164,6 +22152,12 @@
    "name": "placeOnOpenEdge",
    "address": 2147784800,
    "size": 600,
+   "kind": "func"
+  },
+  {
+   "name": "setSpawnRandomOffset",
+   "address": 2147785400,
+   "size": 128,
    "kind": "func"
   },
   {
@@ -25427,6 +25421,11 @@
   {
    "address": 2147507568,
    "type": "Anim34514",
+   "source": "match"
+  },
+  {
+   "address": 2147507984,
+   "type": "char[]",
    "source": "match"
   },
   {

@@ -1,6 +1,6 @@
 s32 nextRandom();
 
-void func_80049AB8(void *arg0, s32 arg1) {
+void setSpawnRandomOffset(void *arg0, s32 arg1) {
     s32 var_v0; s32 r;
     void *temp_s0;
 

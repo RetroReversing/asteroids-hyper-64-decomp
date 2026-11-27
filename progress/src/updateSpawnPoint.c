@@ -1,6 +1,6 @@
 void *allocEntity(void);
 void placeOnOpenEdge(void *);
-void func_80049AB8(void *, void *);
+void setSpawnRandomOffset(void *, void *);
 s32 nextRandom(void);
 extern s32 D_80075F60;
 
@@ -74,7 +74,7 @@ typedef struct E49B38 {
             }
             obj->vx = -obj->x >> 1;
         } else {
-            func_80049AB8(obj, markerEntity);
+            setSpawnRandomOffset(obj, markerEntity);
             placeOnOpenEdge(obj);
         }
         obj->unk34 = 0x199;
