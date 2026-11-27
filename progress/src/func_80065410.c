@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 allocSeqSlotVoice(void *, s32, M2C_UNK, M2C_UNK, s32); /* extern */
 extern s32 D_800FD8A8;
-extern void *D_800FD8B8;
+extern void *gFirstSoundBank;
 extern void *D_800FD8BC;
 
 s32 func_80065410(s32 arg0) {
@@ -23,7 +23,7 @@ s32 func_80065410(s32 arg0) {
 
     var_a0 = D_800FD8BC;
     if (var_a0 == NULL) {
-        var_a0 = D_800FD8B8;
+        var_a0 = gFirstSoundBank;
         if (var_a0 == NULL) {
             D_800FD8A8 = 0;
             return 0;

@@ -17,7 +17,7 @@ typedef struct {
 
 extern void dmaRomToRam(s32 romStart, s32 ramStart, s32 byteCount);
 extern void func_80065A54();
-extern void func_80065C1C(s32);
+extern void relocateSoundBank(s32);
 extern void func_80065CCC(s32, s32);
 extern RomEntryTable D_800014E0;
 extern RomEntryTable func_80001500;
@@ -64,7 +64,7 @@ void loadAudioBanks(void) {
     func_80065A54(gAudioBanks[3].bank, D_B02DE290);
     for (i = 0; i < 5; i++) {
         if (gAudioBanks[i].waves != 0) {
-            func_80065C1C(gAudioBanks[i].waves);
+            relocateSoundBank(gAudioBanks[i].waves);
         }
     }
     for (i = 0; i < 5; i++) {

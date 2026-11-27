@@ -55622,7 +55622,7 @@
    "unit": "code_80036BD0",
    "mode": "rom"
   },
-  "func_8004E158": {
+  "initPulseObject": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -55632,48 +55632,52 @@
     "platform": "n64",
     "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
    },
-   "symbols_sha256": "4c601dc631265ff7b03c2e2c2e6d3372358529df39f06d1e49c02b8fb36be770",
-   "recorded_at": 1795258685.418494,
-   "attempt_id": 103079217711,
-   "source_sha256": "098a7885f2076f143b0e80c355805dd6a02fad983e60a389da678689d64f2593",
+   "symbols_sha256": "c4810ce0f9494cf6ec2cb5daec63d202624088851d76f7cc97f894dfbd4af76a",
+   "recorded_at": 1795823097.312033,
+   "attempt_id": 103079239986,
+   "source_sha256": "682e78adf8e3657d125d3e350c886170cdba25179c654fd117e7b55d9f8a04e5",
    "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
    "context_version": 1,
    "compiler": {
-    "toolchain": "gcc-2.7.2-kmc",
+    "toolchain": "sn-n64-281",
     "flags": [
      "-G0",
      "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2"
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
     ],
     "timeout": 20
    },
    "compiler_identity": {
-    "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "026375ea53729911b8696bf22d865f456ada3f5f0f046cf526de08e2657cbf40",
-    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
     "executables": {
-     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
-     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
-     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
     }
    },
    "settings": {
     "mode": "rom",
     "platform": "n64",
     "compiler": {
-     "toolchain": "gcc-2.7.2-kmc",
+     "toolchain": "sn-n64-281",
      "flags": [
       "-G0",
       "-mips3",
-      "-mgp32",
-      "-mfp32",
-      "-O2"
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -55682,23 +55686,8 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "15e8fb22810d7914188643b45b306dd8c980e892c87fc3b92ab66645816d394d",
+    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
     "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
    },
    "target_sha256": "bff6605e80f30a818465ee3c10191b5d4412cd5a0d4fcd165f51d0c12c8d2d12",
@@ -71223,7 +71212,7 @@
    "unit": "code_80051EDC_066768",
    "mode": "rom"
   },
-  "func_80065C1C": {
+  "relocateSoundBank": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -85964,7 +85953,7 @@
   "460547736beffe2d2532c6db80e0745b89f03cd9235fb6bdbb13eff2b4d7e7c5": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 lookupActorIndex();                                /* extern */\nvoid *allocEntity();                              /* extern */\n\n/* Sets up a burst owner, spawns a linked ring child, and spawns two child fragments that follow the owner's actor index. */ void startFragmentBurst(void *owner) {\n    u16 actorIndex;\n    u16 actorIndexCopy;\n    void *ringChild;\n    void *firstChild;\n    void *secondChild;\n\n    M2C_FIELD(owner, s32 *, 0x44) = 0;\n    M2C_FIELD(owner, s32 *, 0x40) = 0;\n    M2C_FIELD(owner, s32 *, 0x3C) = 0;\n    M2C_FIELD(owner, s32 *, 0x38) = 0;\n    M2C_FIELD(owner, s32 *, 0x34) = 0;\n    M2C_FIELD(owner, s32 *, 0x80) = 0x3F9;\n    actorIndex = lookupActorIndex() + 2;\n    M2C_FIELD(owner, u16 *, 0x6A) = actorIndex;\n    M2C_FIELD(owner, s32 *, 0x38) = (s32) (actorIndex & 0xFFFF);\n    M2C_FIELD(owner, s32 *, 0x80) = 0x3FD;\n    M2C_FIELD(owner, s8 *, 0x7A) = 2;\n    M2C_FIELD(owner, s8 *, 0x74) = 2;\n    M2C_FIELD(owner, s8 *, 0x78) = 1;\n    M2C_FIELD(owner, s8 *, 0x7F) = 1;\n    ringChild = allocEntity();\n    if (ringChild != NULL) {\n        M2C_FIELD(ringChild, s16 *, 0x10) = 0x666;\n        M2C_FIELD(ringChild, s16 *, 0xE) = 0x666;\n        M2C_FIELD(ringChild, s16 *, 0xC) = 0x666;\n        M2C_FIELD(ringChild, s32 *, 0x80) = 1;\n        M2C_FIELD(ringChild, void **, 0x4C) = owner;\n        M2C_FIELD(owner, void **, 0x48) = ringChild;\n    }\n    firstChild = allocEntity();\n    if (firstChild != NULL) {\n        M2C_FIELD(firstChild, s32 *, 0x80) = (s32) M2C_FIELD(owner, s32 *, 0x80);\n        actorIndexCopy = M2C_FIELD(owner, u16 *, 0x6A);\n        M2C_FIELD(firstChild, s8 *, 0x7A) = 2;\n        M2C_FIELD(firstChild, s8 *, 0x74) = 2;\n        M2C_FIELD(firstChild, s8 *, 0x78) = 2;\n        M2C_FIELD(firstChild, s16 *, 0x6A) = (s16) (actorIndexCopy - 2);\n        M2C_FIELD(firstChild, u16 *, 0) = (u16) M2C_FIELD(owner, u16 *, 0);\n        M2C_FIELD(firstChild, u16 *, 2) = (u16) M2C_FIELD(owner, u16 *, 2);\n    }\n    secondChild = allocEntity();\n    if (secondChild != NULL) {\n        M2C_FIELD(secondChild, s32 *, 0x80) = (s32) M2C_FIELD(owner, s32 *, 0x80);\n        actorIndexCopy = M2C_FIELD(owner, u16 *, 0x6A);\n        M2C_FIELD(secondChild, s8 *, 0x7A) = 2;\n        M2C_FIELD(secondChild, s8 *, 0x74) = 2;\n        M2C_FIELD(secondChild, s8 *, 0x78) = 2;\n        M2C_FIELD(secondChild, s16 *, 0x6A) = (s16) (actorIndexCopy - 1);\n        M2C_FIELD(secondChild, u16 *, 0) = (u16) M2C_FIELD(owner, u16 *, 0);\n        M2C_FIELD(secondChild, u16 *, 2) = (u16) M2C_FIELD(owner, u16 *, 2);\n    }\n    M2C_FIELD(owner, s32 *, 0x20) = (s32) (M2C_FIELD(owner, s32 *, 0x20) * 2);\n    M2C_FIELD(owner, s32 *, 0x24) = (s32) (M2C_FIELD(owner, s32 *, 0x24) * 2);\n}\n",
   "0cad644913f8331744c8e1740358f6215186a4ab3116674f7af8ab546c6cc5f2": "typedef struct Ent {\n    u16 x, y;\n    char pad4[8];\n    s16 scale;\n    char padE[0x10];\n    s16 angle;\n    s32 vx, vy;\n    char pad28[0xC];\n    s32 mode;\n    s32 unk38;\n    s32 unk3C;\n    char pad40[8];\n    struct Ent *partner;\n    char pad4C[4];\n    struct Ent *source;\n    char pad54[0x10];\n    s16 flag;\n    char pad66[4];\n    u16 type;\n    char pad6C[2];\n    u8 id;\n    char pad6F[2];\n    u8 r, g, b, unk74;\n    u8 pad75;\n    u8 unk76, unk77, unk78;\n    char pad79[7];\n    s32 kind;\n    char pad84[4];\n} Ent;\n\n\ntypedef struct { u16 x, y; char pad4[4]; s32 vx, vy; char pad10[4]; u8 r, g, b, pad17; s32 active; } Particle;\ns32 nextRandom(void);\ns16 angleSin();\ns16 angleCos();\nvoid applyVelocity();\nEnt *allocEntity();\nvoid releaseEntity();\nEnt *findHitInKindRange();\nextern Particle sParticlePool[];\nextern u32 sTypeSizeTable[];\n\n/* Per-frame update for a laser beam: its tip sweeps along the beam angle to find a hit, spawning sparks and a particle burst on contact. The beam cycles its type through seven frames and is released when it expires or leaves the screen. */\nvoid updateLaserBeam(Ent *self) {\n    Ent *hitEnt;\n    Ent *spark;\n    Particle *particle;\n    s16 step;\n    u16 burstCount, poolIndex;\n    u16 tipX, tipY;\n    s32 reach;\n    s32 stepX, stepY;\n\n    hitEnt = NULL;\n    self->mode += 1;\n    self->unk3C += 0x7300;\n    self->r = self->g = self->b = -0x1A - (self->unk3C >> 12);\n    if (self->partner != NULL) {\n        self->partner->type = 2;\n        reach = (u32) ((sTypeSizeTable[self->type] / 6) * self->scale) >> 12;\n        stepX = (angleCos(self->angle) * reach) >> 12;\n        stepY = (angleSin(self->angle) * reach) >> 12;\n        step = 0;\n        do {\n            self->partner->x += stepX;\n            self->partner->y -= stepY;\n            hitEnt = findHitInKindRange(self->partner, 0x12C, 0x1F3);\n        } while (hitEnt == NULL && ++step < 6);\n        self->partner->type = 0xFFFF;\n    }\n    if (hitEnt != NULL) {\n        hitEnt->unk76 = 1;\n        if (hitEnt->flag == 0) {\n            spark = allocEntity();\n            if (spark != NULL) {\n                spark->kind = 0x25A;\n                spark->type = 0xB;\n                spark->x = hitEnt->x;\n                spark->y = hitEnt->y;\n                spark->vx = hitEnt->vx >> 4;\n                spark->vy = hitEnt->vy >> 4;\n                spark->r = spark->g = spark->b = (nextRandom() >> 10) + 0x40;\n                spark->unk38 = 0x20;\n                spark->unk74 = 2;\n                spark->unk77 = *((u8 *) spark + 0x3B);\n            }\n            particle = sParticlePool;\n            burstCount = poolIndex = 0;\n            tipX = self->partner->x;\n            tipY = self->partner->y;\n            while (1) {\n                if (burstCount >= 10) goto done;\n                while (particle->active != 0) {\n                    particle++;\n                    poolIndex++;\n                    if (poolIndex >= 0x1F5) {\n                        burstCount = 0x1F5;\n                        break;\n                    }\n                }\n                if (burstCount < 0x1F4) {\n                    s16 particleAngle = nextRandom();\n                    u16 particleSpeed = (nextRandom() >> 2) + 0x800;\n                    u8 particleColor = (nextRandom() >> 8) + 0x40;\n                    particle->active = 7;\n                    particle->vx = (angleCos(particleAngle) * particleSpeed) >> 9;\n                    particle->vy = -((angleSin(particleAngle) * particleSpeed) >> 9);\n                    particle->x = tipX;\n                    particle->y = tipY;\n                    particle->r = particle->g = particle->b = particleColor;\n                }\n                burstCount++;\n            }\n        }\n    }\ndone:\n    applyVelocity(self);\n    self->type = *(u16 *) ((u8 *) self + 0x3A) + (self->mode >> 1) % 7;\n    if (self->mode >= 0x21 || (u16) (self->y + 0x2EE0) >= 0x5DC1U) {\n        releaseEntity(self);\n    }\n}\n",
   "1a2ec2c15cee32eb4de521ef7743af115490c90cb66d6a566563f68bfa6d4101": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8004DB8C();                            /* extern */\nM2C_UNK func_8004DCD0();                            /* extern */\nM2C_UNK func_8004E064();                            /* extern */\n\nvoid func_8004E0E4(void *arg0) {\n    u8 temp_v1;\n\n    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);\n    switch (temp_v1) {                              /* irregular */\n    case 0:\n        func_8004DB8C();\n        return;\n    case 1:\n        func_8004DCD0();\n        return;\n    case 2:\n        func_8004E064();\n        return;\n    }\n}\n",
-  "098a7885f2076f143b0e80c355805dd6a02fad983e60a389da678689d64f2593": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80017090(M2C_UNK);                     /* extern */\ns16 func_80032B8C();                                /* extern */\n\nvoid func_8004E158(void *arg0) {\n    s16 temp_v0;\n\n    M2C_FIELD(arg0, s32 *, 0x44) = 0;\n    M2C_FIELD(arg0, s32 *, 0x40) = 0;\n    M2C_FIELD(arg0, s32 *, 0x3C) = 0;\n    M2C_FIELD(arg0, s32 *, 0x38) = 0;\n    M2C_FIELD(arg0, s32 *, 0x34) = 0;\n    temp_v0 = func_80032B8C(arg0);\n    M2C_FIELD(arg0, s16 *, 0x6A) = temp_v0;\n    M2C_FIELD(arg0, s32 *, 0x38) = (s32) (temp_v0 & 0xFFFF);\n    M2C_FIELD(arg0, s16 *, 0x10) = 0x400;\n    M2C_FIELD(arg0, s16 *, 0xE) = 0x400;\n    M2C_FIELD(arg0, s16 *, 0xC) = 0x400;\n    M2C_FIELD(arg0, s8 *, 0x74) = 2;\n    M2C_FIELD(arg0, s8 *, 0x78) = 1;\n    M2C_FIELD(arg0, s8 *, 0x7F) = 1;\n    M2C_FIELD(arg0, s16 *, 0) = -0x1F40;\n    M2C_FIELD(arg0, s8 *, 0x75) = 0;\n    M2C_FIELD(arg0, s16 *, 2) = -0x1770;\n    func_80017090(0x6D);\n}\n",
+  "682e78adf8e3657d125d3e350c886170cdba25179c654fd117e7b55d9f8a04e5": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK playSoundEffect(M2C_UNK);                     /* extern */\ns16 lookupSoundPageOverride();                                /* extern */\n\n/* Resets a pulse object's timers and scale, picks its sound page from the override table, and plays the spawn sound. */ void initPulseObject(void *obj) {\n    s16 soundPage;\n\n    M2C_FIELD(obj, s32 *, 0x44) = 0;\n    M2C_FIELD(obj, s32 *, 0x40) = 0;\n    M2C_FIELD(obj, s32 *, 0x3C) = 0;\n    M2C_FIELD(obj, s32 *, 0x38) = 0;\n    M2C_FIELD(obj, s32 *, 0x34) = 0;\n    soundPage = lookupSoundPageOverride(obj);\n    M2C_FIELD(obj, s16 *, 0x6A) = soundPage;\n    M2C_FIELD(obj, s32 *, 0x38) = (s32) (soundPage & 0xFFFF);\n    M2C_FIELD(obj, s16 *, 0x10) = 0x400;\n    M2C_FIELD(obj, s16 *, 0xE) = 0x400;\n    M2C_FIELD(obj, s16 *, 0xC) = 0x400;\n    M2C_FIELD(obj, s8 *, 0x74) = 2;\n    M2C_FIELD(obj, s8 *, 0x78) = 1;\n    M2C_FIELD(obj, s8 *, 0x7F) = 1;\n    M2C_FIELD(obj, s16 *, 0) = -0x1F40;\n    M2C_FIELD(obj, s8 *, 0x75) = 0;\n    M2C_FIELD(obj, s16 *, 2) = -0x1770;\n    playSoundEffect(0x6D);\n}\n",
   "4e6c93c5220c37972fad5988fb31439bc2acab8ecbe1944bd12c2c12e91fa983": "typedef struct {\n    u8 pad0[0xC];\n    s16 sx;\n    s16 sy;\n    u16 base;\n    u8 pad12[0x34 - 0x12];\n    s32 time;\n    u8 pad38[0x3C - 0x38];\n    s32 phase;\n    u8 pad40[0x71 - 0x40];\n    u8 r;\n    u8 g;\n    u8 b;\n    u8 pad74[3];\n    u8 frame;\n} PulseObj;\n\nvoid checkEntityCollisions();\nvoid releaseEntity();\n\n/* Advances a pulsing glow object: animates its colour and size, runs its collision check, cycles its frame, and releases it after 128 ticks. */ void updatePulseObject(PulseObj *pulse) {\n    s32 baseSize;\n\n    pulse->time++;\n    pulse->phase += 0x1E00;\n    pulse->sy = pulse->base = pulse->sx = pulse->base + 0x15;\n    baseSize = pulse->sx;\n    pulse->r = pulse->g = pulse->b = ~(pulse->phase >> 12);\n    pulse->sx = pulse->sy = pulse->base = baseSize * 3 >> 2;\n    checkEntityCollisions(pulse, 200, 200);\n    pulse->sx = pulse->sy = pulse->base = baseSize;\n    pulse->frame = (pulse->time >> 2) % 5;\n    if (pulse->time > 0x80) {\n        releaseEntity(pulse);\n    }\n}\n",
   "8fe634b9a399cd0dba78efd3f65e40b4762e1a63d8af52b692fcbe71ff69b254": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8004E158();                            /* extern */\nM2C_UNK func_8004E1DC();                            /* extern */\n\nvoid func_8004E2C0(void *arg0) {\n    u8 temp_v1;\n\n    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);\n    switch (temp_v1) {                              /* irregular */\n    case 0:\n        func_8004E158();\n        return;\n    case 1:\n        func_8004E1DC();\n        return;\n    }\n}\n",
   "7b835bbc0c92a0b71e69c13d8684a42e9d5af54b5e41650c8db629465ce59e0b": "extern unsigned char sEnemyCounts;\n\n/* Initializes an enemy actor's position, velocity, scale and timers when the enemy count allows a spawn. */ void initEnemyActor(void *actor) {\n    u8 *counts = &sEnemyCounts;\n    if (((u8) counts[1] < 3U) || ((u8) sEnemyCounts < 2U)) {\n        (*(s32 *)((char *)(actor) + 0x38)) = 0;\n        (*(s16 *)((char *)(actor) + 0x6A)) = 0x2C;\n        (*(s32 *)((char *)(actor) + 0x38)) = 0x2C;\n        (*(s8 *)((char *)(actor) + 0x74)) = 2;\n        (*(s8 *)((char *)(actor) + 0x75)) = 9;\n        (*(s8 *)((char *)(actor) + 0x78)) = 1;\n        (*(s16 *)((char *)(actor) + 0)) = -0x4650;\n        (*(s16 *)((char *)(actor) + 2)) = -0x4650;\n        (*(s8 *)((char *)(actor) + 0x77)) = 0x55;\n        (*(s32 *)((char *)(actor) + 0x20)) = 0x2000;\n        (*(s32 *)((char *)(actor) + 0x24)) = 0x2000;\n        (*(u8 *)((char *)(actor) + 0x73)) = 0xFF;\n        (*(u8 *)((char *)(actor) + 0x72)) = 0xFF;\n        (*(u8 *)((char *)(actor) + 0x71)) = 0xFF;\n        (*(s32 *)((char *)(actor) + 0x44)) = 0;\n        (*(s32 *)((char *)(actor) + 0x40)) = 0;\n        (*(s32 *)((char *)(actor) + 0x3C)) = 0;\n        (*(s32 *)((char *)(actor) + 0x34)) = 0;\n        (*(s16 *)((char *)(actor) + 0x10)) = 0x733;\n        (*(s16 *)((char *)(actor) + 0xE)) = 0x733;\n        (*(s16 *)((char *)(actor) + 0xC)) = 0x733;\n    }\n}\n",

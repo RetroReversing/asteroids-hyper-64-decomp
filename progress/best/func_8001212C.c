@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void dmaRomToRam(s32, s32, s32); /* matched callee */
 void func_80065A54(s32); /* matched callee */
-void func_80065C1C(s32); /* matched callee */
+void relocateSoundBank(s32); /* matched callee */
 void func_80065CCC(void *, s32); /* matched callee */
 extern M2C_UNK D_80000AB0;
 extern M2C_UNK D_80000FC8;
@@ -248,7 +248,7 @@ void func_8001212C(void) {
         temp_a0 = M2C_FIELD(var_s1_2, s32 *, 4);
         var_s5_3 += 1;
         if (temp_a0 != 0) {
-            func_80065C1C(temp_a0);
+            relocateSoundBank(temp_a0);
         }
         var_s1_2 += 4;
     } while (var_s5_3 < 0xA3U);

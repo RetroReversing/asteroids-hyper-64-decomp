@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795823071.818023,
- "revision": 2608,
+ "saved_at": 1795823124.875432,
+ "revision": 2610,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -3237,8 +3237,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "235240:2147715816": {
    "vram": 2147715816,
@@ -9915,10 +9914,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8004E158": {
+  "initPulseObject": {
    "vram": 2147803480,
    "matched_by": "permuter-103079215867",
-   "readable": false
+   "readable": true
   },
   "updatePulseObject": {
    "vram": 2147803612,
@@ -11135,7 +11134,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80065C1C": {
+  "relocateSoundBank": {
    "vram": 2147900444,
    "matched_by": "autopilot",
    "readable": false
@@ -16790,7 +16789,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004E158",
+   "name": "initPulseObject",
    "vram": 2147803480,
    "size": 132,
    "status": "open"
@@ -18518,7 +18517,7 @@
    "status": "open"
   },
   {
-   "name": "func_80065C1C",
+   "name": "relocateSoundBank",
    "vram": 2147900444,
    "size": 132,
    "status": "open"
@@ -22378,6 +22377,12 @@
    "kind": "func"
   },
   {
+   "name": "initPulseObject",
+   "address": 2147803480,
+   "size": 132,
+   "kind": "func"
+  },
+  {
    "name": "updatePulseObject",
    "address": 2147803612,
    "size": 228,
@@ -23533,6 +23538,12 @@
    "name": "setSoundVolumeById",
    "address": 2147899852,
    "size": 136,
+   "kind": "func"
+  },
+  {
+   "name": "relocateSoundBank",
+   "address": 2147900444,
+   "size": 132,
    "kind": "func"
   },
   {
@@ -25171,6 +25182,12 @@
    "name": "sRandomSeed",
    "address": 2148522148,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gFirstSoundBank",
+   "address": 2148522168,
+   "size": 0,
    "kind": "data"
   },
   {

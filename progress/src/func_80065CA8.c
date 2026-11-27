@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800FD8B8;
+extern s32 gFirstSoundBank;
 
 void func_80065CA8(s32 arg0) {
-    D_800FD8B8 = arg0;
+    gFirstSoundBank = arg0;
 }

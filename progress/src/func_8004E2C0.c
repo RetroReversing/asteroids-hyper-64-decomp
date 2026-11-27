@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004E158();                            /* extern */
+M2C_UNK initPulseObject();                            /* extern */
 M2C_UNK updatePulseObject();                            /* extern */
 
 void func_8004E2C0(void *arg0) {
@@ -21,7 +21,7 @@ void func_8004E2C0(void *arg0) {
     temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
     switch (temp_v1) {                              /* irregular */
     case 0:
-        func_8004E158();
+        initPulseObject();
         return;
     case 1:
         updatePulseObject();

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK MusSetMasterVolume(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80065A54(s32, s32);                    /* extern */
-M2C_UNK func_80065C1C(s32);                         /* extern */
+M2C_UNK relocateSoundBank(s32);                         /* extern */
 M2C_UNK func_80065DD0(s32);                         /* extern */
 M2C_UNK resetSeqChannel(s32);                         /* extern */
 M2C_UNK func_8006D570(s32);                         /* extern */
@@ -40,7 +40,7 @@ extern s32 sRandomSeed;
 extern s32 D_800FD8A8;
 extern s32 D_800FD8AC;
 extern s32 D_800FD8B4;
-extern s32 D_800FD8B8;
+extern s32 gFirstSoundBank;
 extern s32 D_800FD8BC;
 extern s32 D_800FD8C0;
 extern s32 sDmaFlags;
@@ -91,9 +91,9 @@ void initAudioDriver(void *config) {
     }
     tableC = M2C_FIELD(config, const s32 *, 0x20);
     D_800FD8BC = 0;
-    D_800FD8B8 = 0;
+    gFirstSoundBank = 0;
     if (tableC != 0) {
-        func_80065C1C(tableC);
+        relocateSoundBank(tableC);
     }
     D_800FD8C0 = 0;
     D_800FD8B4 = 2;

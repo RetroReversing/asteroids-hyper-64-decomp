@@ -2285,7 +2285,7 @@
 <g><title>func_8004E0E4: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004E158: {&#x27;matched&#x27;: 1}</title>
+<g><title>initPulseObject: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updatePulseObject: {&#x27;matched&#x27;: 1}</title>
@@ -3146,7 +3146,7 @@
 <g><title>func_80065BC0: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80065C1C: {&#x27;matched&#x27;: 1}</title>
+<g><title>relocateSoundBank: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80065CA0: {&#x27;matched&#x27;: 1}</title>

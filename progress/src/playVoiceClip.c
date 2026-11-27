@@ -10,7 +10,7 @@ typedef struct Entry {
 extern s32 gAudioVoiceCount;
 extern Entry *gAudioDynVoices;
 extern s32 D_800FD8A8;
-extern u8 *D_800FD8B8;
+extern u8 *gFirstSoundBank;
 extern u8 *D_800FD8BC;
 s32 setupVoiceClip(Entry *e, u8 *obj, s32 a, s32 b, s32 c, s32 d);
 s32 allocSeqSlotVoice(u8 *obj, s32 a, s32 b, s32 c, s32 d);
@@ -26,7 +26,7 @@ s32 allocSeqSlotVoice(u8 *obj, s32 a, s32 b, s32 c, s32 d);
         bank = D_800FD8BC;
         D_800FD8BC = NULL;
     } else {
-        bank = D_800FD8B8;
+        bank = gFirstSoundBank;
         if (bank == NULL) {
             D_800FD8A8 = 0;
             return 0;

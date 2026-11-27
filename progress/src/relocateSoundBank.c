@@ -12,18 +12,18 @@ typedef struct {
     s32 unk14;
     BankEntry entries[1];
 } BankHeader;
-extern BankHeader *D_800FD8B8;
+extern BankHeader *gFirstSoundBank;
 
 /* Converts a sound bank's offsets to absolute addresses once, at the given base.
  * Bit 0 of flags marks the bank as already relocated. */
-void func_80065C1C(s32 base) {
+void relocateSoundBank(s32 base) {
     s32 i;
     BankHeader *header;
 
     header = (BankHeader *)base;
     if (!(header->flags & 1)) {
-        if (D_800FD8B8 == NULL) {
-            D_800FD8B8 = header;
+        if (gFirstSoundBank == NULL) {
+            gFirstSoundBank = header;
         }
         header->flags = 1;
         header->unk10 = 0;
