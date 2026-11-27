@@ -3283,19 +3283,19 @@
   "score_after": 4005
  },
  {
-  "function": "playSceneSound",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3150 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 3560 under its own settings (the saved C: 2985); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-103079215193",
-  "created_at": 1795820751.2708511,
-  "score_before": 2985,
-  "score_after": 3150
- },
- {
   "function": "func_8002F0C0",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 5342 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (another optimisation level of its compiler), the saved C scores 6374 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-103079215401",
   "created_at": 1795820853.5739992,
   "score_before": 6374,
   "score_after": 5342
+ },
+ {
+  "function": "playSceneSound",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3150 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 3560 under its own settings (the saved C: 2985); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-103079215193",
+  "created_at": 1795820751.2708511,
+  "score_before": 2985,
+  "score_after": 3150
  }
 ]
