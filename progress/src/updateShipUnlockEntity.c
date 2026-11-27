@@ -16,23 +16,23 @@ s32 debugPrintStub();
 s32 releaseEntity();
 extern char sExcaliburUnlockedText[];
 
-void updateShipUnlockEntity(void *arg0) {
-    s32 temp_v1;
-    u8 temp_v0;
+/* Keeps the Excalibur unlock notice on screen for a timer, then fades it out and releases the entity. */ void updateShipUnlockEntity(void *entity) {
+    s32 timer;
+    u8 fade;
 
-    M2C_FIELD(arg0, s16 *, 0) = 0x90;
-    M2C_FIELD(arg0, s16 *, 2) = 0x64;
-    M2C_FIELD(arg0, s8 *, 0x73) = 0;
-    M2C_FIELD(arg0, s8 *, 0x71) = 0;
-    debugPrintStub(arg0, sExcaliburUnlockedText);
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x34);
-    if (temp_v1 < 0xB4) {
-        M2C_FIELD(arg0, s32 *, 0x34) = (s32) (temp_v1 + 1);
+    M2C_FIELD(entity, s16 *, 0) = 0x90;
+    M2C_FIELD(entity, s16 *, 2) = 0x64;
+    M2C_FIELD(entity, s8 *, 0x73) = 0;
+    M2C_FIELD(entity, s8 *, 0x71) = 0;
+    debugPrintStub(entity, sExcaliburUnlockedText);
+    timer = M2C_FIELD(entity, s32 *, 0x34);
+    if (timer < 0xB4) {
+        M2C_FIELD(entity, s32 *, 0x34) = (s32) (timer + 1);
         return;
     }
-    temp_v0 = M2C_FIELD(arg0, u8 *, 0x72) - 4;
-    M2C_FIELD(arg0, u8 *, 0x72) = temp_v0;
-    if ((u32) (temp_v0 & 0xFF) < 8U) {
-        releaseEntity(arg0);
+    fade = M2C_FIELD(entity, u8 *, 0x72) - 4;
+    M2C_FIELD(entity, u8 *, 0x72) = fade;
+    if ((u32) (fade & 0xFF) < 8U) {
+        releaseEntity(entity);
     }
 }
