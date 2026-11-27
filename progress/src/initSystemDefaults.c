@@ -2,7 +2,7 @@ void func_8000F114(void);
 void loadShellAsset(s32);
 s32 initPakDevices(s32);
 void func_80014DFC(s32);
-s32 func_80021BC0(void);
+s32 getSoundPageValue(void);
 extern s32 D_80072840, D_8007282C, D_80072828, D_8006DF14, D_8007281C, D_80072954, sSaveBadFlag, sSaveBadCount, D_8007292C, D_8007293C, D_80072924, D_80072928, D_8006DF6C, D_800728C0;
 extern f32 D_80072844, D_80072848;
 extern u8 D_800F9EB8, sRumbleReady;
@@ -41,7 +41,7 @@ extern u8 D_800F9EB8, sRumbleReady;
         }
     }
     if (D_8006DF6C == 0) {
-        if (func_80021BC0() != 6) {
+        if (getSoundPageValue() != 6) {
             D_800728C0 = 1;
         }
     }

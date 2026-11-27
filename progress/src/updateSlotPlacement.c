@@ -18,7 +18,7 @@ typedef struct {
     u8 unk78;
 } Obj;
 void playSoundEffect(s16);
-void func_8000DB84(s32);
+void requestSoundPageSlot(s32);
 void func_800453E8(void);
 void updateEffectSprite(Obj *);
 void updateSlotIndicator(Obj *);
@@ -74,7 +74,7 @@ extern s32 D_8007FC90, sFireCooldownActive, sActionPressPending, D_8007FC9C, D_8
     obj->unk74 = 2;
     obj->type = 0x10;
     if (D_8006DFA0 != 0 && D_8006DFA8 == 6) {
-        func_8000DB84(0);
+        requestSoundPageSlot(0);
     } else {
         playSoundEffect(5);
     }

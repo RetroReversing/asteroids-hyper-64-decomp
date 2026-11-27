@@ -3753,7 +3753,7 @@
    "unit": "code_8000D810",
    "mode": "rom"
   },
-  "func_8000DB84": {
+  "requestSoundPageSlot": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -3763,10 +3763,10 @@
     "platform": "n64",
     "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
    },
-   "symbols_sha256": "e79cde0ac1a5ad3afedf8d564ef50579417fb1a8d486ce2d7ed21445eae57a35",
-   "recorded_at": 1795798367.326536,
-   "attempt_id": 103079236624,
-   "source_sha256": "f77816ebaf39edf6ec0041e518881ae6a7908b2e77991c41b1bc269b414686a9",
+   "symbols_sha256": "b5882d307c74b59336dc07464272faa3013c56713914871f12cc6fe688974e24",
+   "recorded_at": 1795823308.9780421,
+   "attempt_id": 103079240020,
+   "source_sha256": "93859dbca2d0331dae981b271bfc846445c63a0e7c74b9f5e65fa10b243e0e85",
    "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
    "context_version": 190,
    "compiler": {
@@ -3782,7 +3782,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "0b33460719cba79ef43fc54ddb41943042257ddd0f85fa9b2ef1f01671dfdf47",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -3804,7 +3804,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -3813,23 +3813,8 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "local_source_103079215163",
-    "scoring_revision": "e250b80008d134095dc17b20c7d1fde4eb9016459e1e533deea433ae1f8dcb14",
+    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
     "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
    },
    "target_sha256": "beab4e638aa3c18823794e9f47fac4ccf4380d8c3e50c357817797563dd925bd",
@@ -17142,7 +17127,7 @@
    "unit": "code_800214C4",
    "mode": "rom"
   },
-  "func_80021BC0": {
+  "getSoundPageValue": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -85284,7 +85269,7 @@
   "f1d128c53278da5b55725c37646a2b5bc9b7b7e29aa5f9c7a87f74e7917ba9f7": "/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nu16 ** func_8000C708();\nvoid func_8000F8C0(void); /* matched callee */\nvoid func_8000FCB4(void); /* matched callee */\nvoid func_80010CD4(void); /* matched callee */\nvoid func_80013168(void); /* matched callee */\nvoid func_80015310(void); /* matched callee */\nvoid func_8001A3F8(void); /* matched callee */\nvoid func_8001D990(void); /* matched callee */\nvoid func_80021610();\ns32 func_80027DD8(void); /* matched callee */\nvoid func_80031040(void); /* matched callee */\nvoid func_80048040(s32); /* matched callee */\nvoid * memSet(void *, s32, u32); /* matched callee */\nvoid osCreateMesgQueue(void *, s32, s32); /* matched callee */\ns32 osPiStartDma(u8 *, s32, s32, s32, s32, s32, s32); /* matched callee */\nM2C_UNK func_80017ED8();                            /* extern */\nM2C_UNK func_8001E0B0();                            /* extern */\nM2C_UNK func_8001E440(M2C_UNK, M2C_UNK);            /* extern */\nM2C_UNK func_8001E8E0();\nM2C_UNK func_800215C4();                            /* extern */\nM2C_UNK func_800219F8(u8);                          /* extern */\nM2C_UNK func_80022310();                            /* extern */\nM2C_UNK func_80047A48(u8, M2C_UNK, s32);            /* extern */\nM2C_UNK osInvalDCache(s32, M2C_UNK);                /* extern */\nM2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */\nM2C_UNK osViBlack(M2C_UNK);                         /* extern */\nextern s32 D_8006DE5C;\nextern s32 D_8006DF14;\ntypedef union { s32 word; u8 b[4]; } W24;\nextern W24 D_8006DF24;\nextern s32 D_8006DF28;\nextern u8 D_8006DF30;\nextern s32 D_8006DF34;\nextern s32 D_8006DF3C;\nextern s32 D_8006DF60;\nextern s32 D_8006DFA0;\nextern s32 D_8006DFA4;\nextern u8 D_8006DFA8;\nextern s16 D_8006DFAC;\nextern s32 D_8006DFB4;\nextern s32 D_8006DFB8;\nextern s32 D_8006DFD0;\nextern s32 D_8006F660;\nextern s32 D_80071F88;\nextern s32 D_80072894;\nextern s32 D_80075D70;\nextern s32 D_80078DA0;\nextern M2C_UNK D_800F1100;\nextern u16 **D_800F2120;\nextern M2C_UNK D_800F9CB0;\nextern M2C_UNK D_800F9EC0;\nextern M2C_UNK D_B02D1B08;\nextern M2C_UNK D_B02D2B10;\n\n/* Per-frame game-state update: when a level change is requested it clears state and loads the next level's data; otherwise it runs the normal per-frame updates. */ void updateLevelTransition(void) {\n    u8 sp20[0x18];\n    u8 sp38[0x18];\n    u8 sp50[0x8];\n    M2C_UNK *dmaSource;\n    s32 dmaSize;\n\n    dmaSource = NULL;\n    if (D_8006DF28 == 1) {\n        func_80010CD4();\n        D_8006DE5C = 1;\n        if ((u8) D_8006DF30 < 2U) {\n            func_80021610(1);\n            D_8006DF30 += 1;\n            return;\n        }\n        D_80072894 = 0;\n        memSet(&D_800F9EC0, 0, 4U);\n        memSet(&D_800F9CB0, 0, 4U);\n        func_80013168();\n        if ((D_8006DFA4 != 0) || (D_8006DFA0 != 0)) {\n            D_8006DFAC = 0;\n            memSet(&D_800F1100, 0, 0x1000U);\n            func_800219F8(D_8006DFA8);\n            if (D_8006DFA0 != 0) {\n                dmaSize = 0x1000;\n                if (D_8006DFA8 == 1) {\n                    dmaSource = &D_B02D1B08;\n                } else if (D_8006DFA8 == 6) {\n                    dmaSource = &D_B02D2B10;\n                }\n                osInvalDCache((s32) &D_800F1100, dmaSize);\n                osCreateMesgQueue(sp20, (s32) sp50, 1);\n                osPiStartDma(sp38, 0, 0, (s32) dmaSource, (s32) &D_800F1100, dmaSize, (s32) sp20);\n                osRecvMesg(sp20, 0, 1);\n            }\n        }\n        D_800F2120 = func_8000C708(0);\n        D_8006F660 = 0;\n        D_8006DFD0 = 0;\n        if (D_8006DF60 == 0) {\n            func_8001E0B0();\n        } else {\n            D_80071F88 = 0x64;\n            osViBlack(1);\n        }\n        func_80047A48(D_8006DF24.b[3], 1, func_80027DD8());\n        D_8006DF24.word = 0;\n        func_80022310();\n        if (D_80075D70 != 0) {\n            func_80031040();\n        }\n        func_8000FCB4();\n        func_8001A3F8();\n        D_8006DF28 = 0;\n        D_8006DF30 = 0;\n        func_800215C4();\n        D_8006DE5C = 2;\n        return;\n    }\n    if (D_8006DF60 != 0) {\n        func_80015310();\n    }\n    D_8006DF3C = 0;\n    func_80017ED8();\n    if (D_8006DF14 == 1) {\n        D_8006DFB4 = D_8006DF14;\n        D_80078DA0 = D_8006DFB8;\n        func_80013168();\n        return;\n    }\n    if (D_8006DF60 == 0) {\n        func_8001E8E0();\n    }\n    func_8001E440(1, 0);\n    func_8001D990();\n    func_80048040(D_8006DF34);\n    func_8000F8C0();\n}\n\n",
   "db1264463784dbfd020b6d54dca786b4bbeda54a113ae01a24b3503de161e307": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_8000F8C0(void); /* matched callee */\nvoid func_8001A3F8(void); /* matched callee */\nvoid func_8001D990(void); /* matched callee */\nM2C_UNK func_8000FCB4();                            /* extern */\nM2C_UNK func_80015310();                            /* extern */\nM2C_UNK func_80025454();                            /* extern */\nextern s32 D_8006DF60;\nextern s32 D_8006DFC4;\n\nvoid func_8000DAF4(void) {\n    if (D_8006DF60 != 0) {\n        func_80015310();\n    }\n    func_8001D990();\n    func_80025454();\n    if (D_8006DFC4 == 1) {\n        func_8000FCB4();\n        func_8001A3F8();\n        D_8006DFC4 = 0;\n    }\n    func_8000F8C0();\n}",
   "41457a7bbd2fbeac2e834f6391b41fb0a1033eb94cf221cce07eae6f66e009c0": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8000F8C0();                            /* extern */\nM2C_UNK func_80030140();                            /* extern */\n\nvoid func_8000DB60(void) {\n    func_80030140();\n    func_8000F8C0();\n}\n",
-  "f77816ebaf39edf6ec0041e518881ae6a7908b2e77991c41b1bc269b414686a9": "/* machine-generated by m2c: a starting point, not a match */\nvoid func_800130C8(s16); /* matched callee */\ns32 func_80021BC0(void); /* matched callee */\nvoid func_8000DB84(void) {\n    s16 var_a0;\n    s32 temp_v0;\n\n    temp_v0 = func_80021BC0();\n    if (temp_v0 == 0) {\n        var_a0 = 3;\n        goto block_11;\n    }\n    if (temp_v0 == 1) {\n        var_a0 = 4;\n        goto block_11;\n    }\n    if (temp_v0 == 3) {\n        var_a0 = 7;\n        goto block_11;\n    }\n    if (temp_v0 == 4) {\n        var_a0 = 9;\n        goto block_11;\n    }\n    if (temp_v0 == 2) {\n        var_a0 = 0xB;\n        goto block_11;\n    }\n    var_a0 = 0xD;\n    if (temp_v0 == 5) {\nblock_11:\n        func_800130C8(var_a0);\n    }\n}",
+  "93859dbca2d0331dae981b271bfc846445c63a0e7c74b9f5e65fa10b243e0e85": "/* machine-generated by m2c: a starting point, not a match */\nvoid requestSlotLoad(s16); /* matched callee */\ns32 getSoundPageValue(void); /* matched callee */\n/* Maps the current sound page (0-5) to its slot and requests that slot's load; other page values do nothing. */ void requestSoundPageSlot(void) {\n    s16 slotId;\n    s32 soundPage;\n\n    soundPage = getSoundPageValue();\n    if (soundPage == 0) {\n        slotId = 3;\n        goto block_11;\n    }\n    if (soundPage == 1) {\n        slotId = 4;\n        goto block_11;\n    }\n    if (soundPage == 3) {\n        slotId = 7;\n        goto block_11;\n    }\n    if (soundPage == 4) {\n        slotId = 9;\n        goto block_11;\n    }\n    if (soundPage == 2) {\n        slotId = 0xB;\n        goto block_11;\n    }\n    slotId = 0xD;\n    if (soundPage == 5) {\nblock_11:\n        requestSlotLoad(slotId);\n    }\n}",
   "4803bed8bbba38c3f4f79c42bceff57731e71dfbab635d1d7efe8c4802c3f736": "/* machine-generated by m2c: a starting point, not a match */\nextern s32 D_8006DFD8;\nextern s32 D_8006DFE0;\nextern s32 sSlotCount;\nextern s32 sType4Count;\nextern s32 sType8Count;\nextern s32 sSlotBytes;\nextern s32 D_8006DFFC;\nextern s32 D_8006E000;\nextern s32 D_8006E004;\nextern s32 D_8006E008;\nextern s32 D_8006E00C;\nextern s32 D_8006E010;\nextern s32 D_8006E014;\nextern s32 D_8006E018;\nextern s32 D_8006E01C;\nextern s32 D_8006E020;\nextern s32 D_8006E024;\nextern s32 D_8006E028;\nextern s32 D_8006E02C;\nextern s32 D_8006E030;\n\n/* Copies the model loader's counters and slot sizes into the saved-state block (D_8006E00C..D_8006E030) before a model loads. */ void saveModelLoadState(void) {\n    D_8006E00C = D_8006DFE0;\n    D_8006E010 = D_8006DFD8;\n    D_8006E014 = sSlotCount;\n    D_8006E018 = sType4Count;\n    D_8006E01C = sType8Count;\n    D_8006E020 = D_8006E004;\n    D_8006E024 = D_8006E008;\n    D_8006E028 = sSlotBytes;\n    D_8006E02C = D_8006DFFC;\n    D_8006E030 = D_8006E000;\n}",
   "5b42f8f40959aa672e275883a8961d6e6ee6e0d15881ae4c7f2430b97e2d777f": "/* machine-generated by m2c: a starting point, not a match */\nextern s32 D_8006DFD8;\nextern s32 D_8006DFE0;\nextern s32 sSlotCount;\nextern s32 sType4Count;\nextern s32 sType8Count;\nextern s32 sSlotBytes;\nextern s32 D_8006DFFC;\nextern s32 D_8006E000;\nextern s32 D_8006E004;\nextern s32 D_8006E008;\nextern s32 D_8006E00C;\nextern s32 D_8006E010;\nextern s32 D_8006E014;\nextern s32 D_8006E018;\nextern s32 D_8006E01C;\nextern s32 D_8006E020;\nextern s32 D_8006E024;\nextern s32 D_8006E028;\nextern s32 D_8006E02C;\nextern s32 D_8006E030;\n\n/* Copies the saved-state block (D_8006E00C..D_8006E030) back into the model loader's counters and slot sizes. */ void restoreModelLoadState(void) {\n    D_8006DFE0 = D_8006E00C;\n    D_8006DFD8 = D_8006E010;\n    sSlotCount = D_8006E014;\n    sType4Count = D_8006E018;\n    sType8Count = D_8006E01C;\n    D_8006E004 = D_8006E020;\n    D_8006E008 = D_8006E024;\n    sSlotBytes = D_8006E028;\n    D_8006DFFC = D_8006E02C;\n    D_8006E030 = D_8006E000;\n}",
   "4890d5bab44764ebaa60f682628e9325ac179cc9ad4105ed0f80e8881f949ca0": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_8000E0F8(u8 *arg0, void *arg1) {\n    u32 temp_lo;\n    u32 var_t0;\n    u8 *var_a3;\n    u8 temp_v0;\n\n    temp_lo = ((u8) M2C_FIELD(arg1, u8 *, 0xC) >> 1) * M2C_FIELD(arg1, u8 *, 0xD);\n    var_a3 = arg0;\n    var_t0 = 0;\n    if ((M2C_FIELD(arg1, u8 *, 0xE) == 4) && (var_t0 < temp_lo)) {\n        do {\n            temp_v0 = *var_a3;\n            var_t0 += 1;\n            *var_a3 = (temp_v0 >> 4) + ((temp_v0 * 0x10) & ~0xF);\n            var_a3 += 1;\n        } while (var_t0 < temp_lo);\n    }\n}",

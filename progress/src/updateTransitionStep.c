@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80052C20();
-M2C_UNK func_8000DB84(s32);                         /* extern */
+M2C_UNK requestSoundPageSlot(s32);                         /* extern */
 extern s32 D_8006DF60;
 extern s32 D_8006DFA0;
 extern s32 D_80075F60;
@@ -46,7 +46,7 @@ extern u8 sTwoPlayerMode;
         M2C_FIELD(obj, u16 *, 0xE) = 0x1C00U;
         M2C_FIELD(obj, u16 *, 0xC) = 0x1C00U;
         if (M2C_FIELD(obj, s32 *, 0x3C) == 0) {
-            func_8000DB84(sLevelIndex);
+            requestSoundPageSlot(sLevelIndex);
             if (sLevelIndex == 0 && sSoundPage == 1 && D_80075F60 == 0 && sTwoPlayerMode == 0 && D_8006DFA0 == 0) {
                 M2C_FIELD(obj, s8 *, 0x78) = 4;
             } else {

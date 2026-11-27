@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void drawFontString(u8 *, s32, s32, s32, s32, s32, s32); /* matched callee */
 s32 drawTextString(s32, u8 *, f32 *); /* matched callee */
 void func_8000F114(void); /* matched callee */
-s32 func_80021BC0(void); /* matched callee */
+s32 getSoundPageValue(void); /* matched callee */
 void func_80023340(u8 *, s32, s32, s32, s32, s32); /* matched callee */
 s32 func_8002E7FC(void); /* matched callee */
 void * memSet(void *, s32, u32); /* matched callee */
@@ -141,7 +141,7 @@ block_14:
         func_80023340(&sp58, 0x85, 0x41, 0x3F800000, (s32) sp50, 1);
     }
     if (D_80075D58 == 0) {
-        D_80075D60 = func_80021BC0() + 1;
+        D_80075D60 = getSoundPageValue() + 1;
         D_80075D58 = 1;
     }
     updateMainMenuInput();

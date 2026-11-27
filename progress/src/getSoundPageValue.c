@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern s32 sSoundPageValue;
 
-s32 func_80021BC0(void) {
+s32 getSoundPageValue(void) {
     return sSoundPageValue;
 }

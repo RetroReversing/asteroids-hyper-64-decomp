@@ -27,7 +27,7 @@ M2C_UNK func_80015630(f32 *, f32 *, s32 *, void **); /* extern */
 M2C_UNK loadModelViewMatrix(M2C_UNK);                     /* extern */
 M2C_UNK func_8001E440(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_800219F8(u8);                          /* extern */
-s32 func_80021BC0(M2C_UNK *);                       /* extern */
+s32 getSoundPageValue(M2C_UNK *);                       /* extern */
 M2C_UNK func_80022BD4(M2C_UNK *, M2C_UNK, M2C_UNK, f32, s8 *, s32); /* extern */
 M2C_UNK func_80023340(); /* extern */
 M2C_UNK initSessionState();                            /* extern */
@@ -732,7 +732,7 @@ loop_122:
                     goto block_158;
                 }
                 if ((D_80072840 == 1) && (D_800728C0 == 0)) {
-                    func_8002EA54(func_80021BC0(&D_80003E24));
+                    func_8002EA54(getSoundPageValue(&D_80003E24));
                     if (D_80072840 != 0) {
                         goto block_187;
                     }
@@ -783,7 +783,7 @@ block_165:
                             }
                         }
                     } else {
-                        var_s0_2 = func_80021BC0(&D_80003E24) - 1;
+                        var_s0_2 = getSoundPageValue(&D_80003E24) - 1;
                         if (var_s0_2 < 0) {
                             var_s0_2 = 0;
                         }
