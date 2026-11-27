@@ -39,7 +39,7 @@ Ent *findHitInKindRange(Ent *, s32, s32);
 Ent *findNearestEntity(Ent *, s32, s32, s32);
 s32 vectorLength(s32, s32);
 extern ScreenPos sSpriteScreenPos[];
-extern Ent *sActorTarget;
+extern Ent *gActorTarget;
 
 void func_8003D8CC(Ent *self) {
     Ent *target;
@@ -73,7 +73,7 @@ void func_8003D8CC(Ent *self) {
     }
     target = findHitInKindRange(self, 0x12C, 0x1F3);
     while (target == NULL) {
-        if (sActorTarget->type != 0xFFFF) {
+        if (gActorTarget->type != 0xFFFF) {
             return;
         }
         break;

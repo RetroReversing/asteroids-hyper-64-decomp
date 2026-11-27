@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 
 s32 turnActorTowardTarget();
 s32 moveActorAndAwardHit();
-extern s32 sActorTarget;
+extern s32 gActorTarget;
 
 void func_800443E4(void *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
     int temp;
 
-    turnActorTowardTarget(arg0, 4, 0, sActorTarget);
+    turnActorTowardTarget(arg0, 4, 0, gActorTarget);
     moveActorAndAwardHit(arg0);
     temp_v0 = (*(s32 *)((s8 *)arg0 + 0x34));
     temp_v0_2 = temp_v0 + 1;

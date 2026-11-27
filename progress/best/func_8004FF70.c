@@ -82,7 +82,7 @@ extern char gSelectedWeapon[];
 extern char gWeaponCount[];
 extern char D_8007F90C[];
 extern char D_8007FA80[];
-extern char D_8007FAD0[];
+extern char gPlayerSpawnClear[];
 extern u8 D_8007FB10;
 extern void *D_8007FB14;
 extern s32 D_8007FB18;
@@ -800,7 +800,7 @@ block_232:
         if (D_80078DA0 == 0) {
             M2C_FIELD(arg0, u8 *, 0x76) = 0U;
         }
-    } else if ((temp_v0_7 == NULL) && ((temp_v1_17 = M2C_FIELD(arg0, u8 *, 0x6E) * 2, (*(s32 *)(temp_v1_17 + &sSpawnLockTable) != 0)) || (D_80078DA0 == 0) || (*(s32 *)(temp_v1_17 + D_8007FAD0) == 1))) {
+    } else if ((temp_v0_7 == NULL) && ((temp_v1_17 = M2C_FIELD(arg0, u8 *, 0x6E) * 2, (*(s32 *)(temp_v1_17 + &sSpawnLockTable) != 0)) || (D_80078DA0 == 0) || (*(s32 *)(temp_v1_17 + gPlayerSpawnClear) == 1))) {
         if (M2C_FIELD(arg0, u8 *, 0x76) != 0) {
             M2C_FIELD(arg0, u8 *, 0x76) = 0U;
         }
@@ -825,7 +825,7 @@ block_232:
             D_8007FCBC = 0;
             if (temp_v0_7 != NULL) {
                 temp_a0_10 = M2C_FIELD(temp_v0_7, s32 *, 0x80);
-                if ((temp_a0_10 == 0x1F4) || ((var_v0_6 = 0 & 0xFFFF, (*((M2C_FIELD(arg0, u8 *, 0x6E) * 2) + D_8007FAD0) == 1)) && (var_v0_6 = 0 & 0xFFFF, (temp_a0_10 != 0x12D)))) {
+                if ((temp_a0_10 == 0x1F4) || ((var_v0_6 = 0 & 0xFFFF, (*((M2C_FIELD(arg0, u8 *, 0x6E) * 2) + gPlayerSpawnClear) == 1)) && (var_v0_6 = 0 & 0xFFFF, (temp_a0_10 != 0x12D)))) {
                     var_a1_2 = 1;
                     goto block_267;
                 }

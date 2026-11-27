@@ -31,7 +31,7 @@ extern s32 D_8006E9F0;
 extern u32 D_8006E9F4;
 extern s32 sSoundPage;
 extern s32 sRegenPhase0;
-extern s32 sActorTarget;
+extern s32 gActorTarget;
 
 /* Per-frame update for the alert actor: animates its frames, runs the alert phase timers and plays the warning pulse. */ void updateAlertActor(Ent *actor)
 {
@@ -48,9 +48,9 @@ extern s32 sActorTarget;
     }
     if (sSlideReverse == 0) {
         if ((actor->type == actor->base) || (actor->kind == 0x1A2)) {
-            turnActorTowardTarget(actor, 0x11, 0, sActorTarget);
+            turnActorTowardTarget(actor, 0x11, 0, gActorTarget);
         } else {
-            turnActorTowardTarget(actor, 0x22, 0x800, sActorTarget);
+            turnActorTowardTarget(actor, 0x22, 0x800, gActorTarget);
         }
         updateActorVelocity(actor);
     } else {

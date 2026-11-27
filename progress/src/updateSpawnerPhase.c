@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK updateRespawnCooldown();                            /* extern */
 M2C_UNK updateTimedHomingActor();                            /* extern */
-M2C_UNK func_80042F80();                            /* extern */
+M2C_UNK updateSpawnerDive();                            /* extern */
 M2C_UNK func_80043004();                            /* extern */
 M2C_UNK updateTimedDespawn();                            /* extern */
 M2C_UNK replaceEntityOnRelease();                            /* extern */
@@ -31,7 +31,7 @@ M2C_UNK replaceEntityOnRelease();                            /* extern */
         replaceEntityOnRelease();
         return;
     case 0x1:
-        func_80042F80();
+        updateSpawnerDive();
         return;
     case 0x63:
         updateTimedDespawn();

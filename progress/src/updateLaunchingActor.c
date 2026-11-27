@@ -1,5 +1,5 @@
 extern s32 D_8006E9E8;
-extern s32 sActorTarget;
+extern s32 gActorTarget;
 /* Per-frame update for an actor in its launch phase. For the first 0x15 frames it only counts up. After that it
  * starts the launch: it sets full scale on the actor and its partner, moves the actor along its heading, and
  * copies its spin and motion state to the partner. Each pending hit spawns a sound slot and counts down. */
@@ -16,7 +16,7 @@ void updateLaunchingActor(void *actor) {
         playSoundEffect(0x53);
         (*(s32 *)((char *)(actor) + 0x34)) = 0x1000;
         (*(s32 *)((char *)((*(void **)((char *)(actor) + 0x48))) + 0x34)) = 0x1000;
-        turnActorTowardTarget(actor, (*(u8 *)((char *)(actor) + 0x86)), 0, sActorTarget);
+        turnActorTowardTarget(actor, (*(u8 *)((char *)(actor) + 0x86)), 0, gActorTarget);
         (*(s32 *)((char *)(actor) + 0x20)) = (s32) ((s32) ((s16) angleCos((*(s16 *)((char *)(actor) + 0x1E))) * (*(s32 *)((char *)(actor) + 0x34))) >> 9);
         (*(s32 *)((char *)(actor) + 0x24)) = (s32) ((s32) -((s16) angleSin((*(s16 *)((char *)(actor) + 0x1E))) * (*(s32 *)((char *)(actor) + 0x34))) >> 9);
     }

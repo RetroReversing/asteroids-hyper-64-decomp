@@ -32,7 +32,7 @@ void * memSet(void *, s32, u32); /* matched callee */
 void osCreateMesgQueue(void *, s32, s32); /* matched callee */
 s32 osPiStartDma(u8 *, s32, s32, s32, s32, s32, s32); /* matched callee */
 M2C_UNK func_80017ED8();                            /* extern */
-M2C_UNK func_8001E0B0();                            /* extern */
+M2C_UNK loadBackgroundPak();                            /* extern */
 M2C_UNK func_8001E440(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8001E8E0();
 M2C_UNK func_800215C4();                            /* extern */
@@ -111,7 +111,7 @@ extern M2C_UNK D_B02D2B10;
         D_8006F660 = 0;
         D_8006DFD0 = 0;
         if (D_8006DF60 == 0) {
-            func_8001E0B0();
+            loadBackgroundPak();
         } else {
             D_80071F88 = 0x64;
             osViBlack(1);

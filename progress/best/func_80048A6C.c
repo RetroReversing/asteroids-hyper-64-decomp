@@ -20,7 +20,7 @@ M2C_UNK updateSparkState(void *);                      /* extern */
 M2C_UNK func_8003C458(void *);                      /* extern */
 M2C_UNK func_8003D310(void *);                      /* extern */
 M2C_UNK func_8003D7FC(void *);                      /* extern */
-M2C_UNK updateOrbitingSpriteState(void *);                      /* extern */
+M2C_UNK func_800447FC(void *);                      /* extern */
 M2C_UNK func_80048504(void *);                      /* extern */
 M2C_UNK func_80048520(void *);                      /* extern */
 M2C_UNK func_80048544();                            /* extern */
@@ -58,7 +58,7 @@ void func_80048A6C(void) {
                 var_s1 += 1;
                 break;
             case 0xC9:
-                updateOrbitingSpriteState(var_s0);
+                func_800447FC(var_s0);
                 var_s1 += 1;
                 break;
             case 0x65:

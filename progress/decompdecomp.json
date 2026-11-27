@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795822443.993845,
- "revision": 2588,
+ "saved_at": 1795822858.630561,
+ "revision": 2602,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -2206,7 +2206,7 @@
   },
   "277376:2147757952": {
    "vram": 2147757952,
-   "function": "func_80042F80",
+   "function": "updateSpawnerDive",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -2236,7 +2236,7 @@
   },
   "279204:2147759780": {
    "vram": 2147759780,
-   "function": "func_800436A4",
+   "function": "updateEnemyAttackPhase",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -3196,7 +3196,7 @@
   },
   "274656:2147755232": {
    "vram": 2147755232,
-   "function": "func_800424E0",
+   "function": "dispatchEntityMode",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -3211,7 +3211,7 @@
   },
   "286452:2147767028": {
    "vram": 2147767028,
-   "function": "func_800452F4",
+   "function": "dispatchSaucerMode",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -3406,7 +3406,7 @@
   },
   "282724:2147763300": {
    "vram": 2147763300,
-   "function": "func_80044464",
+   "function": "destroyEnemyEntity",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5925,22 +5925,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "267900:2147748476": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "spawnHandoffEntity",
-   "vram": 2147748476
   }
  },
  "instructions": "",
@@ -6162,8 +6146,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80036BD0": "common_code_80036BD0.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -6548,8 +6531,8 @@
   },
   "func_800104F4": {
    "vram": 2147550452,
-   "best_score": 25085,
-   "best_by": "autopilot"
+   "best_score": 22389,
+   "best_by": "permuter-103079215183"
   },
   "rumbleThreadMain": {
    "vram": 2147551488,
@@ -6683,7 +6666,7 @@
   },
   "func_80011E94": {
    "vram": 2147557012,
-   "best_score": 1370,
+   "best_score": 1365,
    "best_by": "permuter-103079215211"
   },
   "heapAlloc": {
@@ -7223,8 +7206,8 @@
   },
   "func_8001894C": {
    "vram": 2147584332,
-   "best_score": 127120,
-   "best_by": "autopilot"
+   "best_score": 102665,
+   "best_by": "permuter-103079215320"
   },
   "func_80019FCC": {
    "vram": 2147590092,
@@ -7321,15 +7304,15 @@
    "matched_by": "manual-3a3a98982c984a94",
    "readable": true
   },
-  "func_8001E0B0": {
+  "loadBackgroundPak": {
    "vram": 2147606704,
-   "best_score": 25,
-   "best_by": "manual-2a02f7dad1fe436c"
+   "matched_by": "manual-2a02f7dad1fe436c",
+   "readable": true
   },
   "func_8001E440": {
    "vram": 2147607616,
-   "best_score": 18936,
-   "best_by": "autopilot"
+   "best_score": 18861,
+   "best_by": "permuter-103079215342"
   },
   "func_8001E8A0": {
    "vram": 2147608736,
@@ -7454,7 +7437,7 @@
   "func_80023D88": {
    "vram": 2147630472,
    "best_score": 40371,
-   "best_by": "autopilot"
+   "best_by": "permuter-103079215369"
   },
   "func_80024724": {
    "vram": 2147632932,
@@ -7623,7 +7606,7 @@
   },
   "func_8002F4C8": {
    "vram": 2147677384,
-   "best_score": 27103,
+   "best_score": 36609,
    "best_by": "permuter-103079215403"
   },
   "decodeGameText": {
@@ -8876,10 +8859,10 @@
    "matched_by": "manual-39e27a89c3054607",
    "readable": true
   },
-  "func_800424E0": {
+  "dispatchEntityMode": {
    "vram": 2147755232,
    "matched_by": "permuter-103079215655",
-   "readable": false
+   "readable": true
   },
   "updateEdgeSpawnWait": {
    "vram": 2147755364,
@@ -8941,10 +8924,10 @@
    "matched_by": "manual-12a94a1abee2422c",
    "readable": true
   },
-  "func_80042F80": {
+  "updateSpawnerDive": {
    "vram": 2147757952,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80043004": {
    "vram": 2147758084,
@@ -8986,10 +8969,10 @@
    "matched_by": "manual-9f5e93f4338c44e1",
    "readable": true
   },
-  "func_800436A4": {
+  "updateEnemyAttackPhase": {
    "vram": 2147759780,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80043728": {
    "vram": 2147759912,
@@ -9051,10 +9034,10 @@
    "matched_by": "manual-2e67ed12cf724640",
    "readable": false
   },
-  "func_80044464": {
+  "destroyEnemyEntity": {
    "vram": 2147763300,
    "matched_by": "manual-b45fc6fca7de4b72",
-   "readable": false
+   "readable": true
   },
   "func_800444E8": {
    "vram": 2147763432,
@@ -9126,10 +9109,10 @@
    "matched_by": "manual-55dab9e199c9443c",
    "readable": false
   },
-  "func_800452F4": {
+  "dispatchSaucerMode": {
    "vram": 2147767028,
    "matched_by": "permuter-103079215705",
-   "readable": false
+   "readable": true
   },
   "func_80045380": {
    "vram": 2147767168,
@@ -9158,8 +9141,8 @@
   },
   "func_800453E8": {
    "vram": 2147767272,
-   "best_score": 28322,
-   "best_by": "autopilot"
+   "best_score": 28287,
+   "best_by": "permuter-103079215711"
   },
   "queueSound": {
    "vram": 2147769616,
@@ -9523,8 +9506,8 @@
   },
   "func_80048A6C": {
    "vram": 2147781228,
-   "best_score": 32733,
-   "best_by": "autopilot"
+   "best_score": 32583,
+   "best_by": "permuter-103079215784"
   },
   "allocEntity": {
    "vram": 2147782576,
@@ -10056,10 +10039,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8004F378": {
+  "updateSpawnClearance": {
    "vram": 2147808120,
-   "best_score": 90,
-   "best_by": "manual-e56a9285fa6348f5"
+   "matched_by": "manual-e56a9285fa6348f5",
+   "readable": true
   },
   "func_8004F75C": {
    "vram": 2147809116,
@@ -12143,7 +12126,7 @@
   "setVelocityFromAltSpeed": "local_source_103079215649",
   "updateActorHoming": "local_source_103079215653",
   "updateActorCountdownPhase": "local_source_103079215654",
-  "func_800424E0": "local_source_103079215655",
+  "dispatchEntityMode": "local_source_103079215655",
   "updateEdgeSpawnWait": "local_source_103079215656",
   "handleActorHit": "local_source_103079215657",
   "applyAltVelocityAndHit": "local_source_103079215658",
@@ -12161,10 +12144,10 @@
   "awardTargetHitScore": "local_source_103079215687",
   "moveActorAndAwardHit": "local_source_103079215688",
   "func_800443E4": "local_source_103079215689",
-  "func_80044464": "local_source_103079215690",
+  "destroyEnemyEntity": "local_source_103079215690",
   "updateChargeBurst": "local_source_103079215698",
   "updateSaucerMotion": "local_source_103079215699",
-  "func_800452F4": "local_source_103079215705",
+  "dispatchSaucerMode": "local_source_103079215705",
   "angleSin": "local_source_103079215722",
   "angleCos": "local_source_103079215723",
   "fixedSqrt": "local_source_103079215724",
@@ -13668,7 +13651,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001E0B0",
+   "name": "loadBackgroundPak",
    "vram": 2147606704,
    "size": 912,
    "status": "open"
@@ -15540,7 +15523,7 @@
    "status": "open"
   },
   {
-   "name": "func_800424E0",
+   "name": "dispatchEntityMode",
    "vram": 2147755232,
    "size": 132,
    "status": "open"
@@ -15618,7 +15601,7 @@
    "status": "open"
   },
   {
-   "name": "func_80042F80",
+   "name": "updateSpawnerDive",
    "vram": 2147757952,
    "size": 132,
    "status": "open"
@@ -15672,7 +15655,7 @@
    "status": "open"
   },
   {
-   "name": "func_800436A4",
+   "name": "updateEnemyAttackPhase",
    "vram": 2147759780,
    "size": 132,
    "status": "open"
@@ -15750,7 +15733,7 @@
    "status": "open"
   },
   {
-   "name": "func_80044464",
+   "name": "destroyEnemyEntity",
    "vram": 2147763300,
    "size": 132,
    "status": "open"
@@ -15840,7 +15823,7 @@
    "status": "open"
   },
   {
-   "name": "func_800452F4",
+   "name": "dispatchSaucerMode",
    "vram": 2147767028,
    "size": 132,
    "status": "open"
@@ -16956,7 +16939,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004F378",
+   "name": "updateSpawnClearance",
    "vram": 2147808120,
    "size": 996,
    "status": "open"
@@ -20444,6 +20427,12 @@
    "kind": "func"
   },
   {
+   "name": "loadBackgroundPak",
+   "address": 2147606704,
+   "size": 912,
+   "kind": "func"
+  },
+  {
    "name": "loadDefaultName",
    "address": 2147620416,
    "size": 64,
@@ -21632,6 +21621,12 @@
    "kind": "func"
   },
   {
+   "name": "dispatchEntityMode",
+   "address": 2147755232,
+   "size": 132,
+   "kind": "func"
+  },
+  {
    "name": "updateEdgeSpawnWait",
    "address": 2147755364,
    "size": 312,
@@ -21704,6 +21699,12 @@
    "kind": "func"
   },
   {
+   "name": "updateSpawnerDive",
+   "address": 2147757952,
+   "size": 132,
+   "kind": "func"
+  },
+  {
    "name": "updateTimedDespawn",
    "address": 2147758176,
    "size": 204,
@@ -21743,6 +21744,12 @@
    "name": "fireEnemyShot",
    "address": 2147759552,
    "size": 228,
+   "kind": "func"
+  },
+  {
+   "name": "updateEnemyAttackPhase",
+   "address": 2147759780,
+   "size": 132,
    "kind": "func"
   },
   {
@@ -21797,6 +21804,12 @@
    "name": "moveActorAndAwardHit",
    "address": 2147763036,
    "size": 136,
+   "kind": "func"
+  },
+  {
+   "name": "destroyEnemyEntity",
+   "address": 2147763300,
+   "size": 132,
    "kind": "func"
   },
   {
@@ -21869,6 +21882,12 @@
    "name": "updateSaucerApproach",
    "address": 2147766656,
    "size": 208,
+   "kind": "func"
+  },
+  {
+   "name": "dispatchSaucerMode",
+   "address": 2147767028,
+   "size": 132,
    "kind": "func"
   },
   {
@@ -22397,6 +22416,12 @@
    "name": "initAutoShieldLabel",
    "address": 2147807936,
    "size": 184,
+   "kind": "func"
+  },
+  {
+   "name": "updateSpawnClearance",
+   "address": 2147808120,
+   "size": 996,
    "kind": "func"
   },
   {
@@ -24296,6 +24321,18 @@
    "kind": "data"
   },
   {
+   "name": "gAssetIndexLoaded",
+   "address": 2147950464,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gAssetCount",
+   "address": 2147950468,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "sAssetIndexLoaded",
    "address": 2147950528,
    "size": 4,
@@ -24650,6 +24687,12 @@
    "kind": "data"
   },
   {
+   "name": "gPlayerSpawnClear",
+   "address": 2148006608,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "sSpawnLockTable",
    "address": 2148006616,
    "size": 0,
@@ -24692,7 +24735,7 @@
    "kind": "data"
   },
   {
-   "name": "sActorTarget",
+   "name": "gActorTarget",
    "address": 2148006996,
    "size": 4,
    "kind": "data"
@@ -25516,6 +25559,16 @@
    "source": "match"
   },
   {
+   "address": 2147950464,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2147950468,
+   "type": "s32",
+   "source": "match"
+  },
+  {
    "address": 2147950528,
    "type": "s32",
    "source": "match"
@@ -25642,7 +25695,7 @@
   },
   {
    "address": 2147978716,
-   "type": "M2C_UNK",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -25751,6 +25804,11 @@
    "source": "match"
   },
   {
+   "address": 2148006608,
+   "type": "s16[]",
+   "source": "match"
+  },
+  {
    "address": 2148006616,
    "type": "char[]",
    "source": "match"
@@ -25782,7 +25840,7 @@
   },
   {
    "address": 2148006972,
-   "type": "M2C_UNK",
+   "type": "ScreenPos[]",
    "source": "match"
   },
   {
@@ -25887,7 +25945,7 @@
   },
   {
    "address": 2148022960,
-   "type": "s32",
+   "type": "u32",
    "source": "match"
   },
   {

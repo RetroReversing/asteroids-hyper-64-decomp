@@ -22,7 +22,7 @@ s16 angleCos();
 s32 nextRandom();
 extern s32 D_8006DF60;
 extern s32 sSoundPage;
-extern void *sActorTarget;
+extern void *gActorTarget;
 
 typedef struct {
     u8 pad0[0x20];
@@ -63,8 +63,8 @@ typedef struct {
             ((Obj *) actor)->unk68 += 1;
             return;
         }
-        if (((Obj *) sActorTarget)->unk6A == 0xFFFF) {
-            ((Obj *) actor)->unk6A = ((Obj *) sActorTarget)->unk6A;
+        if (((Obj *) gActorTarget)->unk6A == 0xFFFF) {
+            ((Obj *) actor)->unk6A = ((Obj *) gActorTarget)->unk6A;
             return;
         }
     }

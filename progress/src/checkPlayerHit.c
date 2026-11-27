@@ -26,9 +26,9 @@ extern s32 D_8007693C;
 extern s32 D_8007855C;
 extern s32 sModelHandles;
 extern s32 sTypeSizeTable[];
-extern Actor *sActorTarget;
+extern Actor *gActorTarget;
 
-/* Tests actor against the player (sActorTarget). On a hit the actor is recorded
+/* Tests actor against the player (gActorTarget). On a hit the actor is recorded
  * as the player's target and the player is returned; otherwise returns NULL. */
 Actor *checkPlayerHit(Actor *actor) {
     Actor *player;
@@ -39,7 +39,7 @@ Actor *checkPlayerHit(Actor *actor) {
     s32 dx;
     s32 dy;
 
-    player = sActorTarget;
+    player = gActorTarget;
     do { result = NULL; } while (0);
     if (player != NULL) {
     if (player->model == 0xFFFF) {

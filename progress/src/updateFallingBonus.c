@@ -14,13 +14,13 @@ s32 playSoundEffect(s32);
 s32 turnActorTowardTarget();
 void func_80041098(Obj *);
 void updateScoreBonusChain(Obj *);
-extern s32 sActorTarget;
+extern s32 gActorTarget;
 
 /* Per-frame update for a falling bonus object: it moves under gravity, runs its draw and bonus handlers, and counts down its timer. Near the end of the timer the angle winds down, and when it expires the timer restarts at 0xF0. */
 void updateFallingBonus(Obj *obj)
 {
     obj->y = obj->prevY;
-    turnActorTowardTarget(obj, 0x11, 0, sActorTarget);
+    turnActorTowardTarget(obj, 0x11, 0, gActorTarget);
     func_80041098(obj);
     updateScoreBonusChain(obj);
     obj->speed += 0x7A;

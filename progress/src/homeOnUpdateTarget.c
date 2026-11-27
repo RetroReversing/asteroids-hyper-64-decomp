@@ -16,19 +16,19 @@ s32 angleSin();
 s32 angleCos();
 s32 func_80048204();
 s32 vectorToAngle();
-extern void *sActorTarget;
+extern void *gActorTarget;
 
 /* Homes an actor onto the current update target; when the target is marked gone, clears the link and sends the actor off along its current heading. */ void homeOnUpdateTarget(void *actor) {
     s16 heading;
 
-    M2C_FIELD(actor, void **, 0x54) = (void *) sActorTarget;
-    if (M2C_FIELD(sActorTarget, u16 *, 0x6A) == 0xFFFF) {
+    M2C_FIELD(actor, void **, 0x54) = (void *) gActorTarget;
+    if (M2C_FIELD(gActorTarget, u16 *, 0x6A) == 0xFFFF) {
         M2C_FIELD(actor, void **, 0x54) = NULL;
-        M2C_FIELD(actor, s32 *, 0x20) = (s32) -((s32) (angleCos(M2C_FIELD(actor, s16 *, 0x16), sActorTarget) << 0x10) >> 0xE);
+        M2C_FIELD(actor, s32 *, 0x20) = (s32) -((s32) (angleCos(M2C_FIELD(actor, s16 *, 0x16), gActorTarget) << 0x10) >> 0xE);
         M2C_FIELD(actor, s32 *, 0x24) = (s32) ((s32) (angleSin(M2C_FIELD(actor, s16 *, 0x16)) << 0x10) >> 0xE);
         return;
     }
-    heading = vectorToAngle(M2C_FIELD(actor, s16 *, 0) - M2C_FIELD(sActorTarget, s16 *, 0), M2C_FIELD(actor, s16 *, 2) - M2C_FIELD(sActorTarget, s16 *, 2)) + 0x400;
+    heading = vectorToAngle(M2C_FIELD(actor, s16 *, 0) - M2C_FIELD(gActorTarget, s16 *, 0), M2C_FIELD(actor, s16 *, 2) - M2C_FIELD(gActorTarget, s16 *, 2)) + 0x400;
     M2C_FIELD(actor, s32 *, 0x20) -= ((s32) (angleCos(heading) << 0x10) >> 0x13);
     M2C_FIELD(actor, s32 *, 0x24) += ((s32) (angleSin(heading) << 0x10) >> 0x13);
     func_80048204(actor, 0x2000);

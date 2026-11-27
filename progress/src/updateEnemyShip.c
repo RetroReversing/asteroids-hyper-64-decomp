@@ -39,7 +39,7 @@ s32 nextRandom(void);
 extern s32 D_8006DF60;
 extern s32 D_80075E20;
 extern s32 playerScores[];
-extern Ent *sActorTarget;
+extern Ent *gActorTarget;
 
 /* Per-frame update for an enemy ship: homes toward the player, fires aimed shots, takes hits, and on death awards score, releases its partner and spawns a score pickup. */ /* Per-frame update for an enemy ship: homes toward the player, fires aimed shots, takes hits, and on death awards score, releases its partner and spawns a score pickup. */ void updateEnemyShip(Ent *enemy) {
     Ent *target;
@@ -54,7 +54,7 @@ extern Ent *sActorTarget;
     if (enemy->size == 1) {
         moveSpeed = 0x10;
     }
-    target = sActorTarget;
+    target = gActorTarget;
     if (target->type != 0xFFFF) {
         turnActorTowardTarget(enemy->partner, moveSpeed, 0, target);
         if (enemy->mode & 0x40) {

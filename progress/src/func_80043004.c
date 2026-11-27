@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 s32 turnActorTowardTarget();
 s32 applyAltVelocityAndKill();
-extern s32 sActorTarget;
+extern s32 gActorTarget;
 
 void func_80043004(void *arg0) {
     s32 temp_v0;
 
-    turnActorTowardTarget(arg0, 0x11, 0x800, sActorTarget);
+    turnActorTowardTarget(arg0, 0x11, 0x800, gActorTarget);
     applyAltVelocityAndKill(arg0);
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x34) + 1;
     M2C_FIELD(arg0, s32 *, 0x34) = temp_v0;

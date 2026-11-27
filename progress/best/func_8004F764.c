@@ -23,7 +23,7 @@ u8 func_80027E44();
 void spawnLinkedEntity();
 void updateBonusChain(void *); /* matched callee */
 s32 func_8004F224();
-s32 func_8004F378();
+s32 updateSpawnClearance();
 s32 func_8004F75C();
 extern s32 sParticleState;
 extern s32 D_8007FAB0;
@@ -34,7 +34,7 @@ extern s32 D_8007FAC0;
 extern void *D_8007FAC4;
 extern s32 D_8007FAC8;
 extern void *D_8007FACC;
-extern char D_8007FAD0[];
+extern char gPlayerSpawnClear[];
 extern char D_8007FAE4[];
 extern char D_8007FB04[];
 
@@ -105,7 +105,7 @@ block_16:
             }
         }
         if (M2C_FIELD(arg0, u8 *, 0x78) == 0x63) {
-            *((M2C_FIELD(arg0, u8 *, 0x6E) * 2) + D_8007FAD0) = 0;
+            *((M2C_FIELD(arg0, u8 *, 0x6E) * 2) + gPlayerSpawnClear) = 0;
             if ((u8) M2C_FIELD(arg0, u8 *, 0x7B) < (u32) *(s32 *)(((var_s2 & 0xFF) * 4) + D_8007FAE4)) {
                 func_8004F75C(arg0);
                 var_v0 = arg0;
@@ -168,7 +168,7 @@ block_43:
                     if (temp_s0 != 3) {
 
                     } else {
-                        func_8004F378(arg0);
+                        updateSpawnClearance(arg0);
                         goto block_76;
                     }
                 } else {
@@ -176,7 +176,7 @@ block_43:
                     var_v1 = arg0;
                 }
             } else {
-                *((M2C_FIELD(arg0, u8 *, 0x6E) * 2) + D_8007FAD0) = 0;
+                *((M2C_FIELD(arg0, u8 *, 0x6E) * 2) + gPlayerSpawnClear) = 0;
                 updateBonusChain(arg0);
                 if ((u8) M2C_FIELD(arg0, u8 *, 0x7B) < (u32) *(s32 *)(((var_s2 & 0xFF) * 4) + D_8007FAE4)) {
                     func_8004F75C(arg0);

@@ -16,7 +16,7 @@ void applyVelocity(void *);
 void releaseEntity(void *);
 s32 findHitInKindRange(void *, M2C_UNK, M2C_UNK);
 M2C_UNK wrapActorAngles(void *);
-extern void *sActorTarget[];
+extern void *gActorTarget[];
 
 /* Moves the actor, ages it and fades its tint, releases it after 0x12D frames, and on contact with the target copies its angles and sets its own +0x75 to the target's +0x75 plus one. */ /* Moves the actor, ages it and fades its tint, releases it after 0x12D frames, and on contact with the target copies its angles and bumps the target's hit count. */ void updateTimedHomingActor(void *actor) {
     s32 age;
@@ -35,9 +35,9 @@ extern void *sActorTarget[];
     }
     if (findHitInKindRange(actor, 0xC8, 0xC8) != 0) {
         playSoundEffect(0x98);
-        M2C_FIELD(actor, u16 *, 0) = (u16) M2C_FIELD(sActorTarget[0], u16 *, 0);
-        M2C_FIELD(actor, u16 *, 2) = (u16) M2C_FIELD(sActorTarget[0], u16 *, 2);
-        tint = M2C_FIELD(sActorTarget[0], u8 *, 0x75) + 1;
+        M2C_FIELD(actor, u16 *, 0) = (u16) M2C_FIELD(gActorTarget[0], u16 *, 0);
+        M2C_FIELD(actor, u16 *, 2) = (u16) M2C_FIELD(gActorTarget[0], u16 *, 2);
+        tint = M2C_FIELD(gActorTarget[0], u8 *, 0x75) + 1;
         M2C_FIELD(actor, s8 *, 0x78) = 0x63;
         M2C_FIELD(actor, s32 *, 0x34) = 0;
         M2C_FIELD(actor, s32 *, 0x3C) = 0;

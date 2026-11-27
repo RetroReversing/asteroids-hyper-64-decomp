@@ -5,9 +5,9 @@ void releaseEntity();
 s32 checkEntityCollisions();
 extern s8 sSpawnLock;
 extern u16 sSpawnLockTable[];
-extern void *sActorTarget;
+extern void *gActorTarget;
 #define F(p, T, o) (*(T *)((char *)(p) + (o)))
-#define P (((struct { void *p; } *)&sActorTarget)->p)
+#define P (((struct { void *p; } *)&gActorTarget)->p)
 
 /* Per-frame update for a fragment: ages and fades it, spins it, checks hits, follows its parent's position, and releases it when the parent is gone. */ void updateFragmentFollower(void *fragment) {
     F(fragment, s32, 0x34) += 1;

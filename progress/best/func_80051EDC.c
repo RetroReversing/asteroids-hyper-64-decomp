@@ -41,7 +41,7 @@ extern s32 sRegenPhase1;
 extern s32 sRegenPhase2;
 extern s32 sRegenPhase3;
 extern char D_8007FC34[];
-extern s32 sActorTarget;
+extern s32 gActorTarget;
 extern s32 sSoundPage;
 
 void func_80051EDC(void *arg0, s32 arg1) {
@@ -78,7 +78,7 @@ void func_80051EDC(void *arg0, s32 arg1) {
     D_8007FA90 = 0;
     *((M2C_FIELD(arg0, u8 *, 0x6E) * 2) + sSpawnLockTable) = 0;
     M2C_FIELD(arg0, s8 *, 0x6C) = 0;
-    *((M2C_FIELD(arg0, u8 *, 0x6E) * 4) + &sActorTarget) = arg0;
+    *((M2C_FIELD(arg0, u8 *, 0x6E) * 4) + &gActorTarget) = arg0;
     if (sSoundPage != 2) {
         M2C_FIELD(arg0, s16 *, 2) = 0;
         M2C_FIELD(arg0, s16 *, 0) = 0;

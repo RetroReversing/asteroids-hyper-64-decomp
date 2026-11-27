@@ -34,7 +34,7 @@ s32 queueRumbleCommand();
 extern s32 D_8007F99C[];
 extern Actor *D_8007FB14;
 extern u16 D_8007FC34[];
-extern Actor *sActorTarget[];
+extern Actor *gActorTarget[];
 
 /* Per-frame update for an actor that latches onto its player's actor once that actor reaches the target; if the player's flag is clear, it switches to state 7. */ void updateLatchActor(Actor *latch) {
     Actor *playerActor;
@@ -42,7 +42,7 @@ extern Actor *sActorTarget[];
     u8 player;
     s16 angle;
 
-    playerActor = sActorTarget[latch->player];
+    playerActor = gActorTarget[latch->player];
     latch->unk34 += 1;
     latch->unk1C += 0x28;
     player = latch->player;

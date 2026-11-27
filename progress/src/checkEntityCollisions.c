@@ -35,7 +35,7 @@ Ent *allocEntity();
 void handleEntityHit();
 extern Particle sParticlePool[];
 extern s32 sTypeSizeTable[];
-extern u16 D_8007FAD0[];
+extern u16 gPlayerSpawnClear[];
 extern Ent *sEntityPool;
 
 /* Tests the entity against pool entities whose kind is in [kindMin, kindMax] and, on overlap, plays hit sounds, spawns a spark and particle burst, and marks the other entity as hit */ void checkEntityCollisions(Ent *entity, s32 kindMin, s32 kindMax) {
@@ -63,7 +63,7 @@ extern Ent *sEntityPool;
             }
             kind = other->kind;
             if (kind >= kindMin && kindMax >= kind && other != entity && other->type != 0xFFFF) {
-                if (kind != 0xC8 || (other->r == 0x80 && D_8007FAD0[other->id] == 0)) {
+                if (kind != 0xC8 || (other->r == 0x80 && gPlayerSpawnClear[other->id] == 0)) {
                     if (entity->kind != 0x3FA || kind != 0x1A2) {
                         if (entity->kind == 0x401) {
                             radius = 0x1F40;

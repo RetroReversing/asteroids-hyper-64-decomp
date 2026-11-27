@@ -68,7 +68,7 @@ s32 func_80017DC4();
 s32 func_80052C20();
 s32 lookupActorIndex();
 extern Particle sParticlePool[];
-extern Obj *sActorTarget[];
+extern Obj *gActorTarget[];
 
 extern u32 sTypeSizeTable[];
 extern s32 sSoundPage;
@@ -165,10 +165,10 @@ s32 releaseEntity();
     }
     applyVelocity(obj);
     obj->unk6A = *(u16 *) ((u8 *) &obj->unk38 + 2) + (obj->unk34 >> 1) % 7;
-    if (sActorTarget[0]->unk6A != 0xFFFF) {
-        obj->x = sActorTarget[0]->x;
-        obj->y = sActorTarget[0]->y;
-        obj->u1C.word = sActorTarget[0]->u1C.word;
+    if (gActorTarget[0]->unk6A != 0xFFFF) {
+        obj->x = gActorTarget[0]->x;
+        obj->y = gActorTarget[0]->y;
+        obj->u1C.word = gActorTarget[0]->u1C.word;
     }
     if (obj->unk34 >= 0x21) {
         stopSoundEffect(0x55);

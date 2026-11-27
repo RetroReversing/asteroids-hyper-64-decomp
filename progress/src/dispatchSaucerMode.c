@@ -18,11 +18,11 @@ M2C_UNK spawnChildEntity();                            /* extern */
 M2C_UNK updateSaucerApproach();                            /* extern */
 M2C_UNK func_80045250();                            /* extern */
 
-void func_800452F4(void *arg0) {
-    u8 temp_v1;
+/* Runs the update for the saucer's current mode: 0 respawn, 1 saucer update, 2 spawn child, 3 approach, 4 extra phase. */ void dispatchSaucerMode(void *saucer) {
+    u8 mode;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {
+    mode = M2C_FIELD(saucer, u8 *, 0x78);
+    switch (mode) {
     case 0:
         respawnActor();
         return;

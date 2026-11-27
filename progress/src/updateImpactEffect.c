@@ -38,7 +38,7 @@ s32 playSoundEffect(s16);
 Ent *findHitInKindRange(Ent *, s32, s32);
 void turnActorTowardTarget(Ent *, s32, s32, Ent *);
 extern Particle sParticlePool[];
-extern Ent *sActorTarget;
+extern Ent *gActorTarget;
 extern s32 D_8007FB10;
 
 /* Runs an impact effect: when it hits a target it plays a sound and spawns a spark and a burst of particles, then releases itself after six hits. */ void updateImpactEffect(Ent *impact) {
@@ -52,7 +52,7 @@ extern s32 D_8007FB10;
 
     impact->timer++;
     hitEntity = findHitInKindRange(impact, 0x12C, 0x1F3);
-    if (sActorTarget == NULL || sActorTarget->kind != 0xC8) {
+    if (gActorTarget == NULL || gActorTarget->kind != 0xC8) {
         releaseEntity(impact);
         return;
     }
@@ -105,7 +105,7 @@ extern s32 D_8007FB10;
                     done:
         }
     }
-    turnActorTowardTarget(impact, 0x11, 0, sActorTarget);
+    turnActorTowardTarget(impact, 0x11, 0, gActorTarget);
     if (impact->child != NULL) {
         impact->child->unk1C = impact->unk1C;
         if (impact->unk7B >= 2) {

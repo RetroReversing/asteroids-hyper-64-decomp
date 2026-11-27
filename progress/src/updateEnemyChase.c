@@ -4,7 +4,7 @@ s32 setVelocityFromAngle();
 s32 spawnEnemyShot();
 u32 func_80048314();
 extern s16 sSpriteScreenPos[];
-extern s32 sActorTarget;
+extern s32 gActorTarget;
 /* Runs the enemy's chase state: steers toward the player, pauses to attack when close, and advances to its next state on a timer. */ void updateEnemyChase(void *enemy)
 {
   s32 moveSpeed;
@@ -15,13 +15,13 @@ extern s32 sActorTarget;
   {
     moveSpeed = 0x11;
     moveBias = 0;
-    moveResult = turnActorTowardTarget(enemy, moveSpeed, moveBias, sActorTarget);
+    moveResult = turnActorTowardTarget(enemy, moveSpeed, moveBias, gActorTarget);
   }
   else
   {
     moveSpeed = 0x22;
     moveBias = 0x800;
-    moveResult = turnActorTowardTarget(enemy, moveSpeed, moveBias, sActorTarget);
+    moveResult = turnActorTowardTarget(enemy, moveSpeed, moveBias, gActorTarget);
   }
   setVelocityFromAngle(enemy);
   if ((*((u8 *) (((s8 *) enemy) + 0x78))) == 1)

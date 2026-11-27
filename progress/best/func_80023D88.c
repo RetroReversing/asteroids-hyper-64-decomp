@@ -21,7 +21,7 @@ void func_80023340(u8 *, s32, s32, s32, s32, s32); /* matched callee */
 void * memSet(void *, s32, u32); /* matched callee */
 M2C_UNK func_80015030(M2C_UNK, M2C_UNK *, s16 *, f32 *, s32 *); /* extern */
 M2C_UNK drawHudIcon(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK drawEarthWarnings();                            /* extern */
+M2C_UNK func_80024FCC();                            /* extern */
 M2C_UNK sprintf(f32 *, M2C_UNK *, u32);             /* extern */
 extern M2C_UNK D_800036D8;
 extern M2C_UNK D_800036DC;
@@ -331,7 +331,7 @@ block_86:
                 }
             }
         }
-        drawEarthWarnings();
+        func_80024FCC();
         if (D_8006DF18 != 3) {
             if (sRegenPhase0 != 0) {
                 if (sTwoPlayerMode == 0) {

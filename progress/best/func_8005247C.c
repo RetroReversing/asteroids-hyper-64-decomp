@@ -31,7 +31,7 @@ extern u32 D_8007F8F0;
 extern char D_8007F90C[];
 extern s32 D_8007F99C;
 extern s32 D_8007FA90;
-extern s16 D_8007FAD0;
+extern s16 gPlayerSpawnClear;
 extern u8 sTwoPlayerMode;
 
 void func_8005247C(void *arg0) {
@@ -233,7 +233,7 @@ block_60:
             stopControllerRumble(temp_a0_4);
             sParticleState = 6;
             M2C_FIELD(arg0, s8 *, 0x78) = 0;
-            D_8007FAD0 = 1;
+            gPlayerSpawnClear = 1;
             return;
         }
         *temp_v1_4 = temp_v0_8 - 1;

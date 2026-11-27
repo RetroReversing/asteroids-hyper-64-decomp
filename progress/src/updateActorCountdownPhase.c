@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 
 s32 turnActorTowardTarget();
 void setVelocityFromAltSpeed(void *);
-extern s32 sActorTarget;
+extern s32 gActorTarget;
 
 /* Turns the actor toward its target, then while in phase 4 counts its timer down, winding the angle and the 0x6A value; when the timer runs out it returns to phase 1 with the angle reset to 0x3000. */ void updateActorCountdownPhase(void *arg0) {
     s32 timer;
     s32 angle;
 
-    turnActorTowardTarget(arg0, 0x11, 0, sActorTarget);
+    turnActorTowardTarget(arg0, 0x11, 0, gActorTarget);
     setVelocityFromAltSpeed(arg0);
     if (M2C_FIELD(arg0, u8 *, 0x78) == 4) {
         timer = M2C_FIELD(arg0, s32 *, 0x44) - 1;

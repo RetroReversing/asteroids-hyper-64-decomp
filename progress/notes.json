@@ -3306,5 +3306,21 @@
   "score_before": 7291,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:bf3cc6cadf2c6eaa523f84e3124b22a0d1a2b48944d41306de73d38b797d043c"
+ },
+ {
+  "function": "func_8002F4C8",
+  "text": "Profile probe: this saved C scores 28262 under sn-n64-281 -G0 -mips3 -O3 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 36609 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-103079215403",
+  "created_at": 1795822497.01551,
+  "score_before": 36609,
+  "score_after": 28262
+ },
+ {
+  "function": "func_800453E8",
+  "text": "Profile probe: this saved C scores 26788 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -fforce-addr (the target reads offsets off a register holding a symbol's address), 31495 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-103079215711",
+  "created_at": 1795822582.222064,
+  "score_before": 31495,
+  "score_after": 26788
  }
 ]

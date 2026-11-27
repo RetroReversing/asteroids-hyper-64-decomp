@@ -29,7 +29,7 @@ extern M2C_UNK D_8007693C;
 extern M2C_UNK D_8007855C;
 extern M2C_UNK sModelHandles;
 extern M2C_UNK sTypeSizeTable;
-extern u16 D_8007FAD0;
+extern u16 gPlayerSpawnClear;
 extern s32 D_8007FC90;
 extern s32 sFireCooldownActive;
 extern s32 sActionPressPending;
@@ -88,7 +88,7 @@ void *findHitInKindRange(void *arg0, s32 arg1, s32 arg2) {
     if (M2C_FIELD(arg0, s32 *, 0x80) != 0x19E) {
         if ((arg1 == arg2) && (arg2 == 0xC8)) {
             var_v0 = NULL;
-            if (D_8007FAD0 == 0) {
+            if (gPlayerSpawnClear == 0) {
                 return checkPlayerHit(arg0, 0xC8, 0xC8);
             }
             /* Duplicate return node #115. Try simplifying control flow for better match */

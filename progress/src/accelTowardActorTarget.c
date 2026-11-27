@@ -17,13 +17,13 @@ s16 angleCos(s16);                             /* extern */
 M2C_UNK func_80048204(void *, M2C_UNK);             /* extern */
 s32 vectorToAngle(s32, s32, s16);                   /* extern */
 extern M2C_UNK sSpriteScreenPos;
-extern void *sActorTarget;
+extern void *gActorTarget;
 
-/* Adds one step of acceleration toward sActorTarget to the object's velocity fields at 0x20 and 0x24. */ /* Adds one step of acceleration toward sActorTarget to the object's velocity, then runs the per-frame move at 0x10000. */ void accelTowardActorTarget(void *obj) {
+/* Adds one step of acceleration toward gActorTarget to the object's velocity fields at 0x20 and 0x24. */ /* Adds one step of acceleration toward gActorTarget to the object's velocity, then runs the per-frame move at 0x10000. */ void accelTowardActorTarget(void *obj) {
     s16 objX;
     s16 angle;
 
-    if (M2C_FIELD(sActorTarget, u16 *, 0x6A) != 0xFFFF) {
+    if (M2C_FIELD(gActorTarget, u16 *, 0x6A) != 0xFFFF) {
         objX = M2C_FIELD(obj, s16 *, 0);
         angle = vectorToAngle(objX - M2C_FIELD(&sSpriteScreenPos, s16 *, 0), M2C_FIELD(obj, s16 *, 2) - M2C_FIELD(&sSpriteScreenPos, s16 *, 2), objX) + 0x400;
         M2C_FIELD(obj, s32 *, 0x20) = (s32) (M2C_FIELD(obj, s32 *, 0x20) - angleCos(angle));

@@ -19,13 +19,13 @@ s32 angleSin();
 s32 angleCos();
 s32 applyVelocity();
 s32 wrapActorAngles();
-extern s32 sActorTarget;
+extern s32 gActorTarget;
 
 /* Moves a homing shot: steers toward the current target and updates its velocity; when its owner goes inactive, it stops, plays the explosion sound, and goes to state 2. */ void updateHomingShot(void *arg0) {
     u16 ownerTag;
     void *owner;
 
-    turnActorTowardTarget(arg0, 6, 0x800, sActorTarget);
+    turnActorTowardTarget(arg0, 6, 0x800, gActorTarget);
     M2C_FIELD(arg0, s32 *, 0x20) = (s32) ((s32) -((s32) (angleCos(M2C_FIELD(arg0, s16 *, 0x1E)) << 0x10) >> 3) >> 0xB);
     M2C_FIELD(arg0, s32 *, 0x24) = (s32) ((s32) (angleSin(M2C_FIELD(arg0, s16 *, 0x1E)) << 0x10) >> 0xE);
     applyVelocity(arg0);

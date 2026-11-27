@@ -24,7 +24,7 @@ void * allocEntity();
 s32 turnActorTowardTarget();
 extern s32 D_80075F78[];
 extern s32 D_80075F98;
-extern s32 sActorTarget;
+extern s32 gActorTarget;
 
 typedef struct Actor {
     u16 x;
@@ -64,7 +64,7 @@ typedef struct Actor {
     Actor *shot;
 
     pod->timer++;
-    turnActorTowardTarget(pod, 0x44, 0x800, sActorTarget);
+    turnActorTowardTarget(pod, 0x44, 0x800, gActorTarget);
     if (pod->hit != 0) {
         pod->hit = 0;
         if (++pod->hits >= 2) {

@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8000B6F4();                            /* extern */
-void *appendFrameSetupCommands(void *, void *, f32 *);         /* extern */
+void *func_8000B9FC(void *, void *, f32 *);         /* extern */
 void *func_8000BB2C(void *, void *, void *, void *); /* extern */
 M2C_UNK func_8000BB70(s16, s16);                    /* extern */
-void *appendZBufferClearDlist(void *, s32);                   /* extern */
+void *func_8000BBFC(void *, s32);                   /* extern */
 void *func_8000BD44(void *);                        /* extern */
 void *func_8000CBA0(void *);                        /* extern */
 void *func_8001541C(void *);                        /* extern */
@@ -91,10 +91,10 @@ s32 func_8000BE04(void *arg0) {
     func_8000BB70((*__base_D_8006DEA8), gScreenHeight);
     D_800DFE98 = (f32) ((s16) (u16) (*__base_D_8006DEA8) / 2);
     D_800DFEA4 = (f32) ((s16) (u16) gScreenHeight / 2);
-    temp_v0 = appendFrameSetupCommands(D_8008F670, temp_s1, &D_800DFEA4);
+    temp_v0 = func_8000B9FC(D_8008F670, temp_s1, &D_800DFEA4);
     D_8008F670 = temp_v0;
     if (D_8006DF60 == 0) {
-        D_8008F670 = appendZBufferClearDlist(temp_v0, D_800DFEA0);
+        D_8008F670 = func_8000BBFC(temp_v0, D_800DFEA0);
     }
     temp_s0 = D_8008F670;
     ((__repair_record_temp_s0*)temp_s0)->field_0 = (s32) ((((*__base_D_8006DEA8) - 1) & 0xFFF) | 0xFF100000);

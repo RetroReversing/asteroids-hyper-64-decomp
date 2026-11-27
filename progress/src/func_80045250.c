@@ -1,14 +1,14 @@
 s32 turnActorTowardTarget();
 s32 randomTargetSpread(void *);
 void updateSaucerMotion(void *);
-extern s32 sActorTarget;
+extern s32 gActorTarget;
 
 void func_80045250(void *arg0) {
     s32 temp_v1;
     s32 temp_copy;
     s32 result;
 
-    turnActorTowardTarget(arg0, 0x11, 0, sActorTarget);
+    turnActorTowardTarget(arg0, 0x11, 0, gActorTarget);
     updateSaucerMotion(arg0);
     if (*(u8 *)((u8 *)arg0 + 0x78) == 4) {
         temp_v1 = *(s32 *)((u8 *)arg0 + 0x44) - 1;

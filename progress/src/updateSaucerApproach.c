@@ -1,12 +1,12 @@
 s32 turnActorTowardTarget();
 s32 randomTargetSpread(void *);
 void updateSaucerMotion(void *);
-extern s32 sActorTarget;
+extern s32 gActorTarget;
 
 /* Moves a saucer, advances its approach progress by a per-variant step in phase 3, and switches it to phase 1 once progress passes 0x1000, with a launch delay. */ void updateSaucerApproach(void *saucer) {
     s32 delay;
 
-    turnActorTowardTarget(saucer, 0x22, 0x800, sActorTarget);
+    turnActorTowardTarget(saucer, 0x22, 0x800, gActorTarget);
     updateSaucerMotion(saucer);
     if (*(u8 *)((u8 *)saucer + 0x78) == 3) {
         if (*(s32 *)((u8 *)saucer + 0x80) == 0x1A1) {

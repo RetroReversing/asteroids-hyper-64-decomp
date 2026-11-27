@@ -34,7 +34,7 @@ u16 lookupActorValue(Obj *);
 s16 turnActorTowardTarget(Obj *, s32, s32, s32);
 u32 vectorLength(s32, s32);
 extern ScreenPos sSpriteScreenPos;
-extern s32 sActorTarget;
+extern s32 gActorTarget;
 extern u8 sEnemyCounts[];
 
 /* Enemy saucer update: cycles its colour, tracks the player, and fires a shot every 300 frames until it has fired five. */ /* Enemy saucer update: cycles its colour, tracks the player, and fires a shot every 300 frames while fewer than five of its shots are alive. */ void updateSaucer(Obj *self) {
@@ -51,9 +51,9 @@ extern u8 sEnemyCounts[];
         return;
     }
     if (self->type == self->base || self->kind == 0x1A0) {
-        playerDist = turnActorTowardTarget(self, 0x11, 0, sActorTarget);
+        playerDist = turnActorTowardTarget(self, 0x11, 0, gActorTarget);
     } else {
-        playerDist = turnActorTowardTarget(self, 0x22, 0x800, sActorTarget);
+        playerDist = turnActorTowardTarget(self, 0x22, 0x800, gActorTarget);
     }
     updateSaucerMotion(self);
     if (self->unk78 == 1) {

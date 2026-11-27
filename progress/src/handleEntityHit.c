@@ -28,8 +28,8 @@ s32 nextRandom(void);
 u32 fixedSqrt(u32);
 extern Particle sParticlePool[];
 extern s32 sTypeSizeTable[];
-extern Ent *sActorTarget;
-extern u16 D_8007FAD0;
+extern Ent *gActorTarget;
+extern u16 gPlayerSpawnClear;
 extern s32 D_8006DF60;
 
 /* Checks self against the current update target for an overlap; on a hit spawns a spark entity and a particle burst, and marks the target as hit by self. */ void handleEntityHit(Ent *self) {
@@ -48,9 +48,9 @@ extern s32 D_8006DF60;
     u8 *q;
 
     if (self->type != 0xFFFF) {
-        other = sActorTarget;
+        other = gActorTarget;
         if (other != NULL && other->type != 0xFFFF) {
-            if (other->unk78 != 0 && other->unk78 != 4 && other->unk78 != 2 && D_8007FAD0 == 0) {
+            if (other->unk78 != 0 && other->unk78 != 4 && other->unk78 != 2 && gPlayerSpawnClear == 0) {
                 radius = (u32) (sTypeSizeTable[self->type] * self->scale) >> 12;
                 if (D_8006DF60 != 0 && self->kind == 0x67) {
                     radius = 0x46;

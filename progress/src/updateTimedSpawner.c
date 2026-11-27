@@ -19,7 +19,7 @@ s32 angleSin(s16);
 s32 angleCos(s16);
 void *allocEntity(void);
 extern s32 D_80075E20;
-extern s32 sActorTarget;
+extern s32 gActorTarget;
 extern u8 sEnemyCounts[4];
 
 /* Per-frame update: emits an effect every 24 frames, and fires an aimed shot every 300 frames while any enemies are alive. */ void updateTimedSpawner(void *obj) {
@@ -27,7 +27,7 @@ extern u8 sEnemyCounts[4];
     s32 shotTimer;
     void *shot;
 
-    turnActorTowardTarget(obj, 8, 0, sActorTarget);
+    turnActorTowardTarget(obj, 8, 0, gActorTarget);
     func_80040DE0(obj);
     effectTimer = M2C_FIELD(obj, s32 *, 0x3C) + 1;
     M2C_FIELD(obj, s32 *, 0x3C) = effectTimer;

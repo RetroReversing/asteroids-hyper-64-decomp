@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 appendFrameSetupCommands(s32);                         /* extern */
+s32 func_8000B9FC(s32);                         /* extern */
 
 void func_8000BB2C(void *arg0_in, s32 arg2, s32 arg3) {
   void * arg0;
@@ -14,6 +14,6 @@ void func_8000BB2C(void *arg0_in, s32 arg2, s32 arg3) {
   arg0_in = 0;
     (*(s32 *)((char *)(arg0) + 4)) = arg3;
     (*(s32 *)((char *)(temp_a0) + 4)) = arg2;
-    appendFrameSetupCommands(temp_a0 + 8);
+    func_8000B9FC(temp_a0 + 8);
     (*temp) = 0xDD0007FF; } while (0);
 }

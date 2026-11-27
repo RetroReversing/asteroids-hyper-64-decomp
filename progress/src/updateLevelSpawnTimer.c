@@ -16,7 +16,7 @@ typedef struct {
 } Ent;
 extern s32 sLevelIndex;
 extern s32 D_80075EDC;
-extern Ent *sActorTarget;
+extern Ent *gActorTarget;
 extern u8 sTwoPlayerMode;
 extern s32 D_80075F60;
 extern s32 D_80075EE0[];
@@ -26,7 +26,7 @@ Ent *allocEntity(void);
     Ent *target;
     Ent *spawned;
 
-    if ((u32) level < 6 || D_80075EDC != 0 || (target = sActorTarget) == 0 || target->f6A == 0xFFFF || target->type != 0xC8) {
+    if ((u32) level < 6 || D_80075EDC != 0 || (target = gActorTarget) == 0 || target->f6A == 0xFFFF || target->type != 0xC8) {
         self->timer = 0;
         return;
     }

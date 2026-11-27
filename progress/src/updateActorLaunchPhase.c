@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 turnActorTowardTarget();
 s32 randomTargetSpread();
 s32 setVelocityFromAngle();
-extern s32 sActorTarget;
+extern s32 gActorTarget;
 
 /* Turns the actor toward its target and, in launch phase 3, advances its timer and height; when the height reaches the limit it returns to phase 1 and picks a new spread value. */ void updateActorLaunchPhase(void *actor) {
     
@@ -24,7 +24,7 @@ s32 __repair_result_temp_v1;
     s32 temp_copy;
     s32 temp_h;
 
-    turnActorTowardTarget(actor, 0x22, 0x800, sActorTarget);
+    turnActorTowardTarget(actor, 0x22, 0x800, gActorTarget);
     setVelocityFromAngle(actor);
     if (M2C_FIELD(actor, u8 *, 0x78) == 3) {
         temp_h = M2C_FIELD(actor, u16 *, 0x3A);

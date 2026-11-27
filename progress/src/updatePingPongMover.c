@@ -13,12 +13,12 @@ s32 turnActorTowardTarget();
 s32 randomTargetSpread();
 void setVelocityFromAltSpeed();
 void spawnEnemyShotAlt();
-extern s32 sActorTarget;
+extern s32 gActorTarget;
 
 /* Moves a part up and down between two limits, reversing and resetting its speed when it reaches the top, and easing back when it reaches the bottom. */ void updatePingPongMover(Mover *mover) {
     s32 newSpeed;
 
-    turnActorTowardTarget(mover, 0x11, 0, sActorTarget);
+    turnActorTowardTarget(mover, 0x11, 0, gActorTarget);
     setVelocityFromAltSpeed(mover);
     mover->unk34 += mover->unk40;
     mover->unk3C -= mover->unk44;

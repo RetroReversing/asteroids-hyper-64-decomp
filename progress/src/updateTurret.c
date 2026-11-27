@@ -28,7 +28,7 @@ s32 wrapActorAngles();
 extern s32 D_80075F90[];
 extern s32 D_80075F98;
 extern s32 sRegenPhase0;
-extern s32 sActorTarget;
+extern s32 gActorTarget;
 
 /* Aims and moves the turret, fires a shot every 20 frames along its heading, and enters state 6 once its hit count passes the table limit. */ void updateTurret(void *turret) {
     s16 perpCos;
@@ -37,7 +37,7 @@ extern s32 sActorTarget;
     void *shot;
 
     M2C_FIELD(turret, s32 *, 0x34) += 1;
-    turnActorTowardTarget(turret, 0x11, 0, sActorTarget);
+    turnActorTowardTarget(turret, 0x11, 0, gActorTarget);
     M2C_FIELD(turret, s32 *, 0x20) = (s32) ((s32) (angleCos(M2C_FIELD(turret, s16 *, 0x1E)) << 0x10) >> 0xF);
     M2C_FIELD(turret, s32 *, 0x24) = (s32) ((s32) -((s32) (angleSin(M2C_FIELD(turret, s16 *, 0x1E)) << 0x10) >> 3) >> 0xC);
     applyVelocity(turret);

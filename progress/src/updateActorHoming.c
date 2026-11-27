@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 
 s32 turnActorTowardTarget();
 void setVelocityFromAltSpeed(void *);
-extern s32 sActorTarget;
+extern s32 gActorTarget;
 
 /* Turns an actor toward its target and, while it is in homing state 3, advances its timer and drives its position. The state drops back to 1 once the position reaches the target. */ void updateActorHoming(void *actor) {
     s32 temp_v1;
     s32 temp_copy;
 
-    turnActorTowardTarget(actor, 0x22, 0x800, sActorTarget);
+    turnActorTowardTarget(actor, 0x22, 0x800, gActorTarget);
     setVelocityFromAltSpeed(actor);
     if (M2C_FIELD(actor, u8 *, 0x78) == 3) {
         temp_v1 = M2C_FIELD(actor, s32 *, 0x44) + 1;

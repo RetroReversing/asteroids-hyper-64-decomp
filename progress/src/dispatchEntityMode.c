@@ -18,11 +18,11 @@ M2C_UNK spawnCopyAndRelease();                            /* extern */
 M2C_UNK updateActorHoming();                            /* extern */
 M2C_UNK updateActorCountdownPhase();                            /* extern */
 
-void func_800424E0(void *arg0) {
-    u8 temp_v1;
+/* Runs the update for the entity's current mode: 0 launch hazard, 1 ping-pong mover, 2 spawn copy, 3 homing, 4 countdown phase. */ void dispatchEntityMode(void *entity) {
+    u8 mode;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {
+    mode = M2C_FIELD(entity, u8 *, 0x78);
+    switch (mode) {
     case 0:
         launchEdgeHazard();
         return;

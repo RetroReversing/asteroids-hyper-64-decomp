@@ -66,7 +66,7 @@ s32 func_80017DC4();
 s32 func_80052C20();
 s32 lookupActorIndex();
 extern Particle sParticlePool[];
-extern Obj *sActorTarget[];
+extern Obj *gActorTarget[];
 
 /* Advances a tracking shot, sparks and detonates on target hit, and resets the shot when its target is lost or it times out. */ void updateTrackingShot(Obj *obj) {
     Obj *target;
@@ -151,7 +151,7 @@ extern Obj *sActorTarget[];
     } else if (obj->unk6E == 3) {
         trackCount = func_80017DC4();
     }
-    if (obj->unk34 >= 601 || obj->unk76 != 0 || (trackCount == 0 && altTrackCount == 0) || sActorTarget[obj->unk6E]->unk6A == 0xFFFF) {
+    if (obj->unk34 >= 601 || obj->unk76 != 0 || (trackCount == 0 && altTrackCount == 0) || gActorTarget[obj->unk6E]->unk6A == 0xFFFF) {
         stopSoundEffect(0x53);
         func_80052C20(7);
         obj->unk78 = 2;

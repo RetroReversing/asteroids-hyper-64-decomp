@@ -16,17 +16,17 @@ s32 angleSin(s16);                             /* extern */
 s32 angleCos(s16);                             /* extern */
 M2C_UNK func_80048204(void *, M2C_UNK);             /* extern */
 s32 vectorToAngle(s32, s32);                        /* extern */
-extern void *sActorTarget;
+extern void *gActorTarget;
 
-/* Points the actor at sActorTarget and nudges its velocity around that target; clears the target when it is gone. */ void updateOrbitingActor(void *actor) {
+/* Points the actor at gActorTarget and nudges its velocity around that target; clears the target when it is gone. */ void updateOrbitingActor(void *actor) {
     s16 orbitAngle;
 
-    M2C_FIELD(actor, void **, 0x54) = (void *) sActorTarget;
-    if ((sActorTarget == NULL) || (M2C_FIELD(sActorTarget, s32 *, 0x80) == 0) || (M2C_FIELD(sActorTarget, u16 *, 0x6A) == 0xFFFF)) {
+    M2C_FIELD(actor, void **, 0x54) = (void *) gActorTarget;
+    if ((gActorTarget == NULL) || (M2C_FIELD(gActorTarget, s32 *, 0x80) == 0) || (M2C_FIELD(gActorTarget, u16 *, 0x6A) == 0xFFFF)) {
         M2C_FIELD(actor, void **, 0x54) = NULL;
         return;
     }
-    orbitAngle = vectorToAngle(M2C_FIELD(actor, s16 *, 0) - M2C_FIELD(sActorTarget, s16 *, 0), M2C_FIELD(actor, s16 *, 2) - M2C_FIELD(sActorTarget, s16 *, 2)) + 0x400;
+    orbitAngle = vectorToAngle(M2C_FIELD(actor, s16 *, 0) - M2C_FIELD(gActorTarget, s16 *, 0), M2C_FIELD(actor, s16 *, 2) - M2C_FIELD(gActorTarget, s16 *, 2)) + 0x400;
     M2C_FIELD(actor, s32 *, 0x20) = (s32) (M2C_FIELD(actor, s32 *, 0x20) - ((s32) (angleCos(orbitAngle) << 0x10) >> 0x13));
     M2C_FIELD(actor, s32 *, 0x24) = (s32) (M2C_FIELD(actor, s32 *, 0x24) + ((s32) (angleSin(orbitAngle) << 0x10) >> 0x13));
     func_80048204(actor, 0x4000);

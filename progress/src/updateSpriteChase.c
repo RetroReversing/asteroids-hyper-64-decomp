@@ -16,11 +16,11 @@ s32 nextRandom(void); /* matched callee */
 void turnActorTowardTarget(void *, s32, s32, void *);
 u32 func_80048314(s32, s32, s16);
 extern short sSpriteScreenPos;
-extern void *sActorTarget;
+extern void *gActorTarget;
 
 /* Turns actor toward its target. If the target is gone or too far from the sprite, resets the actor; otherwise sets its state to 3 and picks a random 0/1 value. */ void updateSpriteChase(void *actor) {
-    turnActorTowardTarget(actor, 0x11, 0, sActorTarget);
-    if ((func_80048314(M2C_FIELD(&sSpriteScreenPos, s16 *, 0) - M2C_FIELD(actor, s16 *, 0), M2C_FIELD(&sSpriteScreenPos, s16 *, 2) - M2C_FIELD(actor, s16 *, 2), M2C_FIELD(&sSpriteScreenPos, s16 *, 0)) >= 0x1801U) || (M2C_FIELD(sActorTarget, u16 *, 0x6A) == 0xFFFF)) {
+    turnActorTowardTarget(actor, 0x11, 0, gActorTarget);
+    if ((func_80048314(M2C_FIELD(&sSpriteScreenPos, s16 *, 0) - M2C_FIELD(actor, s16 *, 0), M2C_FIELD(&sSpriteScreenPos, s16 *, 2) - M2C_FIELD(actor, s16 *, 2), M2C_FIELD(&sSpriteScreenPos, s16 *, 0)) >= 0x1801U) || (M2C_FIELD(gActorTarget, u16 *, 0x6A) == 0xFFFF)) {
         applyAltVelocityAndHit(actor);
         return;
     }
