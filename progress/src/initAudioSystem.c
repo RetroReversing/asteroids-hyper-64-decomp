@@ -19,7 +19,7 @@ typedef struct {
 } musConfig;
 
 void func_8001212C(void);
-void func_80012A0C(void);
+void loadAudioBanks(void);
 void func_80012C58(void);
 void initAudioDriver(void *);
 extern u32 D_8006DE94;
@@ -50,6 +50,6 @@ extern s32 sAudioSched;
     config.syn_dma_buf_size = 0x700;
     initAudioDriver(&config);
     func_8001212C();
-    func_80012A0C();
+    loadAudioBanks();
     func_80012C58();
 }

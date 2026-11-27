@@ -57,7 +57,7 @@ extern s32 sCooldownActive;
 extern s32 sCooldownTimer;
 
 void *findHitInKindRange(void *arg0, s32 arg1, s32 arg2) {
-    u16 sp1E;
+    s32 sp1E ;
     u32 sp20;
     s16 temp_v0;
     s32 temp_a0;
@@ -150,10 +150,10 @@ loop_19:
                     }
                     temp_s4 = M2C_FIELD(arg0, s16 *, 0) - M2C_FIELD(var_fp, s16 *, 0);
                     var_s6 = 0;
-                    temp_s3 = M2C_FIELD(arg0, s16 *, 2) - M2C_FIELD(var_s0, s16 *, -0x22);
+                    temp_v1_2 = M2C_FIELD(arg0, s16 *, 2) - M2C_FIELD(var_s0, s16 *, -0x22);
                     var_s7 = 0;
                     temp_s4_2 = (u32) (temp_s4 * temp_s4) >> 0xC;
-                    temp_s3_2 = (u32) (temp_s3 * temp_s3) >> 0xC;
+                    temp_s3_2 = (u32) (temp_v1_2 * temp_v1_2) >> 0xC;
                     if (((u32) (M2C_FIELD(var_s0, s32 *, 0x5C) - 0x13A) < 3U) && (fixedSqrt(temp_s4_2 + temp_s3_2) < (u32) (sp20 + var_s2 + 0x3E8))) {
                         if (M2C_FIELD(arg0, s32 *, 0x80) == 0xC8) {
                             temp_v1_3 = M2C_FIELD(arg0, u8 *, 0x6E);

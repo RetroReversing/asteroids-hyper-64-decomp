@@ -23,7 +23,7 @@ void func_80065CCC(void *, s32); /* matched callee */
 extern M2C_UNK D_80000AB0;
 extern M2C_UNK D_80000FC8;
 extern s32 sAudioHeapEnd;
-extern s32 D_800F90E0;
+extern s32 gAudioHeapTop;
 extern M2C_UNK sSoundSlots;
 
 void func_8001212C(void) {
@@ -142,7 +142,7 @@ void func_8001212C(void) {
     M2C_FIELD(&sSoundSlots, s8 *, 0xA0C) = 1;
     M2C_FIELD(&sSoundSlots, s8 *, 0xA1C) = 1;
     M2C_FIELD(&sSoundSlots, s8 *, 0xA2C) = 1;
-    D_800F90E0 = var_s4;
+    gAudioHeapTop = var_s4;
     func_80065A54(M2C_FIELD(&sSoundSlots, s32 *, 0x10));
     func_80065A54(M2C_FIELD(&sSoundSlots, s32 *, 0x20));
     func_80065A54(M2C_FIELD(&sSoundSlots, s32 *, 0x40));

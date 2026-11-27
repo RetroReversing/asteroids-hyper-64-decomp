@@ -78,8 +78,8 @@ extern s32 D_80072894;
 extern u16 D_80075E1C;
 extern u8 D_80075FA8;
 extern s32 D_80078DA0;
-extern char D_8007F890[];
-extern char D_8007F8A0[];
+extern char gSelectedWeapon[];
+extern char gWeaponCount[];
 extern char D_8007F90C[];
 extern char D_8007FA80[];
 extern char D_8007FAD0[];
@@ -871,7 +871,7 @@ block_267:
     }
     wrapActorAngles(arg0);
     var_s7 = 0;
-    if (D_8007F8A0 != NULL) {
+    if (gWeaponCount != NULL) {
         temp_v1_18 = M2C_FIELD(arg0, u8 *, 0x6E);
         var_s0_4 = 0;
         if (temp_v1_18 == 0) {
@@ -914,7 +914,7 @@ block_296:
         }
         var_s7 = 0;
         if (var_s0_4 == 1) {
-            temp_v1_19 = *((M2C_FIELD(arg0, u8 *, 0x6E) * 4) + D_8007F890);
+            temp_v1_19 = *((M2C_FIELD(arg0, u8 *, 0x6E) * 4) + gSelectedWeapon);
             if ((temp_v1_19 == var_s0_4) || (temp_v1_19 == 6)) {
                 M2C_FIELD(arg0, s8 *, 0x78) = 3;
                 M2C_FIELD(arg0, s32 *, 0x34) = (s32) M2C_FIELD(arg0, s32 *, 0x1C);
@@ -926,7 +926,7 @@ block_296:
                 M2C_FIELD(temp_v1_20, s16 *, 0xE) = 0x333;
                 M2C_FIELD(temp_v1_20, s16 *, 0xC) = 0x333;
                 var_a0_8 = 0x19;
-                if (*((M2C_FIELD(arg0, u8 *, 0x6E) * 4) + D_8007F890) == 6) {
+                if (*((M2C_FIELD(arg0, u8 *, 0x6E) * 4) + gSelectedWeapon) == 6) {
                     M2C_FIELD(arg0, s8 *, 0x70) = (s8) var_s0_4;
                     var_a0_8 = 0x8D;
                 }
@@ -953,7 +953,7 @@ block_296:
                     temp_v0_11 = allocEntity();
                     if (temp_v0_11 != NULL) {
                         temp_a0_11 = M2C_FIELD(arg0, u8 *, 0x6E) * 4;
-                        temp_v1_21 = *(s32 *)(temp_a0_11 + D_8007F890);
+                        temp_v1_21 = *(s32 *)(temp_a0_11 + gSelectedWeapon);
                         if (temp_v1_21 == 4) {
                             if (D_80075FA8 == 0) {
                                 playSoundEffect(1);
@@ -1000,7 +1000,7 @@ block_296:
                                             D_8007FB10 += 1;
                                         } else {
 block_327:
-                                            temp_v1_22 = temp_a0_11 + D_8007F8A0;
+                                            temp_v1_22 = temp_a0_11 + gWeaponCount;
                                             *temp_v1_22 += 1;
                                         }
                                     } else {
@@ -1043,15 +1043,15 @@ block_334:
             } else {
 block_335:
                 temp_a1 = M2C_FIELD(arg0, u8 *, 0x6E) * 4;
-                if (*(s32 *)(temp_a1 + D_8007F890) != 0xD) {
-                    temp_a0_12 = temp_a1 + D_8007F8A0;
+                if (*(s32 *)(temp_a1 + gSelectedWeapon) != 0xD) {
+                    temp_a0_12 = temp_a1 + gWeaponCount;
                     D_8006DF74 = 1;
                     *temp_a0_12 -= 1;
                 }
             }
             temp_v1_24 = M2C_FIELD(arg0, u8 *, 0x6E) * 4;
-            if (*(s32 *)(temp_v1_24 + D_8007F8A0) == 0) {
-                *(s32 *)(temp_v1_24 + D_8007F890) = 0;
+            if (*(s32 *)(temp_v1_24 + gWeaponCount) == 0) {
+                *(s32 *)(temp_v1_24 + gSelectedWeapon) = 0;
             }
         } else {
             goto block_340;
@@ -1242,11 +1242,11 @@ block_400:
                                 var_s2_3 += 0xAA;
                             } while ((u32) (var_s3_2 & 0xFFFF) < 2U);
                             if (((var_fp & 0xFF) != 1) || ((u8) M2C_FIELD(arg0, u8 *, 0x79) < 0x97U)) {
-                                temp_v1_29 = (M2C_FIELD(arg0, u8 *, 0x6E) * 4) + D_8007F8A0;
+                                temp_v1_29 = (M2C_FIELD(arg0, u8 *, 0x6E) * 4) + gWeaponCount;
                                 *temp_v1_29 -= 1;
                                 temp_v1_30 = M2C_FIELD(arg0, u8 *, 0x6E) * 4;
-                                if (*(s32 *)(temp_v1_30 + D_8007F8A0) == 0) {
-                                    *(s32 *)(temp_v1_30 + D_8007F890) = 0;
+                                if (*(s32 *)(temp_v1_30 + gWeaponCount) == 0) {
+                                    *(s32 *)(temp_v1_30 + gSelectedWeapon) = 0;
                                     *(M2C_FIELD(arg0, u8 *, 0x6E) + D_8007FBA0) = 0;
                                 }
                             }

@@ -16,32 +16,32 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u16 ** readControllerPorts(void); /* matched callee */
-u16 ** refreshPfsPortState(s32); /* matched callee */
 void func_8000DAF4(void); /* matched callee */
 void func_8000DB60(void); /* matched callee */
 void func_8000F114(void); /* matched callee */
-void initAllRumblePaks(void); /* matched callee */
 void func_800119A0(void); /* matched callee */
 void func_800119E8(void); /* matched callee */
 void func_80011A30(void); /* matched callee */
 void func_80011A78(void); /* matched callee */
-void setAllSoundsMutedAlt(s32); /* matched callee */
 void func_80017238(void); /* matched callee */
 s32 func_80021680(void); /* matched callee */
 s32 func_800216C0(void); /* matched callee */
-s32 getDifficultyLevel(void); /* matched callee */
 s32 func_8002E7FC(void); /* matched callee */
 void func_8002ED44(void); /* matched callee */
 void func_8002ED98(void); /* matched callee */
+s32 getDifficultyLevel(void); /* matched callee */
+void initAllRumblePaks(void); /* matched callee */
+s32 initPakDevices(s32); /* matched callee */
+s32 loadDefaultName(void); /* matched callee */
+void loadRequestedSlot(void); /* matched callee */
 void * memSet(void *, s32, u32); /* matched callee */
-s32 initPakDevices(M2C_UNK);                         /* extern */
-M2C_UNK updateLevelTransition();                            /* extern */
-M2C_UNK loadRequestedSlot();                            /* extern */
+u16 ** readControllerPorts(void); /* matched callee */
+u16 ** refreshPfsPortState(s32); /* matched callee */
+void setAllSoundsMutedAlt(s32); /* matched callee */
 M2C_UNK func_800219F8(s32);                         /* extern */
-M2C_UNK updateCheatCodeInput(u8);                          /* extern */
 M2C_UNK guPosition(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, f32, M2C_UNK, M2C_UNK, f32); /* extern */
-M2C_UNK loadDefaultName(u16 **);                    /* extern */
+M2C_UNK updateCheatCodeInput(u8);                   /* extern */
+M2C_UNK updateLevelTransition();                    /* extern */
 extern M2C_UNK D_800004D0;
 extern M2C_UNK D_800004DC;
 extern M2C_UNK D_800004E8;
@@ -63,7 +63,6 @@ extern s32 D_8006DF00;
 extern s32 D_8006DF04;
 extern s32 D_8006DF08;
 extern s32 D_8006DF0C;
-extern s32 gDisplayListPtr;
 extern s32 D_8006DF14;
 extern s32 D_8006DF18;
 extern s32 D_8006DF1C;
@@ -109,6 +108,7 @@ extern M2C_UNK D_800F2128;
 extern u16 **D_800F2168;
 extern M2C_UNK D_800F2170;
 extern u16 **D_800F21B0;
+extern s32 gDisplayListPtr;
 extern u32 sStateCounter;
 
 s32 func_8000CBA0(s32 arg0) {
@@ -506,7 +506,7 @@ block_136:
                 }
             }
         } else {
-            loadDefaultName(D_800F21B0);
+            loadDefaultName();
             temp_v0_5 = D_8006DF0C + 1;
             D_8006DF0C = temp_v0_5;
             if (temp_v0_5 >= 0xC8) {

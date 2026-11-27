@@ -3,7 +3,7 @@ typedef struct { s32 a; s32 b; s32 c; s32 d; } Slot;
 s32 dmaRomToRam();
 s32 memSet();
 s32 func_80065A54();
-extern s32 D_800F90E0;
+extern s32 gAudioHeapTop;
 extern Slot sSlotLoadAddrs[];
 extern u8 D_B03EA380[];
 extern u8 D_B03FE810[];
@@ -13,7 +13,7 @@ extern u8 D_B03FEFA0[];
     Entry primary[19];
     Entry secondary[19];
     Entry tertiary[19];
-    s32 nextAddr = D_800F90E0;
+    s32 nextAddr = gAudioHeapTop;
     s32 size;
 
     memSet(primary, 0, sizeof(primary));

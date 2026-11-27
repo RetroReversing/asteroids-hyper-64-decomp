@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795821990.8671901,
- "revision": 2580,
+ "saved_at": 1795822163.6402502,
+ "revision": 2583,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5740,8 +5740,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "51716:2147532292": {
    "vram": 2147532292,
@@ -6147,8 +6146,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80009510": "common_code_80009510.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -6414,7 +6412,7 @@
   "func_8000CBA0": {
    "vram": 2147535776,
    "best_score": 16753,
-   "best_by": "autopilot"
+   "best_by": "permuter-103079215159"
   },
   "updateLevelTransition": {
    "vram": 2147538960,
@@ -6746,10 +6744,10 @@
    "best_score": 56774,
    "best_by": "autopilot"
   },
-  "func_80012A0C": {
+  "loadAudioBanks": {
    "vram": 2147559948,
-   "best_score": 40,
-   "best_by": "manual-df5d4cfe4b2541f4"
+   "matched_by": "manual-df5d4cfe4b2541f4",
+   "readable": true
   },
   "func_80012C58": {
    "vram": 2147560536,
@@ -7431,10 +7429,10 @@
    "best_score": 5416,
    "best_by": "autopilot"
   },
-  "func_80023B08": {
+  "drawWeaponLabel": {
    "vram": 2147629832,
    "matched_by": "manual-62030ce5bcdf4c6c",
-   "readable": false
+   "readable": true
   },
   "func_80023D88": {
    "vram": 2147630472,
@@ -8313,8 +8311,8 @@
   },
   "findHitInKindRange": {
    "vram": 2147724556,
-   "best_score": 8930,
-   "best_by": "autopilot"
+   "best_score": 8830,
+   "best_by": "permuter-103079215544"
   },
   "findTouchingEntity": {
    "vram": 2147726296,
@@ -12969,7 +12967,7 @@
    "status": "open"
   },
   {
-   "name": "func_80012A0C",
+   "name": "loadAudioBanks",
    "vram": 2147559948,
    "size": 588,
    "status": "open"
@@ -13809,7 +13807,7 @@
    "status": "open"
   },
   {
-   "name": "func_80023B08",
+   "name": "drawWeaponLabel",
    "vram": 2147629832,
    "size": 640,
    "status": "open"
@@ -20117,6 +20115,12 @@
    "kind": "func"
   },
   {
+   "name": "loadAudioBanks",
+   "address": 2147559948,
+   "size": 588,
+   "kind": "func"
+  },
+  {
    "name": "loadSlotAssets",
    "address": 2147560588,
    "size": 356,
@@ -20462,6 +20466,12 @@
    "name": "drawHudIcon",
    "address": 2147627008,
    "size": 832,
+   "kind": "func"
+  },
+  {
+   "name": "drawWeaponLabel",
+   "address": 2147629832,
+   "size": 640,
    "kind": "func"
   },
   {
@@ -24491,6 +24501,18 @@
    "kind": "data"
   },
   {
+   "name": "gSelectedWeapon",
+   "address": 2148006032,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gWeaponCount",
+   "address": 2148006048,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "sLevelState",
    "address": 2148006136,
    "size": 0,
@@ -24857,9 +24879,21 @@
    "kind": "data"
   },
   {
+   "name": "gAudioHeapTop",
+   "address": 2148503776,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "sSlotLoadAddrs",
    "address": 2148503792,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gAudioBanks",
+   "address": 2148504112,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -25149,6 +25183,11 @@
   {
    "address": 2147486368,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2147488992,
+   "type": "RomEntryTable",
    "source": "match"
   },
   {
@@ -25582,6 +25621,16 @@
    "source": "match"
   },
   {
+   "address": 2148006032,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148006048,
+   "type": "s32",
+   "source": "match"
+  },
+  {
    "address": 2148006140,
    "type": "s32[]",
    "source": "match"
@@ -25857,7 +25906,17 @@
    "source": "match"
   },
   {
+   "address": 2148503776,
+   "type": "u32",
+   "source": "match"
+  },
+  {
    "address": 2148503792,
+   "type": "SlotLoad[]",
+   "source": "match"
+  },
+  {
+   "address": 2148504112,
    "type": "SlotLoad[]",
    "source": "match"
   },

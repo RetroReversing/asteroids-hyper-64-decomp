@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 s32 func_80065410(M2C_UNK);                         /* extern */
 M2C_UNK func_80065CB4(s32);                         /* extern */
 extern s32 D_8006DF60;
-extern M2C_UNK D_800F9230;
+extern M2C_UNK gAudioBanks;
 
 void func_80012EB0(s16 arg0) {
     M2C_UNK *__base_D_800F9230;
     void *temp_s0;
 
     if ((arg0 < 5) && (D_8006DF60 == 0)) {
-        __base_D_800F9230 = &D_800F9230;
+        __base_D_800F9230 = &gAudioBanks;
         temp_s0 = (void *) (((arg0 * 0x10)) + (s32) __base_D_800F9230);
         if (M2C_FIELD(temp_s0, s32 *, 0) != 0) {
             func_80065CB4(M2C_FIELD(temp_s0, s32 *, 4));

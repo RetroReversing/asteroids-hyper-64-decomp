@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 s32 getDifficultyLevel(void); /* matched callee */
 s32 nextRandom(void); /* matched callee */
-extern M2C_UNK D_8007F890;
-extern M2C_UNK D_8007F8A0;
+extern M2C_UNK gSelectedWeapon;
+extern M2C_UNK gWeaponCount;
 extern M2C_UNK D_8007F8B0;
 extern M2C_UNK D_8007F90C;
 extern M2C_UNK D_8007FB04;
@@ -78,33 +78,33 @@ void updateKillScore(void *arg0) {
                 }
                 switch (var_v1) {
                 case 2:
-                    (&D_8007F8A0)[M2C_FIELD(arg0, u8 *, 0x6E)] = 6;
+                    (&gWeaponCount)[M2C_FIELD(arg0, u8 *, 0x6E)] = 6;
                     break;
                 case 3:
-                    (&D_8007F8A0)[M2C_FIELD(arg0, u8 *, 0x6E)] = 4;
+                    (&gWeaponCount)[M2C_FIELD(arg0, u8 *, 0x6E)] = 4;
                     break;
                 case 0:
                 case 5:
-                    (&D_8007F8A0)[M2C_FIELD(arg0, u8 *, 0x6E)] = 1;
+                    (&gWeaponCount)[M2C_FIELD(arg0, u8 *, 0x6E)] = 1;
                     break;
                 case 6:
                 case 7:
-                    (&D_8007F8A0)[M2C_FIELD(arg0, u8 *, 0x6E)] = 3;
+                    (&gWeaponCount)[M2C_FIELD(arg0, u8 *, 0x6E)] = 3;
                     break;
                 case 4:
                 case 8:
-                    (&D_8007F8A0)[M2C_FIELD(arg0, u8 *, 0x6E)] = 2;
+                    (&gWeaponCount)[M2C_FIELD(arg0, u8 *, 0x6E)] = 2;
                     break;
                 case 1:
                 case 9:
                 case 10:
-                    (&D_8007F8A0)[M2C_FIELD(arg0, u8 *, 0x6E)] = 5;
+                    (&gWeaponCount)[M2C_FIELD(arg0, u8 *, 0x6E)] = 5;
                     break;
                 case 11:
-                    (&D_8007F8A0)[M2C_FIELD(arg0, u8 *, 0x6E)] = 0xA;
+                    (&gWeaponCount)[M2C_FIELD(arg0, u8 *, 0x6E)] = 0xA;
                     break;
                 case 12:
-                    (&D_8007F8A0)[M2C_FIELD(arg0, u8 *, 0x6E)] = 0x32;
+                    (&gWeaponCount)[M2C_FIELD(arg0, u8 *, 0x6E)] = 0x32;
                     var_v0 = &D_8007FBA0;
 block_27:
                     *(M2C_FIELD(arg0, u8 *, 0x6E) + var_v0) = 1;
@@ -131,7 +131,7 @@ block_27:
                     goto block_27;
                 }
                 if ((var_a0 != 0xE) && (var_a0 != 0x10) && (var_a0 != 0xF)) {
-                    (&D_8007F890)[M2C_FIELD(arg0, u8 *, 0x6E)] = var_a0;
+                    (&gSelectedWeapon)[M2C_FIELD(arg0, u8 *, 0x6E)] = var_a0;
                     if (var_a0 != 0xD) {
                         *(M2C_FIELD(arg0, u8 *, 0x6E) + &D_8007FBA0) = 0;
                     }
