@@ -1,3 +1,4 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -10,19 +11,17 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-extern char D_10000B8[];
+extern M2C_UNK D_10000B8;
 extern u32 D_8006DFE0;
 extern u32 D_8006DFE4;
 extern s32 D_8006E034;
 extern s32 D_8006E038;
-extern char D_800FDC30[];
-extern char D_800FDD38[];
+extern M2C_UNK D_800FDC30;
+extern M2C_UNK D_800FDD38;
 
 void *func_800104F4(void *arg0, u32 arg1, s32 *arg2) {
-    void *ret;
-    
+    s32 sp0;
     s32 sp4;
     s32 sp8;
     s32 spC;
@@ -67,19 +66,19 @@ void *func_800104F4(void *arg0, u32 arg1, s32 *arg2) {
     void *temp_fp_7;
     void *temp_fp_8;
     void *temp_fp_9;
-    union { void * pointer; s32 value; } __repair_phase_storage;
+    void *temp_v0;
 
     if (arg1 >= (u32) D_8006DFE0) {
         return arg0;
     }
-    __repair_phase_storage.pointer = (arg1 * 0x18) + D_800FDD38;
-    sp58 = __repair_phase_storage.pointer;
-    if (M2C_FIELD(__repair_phase_storage.pointer, u8 *, 0x14) == 0) {
+    temp_v0 = (arg1 * 0x18) + &D_800FDD38;
+    sp58 = temp_v0;
+    if (M2C_FIELD(temp_v0, u8 *, 0x14) == 0) {
         *arg2 = 0;
         return arg0;
     }
     temp_t9 = M2C_FIELD(sp58, u8 *, 0x15);
-    __repair_phase_storage.value = (s32) temp_t9;
+    sp0 = (s32) temp_t9;
     if (temp_t9 < (u32) D_8006DFE4) {
         temp_fp_2 = arg0 + 8;
         temp_fp_3 = temp_fp_2 + 8;
@@ -116,7 +115,7 @@ void *func_800104F4(void *arg0, u32 arg1, s32 *arg2) {
         sp4C = 0x0107C07C;
         sp50 = 0xE3000000;
         M2C_FIELD(arg0, s32 *, 0) = 0xDE000000;
-        M2C_FIELD(arg0, s32 **, 4) = D_10000B8;
+        M2C_FIELD(arg0, M2C_UNK **, 4) = &D_10000B8;
         temp_fp_16 = temp_fp_15 + 8;
         M2C_FIELD(arg0, s32 *, 8) = 0xD7000002;
         M2C_FIELD(temp_fp_2, s32 *, 4) = 0x80008000;
@@ -150,7 +149,7 @@ void *func_800104F4(void *arg0, u32 arg1, s32 *arg2) {
         M2C_FIELD(temp_fp_13, s32 *, 8) = 0xF2000000;
         M2C_FIELD(temp_fp_14, s32 *, 4) = 0x7C07C;
         M2C_FIELD(temp_fp_14, s32 *, 8) = 0xFD900000;
-        M2C_FIELD(temp_fp_15, s32 *, 4) = (s32) *((__repair_phase_storage.value * 4) + D_800FDC30);
+        M2C_FIELD(temp_fp_15, s32 *, 4) = (s32) *((sp0 * 4) + &D_800FDC30);
         temp_fp_21 = temp_fp_20 + 8;
         M2C_FIELD(temp_fp_15, s32 *, 8) = 0xF5900100;
         M2C_FIELD(temp_fp_16, s32 *, 4) = 0x07080200;
@@ -173,10 +172,8 @@ void *func_800104F4(void *arg0, u32 arg1, s32 *arg2) {
         D_8006E034 = 0;
         D_8006E038 = 0;
         *arg2 = 1;
-        ret = temp_fp + 8;
-    } else {
-        *arg2 = 0;
-        ret = arg0;
+        return temp_fp + 8;
     }
-    return ret;
+    *arg2 = 0;
+    return arg0;
 }

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795823209.404016,
- "revision": 2613,
+ "saved_at": 1795823249.634444,
+ "revision": 2614,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -4961,7 +4961,7 @@
   },
   "46712:2147527288": {
    "vram": 2147527288,
-   "function": "func_8000AA78",
+   "function": "requestDriveService",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5925,32 +5925,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "419868:2147900444": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "relocateSoundBank",
-   "vram": 2147900444
-  },
-  "443676:2147924252": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "getDecayedVolume",
-   "vram": 2147924252
   }
  },
  "instructions": "",
@@ -6172,9 +6146,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80051EDC_06681C": "common_code_80051EDC_06681C.h",
-  "code_80051EDC_06C51C": "common_code_80051EDC_06C51C.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -6307,10 +6279,10 @@
    "best_score": 4166,
    "best_by": "permuter-103079215131"
   },
-  "func_8000AA78": {
+  "requestDriveService": {
    "vram": 2147527288,
    "matched_by": "manual-df962afb21f94e71",
-   "readable": false
+   "readable": true
   },
   "sendDriveRequest": {
    "vram": 2147527416,
@@ -6559,7 +6531,7 @@
   },
   "func_800104F4": {
    "vram": 2147550452,
-   "best_score": 22389,
+   "best_score": 20089,
    "best_by": "permuter-103079215183"
   },
   "rumbleThreadMain": {
@@ -12045,7 +12017,7 @@
  },
  "function_headers": {
   "readRomWord": "local_source_103079215109",
-  "func_8000AA78": "local_source_103079215132",
+  "requestDriveService": "local_source_103079215132",
   "main": "local_source_103079215139",
   "refreshPfsPortState": "local_source_103079215155",
   "initControllerPaks": "local_source_103079215157",
@@ -12419,7 +12391,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000AA78",
+   "name": "requestDriveService",
    "vram": 2147527288,
    "size": 128,
    "status": "open"
@@ -19891,6 +19863,12 @@
    "kind": "func"
   },
   {
+   "name": "requestDriveService",
+   "address": 2147527288,
+   "size": 128,
+   "kind": "func"
+  },
+  {
    "name": "sendDriveRequest",
    "address": 2147527416,
    "size": 280,
@@ -26035,12 +26013,12 @@
   },
   {
    "address": 2148027776,
-   "type": "u8[]",
+   "type": "M2C_UNK",
    "source": "match"
   },
   {
    "address": 2148028240,
-   "type": "u8[]",
+   "type": "M2C_UNK",
    "source": "match"
   },
   {

@@ -18,21 +18,21 @@ extern s32 sServiceState;
 extern M2C_UNK sServiceMsgQueue;
 extern M2C_UNK sServiceReplyQueue;
 
-s32 func_8000AA78(void) {
-    M2C_UNK sp10[8];
-    M2C_UNK *mq;
-    s32 sp30;
+/* Starts the drive thread if needed, sends a service request to it, and returns the reply it sends back. */ s32 requestDriveService(void) {
+    M2C_UNK request[8];
+    M2C_UNK *replyQueue;
+    s32 reply;
 
     sServiceState = 2;
     initDriveThread(0xFF);
-    mq = &sServiceReplyQueue;
-    sp10[1] = 0;
-    sp10[3] = 0x80000101;
-    sp10[4] = 0;
-    sp10[5] = 0;
-    sp10[6] = 0;
-    sp10[7] = (M2C_UNK)mq;
-    osSendMesg(&sServiceMsgQueue, sp10, 1);
-    osRecvMesg(mq, &sp30, 1);
-    return sp30;
+    replyQueue = &sServiceReplyQueue;
+    request[1] = 0;
+    request[3] = 0x80000101;
+    request[4] = 0;
+    request[5] = 0;
+    request[6] = 0;
+    request[7] = (M2C_UNK)replyQueue;
+    osSendMesg(&sServiceMsgQueue, request, 1);
+    osRecvMesg(replyQueue, &reply, 1);
+    return reply;
 }
