@@ -25,7 +25,7 @@ M2C_UNK updateEntityAnimation();                            /* extern */
 M2C_UNK updateTwinGunPod();                            /* extern */
 M2C_UNK func_80039FAC();                            /* extern */
 M2C_UNK func_8003A698();                            /* extern */
-M2C_UNK func_8003A710();                            /* extern */
+M2C_UNK updateShipUnlockEntity();                            /* extern */
 M2C_UNK func_8003A790();                            /* extern */
 M2C_UNK func_8003A824();                            /* extern */
 
@@ -74,7 +74,7 @@ M2C_UNK func_8003A824();                            /* extern */
         func_80039FAC();
         return;
     case 15:
-        func_8003A710();
+        updateShipUnlockEntity();
         return;
     case 14:
         func_8003A698();

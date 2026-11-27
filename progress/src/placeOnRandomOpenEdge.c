@@ -1,7 +1,7 @@
 s32 nextRandom(void);
 s32 absS32(s32);
 void initEdgeParticlePosition(void *);
-void func_80032E40(void *);
+void setEdgeSpreadOffset(void *);
 void setEdgeDebrisVelocity(void *);
 extern s32 sSoundPage;
 typedef struct { s32 low; s32 high; } EdgeRange;
@@ -115,7 +115,7 @@ void placeOnRandomOpenEdge(EdgeObj *obj) {
             return;
         }
         if (obj->type == 0x130 || obj->type == 0x138) {
-            func_80032E40(obj);
+            setEdgeSpreadOffset(obj);
         }
     }
 }

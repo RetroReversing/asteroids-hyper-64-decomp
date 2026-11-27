@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795823310.346878,
- "revision": 2615,
+ "saved_at": 1795823357.925689,
+ "revision": 2618,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -4886,7 +4886,7 @@
   },
   "211520:2147692096": {
    "vram": 2147692096,
-   "function": "func_80032E40",
+   "function": "setEdgeSpreadOffset",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5231,8 +5231,7 @@
     "-mgp32",
     "-mfp32",
     "-O2"
-   ],
-   "timeout": 20
+   ]
   },
   "320184:2147800760": {
    "vram": 2147800760,
@@ -7458,7 +7457,7 @@
   "func_80025454": {
    "vram": 2147636308,
    "best_score": 97373,
-   "best_by": "autopilot"
+   "best_by": "permuter-103079215373"
   },
   "loadShellAsset": {
    "vram": 2147646040,
@@ -7623,7 +7622,7 @@
   "func_80030140": {
    "vram": 2147680576,
    "best_score": 17714,
-   "best_by": "autopilot"
+   "best_by": "permuter-103079215406"
   },
   "startNewGame": {
    "vram": 2147682420,
@@ -7745,10 +7744,10 @@
    "matched_by": "manual-322ae004aa1f40ff",
    "readable": true
   },
-  "func_80032E40": {
+  "setEdgeSpreadOffset": {
    "vram": 2147692096,
    "matched_by": "manual-ac59715eb61c4e4d",
-   "readable": false
+   "readable": true
   },
   "placeOnRandomOpenEdge": {
    "vram": 2147692224,
@@ -8280,7 +8279,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8003A710": {
+  "updateShipUnlockEntity": {
    "vram": 2147723024,
    "matched_by": "autopilot",
    "readable": false
@@ -12069,7 +12068,7 @@
   "transformPointToScreen": "local_source_103079215420",
   "projectPointToScreen": "local_source_103079215421",
   "applyScaledVelocity": "local_source_103079215424",
-  "func_80032E40": "local_source_103079215431",
+  "setEdgeSpreadOffset": "local_source_103079215431",
   "setRandomEntityVelocity": "local_source_103079215433",
   "spawnFragmentEntity": "local_source_103079215437",
   "func_80033C64": "local_source_103079215440",
@@ -14186,7 +14185,7 @@
    "status": "open"
   },
   {
-   "name": "func_80032E40",
+   "name": "setEdgeSpreadOffset",
    "vram": 2147692096,
    "size": 128,
    "status": "open"
@@ -14828,7 +14827,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003A710",
+   "name": "updateShipUnlockEntity",
    "vram": 2147723024,
    "size": 128,
    "status": "open"
@@ -19678,6 +19677,12 @@
    "kind": "data"
   },
   {
+   "name": "sExcaliburUnlockedText",
+   "address": 2147507984,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "sSoundIdTable",
    "address": 2147509508,
    "size": 0,
@@ -20656,6 +20661,12 @@
    "kind": "func"
   },
   {
+   "name": "setEdgeSpreadOffset",
+   "address": 2147692096,
+   "size": 128,
+   "kind": "func"
+  },
+  {
    "name": "placeOnRandomOpenEdge",
    "address": 2147692224,
    "size": 748,
@@ -21127,6 +21138,12 @@
    "name": "updateTwinGunPod",
    "address": 2147720200,
    "size": 932,
+   "kind": "func"
+  },
+  {
+   "name": "updateShipUnlockEntity",
+   "address": 2147723024,
+   "size": 128,
    "kind": "func"
   },
   {

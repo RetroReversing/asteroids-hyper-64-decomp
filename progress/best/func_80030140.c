@@ -19,13 +19,13 @@ extern f32 m2c_fbits;
 void drawFontString(u8 *, s32, s32, s32, s32, s32, s32); /* matched callee */
 s32 drawTextString(s32, u8 *, f32 *); /* matched callee */
 void func_8000F114(void); /* matched callee */
-s32 getSoundPageValue(void); /* matched callee */
+s32 func_80021BC0(void); /* matched callee */
 void func_80023340(u8 *, s32, s32, s32, s32, s32); /* matched callee */
 s32 func_8002E7FC(void); /* matched callee */
 void * memSet(void *, s32, u32); /* matched callee */
 void updateMainMenuInput(void); /* matched callee */
 M2C_UNK func_80015630(M2C_UNK *, f32 *, s32 *, void **); /* extern */
-M2C_UNK loadModelViewMatrix(M2C_UNK);                     /* extern */
+M2C_UNK func_800156C4(M2C_UNK);                     /* extern */
 M2C_UNK func_800219F8(M2C_UNK, s32 *);              /* extern */
 M2C_UNK sprintf();              /* extern */
 extern u8 D_80005AAC;
@@ -141,7 +141,7 @@ block_14:
         func_80023340(&sp58, 0x85, 0x41, 0x3F800000, (s32) sp50, 1);
     }
     if (D_80075D58 == 0) {
-        D_80075D60 = getSoundPageValue() + 1;
+        D_80075D60 = func_80021BC0() + 1;
         D_80075D58 = 1;
     }
     updateMainMenuInput();
@@ -164,7 +164,7 @@ block_14:
         M2C_FIELD(temp_t1, s32 *, 4) = 0;
         sp20[2] = temp_fs0;
         func_80015630(&sp30, sp20, sp40, &gDisplayListPtr);
-        loadModelViewMatrix(0);
+        func_800156C4(0);
         sp20[2] = temp_fs0;
     } else {
         if (D_8006DF38 != 0) {

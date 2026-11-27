@@ -21661,7 +21661,7 @@
    "unit": "code_8002D944",
    "mode": "rom"
   },
-  "func_80032E40": {
+  "setEdgeSpreadOffset": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -21671,10 +21671,10 @@
     "platform": "n64",
     "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
    },
-   "symbols_sha256": "e79cde0ac1a5ad3afedf8d564ef50579417fb1a8d486ce2d7ed21445eae57a35",
-   "recorded_at": 1795798419.63304,
-   "attempt_id": 103079236675,
-   "source_sha256": "1a745ebe37e7241a759ddda39d0520ca37f9a557084558eb87a17aca8cfe51ac",
+   "symbols_sha256": "ae3fecc9118ccdace98a423d7f64ac21335be6091a13a9e54aca97f10ca543f1",
+   "recorded_at": 1795823336.176873,
+   "attempt_id": 103079240028,
+   "source_sha256": "88a76d653d5c56dc8cb818bb51d08b7ee858aad55f0245c03710059d6f80dc3d",
    "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
    "context_version": 166,
    "compiler": {
@@ -21693,7 +21693,7 @@
    },
    "compiler_identity": {
     "toolchain": "sn-n64-281",
-    "registry_sha256": "cecdf9b6c7789cecb342192e3e2fe5eab2a63e7feee28ed86044e8d1f074df37",
+    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
     "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
     "executables": {
      "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
@@ -21716,7 +21716,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -21725,34 +21725,8 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
-     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64"
-    ],
-    "language": "c",
     "context_unit": "local_source_103079215431",
-    "scoring_revision": "e250b80008d134095dc17b20c7d1fde4eb9016459e1e533deea433ae1f8dcb14",
+    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
     "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
    },
    "target_sha256": "b18d59b04eca45a4f97e2f3b1d6e8904052dfe66be325ded0e4fd343a0cf287a",
@@ -29909,7 +29883,7 @@
    "unit": "code_80036BD0",
    "mode": "rom"
   },
-  "func_8003A710": {
+  "updateShipUnlockEntity": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -85473,7 +85447,7 @@
   "7458216f8c5c1a16c5b2d327579c29b327920001f8c609f52cc45c4c1f2d253f": "typedef struct { s32 key; u16 value; } Entry32B8C;\nextern Entry32B8C sSoundPageOverrideEntries[];\n\nu16 lookupSoundPageOverride(void *arg0) {\n    u16 i;\n\n    for (i = 0; sSoundPageOverrideEntries[i].key != *(s32 *)((u8 *)arg0 + 0x80); i++) {\n        if (sSoundPageOverrideEntries[i].key == 0x2710 || i >= 6) {\n            return 0;\n        }\n    }\n    return sSoundPageOverrideEntries[i].value;\n}\n",
   "2b74ebbd09b614008511ac53a848a861033e3d7562d5580f04d16698f08072e7": "typedef struct {\n    s16 x;\n    s16 y;\n    u8 pad[0x1C];\n    s32 vx;\n    s32 vy;\n} Particle;\n\ns32 nextRandom(void);\nextern s32 D_800728A4;\nextern s32 sSoundPage;\n\n/* Places a particle at a random point on one of the screen edges, aims its velocity inward, and halves the position. */ void initEdgeParticlePosition(Particle *particle) {\n    s32 random;\n\n    random = nextRandom();\n    if (D_800728A4 != 0) {\n        if (random & 2) {\n            particle->x = 0x4000 - random;\n            if ((random & 1) || sSoundPage == 2) {\n                if (particle->vy < 0) {\n                    particle->vy = -particle->vy;\n                }\n                particle->y = -0x3000;\n            } else {\n                particle->y = 0x3000;\n            }\n        } else {\n            particle->y = 0x4000 - random;\n            if ((random & 1) || sSoundPage == 2) {\n                particle->x = -0x4000;\n                if (particle->vx < 0) {\n                    particle->vx = -particle->vx;\n                }\n            } else {\n                particle->x = 0x4000;\n            }\n        }\n    } else {\n        if (random & 2) {\n            particle->x = 0x4000 - random;\n            if ((random & 1) || sSoundPage == 2) {\n                if (particle->vy < 0) {\n                    particle->vy = -particle->vy;\n                }\n                particle->y = -0x3000;\n            } else {\n                particle->y = 0x3000;\n            }\n        } else {\n            particle->y = 0x4000 - random;\n            if ((random & 1) || sSoundPage == 2) {\n                particle->x = -0x4000;\n                if (particle->vx < 0) {\n                    particle->vx = -particle->vx;\n                }\n            } else {\n                particle->x = 0x4000;\n            }\n        }\n    }\n    particle->x >>= 1;\n    particle->y >>= 1;\n}\n",
   "e0b08074e0810250b534de346c654aa910819f045242324294847f7e949a3803": "s32 nextRandom(void);\ns16 angleSin(s16);\ns16 angleCos(s16);\ns16 vectorToAngle(s32, s32);\n\n/* Sets a debris object's speed and velocity: random speed from its edge area, direction from its position with a random spread. */ void setEdgeDebrisVelocity(u8 *debris) {\n    s32 speed;\n    s16 angle;\n    s16 aimAngle;\n    s32 *area = *(s32 **)(debris + 0x5C);\n\n    speed = (area[2] << 1) * nextRandom() / 32767 - area[2] + area[1];\n    *(u16 *)(debris + 0x66) = *(u16 *)((u8 *)area + 0xE);\n    aimAngle = vectorToAngle(*(s16 *)(debris + 0), *(s16 *)(debris + 2) - 0x4000);\n    {\n        s32 angleSpread = (nextRandom() >> 3) / 24 - 0x455;\n        angle = aimAngle - angleSpread;\n    }\n    *(s32 *)(debris + 0x20) = -((angleCos(angle) * speed) >> 8);\n    *(s32 *)(debris + 0x24) = (angleSin(angle) * speed) >> 8;\n}\n",
-  "1a745ebe37e7241a759ddda39d0520ca37f9a557084558eb87a17aca8cfe51ac": "s32 nextRandom();\n\nvoid func_80032E40(void *arg0) {\n    s32 temp_a0;\n    s32 var_a0;\n    s32 temp_v0;\n    void *temp_s0;\n\n    temp_s0 = *(void **)((char *)arg0 + 0x5C);\n    temp_v0 = nextRandom();\n    temp_a0 = *(s32 *)((char *)temp_s0 + 8);\n    var_a0 = (((temp_a0 << 1) * temp_v0) / 32767) - temp_a0;\n    var_a0 = var_a0 + *(s32 *)((char *)temp_s0 + 4);\n    if (*(s32 *)((char *)arg0 + 0x20) < 0) {\n        var_a0 = -var_a0;\n    }\n    *(s32 *)((char *)arg0 + 0x44) = var_a0;\n}\n",
+  "88a76d653d5c56dc8cb818bb51d08b7ee858aad55f0245c03710059d6f80dc3d": "s32 nextRandom();\n\n/* Sets obj's spread offset (+0x44) to a random value within its area bounds, negated when obj's vx is negative. */ void setEdgeSpreadOffset(void *obj) {\n    s32 spread;\n    s32 offset;\n    s32 rand;\n    void *bounds;\n\n    bounds = *(void **)((char *)obj + 0x5C);\n    rand = nextRandom();\n    spread = *(s32 *)((char *)bounds + 8);\n    offset = (((spread << 1) * rand) / 32767) - spread;\n    offset = offset + *(s32 *)((char *)bounds + 4);\n    if (*(s32 *)((char *)obj + 0x20) < 0) {\n        offset = -offset;\n    }\n    *(s32 *)((char *)obj + 0x44) = offset;\n}\n",
   "874839253193aa79cb35cc2c7ff96f9b59535ba2ccccae22c9d3f4f93f23a413": "s32 nextRandom(void);\ns32 absS32(s32);\nvoid initEdgeParticlePosition(void *);\nvoid func_80032E40(void *);\nvoid func_80032D34(void *);\nextern s32 sSoundPage;\ntypedef struct { s32 low; s32 high; } EdgeRange;\ntypedef struct { u8 pad0[0x1C]; u8 open[4]; u8 pad20[8]; EdgeRange range[4]; } EdgeArea;\ntypedef struct { s16 x; s16 y; u8 pad4[0x1C]; s32 vx; s32 vy; u8 pad28[0x34]; EdgeArea *area; u8 pad60[0x20]; s32 type; } EdgeObj;\n\n/* Places obj at a random point along one of the open edges of its area, aimed inward.\n * Falls back to initEdgeParticlePosition when there is no area or no edge is open. */\nvoid placeOnRandomOpenEdge(EdgeObj *obj) {\n    s32 xLow;\n    s32 xHigh;\n    s32 yLow;\n    s32 yHigh;\n    s32 tries;\n    u16 edge;\n    EdgeArea *area = obj->area;\n    u8 *openEdges;\n    EdgeRange *edgeRanges;\n\n    if (area == 0) {\n        initEdgeParticlePosition(obj);\n        return;\n    }\n    edge = (u32)nextRandom() >> 13;\n    tries = 0;\n    openEdges = area->open;\n    edgeRanges = area->range;\n    while (openEdges[edge] == 0) {\n        if (++tries == 4) {\n            initEdgeParticlePosition(obj);\n            return;\n        }\n        ++edge;\n        edge = edge % 4;\n    }\n    switch (edge) {\n    case 0:\n        xHigh = -0x4000;\n        xLow = xHigh;\n        obj->vx = absS32(obj->vx);\n        break;\n    case 1:\n        xHigh = 0x4000;\n        xLow = xHigh;\n        obj->vx = -absS32(obj->vx);\n        break;\n    case 2:\n        yHigh = -0x3000;\n        yLow = yHigh;\n        obj->vy = absS32(obj->vy);\n        break;\n    case 3:\n        yHigh = 0x3000;\n        yLow = yHigh;\n        obj->vy = -absS32(obj->vy);\n        break;\n    }\n    if (obj->type == 0x12F) {\n        switch (edge) {\n        case 0:\n        case 1:\n            xLow = edgeRanges[edge].low;\n            xHigh = 0;\n            break;\n        case 2:\n        case 3:\n            yLow = edgeRanges[edge].low;\n            yHigh = 0;\n            break;\n        }\n    }\n    switch (edge) {\n    case 0:\n    case 1:\n        yLow = edgeRanges[edge].low;\n        yHigh = edgeRanges[edge].high;\n        break;\n    case 2:\n    case 3:\n        xLow = edgeRanges[edge].low;\n        xHigh = edgeRanges[edge].high;\n        break;\n    }\n    if (xLow == xHigh) {\n        obj->x = xHigh;\n    } else {\n        s32 span = absS32(xHigh - xLow);\n        s32 pos = span * nextRandom() / 32767;\n        if (xLow < xHigh) {\n            pos += xLow;\n        } else {\n            pos += xHigh;\n        }\n        obj->x = pos;\n    }\n    if (yLow == yHigh) {\n        obj->y = yHigh;\n    } else {\n        s32 span = absS32(yHigh - yLow);\n        s32 pos = span * nextRandom() / 32767;\n        if (yLow < yHigh) {\n            pos += yLow;\n        } else {\n            pos += yHigh;\n        }\n        obj->y = pos;\n    }\n    if (sSoundPage == 5) {\n        if (obj->type == 0x12C) {\n            func_80032D34(obj);\n            return;\n        }\n        if (obj->type == 0x130 || obj->type == 0x138) {\n            func_80032E40(obj);\n        }\n    }\n}",
   "3b0fdce928b0eb51e42043834ddc17e9eb7d263a2bd0ad85c9a813532bfb1e0a": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n\ns16 angleSin();\ns16 angleCos();\ns32 nextRandom();\n\n/* Gives an entity a random lifetime and a random velocity from an angle and a speed taken from its params block. */ void setRandomEntityVelocity(void *entity) {\nint __repair_literal;\n\n    s32 lifetime;\n    s32 baseSpeed;\n    s32 randSpeed;\n    s32 speedScale;\n    s32 speed;\n    s32 angle;\n    s32 randAngle;\n    s32 velX;\n    s32 velY;\n    void *params;\n\n    randSpeed = nextRandom();\n    randAngle = nextRandom();\n    params = (*(void **)((char *)(entity) + 0x5C));\n    lifetime = (*(s32 *)((char *)(params) + 0xC)) * 0x3C;\n    (*(s16 *)((char *)(entity) + 0x66)) = lifetime;\n    angle = randAngle >> 3;\n    if ((*(s32 *)((char *)(params) + 4)) == 0) {\n        do { speedScale = ((u32) (randSpeed & 0xFFFF) >> 6); speedScale += 0x266; } while (0);\n        velX = (s32) (angleSin((s16) angle) * (((u32) (randSpeed & 0xFFFF) >> 6) + 0x266)) >> 8;\n        velY = (s32) (angleCos((s16) angle) * (((u32) (randSpeed & 0xFFFF) >> 6) + 0x266)) >> 8;\n    } else {\n        baseSpeed = (*(s32 *)((char *)(params) + 8));\n__repair_literal = 2;\n\n        speed = (((((*(s32 *)((char *)(params) + 8))) * __repair_literal * nextRandom(lifetime)) / 32767) - ((*(s32 *)((char *)(params) + 8)))) + (*(s32 *)((char *)(params) + 4));\n        velX = (s32) (angleSin((s16) angle, ((*(s32 *)((char *)(params) + 8)))) * speed) >> 8;\n        velY = (s32) (angleCos((s16) angle) * speed) >> 8;\n    }\n    (*(s32 *)((char *)(entity) + 0x20)) = velX;\n    (*(s32 *)((char *)(entity) + 0x24)) = velY;\n}\n",
   "45724a6f4c638ab3b15400ef65ac1795e4069883665608e9cca2c93d9be3ed9a": "typedef struct {\n    /* 0x00 */ s16 x;\n    /* 0x02 */ s16 y;\n    char pad4[0x1C];\n    /* 0x20 */ s32 velX;\n    /* 0x24 */ s32 velY;\n    char pad28[0x34];\n    /* 0x5C */ s32 owner;\n    char pad60[6];\n    /* 0x66 */ u16 limit;\n    /* 0x68 */ u16 timer;\n    /* 0x6A */ s16 frame;\n    char pad6C[0xC];\n    /* 0x78 */ u8 state;\n} Obj335F0;\n\ns32 lookupActorValue(void *);\ns32 absS32(s16);\ns16 angleSin(s16);\ns16 angleCos(s16);\ns32 releaseEntity(void *);\ns32 nextRandom();\nextern u8 D_80075E24;\nextern s32 sSoundPage;\n\n/* Per-frame update for a bonus spark: picks its animation frame, gives unowned sparks a random drift velocity, and rises on sound page 5. */ void updateBonusSpark(void *objPtr) {\n    Obj335F0 *obj = objPtr;\n    u16 rnd;\n    s16 angle;\n\n    if (sSoundPage == 5) {\n        if (obj->timer < obj->limit) {\n            obj->timer--;\n            return;\n        }\n        obj->frame = lookupActorValue(obj) + nextRandom() % 4;\n    } else {\n        obj->frame = lookupActorValue(obj) + nextRandom() % 3;\n    }\n    obj->state = 1;\n    if (obj->owner == 0) {\n        rnd = nextRandom();\n        angle = (s32) (nextRandom() << 0xD) >> 0x10;\n        obj->velX = (angleSin(angle) * ((rnd >> 6) + 0x733)) >> 0xA;\n        obj->velY = (angleCos(angle) * ((rnd >> 6) + 0x733)) >> 0xA;\n    }\n    if (sSoundPage == 5) {\n        obj->y = (absS32(obj->y) >> 1) + 0x1770;\n        if (++D_80075E24 == 2) {\n            D_80075E24--;\n            releaseEntity(obj);\n        }\n    }\n}\n",

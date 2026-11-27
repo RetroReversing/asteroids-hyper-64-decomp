@@ -17,29 +17,29 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK drawFontString(); /* extern */
-M2C_UNK playSceneSound(u8);                          /* extern */
+M2C_UNK func_80010FC0(u8);                          /* extern */
 M2C_UNK playStereoSoundPair(u8, u8);                      /* extern */
 M2C_UNK requestSlotLoad(M2C_UNK);                     /* extern */
 s32 func_80013260();                         /* extern */
 M2C_UNK drawMessageLog();                            /* extern */
 M2C_UNK drawTextString(M2C_UNK, M2C_UNK *, f32 *);   /* extern */
 M2C_UNK func_80015630(f32 *, f32 *, s32 *, void **); /* extern */
-M2C_UNK loadModelViewMatrix(M2C_UNK);                     /* extern */
+M2C_UNK func_800156C4(M2C_UNK);                     /* extern */
 M2C_UNK func_8001E440(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_800219F8(u8);                          /* extern */
-s32 getSoundPageValue(M2C_UNK *);                       /* extern */
+s32 func_80021BC0(M2C_UNK *);                       /* extern */
 M2C_UNK func_80022BD4(M2C_UNK *, M2C_UNK, M2C_UNK, f32, s8 *, s32); /* extern */
 M2C_UNK func_80023340(); /* extern */
 M2C_UNK initSessionState();                            /* extern */
-M2C_UNK loadShellAsset(M2C_UNK);                     /* extern */
+M2C_UNK func_80027A58(M2C_UNK);                     /* extern */
 M2C_UNK func_80027E54();                            /* extern */
 M2C_UNK func_8002D944(s32);                         /* extern */
 M2C_UNK func_8002E150();                            /* extern */
 M2C_UNK func_8002E3E8();                            /* extern */
 M2C_UNK func_8002EA54(s32);                         /* extern */
-M2C_UNK drawLatestMessageLine();                            /* extern */
+M2C_UNK func_8002EE48();                            /* extern */
 M2C_UNK func_8002F0C0(M2C_UNK *);                   /* extern */
-M2C_UNK drawDotMeter(M2C_UNK, M2C_UNK, s16);       /* extern */
+M2C_UNK func_8002F300(M2C_UNK, M2C_UNK, s16);       /* extern */
 M2C_UNK func_8002F4C8();                            /* extern */
 s32 strCompare(s32, M2C_UNK *);                  /* extern */
 M2C_UNK memSet(f32 *, M2C_UNK, M2C_UNK);     /* extern */
@@ -355,7 +355,7 @@ void func_80025454(void) {
     }
     if (D_80072980 == 1) {
         if (D_80072820 == 0) {
-            loadShellAsset(3);
+            func_80027A58(3);
             D_80072820 = 1;
         }
         func_8001E440(0, 1);
@@ -543,7 +543,7 @@ block_75:
     }
     if (D_8006DE54 == 1) {
         if (D_80072820 == 0) {
-            loadShellAsset(3);
+            func_80027A58(3);
             D_80072820 = 1;
         }
         func_8001E440(0, 1);
@@ -553,7 +553,7 @@ block_75:
     } else {
         if (D_8006DEEC == 1) {
             if (D_80072820 == 0) {
-                loadShellAsset(3);
+                func_80027A58(3);
                 D_80072820 = 1;
             }
             func_8001E440(0, 1);
@@ -572,7 +572,7 @@ block_75:
         }
         if (D_8006DEF4 == 1) {
             if (D_80072820 == 0) {
-                loadShellAsset(3);
+                func_80027A58(3);
                 D_80072820 = 1;
             }
             func_8001E440(0, 1);
@@ -605,7 +605,7 @@ block_12:
         }
         if (D_8006DEF8 != 0) {
             if (D_80072820 == 0) {
-                loadShellAsset(3);
+                func_80027A58(3);
                 D_80072820 = 1;
             }
             func_8001E440(0, 1);
@@ -665,7 +665,7 @@ block_106:
 block_117:
                     var_a0_3 = 4;
 block_118:
-                    loadShellAsset(var_a0_3);
+                    func_80027A58(var_a0_3);
                 }
                 D_80072820 = 1;
             }
@@ -732,7 +732,7 @@ loop_122:
                     goto block_158;
                 }
                 if ((D_80072840 == 1) && (D_800728C0 == 0)) {
-                    func_8002EA54(getSoundPageValue(&D_80003E24));
+                    func_8002EA54(func_80021BC0(&D_80003E24));
                     if (D_80072840 != 0) {
                         goto block_187;
                     }
@@ -783,7 +783,7 @@ block_165:
                             }
                         }
                     } else {
-                        var_s0_2 = getSoundPageValue(&D_80003E24) - 1;
+                        var_s0_2 = func_80021BC0(&D_80003E24) - 1;
                         if (var_s0_2 < 0) {
                             var_s0_2 = 0;
                         }
@@ -835,7 +835,7 @@ block_182:
                     }
 block_187:
                     if (D_8007282C == 3) {
-                        playSceneSound(D_80072818);
+                        func_80010FC0(D_80072818);
                         func_8002E150();
                     } else if (D_8007282C == 7) {
                         if (D_8006DF60 == 0) {
@@ -868,7 +868,7 @@ block_187:
                                 M2C_FIELD(temp_t0_2, s32 *, 4) = 0;
                                 sp50 = D_80004160;
                                 func_80015630(sp58, &sp48, &sp68, &gDisplayListPtr);
-                                loadModelViewMatrix(0);
+                                func_800156C4(0);
                                 sp48 = D_80004164;
                                 sp4C = D_80004168;
                                 drawTextString(0, &D_80004010, &sp48);
@@ -920,13 +920,13 @@ block_205:
                     if (temp_v1_2 == 0xE) {
                         if (D_800728C8 != 0) {
                             if ((D_80072840 == 1) && (D_800728C0 == D_80072840)) {
-                                drawLatestMessageLine();
+                                func_8002EE48();
                             }
                         }
                     }
                     if (D_8007282C == 0x12) {
-                        drawDotMeter(0x69, 0x64, D_800728B0);
-                        drawDotMeter(0x69, 0x82, D_800728B2);
+                        func_8002F300(0x69, 0x64, D_800728B0);
+                        func_8002F300(0x69, 0x82, D_800728B2);
                     }
                     temp_s1 = D_800728B8;
                     if ((temp_s1 == 1) && (D_80072890 == 0)) {
