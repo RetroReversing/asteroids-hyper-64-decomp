@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795823035.30461,
- "revision": 2606,
+ "saved_at": 1795823071.818023,
+ "revision": 2608,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -3226,7 +3226,7 @@
   },
   "318356:2147798932": {
    "vram": 2147798932,
-   "function": "func_8004CF94",
+   "function": "dispatchFragmentMode",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5925,38 +5925,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "299332:2147779908": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "updateAttachedPartPositions",
-   "vram": 2147779908
-  },
-  "310904:2147791480": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "updateRisingEffect",
-   "vram": 2147791480
   }
  },
  "instructions": "",
@@ -6178,8 +6146,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80036BD0": "common_code_80036BD0.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -9877,10 +9844,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8004CF94": {
+  "dispatchFragmentMode": {
    "vram": 2147798932,
    "matched_by": "permuter-103079215853",
-   "readable": false
+   "readable": true
   },
   "initTrackingShot": {
    "vram": 2147799064,
@@ -10125,7 +10092,7 @@
   "func_8005247C": {
    "vram": 2147820668,
    "best_score": 6855,
-   "best_by": "autopilot"
+   "best_by": "permuter-103079215902"
   },
   "updateActorState": {
    "vram": 2147821720,
@@ -12201,7 +12168,7 @@
   "updateFadeWithCollision": "local_source_103079215838",
   "updateFadeWithStep": "local_source_103079215839",
   "func_8004CA44": "local_source_103079215846",
-  "func_8004CF94": "local_source_103079215853",
+  "dispatchFragmentMode": "local_source_103079215853",
   "updateFlashingEffect": "local_source_103079215857",
   "initLinkedPartPair": "local_source_103079215859",
   "initEnemyActor": "local_source_103079215870",
@@ -16738,7 +16705,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004CF94",
+   "name": "dispatchFragmentMode",
    "vram": 2147798932,
    "size": 132,
    "status": "open"
@@ -22350,6 +22317,12 @@
    "kind": "func"
   },
   {
+   "name": "dispatchFragmentMode",
+   "address": 2147798932,
+   "size": 132,
+   "kind": "func"
+  },
+  {
    "name": "initTrackingShot",
    "address": 2147799064,
    "size": 248,
@@ -25852,6 +25825,11 @@
   {
    "address": 2148006449,
    "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 2148006456,
+   "type": "s32",
    "source": "match"
   },
   {

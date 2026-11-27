@@ -18,11 +18,11 @@ M2C_UNK updateFragmentSplit();                            /* extern */
 M2C_UNK func_8004CE50();                            /* extern */
 M2C_UNK updateGrowingEffect();                            /* extern */
 
-void func_8004CF94(void *arg0) {
-    u8 temp_v1;
+/* Runs the update for the fragment's current mode: 0 init, 1 follower, 2 split, 3 extra phase, 4 growing effect. */ void dispatchFragmentMode(void *fragment) {
+    u8 mode;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {
+    mode = M2C_FIELD(fragment, u8 *, 0x78);
+    switch (mode) {
     case 0:
         initSpawnedEntity();
         return;
