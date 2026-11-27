@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title desc">
-<title id="title">1,026 / 1,139 functions matched (90.1%)</title>
+<title id="title">1,027 / 1,139 functions matched (90.2%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="340" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">n64</text>
-<text x="20" y="59" font-size="16">1,026 / 1,139 functions matched (90.1%)</text>
+<text x="20" y="59" font-size="16">1,027 / 1,139 functions matched (90.2%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="720.632" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="721.335" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 1,026</text>
+<text x="36" y="118" font-size="13">Matched: 1,027</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 113</text>
+<text x="236" y="118" font-size="13">Attempt: 112</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 0</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -140,8 +140,8 @@
 <g><title>loadBootDataBlock: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000B9FC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="430.000" y="160" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8000B9FC: {&#x27;matched&#x27;: 1}</title>
+<rect x="430.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000BB2C: {&#x27;attempt&#x27;: 1}</title>
 <rect x="440.000" y="160" width="8.000" height="8" fill="#bf8700"/>
@@ -281,7 +281,7 @@
 <g><title>func_80010F9C: {&#x27;attempt&#x27;: 1}</title>
 <rect x="90.000" y="170" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80010FC0: {&#x27;matched&#x27;: 1}</title>
+<g><title>playSceneSound: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>playStereoSoundPair: {&#x27;matched&#x27;: 1}</title>
@@ -1205,7 +1205,7 @@
 <g><title>func_80038658: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800386D0: {&#x27;matched&#x27;: 1}</title>
+<g><title>dispatchEmitterState: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initEmitterHead: {&#x27;matched&#x27;: 1}</title>

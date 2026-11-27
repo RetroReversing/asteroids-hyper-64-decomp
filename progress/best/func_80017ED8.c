@@ -86,13 +86,13 @@ void func_80017ED8(void) {
     s8 var_s5;
     s8 var_s6;
     s8 var_s7;
-    u16 temp_a0;
-    u16 temp_a0_2;
-    u16 temp_a0_3;
-    u16 temp_v0;
-    u16 temp_v1_2;
-    u16 temp_v1_3;
-    u16 temp_v1_4;
+    s32 temp_a0 ;
+    s32 temp_a0_2 ;
+    s32 temp_a0_3 ;
+    s32 temp_v0 ;
+    s32 temp_v1_2 ;
+    s32 temp_v1_3 ;
+    s32 temp_v1_4 ;
 
     if (sStateCounter != 0) {
         var_s1 = 0;

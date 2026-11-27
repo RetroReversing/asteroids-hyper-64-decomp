@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK drawFontString(); /* extern */
-M2C_UNK func_80010FC0(u8);                          /* extern */
+M2C_UNK playSceneSound(u8);                          /* extern */
 M2C_UNK playStereoSoundPair(u8, u8);                      /* extern */
 M2C_UNK requestSlotLoad(M2C_UNK);                     /* extern */
 s32 func_80013260();                         /* extern */
@@ -835,7 +835,7 @@ block_182:
                     }
 block_187:
                     if (D_8007282C == 3) {
-                        func_80010FC0(D_80072818);
+                        playSceneSound(D_80072818);
                         func_8002E150();
                     } else if (D_8007282C == 7) {
                         if (D_8006DF60 == 0) {

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795821329.046442,
- "revision": 2575,
+ "saved_at": 1795821566.304092,
+ "revision": 2578,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -3256,7 +3256,7 @@
   },
   "234192:2147714768": {
    "vram": 2147714768,
-   "function": "func_800386D0",
+   "function": "dispatchEmitterState",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5925,19 +5925,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "419276:2147899852": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "setSoundVolumeById",
-   "vram": 2147899852
   }
  },
  "instructions": "",
@@ -6159,8 +6146,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80051EDC_066400": "common_code_80051EDC_066400.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -6365,8 +6351,8 @@
   },
   "func_8000B9FC": {
    "vram": 2147531260,
-   "best_score": 3342,
-   "best_by": "autopilot"
+   "matched_by": "manual-d377078f002946cc",
+   "readable": false
   },
   "func_8000BB2C": {
    "vram": 2147531564,
@@ -6593,10 +6579,10 @@
    "best_score": 220,
    "best_by": "autopilot"
   },
-  "func_80010FC0": {
+  "playSceneSound": {
    "vram": 2147553216,
    "matched_by": "manual-3f42484959ce4eeb",
-   "readable": false
+   "readable": true
   },
   "playStereoSoundPair": {
    "vram": 2147553476,
@@ -7205,8 +7191,8 @@
   },
   "func_80017ED8": {
    "vram": 2147581656,
-   "best_score": 15812,
-   "best_by": "autopilot"
+   "best_score": 15547,
+   "best_by": "permuter-103079215317"
   },
   "func_800186D4": {
    "vram": 2147583700,
@@ -7445,8 +7431,8 @@
   },
   "func_80023B08": {
    "vram": 2147629832,
-   "best_score": 11440,
-   "best_by": "autopilot"
+   "best_score": 60,
+   "best_by": "manual-62030ce5bcdf4c6c"
   },
   "func_80023D88": {
    "vram": 2147630472,
@@ -8128,7 +8114,7 @@
    "matched_by": "manual-13ef5e5c05594163",
    "readable": false
   },
-  "func_800386D0": {
+  "dispatchEmitterState": {
    "vram": 2147714768,
    "matched_by": "permuter-103079215505",
    "readable": false
@@ -8285,8 +8271,8 @@
   },
   "func_80039FAC": {
    "vram": 2147721132,
-   "best_score": 5125,
-   "best_by": "autopilot"
+   "best_score": 5090,
+   "best_by": "permuter-103079215536"
   },
   "func_8003A698": {
    "vram": 2147722904,
@@ -12101,7 +12087,7 @@
   "initSoundEmitter": "local_source_103079215495",
   "rampSoundEmitterLevel": "local_source_103079215503",
   "func_80038658": "local_source_103079215504",
-  "func_800386D0": "local_source_103079215505",
+  "dispatchEmitterState": "local_source_103079215505",
   "func_80038AE8": "local_source_103079215508",
   "beginFadeState": "local_source_103079215516",
   "setEntityFrameRange": "local_source_103079215522",
@@ -12783,7 +12769,7 @@
    "status": "open"
   },
   {
-   "name": "func_80010FC0",
+   "name": "playSceneSound",
    "vram": 2147553216,
    "size": 260,
    "status": "open"
@@ -14643,7 +14629,7 @@
    "status": "open"
   },
   {
-   "name": "func_800386D0",
+   "name": "dispatchEmitterState",
    "vram": 2147714768,
    "size": 132,
    "status": "open"
@@ -20063,6 +20049,12 @@
    "kind": "func"
   },
   {
+   "name": "playSceneSound",
+   "address": 2147553216,
+   "size": 260,
+   "kind": "func"
+  },
+  {
    "name": "playStereoSoundPair",
    "address": 2147553476,
    "size": 456,
@@ -20942,6 +20934,12 @@
    "name": "rampSoundEmitterLevel",
    "address": 2147714508,
    "size": 140,
+   "kind": "func"
+  },
+  {
+   "name": "dispatchEmitterState",
+   "address": 2147714768,
+   "size": 132,
    "kind": "func"
   },
   {
@@ -25133,6 +25131,11 @@
   {
    "address": 2147484444,
    "type": "s32[]",
+   "source": "match"
+  },
+  {
+   "address": 2147484848,
+   "type": "f32",
    "source": "match"
   },
   {

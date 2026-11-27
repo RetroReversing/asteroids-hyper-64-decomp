@@ -2950,6 +2950,106 @@
    "unit": "code_80009510",
    "mode": "rom"
   },
+  "func_8000B9FC": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
+   },
+   "symbols_sha256": "9a9612cc19c0f8b8f1a6ae105aba0d55386b87bd19a5a34447b8c9a99a064897",
+   "recorded_at": 1795821539.7081542,
+   "attempt_id": 103079239793,
+   "source_sha256": "ef218fe0ce7a0386321fb692c4e932d717f5195d03aee085f89dc6b39ac2d0e4",
+   "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp32"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe",
+     "game_code": "NAHE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
+     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
+    "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
+   },
+   "target_sha256": "50d96ad3d674ab9a2b846c4449ae03b29c8a34234ee33db5cf8b0db6ed6611c2",
+   "relocations_sha256": "26c7cbf3f14df196c0a05a2dbce04cd4e24d6eec2ee5ccd8d0e54fdaf3f406d0",
+   "vram": 2147531260,
+   "unit": "code_80009510",
+   "mode": "rom"
+  },
   "appendZBufferClearDlist": {
    "format": 1,
    "verdict": "exact",
@@ -5526,7 +5626,7 @@
    "unit": "code_8000F114",
    "mode": "rom"
   },
-  "func_80010FC0": {
+  "playSceneSound": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -5536,10 +5636,10 @@
     "platform": "n64",
     "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
    },
-   "symbols_sha256": "9dfc4fb869dbfbe77b540d72af18302194219b319516dc6ac406a068664a8778",
-   "recorded_at": 1795821320.869266,
-   "attempt_id": 103079239789,
-   "source_sha256": "85e1343c9b3262619478aa2d63b35d4d20014018ab1a485076eee975573d6a43",
+   "symbols_sha256": "9a9612cc19c0f8b8f1a6ae105aba0d55386b87bd19a5a34447b8c9a99a064897",
+   "recorded_at": 1795821419.068223,
+   "attempt_id": 103079239791,
+   "source_sha256": "dd59be866b8a9d0f04f9f92faed8330fe52abedd8a6cfed7713f02853fe30386",
    "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
    "context_version": 1,
    "compiler": {
@@ -5581,7 +5681,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -5590,32 +5690,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
-     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
     "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
@@ -26827,7 +26901,7 @@
    "unit": "local_source_103079215504",
    "mode": "rom"
   },
-  "func_800386D0": {
+  "dispatchEmitterState": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -85155,6 +85229,7 @@
   "4ae25f64eb06cd1bda5deddf76eeaf8063d2f4dfb04375853df59cb2cef81a29": "/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK MusSetMasterVolume(M2C_UNK, s32);           /* extern */\nM2C_UNK loadBootDataBlock();                            /* extern */\nM2C_UNK func_8000C530(M2C_UNK);                     /* extern */\nM2C_UNK func_80010A50();                            /* extern */\nM2C_UNK initAudioSystem();                            /* extern */\ns32 func_8005E230(M2C_UNK *);                       /* extern */\nM2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */\nM2C_UNK osCreateScheduler(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */\nM2C_UNK osScAddClient(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */\nextern s32 osTvType;\nextern s32 D_8006DE50;\nextern s32 D_8006DE54;\nextern s16 D_800728B0;\nextern s16 D_800728B2;\nextern s16 D_800728B4;\nextern M2C_UNK D_8008F610;\nextern M2C_UNK D_8008F628;\nextern M2C_UNK D_8008F630;\nextern M2C_UNK D_8008F648;\nextern M2C_UNK sAudioSched;\nextern M2C_UNK D_80091908;\nextern M2C_UNK D_80091B90;\nextern s32 D_80091B9C;\n\n/* Creates the audio message queues and scheduler (the scheduler period depends on the TV type), loads boot data, and sets the left and right master volumes. */ void initAudioScheduler(void) {\n    osCreateMesgQueue(&D_8008F610, &D_8008F628, 1);\n    osCreateMesgQueue(&D_8008F630, &D_8008F648, 8);\n    if (osTvType == 0) {\n        D_8006DE54 = 1;\n    } else if (osTvType != 1) {\n        D_8006DE50 = 1;\n    }\n    if (D_8006DE50 == 0) {\n        osCreateScheduler(&sAudioSched, &D_80091908, 0x7F, 2, 2);\n    } else {\n        osCreateScheduler(&sAudioSched, &D_80091908, 0x7F, 0x1E, 2);\n    }\n    osScAddClient(&sAudioSched, &D_80091B90, &D_8008F630);\n    D_80091B9C = func_8005E230(&sAudioSched);\n    loadBootDataBlock();\n    func_8000C530(4);\n    initAudioSystem();\n    MusSetMasterVolume(2, D_800728B0 * D_800728B4);\n    MusSetMasterVolume(1, D_800728B2 * D_800728B4);\n    func_80010A50();\n}\n",
   "65161bb357754edce9d85b8115e219977aa9a5160d5af5c2b736c0ebbc3e6fdf": "s32 heapAlloc();\nextern s32 D_8006DE70;\nextern s32 D_8006DE74;\nextern s32 D_8006DE88;\nextern s32 D_8006DE8C;\nextern s32 D_8006DE90;\nextern s32 D_8006DE94;\nextern s32 D_8006DE98;\nextern s16 gScreenWidth;\nextern s16 gScreenHeight;\nextern s32 D_8006E9C8;\nextern s32 sAssetHeap;\nextern s32 D_80083AB4;\nextern s32 sFrameBuffer0;\nextern s32 sFrameBuffer1;\nextern s32 D_800DFEA0;\n\n/* Allocates the frame buffers, depth buffer and asset heaps from the bump heap. With fullSet == 0 it also allocates the extra working buffers; otherwise only the one extra buffer for the reduced set. */ void allocScreenBuffers(s32 fullSet) {\n    D_800DFEA0 = heapAlloc(gScreenWidth * gScreenHeight * 2, 6);\n    sFrameBuffer0 = heapAlloc(gScreenWidth * gScreenHeight * 2, 6);\n    sFrameBuffer1 = heapAlloc(gScreenWidth * gScreenHeight * 2, 6);\n    sAssetHeap = heapAlloc(0x17700, 6);\n    D_80083AB4 = heapAlloc(0x17700, 6);\n    D_8006DE74 = heapAlloc(0x200, 6);\n    D_8006DE70 = heapAlloc(0x2EE0, 6);\n    if (fullSet == 0) {\n        D_8006DE88 = heapAlloc((gScreenWidth * gScreenHeight * 2) + 0x800, 6);\n        D_8006DE98 = heapAlloc(0x105B8, 6);\n        D_8006DE8C = heapAlloc(0x68FB0, 6);\n        D_8006DE90 = heapAlloc(0x155CC0, 6);\n        D_8006DE94 = heapAlloc(0x400, 6);\n        return;\n    }\n    D_8006E9C8 = heapAlloc(0x2EE00, 6);\n}\n",
   "975dbc6d7b34f4e432103f4529c41dcf228fc2af70ee2b3098c1b95a87c0b833": "extern void osCreateMesgQueue(void *, void *, s32);\nextern void osPiStartDma(void *, s32, s32, void *, void *, s32, void *);\nextern void osRecvMesg(void *, void *, s32);\nextern void func_80011E10(void *);\nextern void func_80011E68();\nextern void func_8003DD60();\nextern void func_8000B750(s32);\nextern void osViSetSpecialFeatures(u32);\nextern u8 *D_8006DE9C;\nextern s32 D_800DFE8C;\nextern s32 D_800DFE94;\nextern u8 D_801000E0[];\nextern u8 D_B00846C0[];\nextern u8 D_B00847C0[];\ntypedef struct {\n    u8 pad0[0x27148];\n    s16 count;\n    u8 pad1[0x27168 - 0x2714A];\n    s32 buffer;\n    u8 pad2[0x27170 - 0x2716C];\n} FrameState;\nextern FrameState D_80091BA0[];\n\n/* Boot-time setup: DMAs the boot data block from ROM into RAM, runs the init steps that use it, and sets the two frame buffers' state and the VI special features. */ void loadBootDataBlock(void) {\n    u8 queue[0x18];\n    u8 ioMsg[0x18];\n    s32 msgBuf;\n    s32 size;\n    u8 *romStart;\n\n    osCreateMesgQueue(queue, &msgBuf, 1);\n    romStart = D_B00846C0;\n    size = D_B00847C0 - romStart;\n    D_8006DE9C = D_801000E0;\n    osPiStartDma(ioMsg, 0, 0, romStart, D_801000E0, size, queue);\n    osRecvMesg(queue, 0, 1);\n    func_80011E10(D_801000E0 + (((u32) (size + 3) >> 2) * 4));\n    func_80011E68();\n    func_8003DD60();\n    func_80011E68();\n    func_8000B750(0);\n    D_80091BA0[0].count = 2;\n    D_80091BA0[1].count = 2;\n    D_80091BA0[0].buffer = D_800DFE8C;\n    D_80091BA0[1].buffer = D_800DFE94;\n    osViSetSpecialFeatures(0x56);\n}\n",
+  "ef218fe0ce7a0386321fb692c4e932d717f5195d03aee085f89dc6b39ac2d0e4": "typedef struct { u32 w0; u32 w1; } Gwords;\ntypedef union { Gwords words; long long force_structure_alignment; } Gfx_;\ns32 osVirtualToPhysical(s32);\nextern f32 D_800004B0;\nextern u8 D_1000000[];\nextern u8 D_8006DE78[];\nextern s32 D_8006DE9C;\nextern s16 gScreenWidth;\nextern s16 gScreenHeight;\n#define _SHIFTL(v, s, w) ((u32) (((u32) (v) & ((0x01 << (w)) - 1)) << (s)))\n#define gCmd(pkt, a, b) { Gfx_ *_g = (Gfx_ *) (pkt); _g->words.w0 = (a); _g->words.w1 = (u32) (b); }\n\nGfx_ *func_8000B9FC(Gfx_ *gfx, s32 arg1) {\n    gCmd(gfx++, 0xDC080008, D_8006DE78);\n    gCmd(gfx++, 0xDB060000, 0);\n    gCmd(gfx++, 0xDB060004, osVirtualToPhysical(D_8006DE9C));\n    gCmd(gfx++, 0xDB060008, osVirtualToPhysical(arg1));\n    gCmd(gfx++, 0xDE000000, D_1000000);\n    gCmd(gfx++, 0xED000000, _SHIFTL((s32) ((f32) gScreenWidth * *(f32 *) 0x800004B0), 12, 12) | _SHIFTL((s32) ((f32) gScreenHeight * *(f32 *) 0x800004B0), 0, 12));\n    return gfx;\n}\n",
   "0254ca3785dbe24361b9fc2f35f5ebe12c95c0a72207a66c7281f3e79008290f": "typedef struct { u32 w0; u32 w1; } Gwords;\ntypedef union { Gwords words; long long force_structure_alignment; } Gfx_;\ns32 osVirtualToPhysical(s32);\nextern s16 gScreenWidth;\nextern s16 gScreenHeight;\n#define _SHIFTL(v, s, w) ((u32) (((u32) (v) & ((0x01 << (w)) - 1)) << (s)))\n#define gCmd(pkt, a, b) { Gfx_ *_g = (Gfx_ *) (pkt); _g->words.w0 = (a); _g->words.w1 = (u32) (b); }\n#define gSetImg(pkt, cmd, fmt, siz, width, i) gCmd(pkt, _SHIFTL(cmd, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL((width) - 1, 0, 12), i)\n#define gFillRect(pkt, ulx, uly, lrx, lry) gCmd(pkt, _SHIFTL(0xF6, 24, 8) | _SHIFTL((lrx), 14, 10) | _SHIFTL((lry), 2, 10), _SHIFTL((ulx), 14, 10) | _SHIFTL((uly), 2, 10))\n\n/* Appends RDP commands that clear the z-buffer: point the depth image at the buffer, fill the screen with max depth, then sync. */ /* Appends RDP commands to a display list that clears the z-buffer: sets the depth image, fills the screen with the max depth, then restores the colour image. */ Gfx_ *appendZBufferClearDlist(Gfx_ *dl, s32 zBufferAddr) {\n    gCmd(dl++, 0xE7000000, 0);\n    gSetImg(dl++, 0xFE, 0, 0, 1, osVirtualToPhysical(zBufferAddr));\n    gCmd(dl++, 0xE3000A01, 0x300000);\n    gCmd(dl++, 0xE200001C, 0x0F0A4000);\n    gSetImg(dl++, 0xFF, 0, 2, gScreenWidth, osVirtualToPhysical(zBufferAddr));\n    gCmd(dl++, 0xF7000000, 0xFFFCFFFC);\n    gFillRect(dl++, 0, 0, gScreenWidth - 1, gScreenHeight - 1);\n    gCmd(dl++, 0xE7000000, 0);\n    return dl;\n}\n",
   "9fc138c81e4db1026046317a89711ab1f6e8f758a513928e1441007784e65bff": "void func_8002F024();\nvoid osViSetMode(void *);\nvoid osViSetSpecialFeatures(u32);\nvoid func_8000B750(s32);\nvoid func_80011E68();\nvoid func_80011E94();\nextern s32 D_8006DE50;\nextern s16 gScreenWidth;\nextern s16 D_8006DEAA;\nextern char D_80082060[];\nextern char D_800820B0[];\nextern char D_80082150[];\nextern char D_800821A0[];\nextern s32 D_800DFE8C;\nextern s32 D_800DFE94;\ntypedef struct {\n    u8 pad0[0x27148];\n    s16 count;\n    u8 pad1[0x27168 - 0x2714A];\n    s32 buffer;\n    u8 pad2[0x27170 - 0x2716C];\n} FrameState;\nextern FrameState D_80091BA0[];\n\n/* Stores the screen width and height, then sets the VI mode and special features for the hi-res (width >= 321) or standard layout. */\ns32 setScreenMode(s32 result, s16 width, s16 height) {\n    s32 var_a0;\n\n    gScreenWidth = width;\n    D_8006DEAA = height;\n    func_80011E94();\n    func_80011E68();\n    if (gScreenWidth >= 0x141) { func_8000B750(1); } else { func_8000B750(0); }\n    D_80091BA0[0].count = 2;\n    D_80091BA0[1].count = 2;\n    D_80091BA0[0].buffer = D_800DFE8C;\n    D_80091BA0[1].buffer = D_800DFE94;\n    if (gScreenWidth >= 0x141) {\n        if (D_8006DE50 != 0) { osViSetMode(D_800821A0); } else { osViSetMode(D_800820B0); }\n        osViSetSpecialFeatures(0x9AU);\n        return result;\n    }\n    if (D_8006DE50 != 0) { osViSetMode(D_80082150); } else { osViSetMode(D_80082060); }\n    osViSetSpecialFeatures(0x56U);\n    func_8002F024();\n    return result;\n}",
   "9a090ab34c7bfa7016f48c844970aceb56505ad49cd6d33b7d0a7c0bffdd410f": "extern u16 sPortButtons[];\nextern u16 *sPadData[];\nextern s32 sPadConnected[];\nextern s32 sPfsMessageQueue;\nextern s32 sContReadData;\ns32 osContStartReadData(void *);\ns32 osRecvMesg(void *, s32, s32);\nvoid osContGetReadData(void *);\n/* Reads the controllers and copies the first button word of each connected port into sPortButtons; returns the per-port pad data pointers. */ u16 **readControllerPorts(void) {\n    s32 i;\n    u16 buttons;\n    u16 v;\n    u16 *padData;\n    u16 *dst;\n    u16 **src;\n    s32 *connected;\n    osContStartReadData(&sPfsMessageQueue);\n    osRecvMesg(&sPfsMessageQueue, 0, 1);\n    osContGetReadData(&sContReadData);\n    i = 0;\n    dst = sPortButtons;\n    src = sPadData;\n    connected = sPadConnected;\n    for (; i < 4; i++) {\n        if (*connected != 0) {\n            padData = *src;\n            buttons = *padData;\n            if (connected && src && padData) { *dst = buttons; } else { *dst = buttons; }\n        }\n        dst++;\n        src++;\n        connected++;\n    }\n    return sPadData;\n}\n",
@@ -85185,7 +85260,7 @@
   "a3fd74c05e5d407689d3bc6ae853a8a03fc65d31ab7de3958ffc00e79d3979bb": "extern s32 D_8006DFA0;\nextern s32 sRumbleDuration[];\nextern s32 sRumbleElapsed[];\nextern u8 sRumbleReady[];\nextern s32 D_800F9050[];\nvoid queueRumbleCommand(s32, s32, s32);\n\n/* Counts one frame for a controller slot's rumble. When the slot's rumble is active and its\n * elapsed count reaches the duration, queues a stop command for it. */\nvoid tickRumbleTimer(s32 slot) {\n    s32 elapsed;\n\n    if (sRumbleReady[slot] != 0 && D_8006DFA0 == 0) {\n        if (D_800F9050[slot] == 1) {\n            elapsed = sRumbleElapsed[slot] + 1;\n            sRumbleElapsed[slot] = elapsed;\n            if (elapsed >= sRumbleDuration[slot]) {\n                queueRumbleCommand(slot, 2, 0);\n            }\n        }\n    }\n}",
   "e3f15ab8e71ab507e0632c3ce337a82811a01bbeae2ed8e7707ad8ac72d01ce8": "extern char sPfsPaks[];\nextern s32 D_800F9050[];\ns32 __osMotorAccess(void *, s32);\ns32 initControllerPaks(s32);\n\n/* Initialises the controller Paks, then turns off the rumble motor on all four slots and marks each slot as ready. */ void initAllRumblePaks(void) {\n    void *pak1;\n    void *pak2;\n    void *pak3;\n\n    initControllerPaks(0);\n    __osMotorAccess(sPfsPaks, 0);\n    __osMotorAccess(sPfsPaks, 0);\n    __osMotorAccess(sPfsPaks, 0);\n    pak1 = sPfsPaks + 0x68;\n    __osMotorAccess(pak1, 0);\n    __osMotorAccess(pak1, 0);\n    __osMotorAccess(pak1, 0);\n    pak2 = sPfsPaks + 0xD0;\n    __osMotorAccess(pak2, 0);\n    __osMotorAccess(pak2, 0);\n    __osMotorAccess(pak2, 0);\n    pak3 = sPfsPaks + 0x138;\n    __osMotorAccess(pak3, 0);\n    __osMotorAccess(pak3, 0);\n    __osMotorAccess(pak3, 0);\n    D_800F9050[0] = 2;\n    D_800F9050[1] = 2;\n    D_800F9050[2] = 2;\n    D_800F9050[3] = 2;\n}\n",
   "b26920b5cafabf94cce17053ed3527e726c5494b7403be5553106121ae5e67d2": "typedef struct { u8 unk0[0x68]; } PakRec;\ns32 __osMotorAccess(void *, s32);\nextern u8 D_800F0F0C[];\nextern PakRec sPfsPaks[];\nextern s32 D_800F9050[];\n\n/* Stops rumble on a controller slot's Pak: remaps the slot if another slot shares its controller, then sends motor-off to its Pak. */ void stopControllerRumble(s32 slot) {\n    if (slot == 1) {\n        if (D_800F0F0C[1] == 0) {\n            if (D_800F0F0C[2] == slot) {\n                slot = 2;\n            } else if (D_800F0F0C[3] == slot) {\n                slot = 3;\n            }\n        }\n    } else if (slot == 2) {\n        if (D_800F0F0C[2] == 0) {\n            if (D_800F0F0C[3] == 1) {\n                slot = 3;\n            }\n        }\n    }\n    __osMotorAccess(&sPfsPaks[slot], 0);\n    __osMotorAccess(&sPfsPaks[slot], 0);\n    __osMotorAccess(&sPfsPaks[slot], 0);\n    D_800F9050[slot] = 2;\n}\n",
-  "85e1343c9b3262619478aa2d63b35d4d20014018ab1a485076eee975573d6a43": "typedef struct {\n    s16 volumeX;\n    s16 volumeY;\n    s16 volumeZ;\n    u8 pad6[6];\n    s16 level;\n    u8 padE[6];\n    s32 unk14;\n    s32 position;\n    u8 pad1C[0x4E];\n    u16 sound;\n} AudioVoice;\nextern volatile AudioVoice *volatile gAudioVoice;\nextern u16 gSoundIdBase;\nextern u8 sModelHandles[];\nvoid setSceneLighting(void);\nvoid func_8001A620(void *, void *, s32, s32, s32);\n\nvoid func_80010FC0(u32 soundIndex) {\n    setSceneLighting();\n    if (soundIndex == 1) {\n        gAudioVoice->level = 0x1199;\n        gAudioVoice->level = 0x1199;\n        gAudioVoice->level = 0x1199;\n    } else {\n        gAudioVoice->level = 0x1000;\n        gAudioVoice->level = 0x1000;\n        gAudioVoice->level = 0x1000;\n    }\n    gAudioVoice->unk14 = 0x2E1;\n    gAudioVoice->volumeX = 0x1999;\n    gAudioVoice->volumeY = 0;\n    gAudioVoice->volumeZ = 0x4000;\n    gAudioVoice->position += 0x10;\n    gAudioVoice->sound = gSoundIdBase + soundIndex;\n    if (soundIndex == 1) {\n        gAudioVoice->sound = gSoundIdBase + 2;\n    } else if (soundIndex == 2) {\n        gAudioVoice->sound = gSoundIdBase + 1;\n    }\n    if (soundIndex < 8) {\n        func_8001A620(gAudioVoice, sModelHandles, 0, 0, 1);\n    }\n}\n",
+  "dd59be866b8a9d0f04f9f92faed8330fe52abedd8a6cfed7713f02853fe30386": "typedef struct {\n    s16 volumeX;\n    s16 volumeY;\n    s16 volumeZ;\n    u8 pad6[6];\n    s16 level;\n    u8 padE[6];\n    s32 unk14;\n    s32 position;\n    u8 pad1C[0x4E];\n    u16 sound;\n} AudioVoice;\nextern volatile AudioVoice *volatile gAudioVoice;\nextern u16 gSoundIdBase;\nextern u8 sModelHandles[];\nvoid setSceneLighting(void);\nvoid func_8001A620(void *, void *, s32, s32, s32);\n\n/* Sets up the shared audio voice for one sound effect: the level (quieter for index 1),\n * volume and position, then picks the sound id from gSoundIdBase (indices 1 and 2 swap)\n * and starts playback for indices below 8. */\nvoid playSceneSound(u32 soundIndex) {\n    setSceneLighting();\n    if (soundIndex == 1) {\n        gAudioVoice->level = 0x1199;\n        gAudioVoice->level = 0x1199;\n        gAudioVoice->level = 0x1199;\n    } else {\n        gAudioVoice->level = 0x1000;\n        gAudioVoice->level = 0x1000;\n        gAudioVoice->level = 0x1000;\n    }\n    gAudioVoice->unk14 = 0x2E1;\n    gAudioVoice->volumeX = 0x1999;\n    gAudioVoice->volumeY = 0;\n    gAudioVoice->volumeZ = 0x4000;\n    gAudioVoice->position += 0x10;\n    gAudioVoice->sound = gSoundIdBase + soundIndex;\n    if (soundIndex == 1) {\n        gAudioVoice->sound = gSoundIdBase + 2;\n    } else if (soundIndex == 2) {\n        gAudioVoice->sound = gSoundIdBase + 1;\n    }\n    if (soundIndex < 8) {\n        func_8001A620(gAudioVoice, sModelHandles, 0, 0, 1);\n    }\n}",
   "ca014be4811062f02851789c307ede53ecf43c022a5a6ae5f1a24a69e9220504": "typedef struct {\n    s16 volumeX;\n    s16 volumeY;\n    s16 volumeZ;\n    u8 pad6[6];\n    s16 level;\n    u8 padE[0xA];\n    s32 position;\n    u8 pad1C[0x4E];\n    u16 sound;\n} AudioVoice;\nextern volatile AudioVoice *volatile gAudioVoice;\nextern u16 gSoundIdBase;\nextern u8 D_80078578[];\nvoid func_800118A8(void);\nvoid func_8001A620(void *, void *, s32, s32, s32);\n\nstatic inline void startPairVoice(u32 soundIndex, s32 advance, s16 posX, s16 posY) {\n    if (soundIndex == 2) {\n        gAudioVoice->level = 0x1199;\n        gAudioVoice->level = 0x1199;\n        gAudioVoice->level = 0x1199;\n    } else {\n        gAudioVoice->level = 0x1000;\n        gAudioVoice->level = 0x1000;\n        gAudioVoice->level = 0x1000;\n    }\n\n    if (advance != 0) {\n        gAudioVoice->position += advance;\n    }\n    gAudioVoice->volumeX = posX;\n    gAudioVoice->volumeY = posY;\n    gAudioVoice->volumeZ = 0x4000;\n    gAudioVoice->sound = gSoundIdBase + soundIndex;\n    if (soundIndex == 1) {\n        gAudioVoice->sound = gSoundIdBase + 2;\n    } else if (soundIndex == 2) {\n        gAudioVoice->sound = gSoundIdBase + 1;\n    }\n    if (soundIndex < 8) {\n        func_8001A620(gAudioVoice, D_80078578, 0, 0, 1);\n    }\n}\n\n/* Runs the audio setup helper, then starts the left and right sound effects as two voices at fixed left and right pan positions. */ /* Stops the current audio, then starts the left and right sound effects as two voices at fixed left and right pan positions. */ void playStereoSoundPair(u32 leftSound, u32 rightSound) {\n    func_800118A8();\n    startPairVoice(leftSound, 0x10, -0x1E66, 0);\n    startPairVoice(rightSound, 0, 0x2000, 0);\n}\n",
   "b50b42aaacc4d4efa44b19e75553c269bf7d44ea426373fec065de90395e8e2a": "typedef struct {\n    s16 volumeX;\n    s16 volumeY;\n    s16 volumeZ;\n    u8 pad6[6];\n    s16 level;\n    u8 padE[0xA];\n    s32 position;\n    u8 pad1C[0x4E];\n    u16 sound;\n} AudioVoice;\nextern volatile AudioVoice *volatile gAudioVoice;\nextern u16 gSoundIdBase;\nextern u8 D_80078578[];\nvoid func_800118A8(void);\nvoid func_8001A620(void *, void *, s32, s32, s32);\n\n/* Starts one positioned sound on the shared audio voice. */\nstatic inline void startQuadrantVoice(u32 mode, s32 advance, s16 posX, s16 posY) {\n    if (mode == 2) {\n        gAudioVoice->level = 0xCCC;\n        gAudioVoice->level = 0xCCC;\n        gAudioVoice->level = 0xCCC;\n    } else {\n        gAudioVoice->level = 0xB33;\n        gAudioVoice->level = 0xB33;\n        gAudioVoice->level = 0xB33;\n    }\n\n    if (advance != 0) {\n        gAudioVoice->position += advance;\n    }\n    gAudioVoice->volumeX = posX;\n    gAudioVoice->volumeY = posY;\n    gAudioVoice->volumeZ = 0x4000;\n    gAudioVoice->sound = gSoundIdBase + mode;\n    if (mode == 1) {\n        gAudioVoice->sound = gSoundIdBase + 2;\n    } else if (mode == 2) {\n        gAudioVoice->sound = gSoundIdBase + 1;\n    }\n    if (mode < 8) {\n        func_8001A620(gAudioVoice, D_80078578, 0, 0, 1);\n    }\n}\n\n/* Resets the sound system, then plays one sound in each of the four corners of the screen. */\nvoid playQuadrantSounds(s32 leftLowSound, s32 rightLowSound, s32 leftHighSound, s32 rightHighSound) {\n    func_800118A8();\n    startQuadrantVoice(leftLowSound, 0x10, -0x1E66, -0xB33);\n    startQuadrantVoice(rightLowSound, 0, 0x2000, -0xB33);\n    startQuadrantVoice(leftHighSound, 0, -0x1E66, 0x14CC);\n    startQuadrantVoice(rightHighSound, 0, 0x2000, 0x14CC);\n}",
   "4f87be6045141c84955413f31755e7c2a10be8c2cff0d61d2f7d3b38c98b2662": "typedef struct {\n    s16 volumeX;\n    s16 volumeY;\n    s16 volumeZ;\n    u8 pad6[6];\n    s16 level;\n    u8 padE[0xA];\n    s32 position;\n    u8 pad1C[0x4E];\n    u16 sound;\n} AudioVoice;\nextern volatile AudioVoice *volatile gAudioVoice;\nextern u16 gSoundIdBase;\nextern u8 D_80078578[];\nvoid func_800118A8(void);\nvoid func_8001A620(void *, void *, s32, s32, s32);\n\n/* Starts one positioned sound on the shared audio voice. */\nstatic inline void startTriangleVoice(u32 soundIndex, s32 advance, s16 posX, s16 posY) {\n    if (soundIndex == 2) {\n        gAudioVoice->level = 0xCCC;\n        gAudioVoice->level = 0xCCC;\n        gAudioVoice->level = 0xCCC;\n    } else {\n        gAudioVoice->level = 0xB33;\n        gAudioVoice->level = 0xB33;\n        gAudioVoice->level = 0xB33;\n    }\n\n    if (advance != 0) {\n        gAudioVoice->position += advance;\n    }\n    gAudioVoice->volumeX = posX;\n    gAudioVoice->volumeY = posY;\n    gAudioVoice->volumeZ = 0x4000;\n    gAudioVoice->sound = gSoundIdBase + soundIndex;\n    if (soundIndex == 1) {\n        gAudioVoice->sound = gSoundIdBase + 2;\n    } else if (soundIndex == 2) {\n        gAudioVoice->sound = gSoundIdBase + 1;\n    }\n    if (soundIndex < 8) {\n        func_8001A620(gAudioVoice, D_80078578, 0, 0, 1);\n    }\n}\n\n/* Resets the sound system, then plays three positioned sounds forming a triangle: two on the bottom edge and one at the top center. */\nvoid playTriangleSounds(s32 lowLeftSound, s32 lowRightSound, s32 topSound) {\n    func_800118A8();\n    startTriangleVoice(lowLeftSound, 0x10, -0x1E66, -0xB33);\n    startTriangleVoice(lowRightSound, 0, 0x2000, -0xB33);\n    startTriangleVoice(topSound, 0, 0x199, 0x14CC);\n}",

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void * allocEntity(void); /* matched callee */
 s16 angleCos(s16); /* matched callee */
 s16 angleSin(s16); /* matched callee */
-void setEntityFrameRange();
+void func_800390C0();
 s32 nextRandom(void); /* matched callee */
 s32 playSoundEffect(s16); /* matched callee */
 void releaseEntity(void *); /* matched callee */
@@ -146,7 +146,7 @@ block_27:
     M2C_FIELD(arg0, u8 *, 0x71) = temp_v0_3;
     if ((u32) *(s32 *)((D_80075F98 * 4) + D_80075F80) < (u8) M2C_FIELD(arg0, u8 *, 0x7B)) {
         playSoundEffect(0xF);
-        setEntityFrameRange(var_s2, 5);
+        func_800390C0(var_s2, 5);
         var_s3 = 0;
         M2C_FIELD(var_s2, u8 *, 0x78) = 0xEU;
         M2C_FIELD(var_s2, s32 *, 0x34) = 0;
@@ -223,13 +223,13 @@ loop_43:
             if (var_v0_2 >= 0xFAU) {
                 var_s5 += 1;
             } else {
-                temp_s0_4 = nextRandom();
+                temp_s0_3 = nextRandom();
                 temp_s1_2 = (nextRandom() >> 2) + 0x400;
                 temp_s2 = (nextRandom() >> 8) + 0x40;
                 M2C_FIELD(var_s3_2, s32 *, 4) = 2;
                 temp_s1_3 = temp_s1_2 & 0xFFFF;
-                M2C_FIELD(var_s3_2, s32 *, -0xC) = (s32) ((s32) (angleCos((s16) temp_s0_4) * temp_s1_3) >> 9);
-                M2C_FIELD(var_s3_2, s32 *, -8) = (s32) -((s32) (angleSin((s16) temp_s0_4) * temp_s1_3) >> 9);
+                M2C_FIELD(var_s3_2, s32 *, -0xC) = (s32) ((s32) (angleCos((s16) temp_s0_3) * temp_s1_3) >> 9);
+                M2C_FIELD(var_s3_2, s32 *, -8) = (s32) -((s32) (angleSin((s16) temp_s0_3) * temp_s1_3) >> 9);
                 *(u16 *)var_s7 = sp10;
                 M2C_FIELD(var_s3_2, u16 *, -0x12) = temp_fp;
                 M2C_FIELD(var_s3_2, s8 *, 2) = temp_s2;

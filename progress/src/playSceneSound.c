@@ -16,7 +16,10 @@ extern u8 sModelHandles[];
 void setSceneLighting(void);
 void func_8001A620(void *, void *, s32, s32, s32);
 
-void func_80010FC0(u32 soundIndex) {
+/* Sets up the shared audio voice for one sound effect: the level (quieter for index 1),
+ * volume and position, then picks the sound id from gSoundIdBase (indices 1 and 2 swap)
+ * and starts playback for indices below 8. */
+void playSceneSound(u32 soundIndex) {
     setSceneLighting();
     if (soundIndex == 1) {
         gAudioVoice->level = 0x1199;

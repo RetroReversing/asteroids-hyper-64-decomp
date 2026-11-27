@@ -18,7 +18,7 @@ M2C_UNK updatePulseTimer();                            /* extern */
 M2C_UNK rampSoundEmitterLevel();                            /* extern */
 M2C_UNK func_80038658();                            /* extern */
 
-void func_800386D0(void *arg0) {
+void dispatchEmitterState(void *arg0) {
     u8 temp_v1;
 
     temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
