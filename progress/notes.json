@@ -1931,7 +1931,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:77a3fc11e3228fc852bf600b0bef2662ebd2fa53dd3841131dac681601de0d3a"
  },
  {
-  "function": "func_8004B278",
+  "function": "updateRisingEffect",
   "text": "Small-model attempt at func_8004B278: 12 tries.\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 355 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 555 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1020 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 kept as compiler trial 5dbbe99d114874c49632 (not applied).\nfunc_8004B278 (33 insns, a counter and halfword update on a struct, then a conditional call to func_8004904C and a decrement of D_8007FA38). Not matched in 12 tries. Best saved C scored 180 under sn-n64-281 (295 own). Rewrites without the do-while fences scored 340 under -O1 but worse under own/sn; reordering loads and stores changed register choice (counter lands in v1 instead of a0; halfword in a0 instead of v1). Global via block pointer made the -O1 tail worse. Next: find the register that holds the counter (a0 in target), maybe a shift temp declared as a separate statement or a u16 cast on the counter.",
   "by": "manual-3a689fbbbe214f4f",
   "created_at": 1795776269.4117272,
@@ -1939,7 +1939,7 @@
   "score_after": 295
  },
  {
-  "function": "func_8004B278",
+  "function": "updateRisingEffect",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8004B278: 12 tries.\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 355 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 555 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1020 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 kept as compiler trial 5dbbe99d114874c49632 (not applied).\nfunc_8004B278 (33 insns, a counter and halfword update on a struct, then a conditional call to func_8004904C and a decrement of D_8007FA38). Not matched in 12 tries. Best saved C scored 180 under sn-n64-281 (295 own). Rewrites without the do-while fences scored 340 under -O1 but worse under own/sn; reordering loads and stores changed register choice (counter lands in v1 instead of a0; halfword in a0 instead of v1). Global via block pointer made the -O1 tail worse. Next: find the register that holds the counter (a0 in target), maybe a shift temp declared as a separate statement or a u16 cast on the counter.",
   "by": "manual-3a689fbbbe214f4f",
   "created_at": 1795776271.3954601,
@@ -3322,5 +3322,21 @@
   "created_at": 1795822582.222064,
   "score_before": 31495,
   "score_after": 26788
+ },
+ {
+  "function": "func_80015380",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2265 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (another optimisation level of its compiler), 2930 under its own settings (the saved C: 860); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-103079215253",
+  "created_at": 1795822889.419383,
+  "score_before": 860,
+  "score_after": 2265
+ },
+ {
+  "function": "heapAlloc",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1280 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2030 under its own settings (the saved C: 1155); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-103079215212",
+  "created_at": 1795822898.66919,
+  "score_before": 1155,
+  "score_after": 1280
  }
 ]

@@ -23,7 +23,7 @@ M2C_UNK func_8003D7FC(void *);                      /* extern */
 M2C_UNK func_800447FC(void *);                      /* extern */
 M2C_UNK func_80048504(void *);                      /* extern */
 M2C_UNK func_80048520(void *);                      /* extern */
-M2C_UNK func_80048544();                            /* extern */
+M2C_UNK updateAttachedPartPositions();                            /* extern */
 M2C_UNK func_8004F764(void *);                      /* extern */
 M2C_UNK updateActorState(void *);                      /* extern */
 extern void *sEntityPool;
@@ -83,5 +83,5 @@ void func_80048A6C(void) {
         }
         var_s0 += 0x88;
     } while ((var_s1 & 0xFFFF) != 0x64);
-    func_80048544();
+    updateAttachedPartPositions();
 }

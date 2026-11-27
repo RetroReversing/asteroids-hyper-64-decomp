@@ -19,13 +19,13 @@ extern s8 D_80075FA8;
 extern M2C_UNK *sEntityPool;
 extern M2C_UNK sSpriteSlotUsed;
 extern M2C_UNK sParticlePool;
-extern s32 D_8007FA38;
+extern s32 gActiveEffectCount;
 extern s32 D_8007FA3C;
 
 void func_80048490(void) {
     D_80075FA8 = 0;
     D_80075FA4 = 0;
-    D_8007FA38 = 0;
+    gActiveEffectCount = 0;
     D_8007FA3C = 0;
     M2C_FIELD(&sSpriteSlotUsed, s8 *, 0) = 0;
     M2C_FIELD(&sSpriteSlotUsed, s8 *, 1) = 0;

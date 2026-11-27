@@ -49478,7 +49478,7 @@
    "unit": "code_80036BD0",
    "mode": "rom"
   },
-  "func_80048544": {
+  "updateAttachedPartPositions": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -49488,48 +49488,52 @@
     "platform": "n64",
     "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
    },
-   "symbols_sha256": "f6eee8bf899d0cbaf8b1c61ef1512ae32d4ce39013ce6ff5257138dc8c904fe5",
-   "recorded_at": 1795568572.707411,
-   "attempt_id": 103079226025,
-   "source_sha256": "950a4470ad98cc2e889dc39a1b66189a4fc50451c95e4e0b82740e9bab24a5f1",
+   "symbols_sha256": "2c6e776532e86d8d8dc40074b2bba1f56f18b39e1573913d301f33a8f449c4d5",
+   "recorded_at": 1795822903.108048,
+   "attempt_id": 103079239921,
+   "source_sha256": "8d3a5eecec589aa72ac8a29d0a4ba7a44ea128cc7e16f583703cdd8d0b2c2dd5",
    "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
    "context_version": 47,
    "compiler": {
-    "toolchain": "sn-n64-272-0004",
+    "toolchain": "sn-n64-281",
     "flags": [
      "-G0",
      "-mips3",
      "-O2",
      "-mgas",
      "-meb",
-     "-mhard-float"
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
     ],
     "timeout": 20
    },
    "compiler_identity": {
-    "toolchain": "sn-n64-272-0004",
-    "registry_sha256": "1c9038fd9da36fa982d61717604ab01085cdae3dd2da812c13e8d5efeceb97b1",
-    "install_sha256": "97bb205038eb6a286f4b50756cccd75e5802e31e3cc30fed15977c5c7a8e1535",
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
     "executables": {
-     "cc1n64.exe": "17b0d9dc6a80b2aaec90f912bb442321ec8bc5cecaf7071f5bd187e1d6525d49"
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
     }
    },
    "settings": {
     "mode": "rom",
     "platform": "n64",
     "compiler": {
-     "toolchain": "sn-n64-272-0004",
+     "toolchain": "sn-n64-281",
      "flags": [
       "-G0",
       "-mips3",
       "-O2",
       "-mgas",
       "-meb",
-      "-mhard-float"
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -49538,32 +49542,8 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
-     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0004/cc1n64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0004/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0004/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mhard-float"
-    ],
-    "language": "c",
     "context_unit": "local_source_103079215782",
-    "scoring_revision": "9835c8773906c8725fcef722842f7ddd24a6a79e80a28cb23ae8c66e5967d6e4",
+    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
     "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
    },
    "target_sha256": "bfab4b2cd5b877306929d3ac4cf28f8e779aa8201fcb7a61fc13cb8fba6972e2",
@@ -52321,7 +52301,7 @@
    "unit": "code_80036BD0",
    "mode": "rom"
   },
-  "func_8004B278": {
+  "updateRisingEffect": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -85960,7 +85940,7 @@
   "3b44eec33d89b5c0a7860e889d7466187402465efc9a0f86faf6a33e93617964": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80048450();                            /* extern */\n\nvoid func_80048504(void) {\n    func_80048450();\n}\n",
   "85be2ccb2d9a56259aea8cdb95d34c486a8e8039d95ef7683d0673d9adb2bd9b": "/* identical to func_80048060 (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80048450();                            /* extern */\n\nvoid func_80048520(void) {\n    func_80048450();\n}\n",
   "5b88eb669c08d948631c9e61a28dc312f7926e9abd7151ff8b1d596efc397319": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_8004853C(void) {\n\n}\n",
-  "950a4470ad98cc2e889dc39a1b66189a4fc50451c95e4e0b82740e9bab24a5f1": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern u16 *D_80075FC0;\n\nvoid func_80048544(void) {\n    \n    s32 var_a3;\n    char *var_a1;\n    char *var_a2;\n    void * __repair_phase_storage_pointer;\n    s32 __repair_phase_storage_value;\n\n    do { var_a2 = D_80075FC0; } while (0);\n    var_a3 = 0x64;\n    do { var_a1 = var_a2 + 4; } while (0);\n    __repair_rows: {\n        if (M2C_FIELD(var_a1, s32 *, 0x48) == 0) {\n            __repair_phase_storage_pointer = M2C_FIELD(var_a1, void **, 0x44);\n            if (__repair_phase_storage_pointer != NULL) {\n                do {\n                    M2C_FIELD(__repair_phase_storage_pointer, s16 *, 0) = (s16) (*(u16 *)var_a2 + M2C_FIELD(__repair_phase_storage_pointer, u16 *, 6));\n                    M2C_FIELD(__repair_phase_storage_pointer, s16 *, 2) = (s16) (M2C_FIELD(var_a1, u16 *, -2) + M2C_FIELD(__repair_phase_storage_pointer, u16 *, 8));\n                    M2C_FIELD(__repair_phase_storage_pointer, s16 *, 4) = (s16) (M2C_FIELD(var_a1, u16 *, 0) + M2C_FIELD(__repair_phase_storage_pointer, u16 *, 0xA));\n                    __repair_phase_storage_pointer = M2C_FIELD(__repair_phase_storage_pointer, void **, 0x48);\n                } while (__repair_phase_storage_pointer != NULL);\n            }\n        }\n        var_a1 += 0x88;\n        __repair_phase_storage_value = var_a3 - 1;\n        var_a3 = __repair_phase_storage_value;\n        do { var_a2 += 0x88; } while (0);\n    }\nif ((__repair_phase_storage_value << 0x10) != 0) goto __repair_rows;\n}\n",
+  "8d3a5eecec589aa72ac8a29d0a4ba7a44ea128cc7e16f583703cdd8d0b2c2dd5": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern u16 *sEntityPool;\n\n/* For each entity in the pool, copies its position plus each attached part's offset into that part's screen position. */ void updateAttachedPartPositions(void) {\n    \n    s32 entityCount;\n    char *entityFields;\n    char *entity;\n    void * __repair_phase_storage_pointer;\n    s32 __repair_phase_storage_value;\n\n    do { entity = sEntityPool; } while (0);\n    entityCount = 0x64;\n    do { entityFields = entity + 4; } while (0);\n    __repair_rows: {\n        if (M2C_FIELD(entityFields, s32 *, 0x48) == 0) {\n            __repair_phase_storage_pointer = M2C_FIELD(entityFields, void **, 0x44);\n            if (__repair_phase_storage_pointer != NULL) {\n                do {\n                    M2C_FIELD(__repair_phase_storage_pointer, s16 *, 0) = (s16) (*(u16 *)entity + M2C_FIELD(__repair_phase_storage_pointer, u16 *, 6));\n                    M2C_FIELD(__repair_phase_storage_pointer, s16 *, 2) = (s16) (M2C_FIELD(entityFields, u16 *, -2) + M2C_FIELD(__repair_phase_storage_pointer, u16 *, 8));\n                    M2C_FIELD(__repair_phase_storage_pointer, s16 *, 4) = (s16) (M2C_FIELD(entityFields, u16 *, 0) + M2C_FIELD(__repair_phase_storage_pointer, u16 *, 0xA));\n                    __repair_phase_storage_pointer = M2C_FIELD(__repair_phase_storage_pointer, void **, 0x48);\n                } while (__repair_phase_storage_pointer != NULL);\n            }\n        }\n        entityFields += 0x88;\n        __repair_phase_storage_value = entityCount - 1;\n        entityCount = __repair_phase_storage_value;\n        do { entity += 0x88; } while (0);\n    }\nif ((__repair_phase_storage_value << 0x10) != 0) goto __repair_rows;\n}\n",
   "0fb9380e6d92e3f2091769591f44bab4d43beeadd3bd4e682df91fb1beb5e44e": "s32 memSet(void *, s32, s32);\nextern void *sEntityPool;\n\n/* Finds the first unused slot in the 100-entry entity pool (0x88 bytes each, in-use flag at 0x80), clears it and sets default position, scale and state fields. Returns NULL if the pool is full. */ void *allocEntity(void) {\n    s32 remaining;\n    s8 *slot;\n    s8 *entity;\n\n    slot = sEntityPool;\n    if (slot == NULL) {\n        goto ret_null;\n    }\n    remaining = 0x64;\n    while (remaining != 0) {\n        if (*(s32 *)(slot + 0x80) == 0) {\n            break;\n        }\n        remaining -= 1;\n        slot += 0x88;\n    }\n    if (remaining != 0) {\n        goto init;\n    }\nret_null:\n    return NULL;\ninit:\n    memSet(slot, 0, 0x88);\n    entity = slot;\n    *(u16 *)(entity + 0xC) = 0x1000;\n    *(u16 *)(entity + 0xE) = 0x1000;\n    *(u16 *)(entity + 0x10) = 0x1000;\n    *(u16 *)(entity + 0x6A) = 0xFFFF;\n    *(u8 *)(entity + 0x71) = 0x80;\n    *(u8 *)(entity + 0x72) = 0x80;\n    *(u8 *)(entity + 0x73) = 0x80;\n    *(u8 *)(entity + 0x75) = 2;\n    *(u8 *)(entity + 0x77) = 0xFF;\n    return entity;\n}\n",
   "b3c973c7a204c3f20774d03d28244cf16d1c9aba063d2257261a132169b54425": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80058E80();\n\nvoid func_8004904C(void *arg0) {\n    void *temp_v0;\n    void *var_v1;\n\n    if (arg0 != NULL) {\n        var_v1 = arg0;\n        if (M2C_FIELD(arg0, s32 *, 0x48) != 0) {\n            do {\n                var_v1 = M2C_FIELD(var_v1, void **, 0x48);\n                M2C_FIELD(var_v1, s32 *, 0x80) = 0;\n            } while (M2C_FIELD(var_v1, s32 *, 0x48) != 0);\n        }\n        temp_v0 = M2C_FIELD(arg0, void **, 0x4C);\n        if (temp_v0 != NULL) {\n            M2C_FIELD(temp_v0, s32 *, 0x48) = 0;\n        }\n        func_80058E80(arg0, 0, 0x88);\n    }\n}\n",
   "1314aaaad9ffcb2ab5debd0006c5e4e4d0fbd3cec433019d36380273d8258bb7": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid *allocSoundSlot();                              /* extern */\nextern s32 D_80072804;\nextern s32 D_80072808;\nextern s32 D_8007280C;\nextern s32 sSoundPage;\nextern s32 D_80078EA8;\nextern M2C_UNK D_80078EB8;\nextern u8 D_8007FB1C;\n\n/* Starts the sound effects for the current sound page by filling free sound slots with their sound IDs and channels. */ void startPageSounds(void) {\n    s8 altChannel;\n    s8 altChannel2;\n    void *slot;\n    void *slot10;\n    void *slot11;\n    void *slot12;\n    void *slotAmbient;\n    void *slot2;\n    void *slot3;\n    void *slot4;\n    void *slot5;\n    void *slot6;\n    void *slot7;\n    void *slot8;\n    void *slot9;\n    void *altSlot;\n    void *altSlot2;\n\n    allocSoundSlot();\n    allocSoundSlot();\n    allocSoundSlot();\n    M2C_FIELD(&D_80078EB8, s8 *, 0) = 0;\n    M2C_FIELD(&D_80078EB8, s8 *, 1) = 0;\n    M2C_FIELD(&D_80078EB8, s8 *, 2) = 0;\n    switch (sSoundPage) {\n    case 2:\n        slot = allocSoundSlot();\n        if (slot != NULL) {\n            M2C_FIELD(slot, s32 *, 0x80) = 0x3EB;\n        }\n        break;\n    case 5:\n        slot2 = allocSoundSlot();\n        if (slot2 != NULL) {\n            M2C_FIELD(slot2, s32 *, 0x80) = 0x3F1;\n        }\n        break;\n    case 1:\n        slot3 = allocSoundSlot();\n        if (slot3 != NULL) {\n            M2C_FIELD(slot3, s32 *, 0x80) = 0x3F3;\n        }\n        break;\n    case 6:\n        slot4 = allocSoundSlot();\n        if (slot4 != NULL) {\n            M2C_FIELD(slot4, s32 *, 0x80) = 0x3F3;\n        }\n        break;\n    case 3:\n        slot5 = allocSoundSlot();\n        if (slot5 != NULL) {\n            M2C_FIELD(slot5, s32 *, 0x80) = 0x3F2;\n        }\n        break;\n    case 4:\n        slot6 = allocSoundSlot();\n        if (slot6 != NULL) {\n            M2C_FIELD(slot6, s32 *, 0x80) = 0x3E9;\n        }\n        break;\n    }\n    slot7 = allocSoundSlot();\n    if (slot7 != NULL) {\n        M2C_FIELD(slot7, s32 *, 0x80) = 0x408;\n    }\n    if (D_8007FB1C != 0) {\n        if (D_80072804 != 0) {\n            altSlot = allocSoundSlot();\n            if (altSlot != NULL) {\n                M2C_FIELD(altSlot, s32 *, 0x80) = 0x408;\n                altChannel = 1;\n                goto block_28;\n            }\n        } else if (D_8007280C != 0) {\n            slot8 = allocSoundSlot();\n            if (slot8 != NULL) {\n                M2C_FIELD(slot8, s32 *, 0x80) = 0x408;\n                M2C_FIELD(slot8, s8 *, 0x6E) = 1;\n            }\n            slot9 = allocSoundSlot();\n            if (slot9 != NULL) {\n                M2C_FIELD(slot9, s32 *, 0x80) = 0x408;\n                M2C_FIELD(slot9, s8 *, 0x6E) = 2;\n            }\n            if (D_80072808 == 0) {\n                altSlot = allocSoundSlot();\n                if (altSlot != NULL) {\n                    M2C_FIELD(altSlot, s32 *, 0x80) = 0x408;\n                    altChannel = 3;\nblock_28:\n                    M2C_FIELD(altSlot, s8 *, 0x6E) = altChannel;\n                }\n            }\n        }\n    }\n    slot10 = allocSoundSlot();\n    if (slot10 != NULL) {\n        M2C_FIELD(slot10, s32 *, 0x80) = 0x40B;\n    }\n    if (D_8007FB1C != 0) {\n        if (D_80072804 != 0) {\n            altSlot2 = allocSoundSlot();\n            if (altSlot2 != NULL) {\n                M2C_FIELD(altSlot2, s32 *, 0x80) = 0x40B;\n                altChannel2 = 1;\n                goto block_43;\n            }\n        } else if (D_8007280C != 0) {\n            slot11 = allocSoundSlot();\n            if (slot11 != NULL) {\n                M2C_FIELD(slot11, s32 *, 0x80) = 0x40B;\n                M2C_FIELD(slot11, s8 *, 0x6E) = 1;\n            }\n            slot12 = allocSoundSlot();\n            if (slot12 != NULL) {\n                M2C_FIELD(slot12, s32 *, 0x80) = 0x40B;\n                M2C_FIELD(slot12, s8 *, 0x6E) = 2;\n            }\n            if (D_80072808 == 0) {\n                altSlot2 = allocSoundSlot();\n                if (altSlot2 != NULL) {\n                    M2C_FIELD(altSlot2, s32 *, 0x80) = 0x40B;\n                    altChannel2 = 3;\nblock_43:\n                    M2C_FIELD(altSlot2, s8 *, 0x6E) = altChannel2;\n                }\n            }\n        }\n    }\n    slotAmbient = allocSoundSlot();\n    if (slotAmbient != NULL) {\n        M2C_FIELD(slotAmbient, s32 *, 0x80) = 0x40A;\n        M2C_FIELD(slotAmbient, s8 *, 0x6C) = 1;\n        D_80078EA8 = 1;\n    }\n}\n",

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK spawnLinkedPiece();                            /* extern */
-M2C_UNK func_8004B278();                            /* extern */
+M2C_UNK updateRisingEffect();                            /* extern */
 M2C_UNK func_8004B2FC();                            /* extern */
 
 void func_8004B37C(void *arg0) {
@@ -25,7 +25,7 @@ void func_8004B37C(void *arg0) {
         spawnLinkedPiece();
         return;
     case 1:
-        func_8004B278();
+        updateRisingEffect();
         return;
     case 2:
         func_8004B2FC();

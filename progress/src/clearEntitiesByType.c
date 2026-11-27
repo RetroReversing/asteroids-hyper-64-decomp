@@ -24,7 +24,7 @@ extern M2C_UNK sSpriteSlotUsed;
 extern M2C_UNK sEnemyCounts;
 extern M2C_UNK sParticlePool;
 extern s8 sSpawnLock;
-extern s32 D_8007FA38;
+extern s32 gActiveEffectCount;
 extern s32 D_8007FA3C;
 
 /* Releases pool entities whose type is in [minType, maxType] except the protected types, then clears the level state and resets the globals. */ void clearEntitiesByType(s32 minType, s32 maxType) {
@@ -55,6 +55,6 @@ extern s32 D_8007FA3C;
     D_80075FA8 = 0;
     sSpawnLock = 0;
     D_8007FA3C = 0;
-    D_8007FA38 = 0;
+    gActiveEffectCount = 0;
     stopAllSounds();
 }

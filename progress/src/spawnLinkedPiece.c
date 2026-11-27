@@ -30,13 +30,13 @@ u16 lookupSoundPageOverride(void *);
 Obj *allocEntity(void);
 void releaseEntity(void *);
 s32 nextRandom(void);
-extern s32 D_8007FA38;
+extern s32 gActiveEffectCount;
 
 /* Initialises a piece on its first call and spawns one linked child that copies its scale and kind; on later calls it releases the piece instead. */ void spawnLinkedPiece(Obj *obj) {
     Obj *child;
     u16 pageId;
 
-    if (D_8007FA38 != 0) {
+    if (gActiveEffectCount != 0) {
         releaseEntity(obj);
         return;
     }
@@ -63,5 +63,5 @@ extern s32 D_8007FA38;
         child->unk74 = 2;
         child->unk75 = 2;
     }
-    D_8007FA38++;
+    gActiveEffectCount++;
 }
