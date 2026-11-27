@@ -71222,10 +71222,10 @@
     "platform": "n64",
     "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
    },
-   "symbols_sha256": "f6eee8bf899d0cbaf8b1c61ef1512ae32d4ce39013ce6ff5257138dc8c904fe5",
-   "recorded_at": 1795736702.703698,
-   "attempt_id": 103079227938,
-   "source_sha256": "668aa6307a73a3f0c426107a1c9e0c437caddaa6737778583896e9d6dbac34f8",
+   "symbols_sha256": "a53f22df443a3f4fbaacb4796be9d0e29639995aa201dd706fcbab7b47c3583f",
+   "recorded_at": 1795823147.676388,
+   "attempt_id": 103079239990,
+   "source_sha256": "cde2f56a718158c2ee2fc9933183569203eba6b84aa6fdbde2b844f7f33ddb41",
    "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
    "context_version": 1,
    "compiler": {
@@ -71241,7 +71241,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "0b33460719cba79ef43fc54ddb41943042257ddd0f85fa9b2ef1f01671dfdf47",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -71263,7 +71263,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -71272,23 +71272,8 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "e250b80008d134095dc17b20c7d1fde4eb9016459e1e533deea433ae1f8dcb14",
+    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
     "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
    },
    "target_sha256": "db213dbf49f42558e1ea83d30fe0b2aee88f3da32620400b0479342d63dac2a2",
@@ -81450,7 +81435,7 @@
    "unit": "code_80051EDC_06C29C",
    "mode": "rom"
   },
-  "_getVol": {
+  "getDecayedVolume": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -86152,7 +86137,7 @@
   "3a24d31b96de29ace1fb88c6f9fc49ec044e9e33c0f526c174ad968c0ee4082d": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80065EB4(s8 *);                        /* extern */\n\nvoid func_80065B68(s32 arg0) {\n    struct {\n        s8 f10;\n        s32 f14;\n    } __repair_frame;\n\n    __repair_frame.f10 = 1;\n    __repair_frame.f14 = arg0;\n    func_80065EB4(&__repair_frame);\n}\n",
   "3a74d966baf783dd37f867fd9f042035cca28d586346b7f4fa24dde0095abec2": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80065EB4(s8 *);                        /* extern */\nextern s32 D_800FD8B4;\n\nvoid func_80065B90(s32 arg0) {\n    struct {\n        s8 f10;\n        s32 f14;\n    } __repair_frame;\n\n    __repair_frame.f14 = arg0;\n    D_800FD8B4 = arg0;\n    __repair_frame.f10 = 2;\n    func_80065EB4(&__repair_frame);\n}\n",
   "66a6d1182a8a206a6fd8fbc8ee623e7d1373813f86cd9857bf655f7d7c00c8f1": "/* identical to func_80087BB0 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8007D910 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80096370 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8005BDB0 in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\ns32 func_80065EB4(s8 *);                            /* extern */\nextern s32 D_800FD8B0;\nextern s32 D_800FD8B4;\n\nvoid func_80065BC0(s32 arg0) {\n    s32 *__base_D_800A5A84;\n    struct {\n        s8 f10;\n        s32 f14;\n    } __repair_frame;\n    s32 var_v0;\n\n    var_v0 = 1;\n    if (arg0 == 0) {\n        __repair_frame.f10 = 2;\n        __base_D_800A5A84 = &D_800FD8B4;\n        __repair_frame.f14 = (*__base_D_800A5A84);\n        (*(&D_800FD8B4)) = (*__base_D_800A5A84);\n        var_v0 = func_80065EB4(&__repair_frame);\n    }\n    if (var_v0 != 0) {\n        D_800FD8B0 = arg0;\n    }\n}\n",
-  "668aa6307a73a3f0c426107a1c9e0c437caddaa6737778583896e9d6dbac34f8": "/* identical to func_80087C0C in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8007D96C in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800963CC in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */\n/* identical to relocateBankHeader in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */\ntypedef struct { s32 offset; s32 unk4; } BankEntry;\ntypedef struct {\n    s32 count;\n    s32 unk4;\n    s32 unk8;\n    s32 flags;\n    s32 unk10;\n    s32 unk14;\n    BankEntry entries[1];\n} BankHeader;\nextern BankHeader *D_800FD8B8;\n\n/* Converts a sound bank's offsets to absolute addresses once, at the given base.\n * Bit 0 of flags marks the bank as already relocated. */\nvoid func_80065C1C(s32 base) {\n    s32 i;\n    BankHeader *header;\n\n    header = (BankHeader *)base;\n    if (!(header->flags & 1)) {\n        if (D_800FD8B8 == NULL) {\n            D_800FD8B8 = header;\n        }\n        header->flags = 1;\n        header->unk10 = 0;\n        header->unk14 = base + header->unk14;\n        for (i = 0; i < header->count; i++) {\n            header->entries[i].offset = base + header->entries[i].offset;\n        }\n    }\n}",
+  "cde2f56a718158c2ee2fc9933183569203eba6b84aa6fdbde2b844f7f33ddb41": "/* identical to func_80087C0C in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8007D96C in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800963CC in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */\n/* identical to relocateBankHeader in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */\ntypedef struct { s32 offset; s32 unk4; } BankEntry;\ntypedef struct {\n    s32 count;\n    s32 unk4;\n    s32 unk8;\n    s32 flags;\n    s32 unk10;\n    s32 unk14;\n    BankEntry entries[1];\n} BankHeader;\nextern BankHeader *gFirstSoundBank;\n\n/* Converts a sound bank's offsets to absolute addresses once, at the given base.\n * Bit 0 of flags marks the bank as already relocated. */\nvoid relocateSoundBank(s32 bankBase) {\n    s32 entryIndex;\n    BankHeader *bank;\n\n    bank = (BankHeader *)bankBase;\n    if (!(bank->flags & 1)) {\n        if (gFirstSoundBank == NULL) {\n            gFirstSoundBank = bank;\n        }\n        bank->flags = 1;\n        bank->unk10 = 0;\n        bank->unk14 = bankBase + bank->unk14;\n        for (entryIndex = 0; entryIndex < bank->count; entryIndex++) {\n            bank->entries[entryIndex].offset = bankBase + bank->entries[entryIndex].offset;\n        }\n    }\n}",
   "faa7c728eec292f402461cf3b5e3342dba073b6fdfc5e7b62f352050ddb29fa8": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80065CA0(void *arg0) {\n    return M2C_FIELD(arg0, s32 *, 4);\n}\n",
   "0658bdad7ebae5a700a155e07fdbe618e14c368bd2638c81a5aa56527a433d20": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern s32 D_800FD8B8;\n\nvoid func_80065CA8(s32 arg0) {\n    D_800FD8B8 = arg0;\n}\n",
   "a77153f14721878cb25d7a8c783056b50a42bfc688f8c748ce7896d9ffcfd963": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern s32 D_800FD8BC;\n\nvoid func_80065CB4(s32 arg0) {\n    D_800FD8BC = arg0;\n}\n",

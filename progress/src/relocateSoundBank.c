@@ -16,20 +16,20 @@ extern BankHeader *gFirstSoundBank;
 
 /* Converts a sound bank's offsets to absolute addresses once, at the given base.
  * Bit 0 of flags marks the bank as already relocated. */
-void relocateSoundBank(s32 base) {
-    s32 i;
-    BankHeader *header;
+void relocateSoundBank(s32 bankBase) {
+    s32 entryIndex;
+    BankHeader *bank;
 
-    header = (BankHeader *)base;
-    if (!(header->flags & 1)) {
+    bank = (BankHeader *)bankBase;
+    if (!(bank->flags & 1)) {
         if (gFirstSoundBank == NULL) {
-            gFirstSoundBank = header;
+            gFirstSoundBank = bank;
         }
-        header->flags = 1;
-        header->unk10 = 0;
-        header->unk14 = base + header->unk14;
-        for (i = 0; i < header->count; i++) {
-            header->entries[i].offset = base + header->entries[i].offset;
+        bank->flags = 1;
+        bank->unk10 = 0;
+        bank->unk14 = bankBase + bank->unk14;
+        for (entryIndex = 0; entryIndex < bank->count; entryIndex++) {
+            bank->entries[entryIndex].offset = bankBase + bank->entries[entryIndex].offset;
         }
     }
 }

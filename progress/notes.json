@@ -1295,7 +1295,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:da3dd591b83c526634dfe3c4428ca3e3c4116e84d901877f57b9e51419d12965"
  },
  {
-  "function": "_getVol",
+  "function": "getDecayedVolume",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 132-byte function fingerprint f004092af8bd6562a5f22f90724f4d090677d541; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795261452.6863968,

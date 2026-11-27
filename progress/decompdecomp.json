@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795823124.875432,
- "revision": 2610,
+ "saved_at": 1795823166.642148,
+ "revision": 2612,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5925,22 +5925,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "322904:2147803480": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "initPulseObject",
-   "vram": 2147803480
   }
  },
  "instructions": "",
@@ -6162,8 +6146,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80036BD0": "common_code_80036BD0.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -10099,7 +10082,7 @@
   "func_80051EDC": {
    "vram": 2147819228,
    "best_score": 5565,
-   "best_by": "autopilot"
+   "best_by": "permuter-103079215900"
   },
   "updateShooterActor": {
    "vram": 2147820264,
@@ -11154,7 +11137,7 @@
   "relocateSoundBank": {
    "vram": 2147900444,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80065CA0": {
    "vram": 2147900576,
@@ -11801,7 +11784,7 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "_getVol": {
+  "getDecayedVolume": {
    "vram": 2147924252,
    "matched_by": "autopilot",
    "readable": false
@@ -19326,7 +19309,7 @@
    "status": "open"
   },
   {
-   "name": "_getVol",
+   "name": "getDecayedVolume",
    "vram": 2147924252,
    "size": 132,
    "status": "open"
@@ -23978,7 +23961,7 @@
    "kind": "func"
   },
   {
-   "name": "_getVol",
+   "name": "getDecayedVolume",
    "address": 2147924252,
    "size": 132,
    "kind": "func"
@@ -25204,7 +25187,7 @@
   {
    "name": "gFirstSoundBank",
    "address": 2148522168,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -26225,6 +26208,11 @@
   {
    "address": 2148522148,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148522168,
+   "type": "BankHeader *",
    "source": "match"
   },
   {
