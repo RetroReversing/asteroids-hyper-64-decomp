@@ -32,8 +32,8 @@ typedef struct Obj {
 } Obj;
 typedef struct { u16 x; u16 y; } Pos;
 s32 playSoundEffect();
-s32 func_800170B4();
-s32 func_8003DE64();
+s32 stopSoundEffect();
+s32 turnActorTowardTarget();
 s16 angleSin();
 s16 angleCos();
 u32 vectorLength();
@@ -43,10 +43,10 @@ extern s32 D_80075EDC;
 extern s16 sWaypointIndex;
 extern u16 sWaypointPositions[];
 
-void updateChainSegment(Obj *obj) {
-    Obj *node;
-    Obj *head;
-    s32 t;
+/* Chain segment: follows its parent node or steers toward the next waypoint, and ages and pulses its state. */ void updateChainSegment(Obj *obj) {
+    Obj *chainNode;
+    Obj *leadNode;
+    s32 age;
 
     obj->unk34++;
     if (obj->unk64 != 0) {
@@ -60,54 +60,54 @@ void updateChainSegment(Obj *obj) {
         obj->unk76 = 0;
     }
     if (obj->unk4C != NULL) {
-        t = obj->unk34;
-        if (t >= 0x90) {
+        age = obj->unk34;
+        if (age >= 0x90) {
             obj->unk34 = 0x63;
             obj->unk6A = obj->unk3A;
-        } else if (t >= 0x64) {
-            obj->unk6A = obj->unk3A + ((t - 0x63) >> 2) % 11;
+        } else if (age >= 0x64) {
+            obj->unk6A = obj->unk3A + ((age - 0x63) >> 2) % 11;
         } else {
             obj->unk6A = obj->unk3A;
         }
     }
     if (obj->unk48 == NULL) {
-        head = obj->unk54;
-        if (head == NULL) {
-            node = obj;
-            while (node->unk4C != NULL) {
-                node = node->unk4C;
+        leadNode = obj->unk54;
+        if (leadNode == NULL) {
+            chainNode = obj;
+            while (chainNode->unk4C != NULL) {
+                chainNode = chainNode->unk4C;
             }
         } else {
-            node = head;
+            chainNode = leadNode;
         }
-        obj->unk60 = vectorLength(obj->x - node->x, obj->y - node->y);
+        obj->unk60 = vectorLength(obj->x - chainNode->x, obj->y - chainNode->y);
         if (obj->unk60 < obj->unk3C) {
             if (sWaypointIndex == 5) {
-                node = obj;
+                chainNode = obj;
                 D_80075EDC = 0;
-                while (node->unk4C != NULL) {
-                    node = node->unk4C;
+                while (chainNode->unk4C != NULL) {
+                    chainNode = chainNode->unk4C;
                 }
-                func_800170B4(0x72);
-                releaseEntity(node);
+                stopSoundEffect(0x72);
+                releaseEntity(chainNode);
                 return;
             }
             obj->unk54 = NULL;
-            releaseEntity(node);
-            node = allocEntity();
-            if (node != NULL) {
-                obj->unk54 = node;
-                node->x = sWaypointPositions[sWaypointIndex * 2];
-                node->y = sWaypointPositions[sWaypointIndex * 2 + 1];
+            releaseEntity(chainNode);
+            chainNode = allocEntity();
+            if (chainNode != NULL) {
+                obj->unk54 = chainNode;
+                chainNode->x = sWaypointPositions[sWaypointIndex * 2];
+                chainNode->y = sWaypointPositions[sWaypointIndex * 2 + 1];
                 sWaypointIndex++;
-                node->unk6A = 0xFFFF;
-                node->unk80 = 1;
+                chainNode->unk6A = 0xFFFF;
+                chainNode->unk80 = 1;
             }
         }
-        if (node != NULL) {
-            node->unk6A = 2;
-            func_8003DE64(obj, 0x51, 0, node);
-            node->unk6A = 0xFFFF;
+        if (chainNode != NULL) {
+            chainNode->unk6A = 2;
+            turnActorTowardTarget(obj, 0x51, 0, chainNode);
+            chainNode->unk6A = 0xFFFF;
         }
         obj->unk44 = 0xA000;
         obj->unk20 = (angleCos(obj->angle) * obj->unk44) >> 12;
@@ -115,11 +115,11 @@ void updateChainSegment(Obj *obj) {
         obj->unk6 += obj->unk20 >> 8;
         obj->unk8 += obj->unk24 >> 8;
     } else if (obj->unk4C != NULL) {
-        node = obj->unk48;
-        func_8003DE64(obj, 0xA3, 0, node);
+        chainNode = obj->unk48;
+        turnActorTowardTarget(obj, 0xA3, 0, chainNode);
         if (obj->unk6C == 0) {
             obj->unk44 = 0xA000;
-            if (obj->unk3C < vectorLength((s16) obj->unk6 - (s16) node->unk6, (s16) obj->unk8 - (s16) node->unk8)) {
+            if (obj->unk3C < vectorLength((s16) obj->unk6 - (s16) chainNode->unk6, (s16) obj->unk8 - (s16) chainNode->unk8)) {
                 obj->unk20 = (angleCos(obj->angle) * obj->unk44) >> 12;
                 obj->unk24 = -(angleSin(obj->angle) * obj->unk44) >> 12;
                 obj->unk6 += obj->unk20 >> 8;

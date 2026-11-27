@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK playSoundEffect(M2C_UNK);                     /* extern */
 s16 lookupSoundPageValue(void *);                          /* extern */
 M2C_UNK respawnOnOpenEdge(void *, M2C_UNK *);           /* extern */
-s32 func_8003E3AC(void *);                          /* extern */
+s32 randomTargetSpread(void *);                          /* extern */
 s32 angleSin(s16);                             /* extern */
 s32 angleCos(s16);                             /* extern */
 s16 vectorToAngle(s16, s16);                        /* extern */
@@ -42,7 +42,7 @@ extern M2C_UNK sEnemyCounts;
     if (((u8) M2C_FIELD(&sEnemyCounts, u8 *, 0) <= (u8) M2C_FIELD(arg0, u8 *, 0x7C)) && ((u8) M2C_FIELD(&sEnemyCounts, u8 *, 1) <= (u8) M2C_FIELD(arg0, u8 *, 0x7D)) && ((u8) M2C_FIELD(&sEnemyCounts, u8 *, 2) <= (u8) M2C_FIELD(arg0, u8 *, 0x7E)) && ((u32) D_80075E20 <= (u8) M2C_FIELD(arg0, u8 *, 0x7D))) {
         respawnOnOpenEdge(arg0, &sEnemyCounts);
         M2C_FIELD(arg0, s8 *, 0x74) = 2;
-        interval = func_8003E3AC(arg0);
+        interval = randomTargetSpread(arg0);
         if (interval == 0) {
             M2C_FIELD(arg0, s32 *, 0x3C) = 0x2000;
         } else {

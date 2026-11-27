@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004D6B8();                            /* extern */
+M2C_UNK initLinkedPartPair();                            /* extern */
 M2C_UNK updateImpactEffect();                            /* extern */
 M2C_UNK func_8004DB10();                            /* extern */
 
@@ -22,7 +22,7 @@ void func_8004DB18(void *arg0) {
     temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
     switch (temp_v1) {                              /* irregular */
     case 0:
-        func_8004D6B8();
+        initLinkedPartPair();
         return;
     case 1:
         updateImpactEffect();

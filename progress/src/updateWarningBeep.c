@@ -15,27 +15,27 @@ typedef s32 M2C_UNK32;
 M2C_UNK playSoundEffect(M2C_UNK);                     /* extern */
 extern s32 sSoundPage;
 
-void updateWarningBeep(void *arg0) {
-    M2C_UNK var_a0;
+/* Plays the warning beep while the flag at +0x76 is set, bumping the beep counter at +0x85 each time; once the counter reaches 0x82 the state at +0x78 moves to 2. */ void updateWarningBeep(void *ent) {
+    M2C_UNK soundId;
 
-    if (M2C_FIELD(arg0, u8 *, 0x76) != 0) {
-        if (M2C_FIELD(arg0, u8 *, 0x78) != 5) {
-            M2C_FIELD(arg0, u8 *, 0x85) = (u8) (M2C_FIELD(arg0, u8 *, 0x85) + 1);
+    if (M2C_FIELD(ent, u8 *, 0x76) != 0) {
+        if (M2C_FIELD(ent, u8 *, 0x78) != 5) {
+            M2C_FIELD(ent, u8 *, 0x85) = (u8) (M2C_FIELD(ent, u8 *, 0x85) + 1);
         }
-        M2C_FIELD(arg0, u8 *, 0x76) = 0U;
-        if ((u8) M2C_FIELD(arg0, u8 *, 0x85) < 0x82U) {
-            var_a0 = 0x11;
+        M2C_FIELD(ent, u8 *, 0x76) = 0U;
+        if ((u8) M2C_FIELD(ent, u8 *, 0x85) < 0x82U) {
+            soundId = 0x11;
             if (sSoundPage == 4) {
-                var_a0 = 0x7E;
+                soundId = 0x7E;
             }
-            playSoundEffect(var_a0);
+            playSoundEffect(soundId);
             goto block_7;
         }
         goto block_8;
     }
 block_7:
-    if ((u8) M2C_FIELD(arg0, u8 *, 0x85) >= 0x82U) {
+    if ((u8) M2C_FIELD(ent, u8 *, 0x85) >= 0x82U) {
 block_8:
-        M2C_FIELD(arg0, u8 *, 0x78) = 2U;
+        M2C_FIELD(ent, u8 *, 0x78) = 2U;
     }
 }

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80067814(void *, s32, M2C_UNK, M2C_UNK, s32); /* extern */
+s32 allocSeqSlotVoice(void *, s32, M2C_UNK, M2C_UNK, s32); /* extern */
 extern s32 D_800FD8A8;
 extern void *D_800FD8B8;
 extern void *D_800FD8BC;
@@ -35,7 +35,7 @@ block_4:
     if (D_800FD8A8 == 0) {
         D_800FD8A8 = M2C_FIELD(var_a0, s32 *, 0x10);
     }
-    temp_v0 = func_80067814(var_a0, arg0, 0x80, 0x80, -1);
+    temp_v0 = allocSeqSlotVoice(var_a0, arg0, 0x80, 0x80, -1);
     D_800FD8A8 = 0;
     return temp_v0;
 }

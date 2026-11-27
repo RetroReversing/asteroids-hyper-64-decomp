@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80043AE4();                            /* extern */
-M2C_UNK func_80043CE8();                            /* extern */
+M2C_UNK spawnSegmentChain();                            /* extern */
+M2C_UNK updateWaypointSpawner();                            /* extern */
 M2C_UNK updateChainSegment();                            /* extern */
 
 void func_800440E4(void *arg0) {
@@ -22,10 +22,10 @@ void func_800440E4(void *arg0) {
     temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
     switch (temp_v1) {                              /* irregular */
     case 0:
-        func_80043AE4();
+        spawnSegmentChain();
         return;
     case 1:
-        func_80043CE8();
+        updateWaypointSpawner();
         return;
     case 2:
         updateChainSegment();

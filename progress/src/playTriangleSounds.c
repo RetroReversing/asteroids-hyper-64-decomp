@@ -11,8 +11,8 @@ typedef struct {
 } AudioVoice;
 extern volatile AudioVoice *volatile gAudioVoice;
 extern u16 gSoundIdBase;
-extern u8 D_80078578[];
-void func_800118A8(void);
+extern u8 sModelHandles[];
+void setSceneLighting(void);
 void func_8001A620(void *, void *, s32, s32, s32);
 
 /* Starts one positioned sound on the shared audio voice. */
@@ -40,13 +40,13 @@ static inline void startTriangleVoice(u32 soundIndex, s32 advance, s16 posX, s16
         gAudioVoice->sound = gSoundIdBase + 1;
     }
     if (soundIndex < 8) {
-        func_8001A620(gAudioVoice, D_80078578, 0, 0, 1);
+        func_8001A620(gAudioVoice, sModelHandles, 0, 0, 1);
     }
 }
 
 /* Resets the sound system, then plays three positioned sounds forming a triangle: two on the bottom edge and one at the top center. */
 void playTriangleSounds(s32 lowLeftSound, s32 lowRightSound, s32 topSound) {
-    func_800118A8();
+    setSceneLighting();
     startTriangleVoice(lowLeftSound, 0x10, -0x1E66, -0xB33);
     startTriangleVoice(lowRightSound, 0, 0x2000, -0xB33);
     startTriangleVoice(topSound, 0, 0x199, 0x14CC);

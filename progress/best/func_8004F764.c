@@ -20,12 +20,12 @@ u8 func_80027DE8();
 u8 func_80027E24();
 u8 func_80027E34();
 u8 func_80027E44();
-void func_8004EE40();
-void func_8004F75C();
-s32 updateBonusChain();
+void spawnLinkedEntity();
+void updateBonusChain(void *); /* matched callee */
 s32 func_8004F224();
 s32 func_8004F378();
-extern s32 D_80078DE4;
+s32 func_8004F75C();
+extern s32 sParticleState;
 extern s32 D_8007FAB0;
 extern void *D_8007FAB4;
 extern s32 D_8007FAB8;
@@ -67,8 +67,8 @@ void func_8004F764(void *arg0) {
     }
     if ((u8) M2C_FIELD(arg0, u8 *, 0x7B) < (u32) *(s32 *)(((var_s2 & 0xFF) * 4) + D_8007FAE4)) {
         if (M2C_FIELD(arg0, u8 *, 0x78) == 0x63) {
-            if (D_80078DE4 == 2) {
-                func_8004F75C();
+            if (sParticleState == 2) {
+                func_8004F75C(arg0);
                 return;
             }
             goto block_16;
@@ -76,7 +76,7 @@ void func_8004F764(void *arg0) {
         goto block_14;
     }
 block_14:
-    if ((D_80078DE4 != 2) || (M2C_FIELD(arg0, u8 *, 0x78) == 3)) {
+    if ((sParticleState != 2) || (M2C_FIELD(arg0, u8 *, 0x78) == 3)) {
 block_16:
         temp_v1_2 = M2C_FIELD(arg0, u8 *, 0x6E);
         temp_a0 = *(u8 *)(temp_v1_2 + D_8007FB04);
@@ -107,7 +107,7 @@ block_16:
         if (M2C_FIELD(arg0, u8 *, 0x78) == 0x63) {
             *((M2C_FIELD(arg0, u8 *, 0x6E) * 2) + D_8007FAD0) = 0;
             if ((u8) M2C_FIELD(arg0, u8 *, 0x7B) < (u32) *(s32 *)(((var_s2 & 0xFF) * 4) + D_8007FAE4)) {
-                func_8004F75C();
+                func_8004F75C(arg0);
                 var_v0 = arg0;
             } else {
                 temp_v1_3 = M2C_FIELD(arg0, u8 *, 0x6E);
@@ -144,7 +144,7 @@ block_43:
                     if (temp_s0 != 0) {
 
                     } else {
-                        func_8004EE40(arg0);
+                        spawnLinkedEntity(arg0);
                         temp_v1_4 = M2C_FIELD(arg0, u8 *, 0x6E);
                         if (temp_v1_4 == 0) {
                             D_8007FAB4 = arg0;
@@ -179,7 +179,7 @@ block_43:
                 *((M2C_FIELD(arg0, u8 *, 0x6E) * 2) + D_8007FAD0) = 0;
                 updateBonusChain(arg0);
                 if ((u8) M2C_FIELD(arg0, u8 *, 0x7B) < (u32) *(s32 *)(((var_s2 & 0xFF) * 4) + D_8007FAE4)) {
-                    func_8004F75C();
+                    func_8004F75C(arg0);
                     var_v1 = arg0;
                 } else {
                     temp_v1_5 = M2C_FIELD(arg0, u8 *, 0x6E);

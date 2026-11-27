@@ -2,7 +2,7 @@
 /* identical to func_8003F210 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { s32 unk0; s32 unk4; } R8;
 typedef struct { s16 unk0; s16 pad2; s32 pad4; R8 *unk8; s32 unkC; } V;
-extern s32 D_80000300;
+extern s32 osTvType;
 extern u8 D_80081FD0[];
 extern s16 D_80081FD2;
 extern s32 D_80081FD4;
@@ -25,9 +25,9 @@ extern void bzero(void *, s32);
     D_80081FD2 = 1;
     D_80082004 = 0x80000000;
     D_80081FD4 = 0x80000000;
-    if (D_80000300 == 0) {
+    if (osTvType == 0) {
         D_80082008 = (V *)D_80082100;
-    } else if (D_80000300 == 2) {
+    } else if (osTvType == 2) {
         D_80082008 = (V *)D_80082150;
     } else {
         D_80082008 = (V *)D_80082060;

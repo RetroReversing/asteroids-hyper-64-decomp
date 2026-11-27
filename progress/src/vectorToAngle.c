@@ -1,16 +1,16 @@
 s16 func_800481A0(s32);                             /* extern */
 
-s16 vectorToAngle(s32 arg0, s32 arg1) {
-    s32 var_v0;
-    s32 var_a0;
-    s16 var_v0_2;
+/* Returns the angle of the vector (x, y) on a scale of 0x1000 per turn, from an arctangent of y/x with quadrant and axis cases handled explicitly. */ s16 vectorToAngle(s32 x, s32 y) {
+    s32 angle;
+    s32 scaledY;
+    s16 ratioAngle;
 
-    if (((arg0 != 0) || ((var_v0 = 0x400, (arg1 <= 0)) && (var_v0 = 0xC00, (arg1 >= 0)))) && ((arg1 != 0) || ((var_v0 = 0, (arg0 <= 0)) && (var_v0 = 0x800, (arg0 >= 0)))) && ((var_a0 = arg1 << 0xC, 1)) && ((arg0 != 0) || (var_v0 = -1, (arg1 != 0)))) {
-        var_v0_2 = func_800481A0(var_a0 / arg0);
-        if (arg0 < 0) {
-            var_v0_2 += 0x800;
+    if (((x != 0) || ((angle = 0x400, (y <= 0)) && (angle = 0xC00, (y >= 0)))) && ((y != 0) || ((angle = 0, (x <= 0)) && (angle = 0x800, (x >= 0)))) && ((scaledY = y << 0xC, 1)) && ((x != 0) || (angle = -1, (y != 0)))) {
+        ratioAngle = func_800481A0(scaledY / x);
+        if (x < 0) {
+            ratioAngle += 0x800;
         }
-        var_v0 = var_v0_2;
+        angle = ratioAngle;
     }
-    return var_v0;
+    return angle;
 }

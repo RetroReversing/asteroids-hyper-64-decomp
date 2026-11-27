@@ -17,7 +17,7 @@ typedef struct {
 
 extern u8 D_800FAE60;
 extern s32 osRecvMesg(OSMesgQueue *, OSMesg *, s32);
-extern s32 __osSiRawStartDma(s32, void *);
+extern s32 osSiRawStartDma(s32, void *);
 void func_8005B524(void);
 void func_8005B590(void);
 static OSPifRam __MotorDataBuf[4] __attribute__((aligned(8)));
@@ -43,9 +43,9 @@ static OSPifRam __MotorDataBuf[4] __attribute__((aligned(8)));
     }
 
     D_800FAE60 = 0xfe;
-    __osSiRawStartDma(1, &__MotorDataBuf[controller->channel]);
+    osSiRawStartDma(1, &__MotorDataBuf[controller->channel]);
     osRecvMesg(controller->queue, 0, 1);
-    result = __osSiRawStartDma(0, &__MotorDataBuf[controller->channel]);
+    result = osSiRawStartDma(0, &__MotorDataBuf[controller->channel]);
     osRecvMesg(controller->queue, 0, 1);
 
     result = ((__OSContRamReadFormat *)pakBlock)->rxsize & 0xC0;

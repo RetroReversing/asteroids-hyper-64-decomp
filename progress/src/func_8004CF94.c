@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004CB20();                            /* extern */
+M2C_UNK initSpawnedEntity();                            /* extern */
 M2C_UNK updateFragmentFollower();                            /* extern */
 M2C_UNK updateFragmentSplit();                            /* extern */
 M2C_UNK func_8004CE50();                            /* extern */
-M2C_UNK func_8004CEB4();                            /* extern */
+M2C_UNK updateGrowingEffect();                            /* extern */
 
 void func_8004CF94(void *arg0) {
     u8 temp_v1;
@@ -24,7 +24,7 @@ void func_8004CF94(void *arg0) {
     temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
     switch (temp_v1) {
     case 0:
-        func_8004CB20();
+        initSpawnedEntity();
         return;
     case 1:
         updateFragmentFollower();
@@ -36,7 +36,7 @@ void func_8004CF94(void *arg0) {
         func_8004CE50();
         return;
     case 4:
-        func_8004CEB4();
+        updateGrowingEffect();
         /* fallthrough */
     default:
         return;

@@ -25,7 +25,7 @@ s32 func_8006DCEC(s32);                             /* extern */
 M2C_UNK func_8006DD1C();                            /* extern */
 M2C_UNK alSynAddPlayer(M2C_UNK *, s32 *);            /* extern */
 M2C_UNK alSynAllocVoice(M2C_UNK *, s32, s16 *);       /* extern */
-extern s32 D_80000300;
+extern s32 osTvType;
 extern s32 D_800FD870;
 extern s32 *D_800FD874;
 extern M2C_UNK *D_800FD878;
@@ -35,16 +35,16 @@ extern s32 gAudioVoices;
 extern s32 gAudioDynVoices;
 extern s32 D_800FD894;
 extern s32 gAudioFrameUsec;
-extern s32 D_800FD8A0;
-extern s32 D_800FD8A4;
+extern s32 gVoiceSerial;
+extern s32 sRandomSeed;
 extern s32 D_800FD8A8;
 extern s32 D_800FD8AC;
 extern s32 D_800FD8B4;
 extern s32 D_800FD8B8;
 extern s32 D_800FD8BC;
 extern s32 D_800FD8C0;
-extern s32 D_800FD8E0;
-extern s32 D_800FD960;
+extern s32 sDmaFlags;
+extern s32 s64ddPiHandle;
 extern M2C_UNK gAudioSynth;
 extern M2C_UNK updateAudioVoices;
 
@@ -64,10 +64,10 @@ void initAudioDriver(void *config) {
     s32 voiceOffset;
     s32 synVoiceOffset;
 
-    D_800FD960 = M2C_FIELD(config, const s32 *, 0x40);
-    D_800FD8E0 = M2C_FIELD(config, const s32 *, 0);
+    s64ddPiHandle = M2C_FIELD(config, const s32 *, 0x40);
+    sDmaFlags = M2C_FIELD(config, const s32 *, 0);
     gAudioVoiceCount = M2C_FIELD(config, const s32 *, 4) + 4;
-    if (D_80000300 == 0) {
+    if (osTvType == 0) {
         D_800FD894 = 0x32;
     } else {
         D_800FD894 = 0x3C;
@@ -99,8 +99,8 @@ void initAudioDriver(void *config) {
     D_800FD8B4 = 2;
     setupAudioSynthThread(config, D_800FD894, 2);
     MusSetMasterVolume(3, 0x7FFF);
-    D_800FD8A0 = 1;
-    D_800FD8A4 = 0x12345678;
+    gVoiceSerial = 1;
+    sRandomSeed = 0x12345678;
     playerHandle = &D_800FD870;
     (*playerHandle) = 0;
     D_800FD878 = &updateAudioVoices;

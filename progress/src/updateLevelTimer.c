@@ -6,14 +6,14 @@ extern u32 sLevelIndex;
 extern s32 D_8007FA40[];
 extern s32 D_8007FA90;
 extern u8 sTwoPlayerMode;
-extern void *sActorUpdateParam;
+extern void *sActorTarget;
 
 /* Counts down the level's time limit for the single-player timer actor; at zero it plays a sound and reconfigures the actor. */ void updateLevelTimer(void *self) {
     ActorParam *param;
     u16 nextPage;
     s32 framesLeft;
 
-    param = sActorUpdateParam;
+    param = sActorTarget;
     if (param == NULL || sTwoPlayerMode != 0 || param->unk6A == 0xFFFF || D_80075F60 != 0 || sLevelIndex < 2 || param->unk80 != 0xC8) {
         D_8007FA90 = 0;
         return;

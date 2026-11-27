@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80022BD4(s32, s32, s32, s32, s32, s32); /* matched callee */
-s32 func_80058D20(u8 *, u8 *); /* matched callee */
+s32 strCompare(u8 *, u8 *); /* matched callee */
 M2C_UNK drawFontString(u8 *, s32, s32, M2C_UNK, s8 *, s32, s32); /* extern */
 M2C_UNK func_80023340(u8 *, s32, s32, M2C_UNK, s8 *, s32); /* extern */
-M2C_UNK func_80027A58(M2C_UNK);                     /* extern */
+M2C_UNK loadShellAsset(M2C_UNK);                     /* extern */
 extern M2C_UNK D_800038E4;
 extern u8 D_80003E20;
 extern f64 D_800042C8;
@@ -46,7 +46,7 @@ void func_8002F0C0(void) {
     temp_s3 = (s32) D_80072844;
     var_s1 = (s32) D_80072848;
 loop_1:
-    if (func_80058D20(&D_80003E20, *var_s2) != 0) {
+    if (strCompare(&D_80003E20, *var_s2) != 0) {
         if ((u32) (var_s1 - 0x1F) < 0xB3U) {
             if (var_s0 == 0) {
                 func_80023340(D_80075B40, temp_s3, var_s1 - 5, 0x3F800000, sp20, 1);
@@ -71,6 +71,6 @@ block_27:
         D_800728AC = 0;
         D_8007282C = 0;
         D_80072828 = 1;
-        func_80027A58(0);
+        loadShellAsset(0);
     }
 }

@@ -3,13 +3,13 @@ extern unsigned char D_80078EAF;
 s32 playSoundEffect();
 s32 angleSin();
 s32 angleCos();
-u32 func_80046C6C();
+u32 fixedSqrt();
 s16 vectorToAngle();
 s32 applyVelocity();
 void *allocEntity();
 extern s16 *sEntityPool;
 extern s32 sSoundPage;
-extern char D_80078EAC[];
+extern char sActorUpdateTag[];
 extern char sTypeSizeTable[];
 extern u32 D_8007FAE0;
 typedef struct 
@@ -67,7 +67,7 @@ s32 func_8004EB10(void *arg0, s32 arg1, s32 arg2)
           var_s0_2 = 0x1068;
         }
       }
-      if (func_80046C6C((((u32) (temp_a0 * temp_a0)) >> 0xC) + temp_a1_2, temp_a1_2, temp_a2, var_a3) < ((u32) (sp10 + var_s0_2)))
+      if (fixedSqrt((((u32) (temp_a0 * temp_a0)) >> 0xC) + temp_a1_2, temp_a1_2, temp_a2, var_a3) < ((u32) (sp10 + var_s0_2)))
       {
         if ((*((s32 *) (((char *) var_s2) + 7))) != 0x1F4)
         {

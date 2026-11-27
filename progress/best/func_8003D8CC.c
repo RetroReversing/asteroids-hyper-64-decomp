@@ -36,10 +36,10 @@ s16 vectorToAngle(s32, s32);
 Ent *allocEntity(void);
 s32 nextRandom(void);
 Ent *findHitInKindRange(Ent *, s32, s32);
-Ent *func_8003D384(Ent *, s32, s32, s32);
+Ent *findNearestEntity(Ent *, s32, s32, s32);
 s32 vectorLength(s32, s32);
 extern ScreenPos sSpriteScreenPos[];
-extern Ent *sActorUpdateParam;
+extern Ent *sActorTarget;
 
 void func_8003D8CC(Ent *self) {
     Ent *target;
@@ -50,7 +50,7 @@ void func_8003D8CC(Ent *self) {
     self->unk3C += 1;
     self->x = sSpriteScreenPos[self->unk6E].x + (angleCos(self->timer) >> 1);
     self->y = sSpriteScreenPos[self->unk6E].y + (angleSin(self->timer) >> 1);
-    if (self->unk3C >= 0x20 && (target = self->target = func_8003D384(self, 0xC9, 0x1F3, 0x4000)) != NULL) {
+    if (self->unk3C >= 0x20 && (target = self->target = findNearestEntity(self, 0xC9, 0x1F3, 0x4000)) != NULL) {
         self->unk3C = 0;
         angle = vectorToAngle(self->x - target->x, self->y - target->y) + 0x400;
         target = allocEntity();
@@ -73,7 +73,7 @@ void func_8003D8CC(Ent *self) {
     }
     target = findHitInKindRange(self, 0x12C, 0x1F3);
     while (target == NULL) {
-        if (sActorUpdateParam->type != 0xFFFF) {
+        if (sActorTarget->type != 0xFFFF) {
             return;
         }
         break;

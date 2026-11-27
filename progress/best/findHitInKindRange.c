@@ -19,20 +19,20 @@ extern f32 m2c_fbits;
 void * allocEntity(void); /* matched callee */
 M2C_UNK func_80031390(void *, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 s16 func_80031E90(void *, M2C_UNK *, M2C_UNK *, M2C_UNK *, s32); /* extern */
-s32 func_8003A9D0(void *, void *);                  /* extern */
+s32 checkGroupCollision(void *, void *);                  /* extern */
 void *checkPlayerHit(void *, M2C_UNK, M2C_UNK);      /* extern */
-u32 func_80046C6C(s32);                             /* extern */
+u32 fixedSqrt(s32);                             /* extern */
 extern s32 D_8006DF60;
 extern s16 D_80075FAA;
 extern M2C_UNK D_80075FDC;
 extern M2C_UNK D_8007693C;
 extern M2C_UNK D_8007855C;
-extern M2C_UNK D_80078578;
+extern M2C_UNK sModelHandles;
 extern M2C_UNK sTypeSizeTable;
 extern u16 D_8007FAD0;
 extern s32 D_8007FC90;
-extern s32 D_8007FC94;
-extern s32 D_8007FC98;
+extern s32 sFireCooldownActive;
+extern s32 sActionPressPending;
 extern s32 D_8007FC9C;
 extern s32 D_8007FCA0;
 extern s32 D_8007FCA4;
@@ -41,7 +41,7 @@ extern s32 D_8007FCB0;
 extern s32 D_8007FCB4;
 extern s32 D_8007FCBC;
 extern s32 D_8007FCC0;
-extern s32 D_8007FCC4;
+extern s32 sFireCooldownFrames;
 extern s32 D_8007FCC8;
 extern s32 D_8007FCCC;
 extern s32 D_8007FCD0;
@@ -115,8 +115,8 @@ block_16:
                     sp20 = 0x96;
                 }
             }
-            func_80031390(arg0, &D_80075FDC, &D_80078578, &D_8007855C);
-            temp_v0 = func_80031E90(arg0, &D_80075FDC, &D_8007693C, &D_80078578, 0);
+            func_80031390(arg0, &D_80075FDC, &sModelHandles, &D_8007855C);
+            temp_v0 = func_80031E90(arg0, &D_80075FDC, &D_8007693C, &sModelHandles, 0);
             var_s0 = var_fp + 0x24;
             sp1E = 0;
             D_80075FAA = temp_v0;
@@ -154,7 +154,7 @@ loop_19:
                     var_s7 = 0;
                     temp_s4_2 = (u32) (temp_s4 * temp_s4) >> 0xC;
                     temp_s3_2 = (u32) (temp_s3 * temp_s3) >> 0xC;
-                    if (((u32) (M2C_FIELD(var_s0, s32 *, 0x5C) - 0x13A) < 3U) && (func_80046C6C(temp_s4_2 + temp_s3_2) < (u32) (sp20 + var_s2 + 0x3E8))) {
+                    if (((u32) (M2C_FIELD(var_s0, s32 *, 0x5C) - 0x13A) < 3U) && (fixedSqrt(temp_s4_2 + temp_s3_2) < (u32) (sp20 + var_s2 + 0x3E8))) {
                         if (M2C_FIELD(arg0, s32 *, 0x80) == 0xC8) {
                             temp_v1_3 = M2C_FIELD(arg0, u8 *, 0x6E);
                             if (temp_v1_3 == 0) {
@@ -165,13 +165,13 @@ loop_19:
                                     D_8007FCC0 = 0;
                                     var_s6 = (u32) (temp_v1_4 ^ 1) > 0U;
                                 } else if (temp_v0_2 == 0x13B) {
-                                    if (D_8007FC94 != 1) {
+                                    if (sFireCooldownActive != 1) {
                                         var_s7 = 1;
                                     }
-                                    D_8007FC94 = 1;
-                                    D_8007FCC4 = 0;
+                                    sFireCooldownActive = 1;
+                                    sFireCooldownFrames = 0;
                                 } else if (temp_v0_2 == 0x13C) {
-                                    D_8007FC98 = 1;
+                                    sActionPressPending = 1;
                                     D_8007FCC8 = 0;
                                 }
                             } else if (temp_v1_3 == 1) {
@@ -249,7 +249,7 @@ loop_19:
                             }
                         }
                     }
-                    if (func_80046C6C(temp_s4_2 + temp_s3_2) < (u32) (sp20 + var_s2)) {
+                    if (fixedSqrt(temp_s4_2 + temp_s3_2) < (u32) (sp20 + var_s2)) {
                         if (D_8006DF60 != 0) {
                             temp_v1_5 = M2C_FIELD(var_s0, s32 *, 0x5C);
                             if ((temp_v1_5 != 0x12C) && (temp_v1_5 != 0x190)) {
@@ -265,7 +265,7 @@ block_14:
                             return var_fp;
                         }
 block_105:
-                        if (func_8003A9D0(arg0, var_fp) & 0xFF) {
+                        if (checkGroupCollision(arg0, var_fp) & 0xFF) {
                             if (M2C_FIELD(var_s0, s32 *, 0x5C) != 0x1F4) {
                                 M2C_FIELD(arg0, s8 *, 0x76) = 1;
                             }

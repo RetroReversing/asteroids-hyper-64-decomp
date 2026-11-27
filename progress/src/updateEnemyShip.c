@@ -26,20 +26,20 @@ typedef struct Ent {
 extern u8 sEnemyCounts[];
 void playSoundEffect();
 Ent *findHitInKindRange();
-void func_8003DE64();
+void turnActorTowardTarget();
 s16 angleSin();
 s16 angleCos();
 s16 vectorToAngle();
 void applyVelocity();
 Ent *allocEntity();
 void releaseEntity();
-void func_8004FD00();
+void wrapActorAngles();
 void func_80052C20();
 s32 nextRandom(void);
 extern s32 D_8006DF60;
 extern s32 D_80075E20;
 extern s32 playerScores[];
-extern Ent *sActorUpdateParam;
+extern Ent *sActorTarget;
 
 /* Per-frame update for an enemy ship: homes toward the player, fires aimed shots, takes hits, and on death awards score, releases its partner and spawns a score pickup. */ /* Per-frame update for an enemy ship: homes toward the player, fires aimed shots, takes hits, and on death awards score, releases its partner and spawns a score pickup. */ void updateEnemyShip(Ent *enemy) {
     Ent *target;
@@ -54,9 +54,9 @@ extern Ent *sActorUpdateParam;
     if (enemy->size == 1) {
         moveSpeed = 0x10;
     }
-    target = sActorUpdateParam;
+    target = sActorTarget;
     if (target->type != 0xFFFF) {
-        func_8003DE64(enemy->partner, moveSpeed, 0, target);
+        turnActorTowardTarget(enemy->partner, moveSpeed, 0, target);
         if (enemy->mode & 0x40) {
             enemy->dx = -enemy->turn >> 1;
             if (target->type != 0xFFFF) {
@@ -88,7 +88,7 @@ extern Ent *sActorUpdateParam;
     }
     enemy->scale += 0x14;
     applyVelocity(enemy);
-    func_8004FD00(enemy);
+    wrapActorAngles(enemy);
     target = findHitInKindRange(enemy, 0x12C, 0x1F3);
     if (target != NULL) {
         if ((target->life == 0x12C) && (target->mode == 2)) {

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8004E158();                            /* extern */
-M2C_UNK func_8004E1DC();                            /* extern */
+M2C_UNK updatePulseObject();                            /* extern */
 
 void func_8004E2C0(void *arg0) {
     u8 temp_v1;
@@ -24,7 +24,7 @@ void func_8004E2C0(void *arg0) {
         func_8004E158();
         return;
     case 1:
-        func_8004E1DC();
+        updatePulseObject();
         return;
     }
 }

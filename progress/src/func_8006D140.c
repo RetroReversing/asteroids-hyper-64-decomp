@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8006D1AC();                              /* extern */
+void *dmaCacheGet();                              /* extern */
 M2C_UNK osVirtualToPhysical(s32, void *);           /* extern */
 
 /* Translates a ROM address to a RAM address through the DMA cache; falls back to the raw address when the cache is off. */ void func_8006D140(s32 romAddr) {
@@ -25,7 +25,7 @@ M2C_UNK osVirtualToPhysical(s32, void *);           /* extern */
     void *block;
 
     addr = romAddr;
-    block = func_8006D1AC();
+    block = dmaCacheGet();
     if (block == NULL) {
         ramAddr = addr;
     } else {

@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80012DF0(s16);                         /* extern */
+M2C_UNK retriggerSoundEffect(s16);                         /* extern */
 
 s32 playSoundEffect(s16 arg0) {
-    func_80012DF0(arg0);
+    retriggerSoundEffect(arg0);
     return 0;
 }

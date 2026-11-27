@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800374F8(s32, u8, s32 *, M2C_UNK);     /* extern */
+M2C_UNK loadPsdSet(s32, u8, s32 *, M2C_UNK);     /* extern */
 extern M2C_UNK D_80005EC0;
 extern M2C_UNK D_80005ED8;
 extern u16 sEmitterSerial;
@@ -44,6 +44,6 @@ void func_80037648(void) {
     if ((sSoundPage < 7) && (sSoundPage > 0)) {
         sEmitterSerial = D_80075FC6;
         temp_v1 = sSoundPage - 1;
-        func_800374F8((sp10)[temp_v1], *(&sp28 + temp_v1), sp10, temp_a3);
+        loadPsdSet((sp10)[temp_v1], *(&sp28 + temp_v1), sp10, temp_a3);
     }
 }

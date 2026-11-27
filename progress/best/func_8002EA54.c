@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80022BD4(s32, s32, s32, s32, s32, s32); /* matched callee */
-s32 func_80058D20(u8 *, u8 *); /* matched callee */
+s32 strCompare(u8 *, u8 *); /* matched callee */
 extern M2C_UNK D_800038E4;
 extern u8 D_80003E20;
 extern f32 D_800042A0;
@@ -77,7 +77,7 @@ block_12:
     }
     var_s0 = (0 * 4) + var_a0;
 loop_14:
-    if (func_80058D20(&D_80003E20, *var_s0) != 0) {
+    if (strCompare(&D_80003E20, *var_s0) != 0) {
         if ((u32) (var_s1 - 0x29) < 0x95U) {
             func_80022BD4((s32) *var_s0, temp_s4, var_s1, 0x3F800000, (s32) &sp18, 0);
         }

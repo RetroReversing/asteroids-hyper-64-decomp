@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void releaseEntity(void); /* matched callee */
-extern void *sActorUpdateParam;
+extern void *sActorTarget;
 
 void func_8004E064(void *arg0) {
     s32 temp_v1;
@@ -30,9 +30,9 @@ void func_8004E064(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x73) = temp_v0;
     M2C_FIELD(arg0, s8 *, 0x72) = temp_v0;
     M2C_FIELD(arg0, s8 *, 0x71) = temp_v0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) M2C_FIELD(sActorUpdateParam, s32 *, 0x1C);
-    M2C_FIELD(arg0, u16 *, 0) = (u16) M2C_FIELD(sActorUpdateParam, u16 *, 0);
-    M2C_FIELD(arg0, u16 *, 2) = (u16) M2C_FIELD(sActorUpdateParam, u16 *, 2);
+    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) M2C_FIELD(sActorTarget, s32 *, 0x1C);
+    M2C_FIELD(arg0, u16 *, 0) = (u16) M2C_FIELD(sActorTarget, u16 *, 0);
+    M2C_FIELD(arg0, u16 *, 2) = (u16) M2C_FIELD(sActorTarget, u16 *, 2);
     if (M2C_FIELD(arg0, s32 *, 0x34) >= 0x11) {
         releaseEntity();
     }

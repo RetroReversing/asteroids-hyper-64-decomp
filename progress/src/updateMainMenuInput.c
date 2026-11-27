@@ -1,13 +1,13 @@
 void func_80012EB0(s32);
 void func_80013168(void);
-void func_800171AC(s32);
+void setAllSoundsMutedAlt(s32);
 void func_80017238(void);
 void func_8002F00C(void);
-void func_80030874(void);
+void startNewGame(void);
 void func_80030938(void);
-s32 func_800309A0(void);
+s32 getStickDpadPresses(void);
 void func_800219F8(s32);
-void func_80047ED0(s32);
+void resetGameSession(s32);
 extern s32 D_80072800, D_8006DF78, D_8006DEFC, D_80075D68, D_8006DF38, D_8006DF14, D_8006DF34, D_80075D50, D_80075D54;
 extern s32 D_80075D5C, D_80075D4C, D_8007288C, D_80075D60, D_800728A4, D_80078DA0, D_8006DF60, D_8006DF28, D_8006DF24, D_80078DC4;
 extern u16 **D_800F21B0;
@@ -31,7 +31,7 @@ extern u8 D_80075D3C[];
     right = 0;
     confirmPressed = 0;
     startPressed = 0;
-    analogStick = func_800309A0();
+    analogStick = getStickDpadPresses();
     if (D_80072800 != 0) {
         itemCount = 5;
     }
@@ -58,7 +58,7 @@ extern u8 D_80075D3C[];
         D_80075D68 = 0;
         if (startPressed != 0 && D_8006DF38 == 0) {
             D_8006DF14 = 2;
-            func_800171AC(0);
+            setAllSoundsMutedAlt(0);
             D_8006DF34 = 0;
             return;
         }
@@ -127,12 +127,12 @@ extern u8 D_80075D3C[];
             case 0:
                 if (D_8006DF38 != 0 && D_8006DF60 == 0) {
                     D_8006DF14 = 2;
-                    func_800171AC(0);
+                    setAllSoundsMutedAlt(0);
                     D_8006DF34 = 0;
                     if (D_8006DF60 == 0 && D_8006DF38 != 0) {
                         D_8006DF38 = 0;
                         D_80078DC4 -= 1;
-                        func_80047ED0(1);
+                        resetGameSession(1);
                     }
                 }
                 break;
@@ -155,7 +155,7 @@ extern u8 D_80075D3C[];
                             func_80030938();
                         }
                     } else {
-                        func_80030874();
+                        startNewGame();
                     }
                 }
                 break;
@@ -164,12 +164,12 @@ extern u8 D_80075D3C[];
                     if (D_8007288C != 0) {
                         func_80030938();
                     } else {
-                        func_80030874();
+                        startNewGame();
                     }
                 }
                 break;
             case 3:
-                func_80030874();
+                startNewGame();
                 break;
             }
         }

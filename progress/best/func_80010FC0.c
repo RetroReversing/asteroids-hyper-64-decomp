@@ -1,10 +1,10 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_800118A8();                            /* extern */
+s32 setSceneLighting();                            /* extern */
 s32 func_8001A620(void *, s32 *, s32, s32, s32); /* extern */
 extern void *gAudioVoice;
 extern u16 gSoundIdBase;
-extern s32 D_80078578;
+extern s32 sModelHandles;
 
 void func_80010FC0(u32 arg0) {
     void **__base_D_8006E070;
@@ -12,7 +12,7 @@ void func_80010FC0(u32 arg0) {
     s16 var_v1;
     u32 var_v0_2;
 
-    func_800118A8();
+    setSceneLighting();
     if (arg0 == 1) {
         var_v1 = 0x1199;
     } else {
@@ -39,6 +39,6 @@ void func_80010FC0(u32 arg0) {
     }
     var_v0_2 = arg0 < 8U;
     if (var_v0_2 != 0) {
-        func_8001A620((*__base_D_8006E070), &D_80078578, 0, 0, 1);
+        func_8001A620((*__base_D_8006E070), &sModelHandles, 0, 0, 1);
     }
 }

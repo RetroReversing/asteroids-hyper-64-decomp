@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003DE64();
-s32 func_80043538();
-extern s32 sActorUpdateParam;
+s32 turnActorTowardTarget();
+s32 moveActorAlongHeading();
+extern s32 sActorTarget;
 
 void func_80043728(void *arg0) {
     s32 temp_v0;
 
-    func_8003DE64(arg0, 0x11, 0x800, sActorUpdateParam);
-    func_80043538(arg0);
+    turnActorTowardTarget(arg0, 0x11, 0x800, sActorTarget);
+    moveActorAlongHeading(arg0);
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x34) + 1;
     M2C_FIELD(arg0, s32 *, 0x34) = temp_v0;
     if (temp_v0 >= 0x79) {

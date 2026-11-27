@@ -22,8 +22,8 @@ u8 func_80027E34();
 u8 func_80027E44();
 u16 lookupSoundPageOverride();
 void * allocEntity();
-s32 func_8003B3D8();
-s32 func_8004FC00();
+s32 findTouchingEntity();
+s32 startShipRegen();
 extern s32 D_80072804;
 extern s32 D_80072808;
 extern s32 D_8007280C;
@@ -34,14 +34,14 @@ extern s32 D_8007FAB0;
 extern s32 D_8007FAB8;
 extern s32 D_8007FAC0;
 extern s32 D_8007FAC8;
-extern char D_8007FAD8[];
+extern char sSpawnLockTable[];
 extern u8 sTwoPlayerMode;
-extern s32 D_8007FB60;
-extern s32 D_8007FB64;
-extern s32 D_8007FB68;
-extern s32 D_8007FB6C;
+extern s32 sRegenPhase0;
+extern s32 sRegenPhase1;
+extern s32 sRegenPhase2;
+extern s32 sRegenPhase3;
 extern char D_8007FC34[];
-extern s32 sActorUpdateParam;
+extern s32 sActorTarget;
 extern s32 sSoundPage;
 
 void func_80051EDC(void *arg0, s32 arg1) {
@@ -61,10 +61,10 @@ void func_80051EDC(void *arg0, s32 arg1) {
     void *temp_v0_5;
     void *var_s0;
 
-    D_8007FB60 = 0;
-    D_8007FB64 = 0;
-    D_8007FB68 = 0;
-    D_8007FB6C = 0;
+    sRegenPhase0 = 0;
+    sRegenPhase1 = 0;
+    sRegenPhase2 = 0;
+    sRegenPhase3 = 0;
     temp_v1 = M2C_FIELD(arg0, u8 *, 0x6E);
     if (temp_v1 == 0) {
         D_8007FAB0 = 1;
@@ -76,9 +76,9 @@ void func_80051EDC(void *arg0, s32 arg1) {
         D_8007FAC8 = 1;
     }
     D_8007FA90 = 0;
-    *((M2C_FIELD(arg0, u8 *, 0x6E) * 2) + D_8007FAD8) = 0;
+    *((M2C_FIELD(arg0, u8 *, 0x6E) * 2) + sSpawnLockTable) = 0;
     M2C_FIELD(arg0, s8 *, 0x6C) = 0;
-    *((M2C_FIELD(arg0, u8 *, 0x6E) * 4) + &sActorUpdateParam) = arg0;
+    *((M2C_FIELD(arg0, u8 *, 0x6E) * 4) + &sActorTarget) = arg0;
     if (sSoundPage != 2) {
         M2C_FIELD(arg0, s16 *, 2) = 0;
         M2C_FIELD(arg0, s16 *, 0) = 0;
@@ -160,7 +160,7 @@ block_45:
     M2C_FIELD(arg0, u8 *, 0x72) = 0x80;
     M2C_FIELD(arg0, u8 *, 0x71) = 0x80;
     if (D_80078DA0 == 1) {
-        func_8003B3D8(arg0, 0x12C, 0x257);
+        findTouchingEntity(arg0, 0x12C, 0x257);
     }
     if ((M2C_FIELD(arg0, u8 *, 0x76) == 0) && (D_80075EDC == 0)) {
         temp_a0 = M2C_FIELD(arg0, s32 **, 0x48);
@@ -223,7 +223,7 @@ block_60:
             }
         }
     } else {
-        func_8004FC00(arg0);
+        startShipRegen(arg0);
         M2C_FIELD(arg0, u8 *, 0x76) = 0U;
         M2C_FIELD(arg0, u16 *, 0x6A) = 0xFFFFU;
     }

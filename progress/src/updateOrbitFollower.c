@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK playSoundEffect(M2C_UNK);                     /* extern */
-M2C_UNK func_8003DE64(void *, M2C_UNK, M2C_UNK, void *); /* extern */
+M2C_UNK turnActorTowardTarget(void *, M2C_UNK, M2C_UNK, void *); /* extern */
 s16 angleSin(s16);                             /* extern */
 s16 angleCos(s16);                             /* extern */
 
@@ -27,11 +27,11 @@ s16 angleCos(s16);                             /* extern */
         playSoundEffect(0x61);
     }
     if (M2C_FIELD(follower, s32 *, 0x34) == 0) {
-        func_8003DE64(follower, 0xE, 0, parent);
+        turnActorTowardTarget(follower, 0xE, 0, parent);
         M2C_FIELD(follower, s16 *, 6) = (s16) ((s32) (angleSin((s16) (M2C_FIELD(parent, u16 *, 0x1E) + 0xC00)) << 0x10) >> 0x11);
         newY = (s32) (angleCos((s16) (M2C_FIELD(parent, u16 *, 0x1E) + 0xC00)) << 0x10) >> 0x11;
     } else {
-        func_8003DE64(follower, 0xC, 0, parent);
+        turnActorTowardTarget(follower, 0xC, 0, parent);
         M2C_FIELD(follower, s16 *, 6) = (s16) (M2C_FIELD(parent, u16 *, 6) + ((s32) (angleSin((s16) (M2C_FIELD(parent, u16 *, 0x1E) + 0xC00)) * 0x533) >> 0xB));
         newY = M2C_FIELD(parent, u16 *, 8) + ((s32) (angleCos((s16) (M2C_FIELD(parent, u16 *, 0x1E) + 0xC00)) * 0x533) >> 0xB);
     }

@@ -19,16 +19,16 @@ extern f32 m2c_fbits;
 void * allocEntity(void); /* matched callee */
 s16 angleCos(s16); /* matched callee */
 s16 angleSin(s16); /* matched callee */
-void func_800390C0(void *, s32); /* matched callee */
-s16 vectorToAngle(s32, s32); /* matched callee */
-void releaseEntity(void *); /* matched callee */
+void setEntityFrameRange();
 s32 nextRandom(void); /* matched callee */
 s32 playSoundEffect(s16); /* matched callee */
-s32 vectorLength();                   /* extern */
-extern M2C_UNK D_80075F80;
+void releaseEntity(void *); /* matched callee */
+s16 vectorToAngle(s32, s32); /* matched callee */
+s32 vectorLength();
+extern char D_80075F80[];
 extern s32 D_80075F98;
 extern u16 sParticlePool;
-extern M2C_UNK sSpriteScreenPos;
+extern s32 sSpriteScreenPos;
 
 void func_80039FAC(void *arg0) {
     u16 sp10;
@@ -50,8 +50,8 @@ void func_80039FAC(void *arg0) {
     s32 var_v0;
     s8 temp_s2;
     s8 temp_v0_5;
-    u16 *var_s3_2;
-    u16 *var_s7;
+    char *var_s3_2;
+    char *var_s7;
     u16 temp_fp;
     u16 temp_v0_2;
     u32 var_v0_2;
@@ -64,16 +64,16 @@ void func_80039FAC(void *arg0) {
     var_s2 = arg0;
     if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
         do {
-            var_s2 = M2C_FIELD(var_s2, M2C_UNK **, 0x4C);
+            var_s2 = M2C_FIELD(var_s2, s32 **, 0x4C);
         } while (M2C_FIELD(var_s2, s32 *, 0x4C) != 0);
     }
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 0x44 + ((s32) M2C_FIELD(arg0, s32 *, 0x40) >> 8));
+    M2C_FIELD(arg0, s32 *, 0x1C) += 0x44 + ((s32) M2C_FIELD(arg0, s32 *, 0x40) >> 8);
     if (M2C_FIELD(var_s2, u8 *, 0x78) == 7) {
-        M2C_FIELD(arg0, s32 *, 0x34) = (s32) (M2C_FIELD(arg0, s32 *, 0x34) + 1);
+        M2C_FIELD(arg0, s32 *, 0x34) += 1;
         if (M2C_FIELD(arg0, u8 *, 0x76) != 0) {
             playSoundEffect(0x2B);
-            M2C_FIELD(arg0, u8 *, 0x7B) = (u8) (M2C_FIELD(arg0, u8 *, 0x7B) + 1);
-            M2C_FIELD(var_s2, u8 *, 0x7B) = (u8) (M2C_FIELD(var_s2, u8 *, 0x7B) + 1);
+            M2C_FIELD(arg0, u8 *, 0x7B) += 1;
+            M2C_FIELD(var_s2, u8 *, 0x7B) += 1;
             M2C_FIELD(arg0, u8 *, 0x76) = 0U;
         }
         temp_v1 = M2C_FIELD(arg0, s32 *, 0x34);
@@ -84,7 +84,7 @@ void func_80039FAC(void *arg0) {
             M2C_FIELD(arg0, s32 *, 0x40) = 0x199;
             M2C_FIELD(arg0, s32 *, 0x3C) = (s32) (M2C_FIELD(var_s2, s16 *, 2) + M2C_FIELD(arg0, s16 *, 8));
         } else if ((u32) (temp_v1 - 0x12D) < 0x3BU) {
-            M2C_FIELD(arg0, s32 *, 0x40) = (s32) (M2C_FIELD(arg0, s32 *, 0x40) + 0x199);
+            M2C_FIELD(arg0, s32 *, 0x40) += 0x199;
             temp_v0 = vectorLength(M2C_FIELD(arg0, s32 *, 0x38) - M2C_FIELD(&sSpriteScreenPos, s16 *, 0), M2C_FIELD(arg0, s32 *, 0x3C) - M2C_FIELD(&sSpriteScreenPos, s16 *, 2), M2C_FIELD(&sSpriteScreenPos, s16 *, 0));
             if ((temp_v0 < ((s32) M2C_FIELD(arg0, s32 *, 0x40) >> 4)) || ((u8) M2C_FIELD(var_s2, u8 *, 0x7B) >= 2U)) {
                 if ((u8) M2C_FIELD(var_s2, u8 *, 0x7B) < 2U) {
@@ -96,8 +96,8 @@ void func_80039FAC(void *arg0) {
                 M2C_FIELD(arg0, s32 *, 0x34) = 0x167;
             }
             temp_s0 = vectorToAngle(M2C_FIELD(arg0, s32 *, 0x38) - M2C_FIELD(&sSpriteScreenPos, s16 *, 0), M2C_FIELD(arg0, s32 *, 0x3C) - M2C_FIELD(&sSpriteScreenPos, s16 *, 2)) + 0x400;
-            M2C_FIELD(arg0, s32 *, 0x38) = (s32) (M2C_FIELD(arg0, s32 *, 0x38) - ((s32) (angleCos(temp_s0) * M2C_FIELD(arg0, s32 *, 0x40)) >> 0x10));
-            M2C_FIELD(arg0, s32 *, 0x3C) = (s32) (M2C_FIELD(arg0, s32 *, 0x3C) + ((s32) (angleSin(temp_s0) * M2C_FIELD(arg0, s32 *, 0x40)) >> 0x10));
+            M2C_FIELD(arg0, s32 *, 0x38) -= ((s32) (angleCos(temp_s0) * M2C_FIELD(arg0, s32 *, 0x40)) >> 0x10);
+            M2C_FIELD(arg0, s32 *, 0x3C) += ((s32) (angleSin(temp_s0) * M2C_FIELD(arg0, s32 *, 0x40)) >> 0x10);
             M2C_FIELD(arg0, s16 *, 6) = (s16) (M2C_FIELD(arg0, u16 *, 0x3A) - (u16) M2C_FIELD(var_s2, s16 *, 0));
             M2C_FIELD(arg0, s16 *, 8) = (s16) (M2C_FIELD(arg0, u16 *, 0x3E) - (u16) M2C_FIELD(var_s2, s16 *, 2));
         }
@@ -107,17 +107,17 @@ void func_80039FAC(void *arg0) {
             M2C_FIELD(arg0, s32 *, 0x40) = 0x199;
             M2C_FIELD(arg0, s32 *, 0x3C) = (s32) (M2C_FIELD(var_s2, s16 *, 2) + M2C_FIELD(arg0, s16 *, 8));
         } else if (temp_v1_2 >= 0x169) {
-            M2C_FIELD(arg0, s32 *, 0x40) = (s32) (M2C_FIELD(arg0, s32 *, 0x40) + 0x333);
+            M2C_FIELD(arg0, s32 *, 0x40) += 0x333;
             if (vectorLength(M2C_FIELD(arg0, s32 *, 0x38) - M2C_FIELD(var_s2, s16 *, 0), M2C_FIELD(arg0, s32 *, 0x3C) - M2C_FIELD(var_s2, s16 *, 2)) < ((s32) M2C_FIELD(arg0, s32 *, 0x40) >> 4)) {
                 M2C_FIELD(arg0, s16 *, 8) = 0;
                 M2C_FIELD(arg0, s16 *, 6) = 0;
-                M2C_FIELD(var_s2, s32 *, 0x40) = (s32) (M2C_FIELD(var_s2, s32 *, 0x40) + 1);
+                M2C_FIELD(var_s2, s32 *, 0x40) += 1;
                 M2C_FIELD(arg0, s32 *, 0x40) = 0;
                 M2C_FIELD(arg0, s32 *, 0x34) = 0;
             } else {
                 temp_s0_2 = vectorToAngle(M2C_FIELD(arg0, s32 *, 0x38) - M2C_FIELD(var_s2, s16 *, 0), M2C_FIELD(arg0, s32 *, 0x3C) - M2C_FIELD(var_s2, s16 *, 2)) + 0x400;
-                M2C_FIELD(arg0, s32 *, 0x38) = (s32) (M2C_FIELD(arg0, s32 *, 0x38) - ((s32) (angleCos(temp_s0_2) * M2C_FIELD(arg0, s32 *, 0x40)) >> 0x10));
-                M2C_FIELD(arg0, s32 *, 0x3C) = (s32) (M2C_FIELD(arg0, s32 *, 0x3C) + ((s32) (angleSin(temp_s0_2) * M2C_FIELD(arg0, s32 *, 0x40)) >> 0x10));
+                M2C_FIELD(arg0, s32 *, 0x38) -= ((s32) (angleCos(temp_s0_2) * M2C_FIELD(arg0, s32 *, 0x40)) >> 0x10);
+                M2C_FIELD(arg0, s32 *, 0x3C) += ((s32) (angleSin(temp_s0_2) * M2C_FIELD(arg0, s32 *, 0x40)) >> 0x10);
                 M2C_FIELD(arg0, s16 *, 6) = (s16) (M2C_FIELD(arg0, u16 *, 0x3A) - (u16) M2C_FIELD(var_s2, s16 *, 0));
                 M2C_FIELD(arg0, s16 *, 8) = (s16) (M2C_FIELD(arg0, u16 *, 0x3E) - (u16) M2C_FIELD(var_s2, s16 *, 2));
             }
@@ -144,9 +144,9 @@ block_27:
     M2C_FIELD(arg0, u8 *, 0x73) = temp_v0_3;
     M2C_FIELD(arg0, u8 *, 0x72) = temp_v0_3;
     M2C_FIELD(arg0, u8 *, 0x71) = temp_v0_3;
-    if ((u32) *(s32 *)((D_80075F98 * 4) + &D_80075F80) < (u8) M2C_FIELD(arg0, u8 *, 0x7B)) {
+    if ((u32) *(s32 *)((D_80075F98 * 4) + D_80075F80) < (u8) M2C_FIELD(arg0, u8 *, 0x7B)) {
         playSoundEffect(0xF);
-        func_800390C0(var_s2, 5);
+        setEntityFrameRange(var_s2, 5);
         var_s3 = 0;
         M2C_FIELD(var_s2, u8 *, 0x78) = 0xEU;
         M2C_FIELD(var_s2, s32 *, 0x34) = 0;
@@ -185,7 +185,7 @@ loop_30:
             if (temp_v0_7 != NULL) {
                 M2C_FIELD(temp_v0_7, s32 *, 0x80) = 0x405;
                 M2C_FIELD(temp_v0_7, s8 *, 0x78) = 0xF;
-                M2C_FIELD(temp_v0_7, s8 *, 0x72) = 0xFF;
+                M2C_FIELD(temp_v0_7, u8 *, 0x72) = 0xFF;
             }
         }
         temp_v0_8 = allocEntity();
@@ -194,7 +194,7 @@ loop_30:
             M2C_FIELD(temp_v0_8, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0);
             M2C_FIELD(temp_v0_8, s32 *, 0x80) = 0x401;
             M2C_FIELD(temp_v0_8, s8 *, 0x70) = 1;
-            M2C_FIELD(temp_v0_8, M2C_UNK **, 0x54) = arg0;
+            M2C_FIELD(temp_v0_8, s32 **, 0x54) = arg0;
             M2C_FIELD(temp_v0_8, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 2);
         }
         var_s7 = &sParticlePool;
@@ -208,9 +208,9 @@ loop_41:
             var_v0_2 = var_s5 & 0xFFFF;
             if (M2C_FIELD(var_s3_2, s32 *, 4) != 0) {
 loop_43:
-                var_s3_2 += 14;
+                var_s3_2 += 0x1C;
                 var_s6 += 1;
-                var_s7 += 14;
+                var_s7 += 0x1C;
                 if ((u32) (var_s6 & 0xFFFF) < 0x1F5U) {
                     if (M2C_FIELD(var_s3_2, s32 *, 4) != 0) {
                         goto loop_43;
@@ -230,7 +230,7 @@ loop_43:
                 temp_s1_3 = temp_s1_2 & 0xFFFF;
                 M2C_FIELD(var_s3_2, s32 *, -0xC) = (s32) ((s32) (angleCos((s16) temp_s0_4) * temp_s1_3) >> 9);
                 M2C_FIELD(var_s3_2, s32 *, -8) = (s32) -((s32) (angleSin((s16) temp_s0_4) * temp_s1_3) >> 9);
-                *var_s7 = sp10;
+                *(u16 *)var_s7 = sp10;
                 M2C_FIELD(var_s3_2, u16 *, -0x12) = temp_fp;
                 M2C_FIELD(var_s3_2, s8 *, 2) = temp_s2;
                 M2C_FIELD(var_s3_2, s8 *, 1) = temp_s2;

@@ -15,8 +15,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800390F8(void *); /* matched callee */
-M2C_UNK func_800390C0(void *, M2C_UNK);             /* extern */
+void updateStepRemainder(void *); /* matched callee */
+M2C_UNK setEntityFrameRange(void *, M2C_UNK);             /* extern */
 
 void func_80039404(void *arg0) {
     s32 temp_v0;
@@ -24,13 +24,13 @@ void func_80039404(void *arg0) {
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x34) + 1;
     M2C_FIELD(arg0, s32 *, 0x34) = temp_v0;
     M2C_FIELD(arg0, s32 *, 0x30) = (s32) (temp_v0 >> 1);
-    func_800390F8(arg0);
+    updateStepRemainder(arg0);
     if (M2C_FIELD(arg0, u8 *, 0x6F) != 0) {
         M2C_FIELD(arg0, s8 *, 0x78) = 1;
         M2C_FIELD(arg0, u8 *, 0x6F) = 0U;
         M2C_FIELD(arg0, s32 *, 0x34) = 0;
         M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 0x800);
-        func_800390C0(arg0, 0);
+        setEntityFrameRange(arg0, 0);
         M2C_FIELD(arg0, s16 *, 0x6A) = (s16) (M2C_FIELD(arg0, u16 *, 0x3A) + M2C_FIELD(arg0, u8 *, 0x6C));
     }
 }

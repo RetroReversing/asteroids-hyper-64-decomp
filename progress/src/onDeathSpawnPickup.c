@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800170B4(M2C_UNK);                     /* extern */
+M2C_UNK stopSoundEffect(M2C_UNK);                     /* extern */
 void *allocEntity();                              /* extern */
 M2C_UNK releaseEntity(void *);                      /* extern */
 s32 nextRandom();                                /* extern */
@@ -29,7 +29,7 @@ typedef struct { unsigned char pad_0[64]; int field_40; int field_44; unsigned c
     if (M2C_FIELD(dying, s32 *, 0x40) == 0) {
         soundId = 0x18;
     }
-    func_800170B4(soundId);
+    stopSoundEffect(soundId);
     if (M2C_FIELD(dying, s32 *, 0x3C) == 0) {
         pickup = allocEntity();
         if (pickup != NULL) {

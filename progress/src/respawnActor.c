@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s16 lookupSoundPageValue(void *);                          /* extern */
 M2C_UNK respawnOnOpenEdge(void *);                      /* extern */
-s32 func_8003E3AC(void *);                          /* extern */
+s32 randomTargetSpread(void *);                          /* extern */
 s32 angleSin(s16);                             /* extern */
 s32 angleCos(s16);                             /* extern */
 s16 vectorToAngle(s16, s16);                        /* extern */
@@ -41,7 +41,7 @@ s32 nextRandom();                                /* extern */
     M2C_FIELD(actor, s32 *, 0x38) = 0;
     M2C_FIELD(actor, s32 *, 0x34) = 0;
     respawnOnOpenEdge(actor);
-    spawnFlags = func_8003E3AC(actor);
+    spawnFlags = randomTargetSpread(actor);
     if (spawnFlags == 0) {
         spawnFlags = 0x3000;
     }

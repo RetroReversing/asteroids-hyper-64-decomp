@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800130C8(s16); /* matched callee */
+void requestSlotLoad(s16); /* matched callee */
 s32 func_80027DD8(void); /* matched callee */
-s32 func_8000C864(M2C_UNK);                         /* extern */
-M2C_UNK func_80010EC0();                            /* extern */
+s32 initPakDevices(M2C_UNK);                         /* extern */
+M2C_UNK initPlayerShip();                            /* extern */
 s32 func_80013880();                                /* extern */
 M2C_UNK loadSaveBlockFromPak();                            /* extern */
 M2C_UNK func_80022310();                            /* extern */
-M2C_UNK func_80027A58(M2C_UNK);                     /* extern */
-M2C_UNK func_80047A48(u8, M2C_UNK, s32);            /* extern */
+M2C_UNK loadShellAsset(M2C_UNK);                     /* extern */
+M2C_UNK initPageState(u8, M2C_UNK, s32);            /* extern */
 extern s32 D_8006DEEC;
 extern s32 D_8006DEF4;
 extern s32 D_8006DEF8;
@@ -54,8 +54,8 @@ extern s32 D_800728C4;
 extern s32 D_80072940;
 extern s32 D_80072944;
 extern s32 D_80072954;
-extern s32 D_80072958;
-extern s32 D_8007295C;
+extern s32 sSaveBadFlag;
+extern s32 sSaveBadCount;
 extern M2C_UNK D_80072AA0;
 extern M2C_UNK D_80072CE0;
 extern M2C_UNK D_80072E48;
@@ -128,21 +128,21 @@ extern M2C_UNK *D_800FA198[];
     D_80072824 = 1;
     D_8006F660 = 0;
     D_8006DFD0 = 0;
-    func_80047A48(M2C_FIELD(&D_8006DF24, u8 *, 3), 0, func_80027DD8());
-    func_80010EC0();
+    initPageState(M2C_FIELD(&D_8006DF24, u8 *, 3), 0, func_80027DD8());
+    initPlayerShip();
     func_80022310();
     if ((D_800728B8 == 0) && (D_80072890 == 0)) {
         if (D_80072834 != 0) {
             D_8007282C = 7;
             D_80072828 = 1;
             if (D_8006DF60 == 0) {
-                func_80027A58(2);
+                loadShellAsset(2);
             }
         }
     }
     D_8006DFB0 = 0;
     if (D_800728C0 != 0) {
-        pakStatus = func_8000C864(1);
+        pakStatus = initPakDevices(1);
         if (pakStatus == 0) {
             D_80072940 = 1;
             D_80072944 = 0;
@@ -152,9 +152,9 @@ extern M2C_UNK *D_800FA198[];
                 goto block_20;
             }
             if (pakStatus == 2) {
-                D_80072958 = 1;
+                sSaveBadFlag = 1;
 block_20:
-                D_8007295C = 0;
+                sSaveBadCount = 0;
             } else if (pakStatus == 3) {
                 if (func_80013880() != 0) {
                     D_800728C4 = 0;
@@ -167,6 +167,6 @@ block_20:
         }
     }
     if ((D_8006DEEC == 0) && (D_8006DEF4 == 0) && (D_8006DEF8 == 0)) {
-        func_800130C8(0x11);
+        requestSlotLoad(0x11);
     }
 }

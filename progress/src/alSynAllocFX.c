@@ -17,14 +17,14 @@ M2C_UNK initSynFxBuffers(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK func_8006A090(s32, M2C_UNK, s32);           /* extern */
 M2C_UNK func_8006BD14(s32, M2C_UNK, s32);           /* extern */
 
-s32 alSynAllocFX(void *arg0, s16 arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    s32 temp_a2;
-    s32 temp_s0;
+/* Allocates an effect slot from the synth's FX pool at fxIndex, initialises it with alFxNew, and returns the slot's address. */ s32 alSynAllocFX(void *synth, s16 fxIndex, M2C_UNK fxArg2, M2C_UNK fxArg3) {
+    s32 poolBase;
+    s32 fxOffset;
 
-    temp_s0 = arg1 * 0x4C;
-    initSynFxBuffers(M2C_FIELD(arg0, s32 *, 0x34) + temp_s0 + 0x20, arg2, arg3);
-    temp_a2 = M2C_FIELD(arg0, s32 *, 0x34) + temp_s0;
-    func_8006BD14(temp_a2 + 0x20, 1, temp_a2);
-    func_8006A090(M2C_FIELD(arg0, s32 *, 0x30), 2, M2C_FIELD(arg0, s32 *, 0x34) + temp_s0 + 0x20);
-    return M2C_FIELD(arg0, s32 *, 0x34) + temp_s0 + 0x20;
+    fxOffset = fxIndex * 0x4C;
+    initSynFxBuffers(M2C_FIELD(synth, s32 *, 0x34) + fxOffset + 0x20, fxArg2, fxArg3);
+    poolBase = M2C_FIELD(synth, s32 *, 0x34) + fxOffset;
+    func_8006BD14(poolBase + 0x20, 1, poolBase);
+    func_8006A090(M2C_FIELD(synth, s32 *, 0x30), 2, M2C_FIELD(synth, s32 *, 0x34) + fxOffset + 0x20);
+    return M2C_FIELD(synth, s32 *, 0x34) + fxOffset + 0x20;
 }

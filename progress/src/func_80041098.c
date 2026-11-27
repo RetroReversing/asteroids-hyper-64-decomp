@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 s16 angleSin(s16);                             /* extern */
 s16 angleCos(s16);                             /* extern */
 M2C_UNK applyVelocity(void *);                      /* extern */
-M2C_UNK func_8004FD00(void *);                      /* extern */
+M2C_UNK wrapActorAngles(void *);                      /* extern */
 
 void func_80041098(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x20) = (s32) (angleCos(M2C_FIELD(arg0, s16 *, 0x1E)) * 6);
     M2C_FIELD(arg0, s32 *, 0x24) = (s32) ((s32) -(angleSin(M2C_FIELD(arg0, s16 *, 0x1E)) * 0x3000) >> 0xB);
     applyVelocity(arg0);
-    func_8004FD00(arg0);
+    wrapActorAngles(arg0);
 }

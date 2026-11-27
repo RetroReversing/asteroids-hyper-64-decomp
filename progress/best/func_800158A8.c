@@ -5,7 +5,7 @@ s32 guMtxCatL();
 s32 guMtxL2F();
 extern void *gDisplayListPtr;
 extern char D_8006E8C8[];
-extern char D_8006E908[];
+extern char sModelViewMatrix[];
 extern s32 D_80071758;
 extern s32 D_8007175C;
 
@@ -33,7 +33,7 @@ s32 func_800158A8(s32 arg0, void *arg1, void *arg2) {
     void *var_s1;
     void *var_v1;
 
-    guMtxCatL(D_8006E908, D_8006E8C8, sp10);
+    guMtxCatL(sModelViewMatrix, D_8006E8C8, sp10);
     do { do { guMtxL2F(sp50, sp10); } while (0); } while (0);
     var_s2 = 0;
     var_a0 = (*(s16 **)((char *)(arg1) + 0xC));

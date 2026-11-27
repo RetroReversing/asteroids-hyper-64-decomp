@@ -27,10 +27,10 @@ typedef struct Obj {
 
 Obj *findHitInKindRange(Obj *, s32, s32);
 void spawnEffectFromEntity(Obj *);
-void func_8003D49C(Obj *);
+void updateOrbitSteering(Obj *);
 void applyVelocity(Obj *);
 Obj *allocEntity(void);
-void func_8004FD00(Obj *);
+void wrapActorAngles(Obj *);
 s32 nextRandom(void);
 
 /* Per-frame update for a timed flare: fades its colour, then after its lifetime spawns spark particles. */ /* Per-frame update for a timed flare: fades its colour, then after its lifetime spawns spark particles. */ /* Per-frame update for a timed flare: fades its colour, then after its lifetime spawns spark particles. */ void updateTimedFlare(Obj *flare) {
@@ -51,9 +51,9 @@ s32 nextRandom(void);
         flare->g = c;
         flare->r = c;
         flare->b = c;
-        func_8003D49C(flare);
+        updateOrbitSteering(flare);
         applyVelocity(flare);
-        func_8004FD00(flare);
+        wrapActorAngles(flare);
         spawnEffectFromEntity(flare);
         anchor = findHitInKindRange(flare, 0x12C, 0x1F3);
         if (anchor == NULL) {

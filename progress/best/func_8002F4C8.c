@@ -3,12 +3,12 @@
 extern signed char D_800038E4;
 extern signed char D_800038E5;
 extern signed char D_800038E6;
-s32 func_8000C864();
+s32 initPakDevices();
 s32 drawFontString();
 s32 func_80023340(s32, s32, s32, f32, int, s32);
-s32 func_8002FF74();
+s32 decodeGameText();
 s32 memSet();
-s32 func_800610E0();
+s32 pfsGetFileState();
 s32 osPfsFreeBlocks();
 s32 sprintf();
 extern char D_80003910[];
@@ -191,11 +191,11 @@ block_21:
         if (D_80072994 == 0) {
             /*__repair_loop_weight*/do { var_s2_b1 = 0; } while (0);
             if ((D_80072998 == 0) && (D_800729A8 == NULL)) {
-                func_8000C864(0);
+                initPakDevices(0);
                 
                 var_s0_2 = &D_800F9CB8;
                 do {
-                    func_800610E0(sPfsPaks, var_s2_b1, var_s0_2);
+                    pfsGetFileState(sPfsPaks, var_s2_b1, var_s0_2);
                     var_s2_b1 += 1;
                     var_s0_2 += 0x20;
                 } while (var_s2_b1 < 0x10);
@@ -216,8 +216,8 @@ block_30:
                 do {
                     if (var_s2 == D_80072984) {
                         if (*(u32 *)var_s3 != 0) {
-                            func_8002FF74(var_s4, 0x10, &sp48);
-                            func_8002FF74(var_s5, 4, &sp68);
+                            decodeGameText(var_s4, 0x10, &sp48);
+                            decodeGameText(var_s5, 4, &sp68);
                             drawFontString(&sp48, 0x19, var_s6, temp_fs0, sp20, (s8 *)1, NULL);
                             drawFontString(&sp68, 0xC3, var_s6, temp_fs0, sp20, (s8 *)1, NULL);
                             sprintf(&sp28, D_80004050, (u32) *(u32 *)var_s3 >> 8);
@@ -227,8 +227,8 @@ block_30:
                         }
                     } else {
                         if (*(u32 *)var_s3 != 0) {
-                            func_8002FF74(var_s4, 0x10, &sp48);
-                            func_8002FF74(var_s5, 4, &sp68);
+                            decodeGameText(var_s4, 0x10, &sp48);
+                            decodeGameText(var_s5, 4, &sp68);
                             drawFontString(&sp48, 0x19, var_s6, temp_fs0, sp20, NULL, NULL);
                             drawFontString(&sp68, 0xC3, var_s6, temp_fs0, sp20, NULL, NULL);
                             sprintf(&sp28, D_80004050, (u32) *(u32 *)var_s3 >> 8);

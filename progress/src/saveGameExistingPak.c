@@ -1,16 +1,16 @@
 typedef struct { char c[16]; } GameName;
 
 void *memSet(void *, s32, u32);
-s32 func_80062520(void *, u16, u32, void *, void *, s32 *);
-s32 func_80062080(void *, s32, u8, s32, s32, void *);
+s32 osPfsFindFile(void *, u16, u32, void *, void *, s32 *);
+s32 readWritePakFile(void *, s32, u8, s32, s32, void *);
 void *memcpy(void *, const void *, u32);
-extern GameName D_800017D0;
+extern GameName sSaveGameName;
 extern u8 sPakReady;
 extern u8 sPfsPaks[];
 extern u8 D_8006EA00[], D_8006EA08[], D_8006EA10[], D_8006EA18[];
 extern u8 D_800728A3, D_8006DF5F, D_8006DF5B, D_8006DF4B, D_8006DF4F, D_8006DF53, D_8006DF57, D_800728B1, D_800728B3;
-extern u8 D_800729E0[], D_80072A08[];
-extern s32 D_80072948, D_8007294C, D_80072950, D_80072958, D_8007295C;
+extern u8 sHighScoreNamesMain[], sHighScoresMain[];
+extern s32 D_80072948, D_8007294C, D_80072950, sSaveBadFlag, sSaveBadCount;
 
 /* Rewrites the save block in an existing controller-pak file; returns 1 if the pak reports an error. */ /* Rewrites the save block in an existing controller-pak file; returns 1 if the pak reports an error. */ /* Rewrites the save block in an existing controller-pak file; returns 1 if the pak reports an error. */ s32 saveGameExistingPak(void) {
     u8 saveBuf[0x100];
@@ -19,20 +19,20 @@ extern s32 D_80072948, D_8007294C, D_80072950, D_80072958, D_8007295C;
     s32 fileNo = 0;
     s32 err;
 
-    fileName = D_800017D0;
+    fileName = sSaveGameName;
     memSet(fileExt, 0, 4);
     if (sPakReady != 1) {
         return 1;
     }
     {
-        err = func_80062520(sPfsPaks, 0x345A, 0x4E414845, &fileName, fileExt, &fileNo);
+        err = osPfsFindFile(sPfsPaks, 0x345A, 0x4E414845, &fileName, fileExt, &fileNo);
         if (err != 0) {
             if (err == 4) {
-                D_80072958 = 1;
-                D_8007295C = 0;
+                sSaveBadFlag = 1;
+                sSaveBadCount = 0;
             } else if (err == 3) {
-                D_80072958 = 1;
-                D_8007295C = 0;
+                sSaveBadFlag = 1;
+                sSaveBadCount = 0;
             }
             return 1;
         }
@@ -50,9 +50,9 @@ extern s32 D_80072948, D_8007294C, D_80072950, D_80072958, D_8007295C;
         saveBuf[0x26] = D_8006DF57;
         saveBuf[0x27] = D_800728B1;
         saveBuf[0x28] = D_800728B3;
-        memcpy(saveBuf + 0x29, D_800729E0, 0x50);
-        memcpy(saveBuf + 0x7A, D_80072A08, 0x50);
-        err = func_80062080(sPfsPaks, fileNo, 1, 0, 0x100, saveBuf);
+        memcpy(saveBuf + 0x29, sHighScoreNamesMain, 0x50);
+        memcpy(saveBuf + 0x7A, sHighScoresMain, 0x50);
+        err = readWritePakFile(sPfsPaks, fileNo, 1, 0, 0x100, saveBuf);
         if (err != 0) {
             if (err == 8) {
                 D_80072948 = 1;
@@ -61,11 +61,11 @@ extern s32 D_80072948, D_8007294C, D_80072950, D_80072958, D_8007295C;
                 D_8007294C = 1;
                 D_80072950 = 0;
             } else if (err == 4) {
-                D_80072958 = 1;
-                D_8007295C = 0;
+                sSaveBadFlag = 1;
+                sSaveBadCount = 0;
             } else if (err == 3) {
-                D_80072958 = 1;
-                D_8007295C = 0;
+                sSaveBadFlag = 1;
+                sSaveBadCount = 0;
             }
             return 1;
         }

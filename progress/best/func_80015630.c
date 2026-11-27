@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK guPosition(M2C_UNK *, s32, s32, s32);       /* extern */
 extern s32 D_8006DE58;
-extern M2C_UNK D_8006E948;
+extern M2C_UNK sViewMatrix;
 extern M2C_UNK D_8006E988;
 
 void func_80015630(void *arg0, void *arg1, f32 *arg2) {
 
     if (D_8006DE58 == 0) {
-        guPosition(&D_8006E948, M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8));
+        guPosition(&sViewMatrix, M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8));
     } else {
         guPosition(&D_8006E988, M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8));
     }

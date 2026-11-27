@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK respawnActor();                            /* extern */
 M2C_UNK updateSaucer();                            /* extern */
-M2C_UNK func_800450DC();                            /* extern */
-M2C_UNK func_80045180();                            /* extern */
+M2C_UNK spawnChildEntity();                            /* extern */
+M2C_UNK updateSaucerApproach();                            /* extern */
 M2C_UNK func_80045250();                            /* extern */
 
 void func_800452F4(void *arg0) {
@@ -27,13 +27,13 @@ void func_800452F4(void *arg0) {
         respawnActor();
         return;
     case 2:
-        func_800450DC();
+        spawnChildEntity();
         return;
     case 1:
         updateSaucer();
         return;
     case 3:
-        func_80045180();
+        updateSaucerApproach();
         return;
     case 4:
         func_80045250();

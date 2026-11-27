@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 playSoundEffect();
-s32 func_8003D384();
+s32 findNearestEntity();
 extern s32 D_80075FA4;
 
 void func_8003D568(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x54) = func_8003D384(arg0, 0xC9, 0x1F3, 0x8000);
+    M2C_FIELD(arg0, s32 *, 0x54) = findNearestEntity(arg0, 0xC9, 0x1F3, 0x8000);
     M2C_FIELD(arg0, s8 *, 0x78) = 1;
     M2C_FIELD(arg0, s8 *, 0x74) = 2;
     M2C_FIELD(arg0, s16 *, 0x6A) = 0x2A;

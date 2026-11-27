@@ -142,7 +142,7 @@ extern f32 D_80001A98;
 extern f32 D_80001A9C;
 extern s32 D_8006DE58;
 extern s32 D_8006DEA0;
-extern s16 D_8006DEA8;
+extern s16 gScreenWidth;
 extern void *gDisplayListPtr;
 extern s32 D_8006DF38;
 extern s32 D_8006DF60;
@@ -173,7 +173,7 @@ extern f32 D_8006E66C;
 extern f32 D_8006E684;
 extern f32 D_8006E69C;
 extern f32 D_8006E6B4;
-extern char D_8006F680[];
+extern char sModelSlots[];
 extern u8 D_80071750;
 extern u8 D_80071751;
 extern s32 D_80071754;
@@ -181,7 +181,7 @@ extern u32 D_80071758;
 extern s32 D_8007175C;
 extern s32 D_80071760;
 extern s32 D_80071764;
-extern u32 D_80071768;
+extern u32 sSceneMatrixIndex;
 extern s16 D_8007176C;
 extern s16 D_8007176E;
 extern s16 D_80071770;
@@ -195,7 +195,7 @@ extern s32 D_8007280C;
 extern s32 D_80075D70;
 extern s32 sAssetHeap;
 extern s32 D_80083AB4;
-extern s32 D_80091B98;
+extern s32 sSceneLights;
 extern s32 D_800DFE9C;
 extern s32 D_800DFEA0;
 extern s32 sSoundOverrideMode;
@@ -400,7 +400,7 @@ void func_8001A620(f32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
     var_fa0 = arg0;
     sp124 = 0;
-    if (((D_8007280C == 0) || (M2C_FIELD((s32)arg0, s32 *, 0x80) != 0x3F3)) && ((M2C_FIELD((s32)arg0, s32 *, 0x80) != 0x3F1) || (D_80071778 == 0)) && ((u32) D_80071768 < 0x80U)) {
+    if (((D_8007280C == 0) || (M2C_FIELD((s32)arg0, s32 *, 0x80) != 0x3F3)) && ((M2C_FIELD((s32)arg0, s32 *, 0x80) != 0x3F1) || (D_80071778 == 0)) && ((u32) sSceneMatrixIndex < 0x80U)) {
         if (D_8006DF60 == 0) {
             if (D_8006DE58 == 0) {
                 var_v1 = sAssetHeap;
@@ -415,7 +415,7 @@ void func_8001A620(f32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         }
         if (arg4 != 0) {
             D_80071764 = 1;
-            sp128 = (M2C_FIELD((s32)arg0, u16 *, 0x6A) * 0x18) + D_8006F680;
+            sp128 = (M2C_FIELD((s32)arg0, u16 *, 0x6A) * 0x18) + sModelSlots;
         }
         if ((D_8006DF60 != 0) || (sp128 != NULL)) {
             if (D_8006DFA0 != 0) {
@@ -1031,13 +1031,13 @@ block_262:
                                     }
                                 }
                             } else {
-                                guPosition(M2C_PTR_FROM_F32(s32 *, var_fa0), D_80091B98 + ((D_80071768 << 6) + 0xB8), sp30, sp34, sp38, sp20, sp40, sp44, sp48);
+                                guPosition(M2C_PTR_FROM_F32(s32 *, var_fa0), sSceneLights + ((sSceneMatrixIndex << 6) + 0xB8), sp30, sp34, sp38, sp20, sp40, sp44, sp48);
                                 temp_a1 = gDisplayListPtr;
                                 gDisplayListPtr += 8;
                                 M2C_FIELD(temp_a1, s32 *, 0) = 0xDA380003;
-                                M2C_FIELD(temp_a1, s32 *, 4) = (s32) (D_80091B98 + ((D_80071768 << 6) + 0xB8) + 0x80000000);
+                                M2C_FIELD(temp_a1, s32 *, 4) = (s32) (sSceneLights + ((sSceneMatrixIndex << 6) + 0xB8) + 0x80000000);
                                 temp_v0_3 = M2C_FIELD(sp128, s32 **, 0);
-                                D_80071768 += 1;
+                                sSceneMatrixIndex += 1;
                                 var_s2 = temp_v0_3 + 0x28;
                                 if (var_s3 != 0) {
                                     var_s2 = temp_v0_3 + 0x2C;
@@ -1723,7 +1723,7 @@ loop_679:
                                             M2C_FIELD(gDisplayListPtr, s32 *, 8) = 0xE200001C;
                                             M2C_FIELD(temp_a1_10, s32 *, 4) = 0x0F0A4000;
                                             gDisplayListPtr = temp_a1_10 + 0x10;
-                                            M2C_FIELD(temp_a1_10, s32 *, 8) = (s32) (((D_8006DEA8 - 1) & 0xFFF) | 0xFF100000);
+                                            M2C_FIELD(temp_a1_10, s32 *, 8) = (s32) (((gScreenWidth - 1) & 0xFFF) | 0xFF100000);
                                             M2C_FIELD(temp_s0_2, s32 *, 4) = osVirtualToPhysical(D_800DFEA0);
                                             temp_v1_38 = gDisplayListPtr;
                                             temp_a1_11 = gDisplayListPtr + 8;
@@ -1754,7 +1754,7 @@ loop_679:
                                             M2C_FIELD(temp_a1_11, s32 *, 8) = 0xE7000000;
                                             M2C_FIELD(temp_a3, s32 *, 4) = 0;
                                             gDisplayListPtr = temp_a1_11 + 0x18;
-                                            M2C_FIELD(temp_a1_11, s32 *, 0x10) = (s32) (((D_8006DEA8 - 1) & 0xFFF) | 0xFF100000);
+                                            M2C_FIELD(temp_a1_11, s32 *, 0x10) = (s32) (((gScreenWidth - 1) & 0xFFF) | 0xFF100000);
                                             M2C_FIELD(temp_s0_3, s32 *, 4) = osVirtualToPhysical(D_8006DEA0);
                                             D_80071760 = 0;
                                         }

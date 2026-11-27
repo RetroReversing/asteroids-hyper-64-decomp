@@ -26,7 +26,6 @@ extern M2C_UNK D_B02DE290;
 extern M2C_UNK func_80001500;
 
 void func_80012A0C(void) {
-    s32 *__base_D_800F90E0;
     s32 sp10;
     s32 sp14;
     s32 sp18;
@@ -44,7 +43,7 @@ void func_80012A0C(void) {
     s32 sp48;
     s32 sp4C;
     M2C_UNK *var_s0;
-    
+    M2C_UNK *var_s0_2;
     M2C_UNK *var_s3;
     M2C_UNK *var_v1;
     s32 *var_s2;
@@ -64,8 +63,7 @@ void func_80012A0C(void) {
 
     var_s1 = 0;
     var_v1 = &D_800F9230;
-    __base_D_800F90E0 = &D_800F90E0;
-    var_s5 = (*__base_D_800F90E0);
+    var_s5 = D_800F90E0;
     sp10 = M2C_FIELD(&D_800014E0, s32 *, 0);
     sp14 = M2C_FIELD(&D_800014E0, s32 *, 4);
     sp18 = M2C_FIELD(&D_800014E0, s32 *, 8);
@@ -82,7 +80,7 @@ void func_80012A0C(void) {
     sp44 = M2C_FIELD(&func_80001500, s32 *, 0x14);
     sp48 = M2C_FIELD(&func_80001500, s32 *, 0x18);
     sp4C = M2C_FIELD(&func_80001500, s32 *, 0x1C);
-    do {
+    __repair_rows: {
         M2C_FIELD(var_v1, s32 *, 0) = 0;
         M2C_FIELD(var_v1, s32 *, 4) = 0;
         M2C_FIELD(var_v1, s32 *, 8) = 0;
@@ -90,7 +88,8 @@ void func_80012A0C(void) {
         M2C_FIELD(var_v1, s8 *, 0xD) = 0;
         var_s1 += 1;
         var_v1 += 0x10;
-    } while (var_s1 < 5U);
+    }
+if (var_s1 < 5U) goto __repair_rows;
     var_s1_2 = 0;
     var_s4 = &sp30;
     var_s2 = &sp10;
@@ -115,7 +114,7 @@ void func_80012A0C(void) {
     } while (var_s1_2 < 4U);
     var_s1_3 = 0;
     var_s0 = &D_800F9230;
-    (*__base_D_800F90E0) = var_s5;
+    D_800F90E0 = var_s5;
     func_80065A54(M2C_FIELD(&D_800F9230, s32 *, 0), &D_B02DAE18);
     func_80065A54(M2C_FIELD(&D_800F9230, s32 *, 0x10), &D_B02DB920);
     func_80065A54(M2C_FIELD(&D_800F9230, s32 *, 0x20), &D_B02DC868);
@@ -129,13 +128,13 @@ void func_80012A0C(void) {
         var_s0 += 0x10;
     } while (var_s1_3 < 5U);
     var_s1_4 = 0;
-    var_s0 = &D_800F9230;
+    var_s0_2 = &D_800F9230;
     do {
-        temp_a1_3 = M2C_FIELD(var_s0, s32 *, 0);
+        temp_a1_3 = M2C_FIELD(var_s0_2, s32 *, 0);
         var_s1_4 += 1;
         if (temp_a1_3 != 0) {
-            func_80065CCC(M2C_FIELD(var_s0, s32 *, 4), temp_a1_3);
+            func_80065CCC(M2C_FIELD(var_s0_2, s32 *, 4), temp_a1_3);
         }
-        var_s0 += 0x10;
+        var_s0_2 += 0x10;
     } while (var_s1_4 < 5U);
 }

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800170B4(M2C_UNK);                     /* extern */
+M2C_UNK stopSoundEffect(M2C_UNK);                     /* extern */
 void *allocEntity();                              /* extern */
 M2C_UNK releaseEntity(void *);                      /* extern */
 M2C_UNK func_80052C20(M2C_UNK);                     /* extern */
@@ -20,7 +20,7 @@ M2C_UNK func_80052C20(M2C_UNK);                     /* extern */
 void func_8003F810(void *arg0) {
     void *temp_v0;
 
-    func_800170B4(0x1E);
+    stopSoundEffect(0x1E);
     if (M2C_FIELD(arg0, s32 *, 0x3C) == 0) {
         temp_v0 = allocEntity();
         if (temp_v0 != NULL) {

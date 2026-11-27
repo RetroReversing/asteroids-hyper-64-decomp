@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003791C();                            /* extern */
-M2C_UNK func_800379D4();                            /* extern */
-M2C_UNK func_80037A70();                            /* extern */
-M2C_UNK func_80037BB8();                            /* extern */
+M2C_UNK initEmitterSpark();                            /* extern */
+M2C_UNK updateSparkleEmitter();                            /* extern */
+M2C_UNK updateProximityAlarm();                            /* extern */
+M2C_UNK initLabelPair();                            /* extern */
 M2C_UNK func_80037CA8();                            /* extern */
 
 void func_80037F50(void *arg0) {
@@ -24,16 +24,16 @@ void func_80037F50(void *arg0) {
     temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
     switch (temp_v1) {
     case 0:
-        func_8003791C();
+        initEmitterSpark();
         return;
     case 1:
-        func_800379D4();
+        updateSparkleEmitter();
         return;
     case 4:
-        func_80037A70();
+        updateProximityAlarm();
         return;
     case 2:
-        func_80037BB8();
+        initLabelPair();
         return;
     case 3:
         func_80037CA8();

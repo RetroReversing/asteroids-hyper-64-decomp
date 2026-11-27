@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 void storeWord(s32 *, s32); /* matched callee */
 s32 readRomWord(s32 *); /* matched callee */
-M2C_UNK func_800095DC(M2C_UNK);                     /* extern */
+M2C_UNK spinDelay(M2C_UNK);                     /* extern */
 
 void func_8000A7BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     storeWord((s32 *)0xB1FFFFE4, arg1);
@@ -25,7 +25,7 @@ void func_8000A7BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     storeWord((s32 *)0xB1FFFFEC, arg3);
     storeWord((s32 *)0xB1FFFFE0, arg0);
     do {
-        func_800095DC(0x3E8);
+        spinDelay(0x3E8);
         if (readRomWord((s32 *)0xB1FFFFF0) != 0) {
             M2C_BREAK(1);
         }

@@ -3255,7 +3255,7 @@ void    alSynSetFXMix(ALSynth *s, ALVoice *voice, u8 fxmix);
 void    alSynSetPriority(ALSynth *s, ALVoice *voice, s16 priority);
 s16     alSynGetPriority(ALSynth *s, ALVoice *voice);
 
-ALFxRef *func_8006A400(ALSynth *s, s16 bus, ALSynConfig *c, ALHeap *hp);
+ALFxRef *allocSynthFxSlot(ALSynth *s, s16 bus, ALSynConfig *c, ALHeap *hp);
 ALFxRef alSynGetFXRef(ALSynth *s, s16 bus, s16 index);
 void    alSynFreeFX(ALSynth *s, ALFxRef *fx);
 void    alSynSetFXParam(ALSynth *s, ALFxRef fx, s16 paramID, void *param);
@@ -4169,12 +4169,12 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
 void            _collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  
@@ -4215,7 +4215,7 @@ Acmd *alAudioFrame(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen);
 
 
 
-ALParam *__allocParam();
+ALParam *allocParam();
 void __freeParam(ALParam *param);
 void _collectPVoices(ALSynth *drvr);
 void _freePVoice(ALSynth *drvr, PVoice *pvoice);
@@ -4225,7 +4225,7 @@ void _freePVoice(ALSynth *drvr, PVoice *pvoice);
 
 
 s32 _timeToSamplesNoRound(ALSynth *synth, s32 micros);
-s32 _timeToSamples(ALSynth *synth, s32 micros);
+s32 timeToSamples(ALSynth *synth, s32 micros);
 
 
 
@@ -4267,7 +4267,7 @@ void alSynNew(ALSynth *drvr, ALSynConfig *c)
     alMainBusNew(drvr->mainBus, sourceList, c->maxPVoices);
 
     if (c->fxType != 0 ){
-        func_8006A400(drvr, 0, c, heap);
+        allocSynthFxSlot(drvr, 0, c, heap);
     } else
     	func_8006A090(drvr->mainBus, AL_FILTER_ADD_SOURCE, &drvr->auxBus[0]);
 

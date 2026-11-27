@@ -55,8 +55,8 @@ typedef struct Particle {
 Obj *findHitInKindRange();
 Obj *allocEntity();
 s32 applyVelocity();
-s32 func_8004FD00();
-s32 func_800170B4();
+s32 wrapActorAngles();
+s32 stopSoundEffect();
 s32 playSoundEffect();
 s32 nextRandom();
 s16 angleCos();
@@ -68,7 +68,7 @@ s32 func_80017DC4();
 s32 func_80052C20();
 s32 lookupActorIndex();
 extern Particle sParticlePool[];
-extern Obj *sActorUpdateParam[];
+extern Obj *sActorTarget[];
 
 extern u32 sTypeSizeTable[];
 extern s32 sSoundPage;
@@ -92,10 +92,10 @@ s32 releaseEntity();
     obj->unk3C += 0xF00;
     obj->unk71 = obj->unk72 = obj->unk73 = -0x80 - (obj->unk3C >> 12);
     obj->unk6A = *(u16 *) ((u8 *) &obj->unk38 + 2) + (obj->unk34 >> 2) % 7;
-    if (sActorUpdateParam[0]->unk6A != 0xFFFF) {
-        obj->x = sActorUpdateParam[0]->x;
-        obj->y = sActorUpdateParam[0]->y;
-        obj->u1C.word = sActorUpdateParam[0]->u1C.word;
+    if (sActorTarget[0]->unk6A != 0xFFFF) {
+        obj->x = sActorTarget[0]->x;
+        obj->y = sActorTarget[0]->y;
+        obj->u1C.word = sActorTarget[0]->u1C.word;
         while (obj->u1C.word <= 0) {
             obj->u1C.word += 0x1000;
         }
@@ -174,7 +174,7 @@ s32 releaseEntity();
         obj->unk48->unk48->unk6A = 0xFFFF;
     }
     if (obj->unk34 >= 0x81) {
-        func_800170B4(0x5B);
+        stopSoundEffect(0x5B);
         releaseEntity(obj);
     } else if (obj->unk48 != NULL) {
         target = obj->unk48;

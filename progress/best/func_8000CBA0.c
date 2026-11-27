@@ -16,30 +16,30 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u16 ** func_8000C708(void); /* matched callee */
-u16 ** func_8000C7A4(s32); /* matched callee */
+u16 ** readControllerPorts(void); /* matched callee */
+u16 ** refreshPfsPortState(s32); /* matched callee */
 void func_8000DAF4(void); /* matched callee */
 void func_8000DB60(void); /* matched callee */
 void func_8000F114(void); /* matched callee */
-void func_80010CD4(void); /* matched callee */
+void initAllRumblePaks(void); /* matched callee */
 void func_800119A0(void); /* matched callee */
 void func_800119E8(void); /* matched callee */
 void func_80011A30(void); /* matched callee */
 void func_80011A78(void); /* matched callee */
-void func_800171AC(s32); /* matched callee */
+void setAllSoundsMutedAlt(s32); /* matched callee */
 void func_80017238(void); /* matched callee */
 s32 func_80021680(void); /* matched callee */
 s32 func_800216C0(void); /* matched callee */
-s32 func_80027DA8(void); /* matched callee */
+s32 getDifficultyLevel(void); /* matched callee */
 s32 func_8002E7FC(void); /* matched callee */
 void func_8002ED44(void); /* matched callee */
 void func_8002ED98(void); /* matched callee */
 void * memSet(void *, s32, u32); /* matched callee */
-s32 func_8000C864(M2C_UNK);                         /* extern */
+s32 initPakDevices(M2C_UNK);                         /* extern */
 M2C_UNK updateLevelTransition();                            /* extern */
-M2C_UNK func_800131C0();                            /* extern */
+M2C_UNK loadRequestedSlot();                            /* extern */
 M2C_UNK func_800219F8(s32);                         /* extern */
-M2C_UNK func_800327D0(u8);                          /* extern */
+M2C_UNK updateCheatCodeInput(u8);                          /* extern */
 M2C_UNK guPosition(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, f32, M2C_UNK, M2C_UNK, f32); /* extern */
 M2C_UNK loadDefaultName(u16 **);                    /* extern */
 extern M2C_UNK D_800004D0;
@@ -178,13 +178,13 @@ s32 func_8000CBA0(s32 arg0) {
         temp_fs1 = D_80000510;
         guPosition(&D_800F2128, 0, 0, 0, D_8000050C, 0, 0, temp_fs1);
         guPosition(&D_800F2170, 0, 0, 0, D_80000514, 0, 0, temp_fs1);
-        temp_v0 = func_8000C7A4(0);
+        temp_v0 = refreshPfsPortState(0);
         D_800F21B0 = temp_v0;
         if (**temp_v0 & 0x1000) {
             D_8006DEE8 = 1;
             if (D_8006DE54 == 0) {
                 if (D_8006DEEC == 0) {
-                    temp_v0_2 = func_8000C864(1);
+                    temp_v0_2 = initPakDevices(1);
                     if (temp_v0_2 == 0) {
                         D_80072980 = 1;
                         D_800729A8 = 1;
@@ -209,7 +209,7 @@ s32 func_8000CBA0(s32 arg0) {
             D_8006DEE8 = 0;
             if (D_8006DE54 == 0) {
                 if (D_8006DEEC == 0) {
-                    temp_v0_3 = func_8000C864(1);
+                    temp_v0_3 = initPakDevices(1);
                     if (temp_v0_3 == 0) {
                         D_80072980 = 1;
                         D_800729A8 = 1;
@@ -233,15 +233,15 @@ block_25:
     gDisplayListPtr = arg0;
     if (D_8006DF14 == 2) {
         if (D_80075D70 != 0) {
-            D_800F2168 = func_8000C708();
+            D_800F2168 = readControllerPorts();
         } else {
-            D_800F2120 = func_8000C708();
-            D_800F21B0 = func_8000C7A4(0xFF3F);
+            D_800F2120 = readControllerPorts();
+            D_800F21B0 = refreshPfsPortState(0xFF3F);
         }
     } else {
         D_8006DF7C = 0;
-        D_800F2120 = func_8000C708();
-        D_800F21B0 = func_8000C7A4(0xFF3F);
+        D_800F2120 = readControllerPorts();
+        D_800F21B0 = refreshPfsPortState(0xFF3F);
         if (sStateCounter != 0) {
             if (*M2C_FIELD(D_800F2120, u16 **, 0) & 0x20) {
                 D_8006DEE0 = 1;
@@ -342,8 +342,8 @@ block_69:
                     D_8006DF14 = 3;
                     D_80075D5C = 0;
                     D_80075D68 = 1;
-                    func_800171AC(1);
-                    func_80010CD4();
+                    setAllSoundsMutedAlt(1);
+                    initAllRumblePaks();
                 } else {
                     goto block_79;
                 }
@@ -370,15 +370,15 @@ block_79:
             }
         }
     }
-    func_800327D0(D_8006DF7C);
+    updateCheatCodeInput(D_8006DF7C);
     if (((D_8006DF00 != 0) && (D_8006DF04 != 0) && (D_8006DF08 != 0)) || (D_8006DFA0 != 0)) {
         D_8006DF1C = D_8006DF14;
-        func_800131C0();
+        loadRequestedSlot();
         if (D_8006DF14 == 2) {
             updateLevelTransition();
             if (D_8006DF14 != D_8006DF1C) {
                 D_8006DF20 = 1;
-                func_80010CD4();
+                initAllRumblePaks();
             }
             M2C_FIELD(M2C_FIELD(D_800F2120, u16 **, 0), s8 *, 2) = 0;
             if ((s32) sStateCounter >= 2) {
@@ -404,25 +404,25 @@ block_79:
             }
             if (D_8006DF14 != D_8006DF1C) {
 block_116:
-                func_80010CD4();
+                initAllRumblePaks();
             }
         }
         if (D_8006DF38 != 0) {
             if (D_8006DF14 != 3) {
-                func_80010CD4();
+                initAllRumblePaks();
                 func_80017238();
                 if ((D_8006DF2C != 0) || (D_80078DC4 == 0) || (D_80072800 == 1) || (D_80072804 == 1) || (D_80072808 == 1) || (D_8007280C == 1)) {
-                    if (func_80027DA8() == 0) {
+                    if (getDifficultyLevel() == 0) {
                         if (D_8006DF2C != 0) {
                             D_8006DF48 = 1;
                             goto block_135;
                         }
-                    } else if (func_80027DA8() == 1) {
+                    } else if (getDifficultyLevel() == 1) {
                         if (D_8006DF2C != 0) {
                             D_8006DF4C = 1;
                             goto block_135;
                         }
-                    } else if (func_80027DA8() == 2) {
+                    } else if (getDifficultyLevel() == 2) {
                         if (D_8006DF2C != 0) {
                             D_8006DF50 = 1;
 block_135:

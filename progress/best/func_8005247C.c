@@ -17,16 +17,16 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80013168();
-s32 func_800170B4();
+s32 stopSoundEffect();
 void releaseEntity();
-s32 func_80010DC0();
+s32 stopControllerRumble();
 extern s32 D_8006DF60;
 extern s32 D_8006DF68;
 extern s32 D_80072804;
 extern s32 D_80072808;
 extern s32 D_8007280C;
 extern u8 D_8007289C;
-extern s32 D_80078DE4;
+extern s32 sParticleState;
 extern u32 D_8007F8F0;
 extern char D_8007F90C[];
 extern s32 D_8007F99C;
@@ -67,27 +67,27 @@ void func_8005247C(void *arg0) {
     D_8007FA90 = 0;
     M2C_FIELD(arg0, s16 *, 0x64) = 0;
     if (sTwoPlayerMode == 0) {
-        func_800170B4(0xA);
+        stopSoundEffect(0xA);
         var_a0 = 4;
         goto block_10;
     }
     if (M2C_FIELD(arg0, u8 *, 0x6E) == 0) {
-        func_800170B4(0xA);
-        func_800170B4(4);
+        stopSoundEffect(0xA);
+        stopSoundEffect(4);
     }
     if (M2C_FIELD(arg0, u8 *, 0x6E) == 1) {
-        func_800170B4(0x9A);
-        func_800170B4(0x9B);
+        stopSoundEffect(0x9A);
+        stopSoundEffect(0x9B);
     }
     if (M2C_FIELD(arg0, u8 *, 0x6E) == 2) {
-        func_800170B4(0x9D);
-        func_800170B4(0x9E);
+        stopSoundEffect(0x9D);
+        stopSoundEffect(0x9E);
     }
     if (M2C_FIELD(arg0, u8 *, 0x6E) == 3) {
-        func_800170B4(0xA0);
+        stopSoundEffect(0xA0);
         var_a0 = 0xA1;
 block_10:
-        func_800170B4(var_a0);
+        stopSoundEffect(var_a0);
     }
     temp_v0 = M2C_FIELD(arg0, u8 *, 0x73) - 4;
     M2C_FIELD(arg0, u8 *, 0x73) = temp_v0;
@@ -108,7 +108,7 @@ block_10:
                 goto block_64;
             }
             var_s1 = 0;
-            func_80010DC0(temp_a0);
+            stopControllerRumble(temp_a0);
             var_s2 = 0;
             var_a0_2 = 0;
             var_v1 = &D_8007F99C;
@@ -127,7 +127,7 @@ loop_19:
             temp_v0_3 = D_8007F8F0 + 1;
             D_8007F8F0 = temp_v0_3;
             if (temp_v0_3 != 0) {
-                D_80078DE4 = 6;
+                sParticleState = 6;
                 func_80013168();
                 if (var_s1 != 1) {
                     D_8007289C = M2C_FIELD(arg0, u8 *, 0x6E);
@@ -145,7 +145,7 @@ loop_19:
                     goto block_64;
                 }
                 var_s1_2 = 0;
-                func_80010DC0(temp_a0_2);
+                stopControllerRumble(temp_a0_2);
                 var_s2_2 = 0;
                 var_a0_3 = 0;
                 var_v1_2 = &D_8007F99C;
@@ -165,7 +165,7 @@ loop_34:
                 D_8007F8F0 = temp_v0_5;
                 if (temp_v0_5 >= 2U) {
                     if (D_8006DF60 == 0) {
-                        D_80078DE4 = 6;
+                        sParticleState = 6;
                     } else {
                         D_8006DF68 = 1;
                     }
@@ -186,7 +186,7 @@ loop_34:
                     goto block_64;
                 }
                 var_s1_3 = 0;
-                func_80010DC0(temp_a0_3);
+                stopControllerRumble(temp_a0_3);
                 var_s2_2 = 0;
                 var_a0_4 = 0;
                 var_v1_3 = &D_8007F99C;
@@ -206,7 +206,7 @@ loop_49:
                 D_8007F8F0 = temp_v0_7;
                 if (temp_v0_7 >= 3U) {
                     if (D_8006DF60 == 0) {
-                        D_80078DE4 = 6;
+                        sParticleState = 6;
                     } else {
                         D_8006DF68 = 1;
                     }
@@ -230,8 +230,8 @@ block_60:
         temp_v1_4 = (temp_a0_4 * 4) + D_8007F90C;
         temp_v0_8 = *temp_v1_4;
         if (temp_v0_8 <= 0) {
-            func_80010DC0(temp_a0_4);
-            D_80078DE4 = 6;
+            stopControllerRumble(temp_a0_4);
+            sParticleState = 6;
             M2C_FIELD(arg0, s8 *, 0x78) = 0;
             D_8007FAD0 = 1;
             return;

@@ -25,10 +25,10 @@ Ent *allocEntity(void);
 s16 angleCos(s16);
 s16 angleSin(s16);
 s32 nextRandom(void);
-u32 func_80046C6C(u32);
+u32 fixedSqrt(u32);
 extern Particle sParticlePool[];
 extern s32 sTypeSizeTable[];
-extern Ent *sActorUpdateParam;
+extern Ent *sActorTarget;
 extern u16 D_8007FAD0;
 extern s32 D_8006DF60;
 
@@ -48,7 +48,7 @@ extern s32 D_8006DF60;
     u8 *q;
 
     if (self->type != 0xFFFF) {
-        other = sActorUpdateParam;
+        other = sActorTarget;
         if (other != NULL && other->type != 0xFFFF) {
             if (other->unk78 != 0 && other->unk78 != 4 && other->unk78 != 2 && D_8007FAD0 == 0) {
                 radius = (u32) (sTypeSizeTable[self->type] * self->scale) >> 12;
@@ -66,7 +66,7 @@ extern s32 D_8006DF60;
                 dy = (s16) self->y - (s16) other->y;
                 dx *= dx;
                 dy *= dy;
-                if (func_80046C6C(((u32) dx >> 12) + ((u32) dy >> 12)) < radius + otherRadius) {
+                if (fixedSqrt(((u32) dx >> 12) + ((u32) dy >> 12)) < radius + otherRadius) {
                     if (self->kind != 0x401 && self->kind != 0x3F7 && self->kind != 0x3FA && self->kind != 0x1C2) {
                         e = allocEntity();
                         if (e != NULL) {

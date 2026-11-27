@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800329E0(void *);                      /* extern */
-M2C_UNK func_80034CE4(void *);                      /* extern */
+M2C_UNK applyScaledVelocity(void *);                      /* extern */
+M2C_UNK initRandomVelocityActor(void *);                      /* extern */
 M2C_UNK func_80035DDC(void *);                      /* extern */
 
 void func_80036BD0(void *arg0) {
@@ -22,13 +22,13 @@ void func_80036BD0(void *arg0) {
     temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
     switch (temp_v1) {                              /* irregular */
     case 0:
-        func_80034CE4(arg0);
+        initRandomVelocityActor(arg0);
         break;
     case 1:
         func_80035DDC(arg0);
         break;
     }
     if (M2C_FIELD(arg0, s32 *, 0x80) != 0) {
-        func_800329E0(arg0);
+        applyScaledVelocity(arg0);
     }
 }

@@ -17,7 +17,7 @@ s32 findHitInKindRange();
 s32 applyVelocity();
 void *allocEntity();
 s32 releaseEntity();
-s32 func_8004FD00();
+s32 wrapActorAngles();
 s32 func_80052C20();
 extern char playerScores[];
 
@@ -30,7 +30,7 @@ extern char playerScores[];
     M2C_FIELD(enemy, s32 *, 0x14) += 0x20;
     M2C_FIELD(enemy, s32 *, 0x18) += 0x20;
     applyVelocity();
-    func_8004FD00(enemy);
+    wrapActorAngles(enemy);
     if (findHitInKindRange(enemy, 0x12C, 0x1F3) != 0) {
         M2C_FIELD(enemy, u8 *, 0x76) = 0U;
     }

@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800383A4();                            /* extern */
+M2C_UNK initEmitterBurst();                            /* extern */
 M2C_UNK func_800384EC();                            /* extern */
-M2C_UNK func_800384F4();                            /* extern */
-M2C_UNK func_800385CC();                            /* extern */
+M2C_UNK updatePulseTimer();                            /* extern */
+M2C_UNK rampSoundEmitterLevel();                            /* extern */
 M2C_UNK func_80038658();                            /* extern */
 
 void func_800386D0(void *arg0) {
@@ -24,16 +24,16 @@ void func_800386D0(void *arg0) {
     temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
     switch (temp_v1) {
     case 0:
-        func_800383A4();
+        initEmitterBurst();
         return;
     case 3:
         func_800384EC();
         return;
     case 4:
-        func_800384F4();
+        updatePulseTimer();
         return;
     case 1:
-        func_800385CC();
+        rampSoundEmitterLevel();
         return;
     case 2:
         func_80038658();

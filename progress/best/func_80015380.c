@@ -20,8 +20,6 @@ extern s32 D_8006E8C0;
 #define sp8 (*(s32 *)(sp + 0x8))
 #define spC (*(s32 *)(sp + 0xC))
 void func_80015380(void *arg0) {
-s32 __repair_operand;
-
     s32 *__base_D_8006E8C0;
     u8 sp[16];
     s32 temp_a1;
@@ -34,8 +32,7 @@ s32 __repair_operand;
         do { sp4 = (s32) (s16) (s32) M2C_FIELD(arg0, f32 *, 8); } while (0);
         do { do { do { (*__base_D_8006E8C0) = temp_a1 + 1; } while (0); } while (0); } while (0);
         do { sp8 = (s32) (s16) (s32) M2C_FIELD(arg0, f32 *, 4); } while (0);
-        __repair_operand = D_8006E110;
-        temp_v0 = __repair_operand + (temp_a1 * 0x10);
+        temp_v0 = (temp_a1 * 0x10) + D_8006E110;
         M2C_FIELD(temp_v0, s32 *, 8) = sp8;
         M2C_FIELD(temp_v0, s32 *, 4) = sp4;
         M2C_FIELD(temp_v0, s32 *, 0) = sp0;

@@ -3594,7 +3594,7 @@ extern u32		__osGetTLBLo1(s32);
 extern u32 		__osSiGetStatus(void);
 extern s32		__osSiRawWriteIo(u32, u32);
 extern s32		__osSiRawReadIo(u32, u32 *);
-extern s32		__osSiRawStartDma(s32, void *);
+extern s32		osSiRawStartDma(s32, void *);
 
 
 
@@ -5325,7 +5325,7 @@ s32 __osIdCheckSum(u16 *ptr, u16 *csum, u16 *icsum);
 s32 __osRepairPackId(OSPfs *pfs, __OSPackId *badid, __OSPackId *newid);
 s32 __osCheckPackId(OSPfs *pfs, __OSPackId *temp);
 s32 __osGetId(OSPfs *pfs);
-s32 __osCheckId(OSPfs *pfs);
+s32 pfsCheckId(OSPfs *pfs);
 s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
 
 s32 __osPfsSelectBank(OSPfs *pfs);
@@ -5338,8 +5338,8 @@ s32 __osBlockSum(OSPfs *pfs, u8 page_no, u16 *sum, u8 bank);
 s32 __osContRamRead(OSMesgQueue *mq, int channel, u16 address, u8 *buffer);
 s32 __osContRamWrite(OSMesgQueue *mq, int channel, u16 address, u8 *buffer, int force);
 void __osContGetInitData(u8 *pattern, OSContStatus *data);
-void __osPackRequestData(u8 cmd);
-void __osPfsRequestData(u8 cmd);
+void packContRequestData(u8 cmd);
+void osPfsRequestData(u8 cmd);
 void __osPfsGetInitData(u8* pattern, OSContStatus* data);
 u8 __osContAddressCrc(u16 addr);
 u8 __osContDataCrc(u8 *data);

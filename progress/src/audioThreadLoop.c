@@ -18,9 +18,9 @@ typedef struct {
     s32 addr;
     s32 len;
 } AudBuf;
-void ai_dma_start(s32, s32);
+void audioDmaStart(s32, s32);
 Acmd *alAudioFrame(Acmd *, s32 *, s32, s32);
-void func_8006D064(void);
+void dmaCacheSweep(void);
 s32 func_8006DC58(u32);
 u32 func_8006D9E0(void);
 s32 func_8006D9F0(void);
@@ -53,9 +53,9 @@ extern Acmd *audioCmdList;
             audStatus = func_8006D9F0();
             frameLen = func_8006D9E0() >> 2;
         } while (audStatus & 0x80000000);
-        func_8006D064();
+        dmaCacheSweep();
         if (audioLastBuf != NULL && cmdBytes != 0) {
-            ai_dma_start(audioLastBuf->addr, audioLastBuf->len << 2);
+            audioDmaStart(audioLastBuf->addr, audioLastBuf->len << 2);
         }
         outBuf = &audioBufs[bufIndex];
         outBuf->len = func_8006DC58(frameLen);

@@ -20,14 +20,13 @@ M2C_UNK func_8000B6F4();                            /* extern */
 extern s32 D_8006DEB4;
 
 void func_8000B6A4(s32 arg0, s32 arg4, s32 arg5) {
-    s32 saved_reg_s7;
     s32 var_v0;
+    s32 *__base_D_8006DEB4;
 
-    var_v0 = 2;
-    if (M2C_FIELD(saved_reg_s7, s32 *, 0x38) == 2) {
-        var_v0 = D_8006DEB4;
-    }
-    D_8006DEB4 = var_v0 + 5;
+    __base_D_8006DEB4 = &D_8006DEB4; do { } while (0);
+
+    if (M2C_FIELD(arg0, s32 *, 0x38) != 2) { var_v0 = 2; } else { var_v0 = (*__base_D_8006DEB4); }
+    (*__base_D_8006DEB4) = var_v0 + 5;
     func_8000B6F4();
     if (arg0 != 0) {
 loop_3:

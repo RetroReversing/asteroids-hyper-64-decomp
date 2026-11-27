@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800545C8(void *);                      /* extern */
-M2C_UNK func_8005468C(void *);                      /* extern */
+M2C_UNK initDriftingActor(void *);                      /* extern */
+M2C_UNK updateScoringTarget(void *);                      /* extern */
 M2C_UNK func_800548A0(void *);                      /* extern */
 
 void func_80054560(void *arg0) {
@@ -22,10 +22,10 @@ void func_80054560(void *arg0) {
     temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
     switch (temp_v1) {                              /* irregular */
     case 0:
-        func_800545C8(arg0);
+        initDriftingActor(arg0);
         break;
     case 1:
-        func_8005468C(arg0);
+        updateScoringTarget(arg0);
         break;
     }
     if (M2C_FIELD(arg0, s32 *, 0x80) != 0) {

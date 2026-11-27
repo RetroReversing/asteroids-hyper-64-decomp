@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004B654();                            /* extern */
-M2C_UNK func_8004B704();                            /* extern */
+M2C_UNK initSoundEntity();                            /* extern */
+M2C_UNK updateSoundEntityFade();                            /* extern */
 
 void func_8004B78C(void *arg0) {
     u8 temp_v1;
@@ -21,10 +21,10 @@ void func_8004B78C(void *arg0) {
     temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
     switch (temp_v1) {                              /* irregular */
     case 0:
-        func_8004B654();
+        initSoundEntity();
         return;
     case 1:
-        func_8004B704();
+        updateSoundEntityFade();
         return;
     }
 }

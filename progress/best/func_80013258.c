@@ -1,5 +1,5 @@
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-s32 func_80027DA8(void); /* matched callee */
+s32 getDifficultyLevel(void); /* matched callee */
 u8 func_80027DE8(void); /* matched callee */
 extern s32 D_8006DFA0;
 extern s32 D_8006DFA4;

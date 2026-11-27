@@ -11,8 +11,8 @@ typedef struct {
 } AudioVoice;
 extern volatile AudioVoice *volatile gAudioVoice;
 extern u16 gSoundIdBase;
-extern u8 D_80078578[];
-void func_800118A8(void);
+extern u8 sModelHandles[];
+void setSceneLighting(void);
 void func_8001A620(void *, void *, s32, s32, s32);
 
 static inline void startPairVoice(u32 soundIndex, s32 advance, s16 posX, s16 posY) {
@@ -39,12 +39,12 @@ static inline void startPairVoice(u32 soundIndex, s32 advance, s16 posX, s16 pos
         gAudioVoice->sound = gSoundIdBase + 1;
     }
     if (soundIndex < 8) {
-        func_8001A620(gAudioVoice, D_80078578, 0, 0, 1);
+        func_8001A620(gAudioVoice, sModelHandles, 0, 0, 1);
     }
 }
 
 /* Runs the audio setup helper, then starts the left and right sound effects as two voices at fixed left and right pan positions. */ /* Stops the current audio, then starts the left and right sound effects as two voices at fixed left and right pan positions. */ void playStereoSoundPair(u32 leftSound, u32 rightSound) {
-    func_800118A8();
+    setSceneLighting();
     startPairVoice(leftSound, 0x10, -0x1E66, 0);
     startPairVoice(rightSound, 0, 0x2000, 0);
 }

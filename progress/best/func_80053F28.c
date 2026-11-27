@@ -23,16 +23,16 @@ void * allocEntity(void); /* matched callee */
 s16 angleCos(s16); /* matched callee */
 s16 angleSin(s16); /* matched callee */
 void applyVelocity(void *); /* matched callee */
-s32 func_80027DA8();
+s32 getDifficultyLevel();
 void setRandomEntityVelocity();
 void releaseEntity();
 void func_80052C20();
 s32 nextRandom();
 s32 playSoundEffect(s16); /* matched callee */
-s32 func_80032EC0();
-s32 func_8004FD00();
-extern char D_80075E14[];
-extern s32 D_80078EAC;
+s32 placeOnRandomOpenEdge();
+s32 wrapActorAngles();
+extern char sScoreTable[];
+extern s32 sActorUpdateTag;
 extern u8 sTwoPlayerMode;
 extern s32 playerScores;
 extern s32 sSoundPage;
@@ -112,7 +112,7 @@ void func_80053F28(void *arg0) {
         var_s4 = 2;
         var_s2 = 2;
     }
-    if (func_80027DA8() == 0) {
+    if (getDifficultyLevel() == 0) {
         temp_v1_4 = M2C_FIELD(arg0, s32 *, 0x80);
         var_s0 = 1;
         if ((temp_v1_4 != 0x13D) && (temp_v1_4 != 0x13F)) {
@@ -159,7 +159,7 @@ block_45:
             var_v0 = &playerScores;
         }
         temp_a0 = (M2C_FIELD(arg0, u8 *, 0x6E) * 4) + var_v0;
-        *temp_a0 += *(s32 *)((M2C_FIELD(arg0, s32 *, 0x34) * 2) + D_80075E14);
+        *temp_a0 += *(s32 *)((M2C_FIELD(arg0, s32 *, 0x34) * 2) + sScoreTable);
         var_s4_2 = 0;
         if (M2C_FIELD(arg0, s32 *, 0x34) < 2) {
 loop_48:
@@ -220,17 +220,17 @@ loop_48:
                 M2C_FIELD(temp_v0_5, s32 *, 0x80) = (s32) M2C_FIELD(arg0, s32 *, 0x80);
                 M2C_FIELD(temp_v0_5, s32 *, 0x5C) = (s32) M2C_FIELD(arg0, s32 *, 0x5C);
                 setRandomEntityVelocity(temp_v0_5);
-                func_80032EC0(temp_v0_5);
+                placeOnRandomOpenEdge(temp_v0_5);
                 sEnemyCounts = (u8) (sEnemyCounts + 1);
                 M2C_FIELD(temp_v0_5, s32 *, 0x40) = (s32) (M2C_FIELD(arg0, s32 *, 0x40) - 1);
             }
         }
-        temp_v1_9 = M2C_FIELD(arg0, s32 *, 0x34);
-        if (temp_v1_9 == 3) {
+        temp_v1_5 = M2C_FIELD(arg0, s32 *, 0x34);
+        if (temp_v1_5 == 3) {
             var_a0_2 = 0x17;
         } else {
             var_a0_2 = 6;
-            if (temp_v1_9 < 2) {
+            if (temp_v1_5 < 2) {
                 var_a0_2 = 0xD;
             }
         }
@@ -239,7 +239,7 @@ loop_48:
         *temp_v1_10 -= 1;
         goto block_78;
     }
-    if (M2C_FIELD(arg0, u8 *, 0x79) != D_80078EAC) {
+    if (M2C_FIELD(arg0, u8 *, 0x79) != sActorUpdateTag) {
         applyVelocity(arg0);
     }
     if (M2C_FIELD(arg0, u8 *, 0x70) != 0) {
@@ -258,6 +258,6 @@ block_78:
     }
 block_79:
     if ((M2C_FIELD(arg0, s32 *, 0x3C) != 0x4D2) && (M2C_FIELD(arg0, u8 *, 0x70) == 0)) {
-        func_8004FD00(arg0);
+        wrapActorAngles(arg0);
     }
 }

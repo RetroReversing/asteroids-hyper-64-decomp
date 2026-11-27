@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80044A48(void *);                      /* extern */
+M2C_UNK updateChargeBurst(void *);                      /* extern */
 s16 angleSin(s16);                        /* extern */
 s16 angleCos(s16);                             /* extern */
 M2C_UNK applyVelocity(void *, s32);                 /* extern */
-M2C_UNK func_8004FD00(void *);                      /* extern */
+M2C_UNK wrapActorAngles(void *);                      /* extern */
 
 /* Advances a saucer's velocity from its heading and speed, moves it, and mirrors its position into the linked object at 0x48 when it is idle. */ void updateSaucerMotion(void *self) {
     s32 component;
@@ -27,8 +27,8 @@ M2C_UNK func_8004FD00(void *);                      /* extern */
         component = angleSin(M2C_FIELD(self, s16 *, 0x1E)) * M2C_FIELD(self, s32 *, 0x34);
         M2C_FIELD(self, s32 *, 0x24) = (s32) ((s32) -component >> 0xB);
         applyVelocity(self, component);
-        func_8004FD00(self);
-        func_80044A48(self);
+        wrapActorAngles(self);
+        updateChargeBurst(self);
         if ((M2C_FIELD(self, s32 *, 0x80) == 0x1A0) && (M2C_FIELD(self, u8 *, 0x74) == 0)) {
             M2C_FIELD(M2C_FIELD(self, void **, 0x48), u16 *, 0) = (u16) M2C_FIELD(self, u16 *, 0);
             M2C_FIELD(M2C_FIELD(self, void **, 0x48), u16 *, 2) = (u16) M2C_FIELD(self, u16 *, 2);

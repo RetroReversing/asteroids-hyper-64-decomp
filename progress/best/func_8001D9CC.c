@@ -40,13 +40,13 @@ extern u8 D_8006DFA8;
 extern u32 D_80071758;
 extern s32 D_8007175C;
 extern s32 D_80071760;
-extern u32 D_80071768;
+extern u32 sSceneMatrixIndex;
 extern s32 sSoundOverrideMode;
 extern M2C_UNK D_8007F99C;
 extern M2C_UNK D_8007FAE4;
 extern s32 sAssetHeap;
 extern s32 D_80083AB4;
-extern s32 D_80091B98;
+extern s32 sSceneLights;
 
 void func_8001D9CC(void *arg0) {
     M2C_UNK32 sp20[3];
@@ -83,7 +83,7 @@ void func_8001D9CC(void *arg0) {
     void *temp_v1_4;
     void *temp_v1_5;
 
-    if (((u32) D_80071758 < 0x176CU) && (D_8006DF60 == 0) && ((D_8006DFA0 == 0) || (D_8006DFA8 != 6)) && ((u32) D_80071768 < 0x80U)) {
+    if (((u32) D_80071758 < 0x176CU) && (D_8006DF60 == 0) && ((D_8006DFA0 == 0) || (D_8006DFA8 != 6)) && ((u32) sSceneMatrixIndex < 0x80U)) {
         if (D_8006DE58 == 0) {
             var_v1 = sAssetHeap;
         } else {
@@ -202,14 +202,14 @@ block_24:
             sp40[0] = var_fs2;
             sp40[1] = var_fs0;
             sp40[2] = var_fs1;
-            guPosition(D_80091B98 + ((D_80071768 << 6) + 0xB8), sp30[0], sp30[1], sp30[2], sp20[0], var_fs2, var_fs0, var_fs1);
+            guPosition(sSceneLights + ((sSceneMatrixIndex << 6) + 0xB8), sp30[0], sp30[1], sp30[2], sp20[0], var_fs2, var_fs0, var_fs1);
             temp_a2 = gDisplayListPtr;
             temp_v1_2 = D_8007175C + (D_80071758 * 0x10);
-            temp_v0 = (D_80071768 << 6) + 0xB8;
+            temp_v0 = (sSceneMatrixIndex << 6) + 0xB8;
             gDisplayListPtr += 8;
             M2C_FIELD(temp_a2, s32 *, 0) = 0xDA380003;
-            D_80071768 += 1;
-            M2C_FIELD(temp_a2, s32 *, 4) = (s32) (D_80091B98 + temp_v0 + 0x80000000);
+            sSceneMatrixIndex += 1;
+            M2C_FIELD(temp_a2, s32 *, 4) = (s32) (sSceneLights + temp_v0 + 0x80000000);
             M2C_FIELD(temp_v1_2, u16 *, 0) = sp50;
             temp_a2_2 = ((var_s6 & 0xFF) * 4) + &D_8007FAE4;
             M2C_FIELD(temp_v1_2, u16 *, 2) = sp52;

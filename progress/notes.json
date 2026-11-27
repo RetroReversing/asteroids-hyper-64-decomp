@@ -240,7 +240,7 @@
   "score_after": null
  },
  {
-  "function": "__osPackRequestData",
+  "function": "packContRequestData",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 188-byte function fingerprint 2d61deb2b7f2afcf8dcb00f21046ce928abf459b; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795257017.9791481,
@@ -264,7 +264,7 @@
   "score_after": null
  },
  {
-  "function": "__osPfsRequestData",
+  "function": "osPfsRequestData",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 164-byte function fingerprint f88b5120d57558288d08ad476ca8fe77f28cdc19; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795257018.853659,
@@ -440,7 +440,7 @@
   "score_after": null
  },
  {
-  "function": "__scTaskComplete",
+  "function": "scTaskComplete",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 176-byte function fingerprint 38a61a6886b479ae4df64e81551a64ce5716ae91; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795257043.659935,
@@ -448,7 +448,7 @@
   "score_after": null
  },
  {
-  "function": "__scAppendList",
+  "function": "scAppendList",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 172-byte function fingerprint 2c1b665e0a2d1cb5531f5cb56063ffb1ee6c74ea; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795257044.9166121,
@@ -529,7 +529,7 @@
   "score_after": null
  },
  {
-  "function": "__osPackReadData",
+  "function": "packContReadData",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 184-byte function fingerprint 4e34fd28e56a0f0bb7e911ab06fa7c6e7b67f46e; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795257072.7991328,
@@ -625,7 +625,7 @@
   "score_after": null
  },
  {
-  "function": "__osCheckId",
+  "function": "pfsCheckId",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 184-byte function fingerprint 2c53ccab3eff124b7a641cfffc5e9116465a2153; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795257097.330368,
@@ -844,7 +844,7 @@
   "score_after": null
  },
  {
-  "function": "_allocatePVoice",
+  "function": "allocatePVoice",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 184-byte function fingerprint 5e365fc64ad1b6273951cfa51d7ada567819dec1; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795257232.660863,
@@ -968,7 +968,7 @@
   "score_after": null
  },
  {
-  "function": "_timeToSamples",
+  "function": "timeToSamples",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 76-byte function fingerprint f8d98550dec1b8ba2c81d24eae5855ef41bbfb18; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795257311.0902221,
@@ -1133,7 +1133,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:03eaa939ec6a7fc4516490c4f212e15a098f1ce69a7da970b46402ed33f39b53"
  },
  {
-  "function": "__allocParam",
+  "function": "allocParam",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 44-byte function fingerprint 6a7880e1a8a4425dcfc31f6be05193820669d7c0; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795261417.891968,
@@ -1340,7 +1340,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:77a2b31ba726d4da4f1c623cf4219c2f204ce7c0817c4b51da2d1aabd8cc9e16"
  },
  {
-  "function": "_filterBuffer",
+  "function": "appendFilterCommands",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 156-byte function fingerprint 411dcd4b64cb7f872285d52db9ca53a1f204fc2f; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795261454.060024,
@@ -1349,7 +1349,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:8a7b982d7f95db7128c28219a6224f69880809753b517e34e7e555fd1adf6097"
  },
  {
-  "function": "_doModFunc",
+  "function": "stepModulator",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 140-byte function fingerprint 8dbb37a75d9e0c81740a125128dda33e59a0c1b9; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
   "created_at": 1795261454.373224,
@@ -1443,7 +1443,7 @@
   "score_after": 60
  },
  {
-  "function": "func_80036E40",
+  "function": "initPulseEntity",
   "text": "Compiler detection: func_80036E40's saved C scores 25 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 85 under its own settings. Evidence: 5 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "permuter-103079215470",
   "created_at": 1795567849.163786,
@@ -1451,7 +1451,7 @@
   "score_after": 25
  },
  {
-  "function": "func_8004269C",
+  "function": "handleActorHit",
   "text": "Compiler detection: func_8004269C's saved C scores 40 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 60 under its own settings. Evidence: 9 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "permuter-103079215657",
   "created_at": 1795567855.0168478,
@@ -1459,7 +1459,7 @@
   "score_after": 40
  },
  {
-  "function": "func_80033D58",
+  "function": "initDriftingEntity",
   "text": "Compiler detection: func_80033D58's saved C scores 10 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 70 under its own settings. Evidence: 6 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "permuter-103079215442",
   "created_at": 1795567867.554754,
@@ -1467,7 +1467,7 @@
   "score_after": 10
  },
  {
-  "function": "func_80033FD4",
+  "function": "updateEntityBrightness",
   "text": "Compiler detection: func_80033FD4's saved C scores 25 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 90 under its own settings. Evidence: 7 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "permuter-103079215444",
   "created_at": 1795567880.8754969,
@@ -1475,7 +1475,7 @@
   "score_after": 25
  },
  {
-  "function": "func_8004345C",
+  "function": "awardSparkBonus",
   "text": "Compiler detection: func_8004345C's saved C scores 40 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 180 under its own settings. Evidence: 7 of 12 matched neighbours were judged with it; the compiler map puts its address in that compiler's stretch. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "permuter-103079215674",
   "created_at": 1795567902.610836,
@@ -1483,7 +1483,7 @@
   "score_after": 40
  },
  {
-  "function": "func_8003CEF0",
+  "function": "initLinkedChildEntity",
   "text": "Compiler detection: func_8003CEF0's saved C scores 60 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 120 under its own settings. Evidence: 6 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "permuter-103079215557",
   "created_at": 1795567915.302214,
@@ -1499,7 +1499,7 @@
   "score_after": 179
  },
  {
-  "function": "func_80041878",
+  "function": "triggerMediumBurst",
   "text": "Compiler detection: func_80041878's saved C scores 40 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 60 under its own settings. Evidence: 8 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "permuter-103079215639",
   "created_at": 1795568576.031189,
@@ -1507,7 +1507,7 @@
   "score_after": 40
  },
  {
-  "function": "func_80041FC8",
+  "function": "triggerAltBurst",
   "text": "Compiler detection: func_80041FC8's saved C scores 40 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 60 under its own settings. Evidence: 9 of 12 matched neighbours were judged with it; the compiler map puts its address in that compiler's stretch. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "permuter-103079215648",
   "created_at": 1795568588.221243,
@@ -1515,7 +1515,7 @@
   "score_after": 40
  },
  {
-  "function": "func_80042C60",
+  "function": "handleActorKilled",
   "text": "Compiler detection: func_80042C60's saved C scores 40 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 60 under its own settings. Evidence: 10 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "permuter-103079215664",
   "created_at": 1795568591.671975,
@@ -1523,7 +1523,7 @@
   "score_after": 40
  },
  {
-  "function": "func_80042E90",
+  "function": "spawnSidePart",
   "text": "Compiler detection: func_80042E90's saved C scores 205 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 265 under its own settings. Evidence: 10 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "permuter-103079215667",
   "created_at": 1795568631.430739,
@@ -1539,7 +1539,7 @@
   "score_after": 100
  },
  {
-  "function": "func_8004B704",
+  "function": "updateSoundEntityFade",
   "text": "Compiler detection: func_8004B704's saved C scores 60 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 275 under its own settings. Evidence: 2 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "permuter-103079215831",
   "created_at": 1795607131.880691,
@@ -1571,7 +1571,7 @@
   "score_after": 15
  },
  {
-  "function": "func_80009C5C",
+  "function": "storeBytes",
   "text": "Small-model attempt at func_80009C5C: 8 tries.\n  best 70 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 70 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 220 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 230 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nTried 8 rounds. Saved C scores 70 (own profile, best). Changing the word call to 2 args keeps 70. Reordering byte loads (a1 from s2 first) and a0 move moved the score to 95-965; the GCC scheduler keeps loading s3[0] first. Remaining differences: register swap of the first byte load (a1/a2) and the move of a0 before the loop body.",
   "by": "manual-c7848fef62d6455f",
   "created_at": 1795774371.508106,
@@ -1579,7 +1579,7 @@
   "score_after": 70
  },
  {
-  "function": "func_80009C5C",
+  "function": "storeBytes",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80009C5C: 8 tries.\n  best 70 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 70 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 220 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 230 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nTried 8 rounds. Saved C scores 70 (own profile, best). Changing the word call to 2 args keeps 70. Reordering byte loads (a1 from s2 first) and a0 move moved the score to 95-965; the GCC scheduler keeps loading s3[0] first. Remaining differences: register swap of the first byte load (a1/a2) and the move of a0 before the loop body.",
   "by": "manual-c7848fef62d6455f",
   "created_at": 1795774371.649696,
@@ -1603,7 +1603,7 @@
   "score_after": 120
  },
  {
-  "function": "func_80016A84",
+  "function": "updatePhaseCounters",
   "text": "Small-model attempt at func_80016A84: 12 tries.\n  best 80 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 240 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 270 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 270 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 930 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n12 tries, no match. Best kept by the app: saved 60 under own profile (-O2). Tried reordering the 0x71/0x72/0x73 byte decrements: each order changes register allocation of the temporaries (a0 vs v0) and the top block; best unsaved was 80 with temp_copy for 0x71 and 0x72 and a separate u8 for 0x73. The target loads 0x71 then 0x73 then stores 0x71 before loading 0x72.",
   "by": "manual-be9cf1d7433c4843",
   "created_at": 1795774514.10596,
@@ -1611,7 +1611,7 @@
   "score_after": 60
  },
  {
-  "function": "func_80016A84",
+  "function": "updatePhaseCounters",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80016A84: 12 tries.\n  best 80 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 240 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 270 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 270 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 930 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n12 tries, no match. Best kept by the app: saved 60 under own profile (-O2). Tried reordering the 0x71/0x72/0x73 byte decrements: each order changes register allocation of the temporaries (a0 vs v0) and the top block; best unsaved was 80 with temp_copy for 0x71 and 0x72 and a separate u8 for 0x73. The target loads 0x71 then 0x73 then stores 0x71 before loading 0x72.",
   "by": "manual-be9cf1d7433c4843",
   "created_at": 1795774515.433419,
@@ -1619,7 +1619,7 @@
   "score_after": 60
  },
  {
-  "function": "func_80037710",
+  "function": "initFlashSpark",
   "text": "Small-model attempt at func_80037710: 12 tries.\n  best 105 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 245 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 525 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 105 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial b6bb3d2f7b51bd936f2a (not applied).\nNot matched after 12 tries. Best under sn-n64-281 at 105 (start). Left: the target keeps temp_hi in a1 and subtracts the sign once into v1; ours recomputes the subtraction (extra subu) and the call args keep temp_hi live (mfhi a2). Store order around the sign op and passing no args both scored worse (140-355). Hoisting the sign value did not change the score.",
   "by": "manual-43648a6ce02e42c6",
   "created_at": 1795774643.576023,
@@ -1627,7 +1627,7 @@
   "score_after": 165
  },
  {
-  "function": "func_80037710",
+  "function": "initFlashSpark",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80037710: 12 tries.\n  best 105 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 245 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 525 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 105 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial b6bb3d2f7b51bd936f2a (not applied).\nNot matched after 12 tries. Best under sn-n64-281 at 105 (start). Left: the target keeps temp_hi in a1 and subtracts the sign once into v1; ours recomputes the subtraction (extra subu) and the call args keep temp_hi live (mfhi a2). Store order around the sign op and passing no args both scored worse (140-355). Hoisting the sign value did not change the score.",
   "by": "manual-43648a6ce02e42c6",
   "created_at": 1795774644.16895,
@@ -1635,7 +1635,7 @@
   "score_after": 165
  },
  {
-  "function": "func_8004D018",
+  "function": "initTrackingShot",
   "text": "Small-model attempt at func_8004D018: 13 tries.\n  best 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 220 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 480 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1020 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n12 tries, not matched. Best 60 under own profile (saved 120). Win: halfword arg0+2 loaded into a local t2 before the arg0 back-pointer store at 0x4C, matching the lhu/sw/sh order. Left: target loads 0x20/0x24 before the sb stores at 0x74/0x78/0x75 and computes sra after them; hoisting the loads into locals (t20/t24) made the compiler move the sra early (265-325), so it was rejected. Also tried: swapping the 0x74/0x78 stores (worse), a local for constant 1 (worse, 608), removing the do-while fence (700, worse), swapping the two sra statements (100).",
   "by": "manual-f7cfb3209c744bc3",
   "created_at": 1795774657.397826,
@@ -1660,7 +1660,7 @@
   "score_after": 245
  },
  {
-  "function": "func_80066F54",
+  "function": "advanceVoiceSequence",
   "text": "Small-model attempt at func_80066F54: 12 tries.\n  best 250 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 350 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 450 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1410 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1580 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n12 tries, no match. Best stays the saved C at 250 under the own profile (gcc-2.7.2-kmc -O2). Tried: reordering the 0x18/0xA4 updates, unsigned/signed counter, moving the 0x18 store after the test, byte mask variants, a twin-style pointer rewrite (1705, worse). Remaining diff: the first block's lhu/lw register assignment (target v1=counter, v0=0x18 value) and the branch displacement 0440ffc2 vs ffc4, i.e. one instruction fewer in the loop body in the target. Next: find which compiler shape keeps the counter in v1 (the first-block register swap cascades through the whole loop).",
   "by": "manual-57e657a733b947c7",
   "created_at": 1795774913.262368,
@@ -1668,7 +1668,7 @@
   "score_after": 250
  },
  {
-  "function": "func_80066F54",
+  "function": "advanceVoiceSequence",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80066F54: 12 tries.\n  best 250 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 350 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 450 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1410 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1580 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n12 tries, no match. Best stays the saved C at 250 under the own profile (gcc-2.7.2-kmc -O2). Tried: reordering the 0x18/0xA4 updates, unsigned/signed counter, moving the 0x18 store after the test, byte mask variants, a twin-style pointer rewrite (1705, worse). Remaining diff: the first block's lhu/lw register assignment (target v1=counter, v0=0x18 value) and the branch displacement 0440ffc2 vs ffc4, i.e. one instruction fewer in the loop body in the target. Next: find which compiler shape keeps the counter in v1 (the first-block register swap cascades through the whole loop).",
   "by": "manual-57e657a733b947c7",
   "created_at": 1795774913.4707048,
@@ -1717,7 +1717,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:3c7aeb63617d60f98e962bfe2e61ec4eaffc3a0cb3f3075acb9e2b047553d150"
  },
  {
-  "function": "func_800350A8",
+  "function": "moveAndCullActor",
   "text": "Small-model attempt at func_800350A8: 13 tries.\n  best 30 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 90 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 250 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 295 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 615 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 30 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 2884293dce9187ee7b99 (not applied).\nNot matched. Best own score 90 (saved 240): read the global by indexing it (no extra *4, that doubled the scale) gave sll 2. Tried s16 locals (both, either one), sign-extending casts in the compares, dropping the do/while fence (150), a sign-extended store for temp_s2 (295): all worse. Left: the sign-extension before the two slt compares (target sll/sra on s0 and v1), and the return value register choice in the second compare.",
   "by": "manual-203608166e10437d",
   "created_at": 1795775189.057591,
@@ -1742,7 +1742,7 @@
   "score_after": 135
  },
  {
-  "function": "func_8000C708",
+  "function": "readControllerPorts",
   "text": "Small-model attempt at func_8000C708: 12 tries.\n  best 40 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 125 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 125 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 185 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 535 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 40 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 46fd3b9fa67e594f407a (not applied).\n12 tries, no match. Best own score 125 (sn profile 40). Loop shape matches: the if/else with dst += 1 in both branches, src and flags += 1 (u16** and s32* strides), and the do/while-like counter. Left: register allocation. The target has the counter in a3 and dst in a2; ours puts dst in v1 and the counter in a2. Declaration order, for-vs-while, increment order and branch order did not move it.",
   "by": "manual-4cfd9c4484e5468a",
   "created_at": 1795775356.9494872,
@@ -1751,7 +1751,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:0a18895738b6fb8030cc0f6b6bca9cff75d1ceed2089aa3cddded470a5dc754c"
  },
  {
-  "function": "func_8000A228",
+  "function": "loadCartBlockToRam",
   "text": "Small-model attempt at func_8000A228: 12 tries.\n  best 260 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 260 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 420 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1115 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 1285 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nTry 2 form (do-while copy loop, poll loop with break, mask and pointers set after the branch) scores 260 under own profile; the register assignment is off (counter in s2, dst s1, src s0 vs target s0/s2/s1), and reordering declarations, using one shared variable for the mask and pointer, a for loop, hoisting the pointer sets, and moving the counter into the branch all made it worse or did not change it. Not matched.",
   "by": "manual-f5b035f84eb54fc7",
   "created_at": 1795775401.278217,
@@ -1776,7 +1776,7 @@
   "score_after": 336
  },
  {
-  "function": "func_800669A0",
+  "function": "updateVoicePitch",
   "text": "Small-model attempt at func_800669A0: 11 tries.\n  best 75 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 310 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 435 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 990 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1575 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\nBest 75 (own profile). Gains: draft 270 -> 175 by storing the pitch after the scaled product, before the call; 175 -> 75 by removing a duplicate store. Left: 15 register differences (target keeps the glided value in f6 and the bend argument in f8; ours in f2/f6). Tried: separate glide local, block-scoped base, reordered declarations, staging the bend sum, splitting the loaded value from the sum: all stayed at 75.",
   "by": "manual-34454ac2c9344690",
   "created_at": 1795775557.965534,
@@ -1785,7 +1785,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:53f05ac91ed9897831aab7dedc00c09ddb043be8f56bea0a57f5a79c7886a773"
  },
  {
-  "function": "func_8000AD28",
+  "function": "sendCartRequest",
   "text": "Small-model attempt at func_8000AD28: 12 tries.\n  best 306 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 331 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 466 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1034 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 1343 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nfunc_8000AD28: 12 tries from the saved C (own 306). Tried: hoisting sp2C before the stores (worse own 326/366 on other rows), non-volatile global (366), reordered message stores (own 326), shared zero arg for the else call (no change), global loaded into a local (no change), sign-extend via temp (316), removing the do-while fence (636), removing the identical-arm 0x100 branch (686), osRecvMesg(sp2C) (no change), swapped trailing zero stores (307). Left: target sets s0 = &D_80084F50 before osSendMesg with sw ra in the jal delay slot, and lui of the global into v0 not v1.",
   "by": "manual-e9d50f22bb524ac4",
   "created_at": 1795775598.288855,
@@ -1793,7 +1793,7 @@
   "score_after": 306
  },
  {
-  "function": "func_8000AD28",
+  "function": "sendCartRequest",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8000AD28: 12 tries.\n  best 306 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 331 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 466 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1034 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 1343 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nfunc_8000AD28: 12 tries from the saved C (own 306). Tried: hoisting sp2C before the stores (worse own 326/366 on other rows), non-volatile global (366), reordered message stores (own 326), shared zero arg for the else call (no change), global loaded into a local (no change), sign-extend via temp (316), removing the do-while fence (636), removing the identical-arm 0x100 branch (686), osRecvMesg(sp2C) (no change), swapped trailing zero stores (307). Left: target sets s0 = &D_80084F50 before osSendMesg with sw ra in the jal delay slot, and lui of the global into v0 not v1.",
   "by": "manual-e9d50f22bb524ac4",
   "created_at": 1795775598.6025002,
@@ -1833,7 +1833,7 @@
   "score_after": 320
  },
  {
-  "function": "func_8003791C",
+  "function": "initEmitterSpark",
   "text": "Small-model attempt at func_8003791C: 12 tries.\n  best 60 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 280 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 400 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 400 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 440 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 60 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 6adbdda81a8dfa0cf357 (not applied).\n12 tries, no match. Own profile best 280 (saved start, unchanged). Moving the D_80075E30 lhu to the top or before 0x78 makes own worse (400-610): the compiler places the 0x2800 $s1 setup and the lhu differently, and the target keeps the global in $v1 while base is $v0. Under sn-n64-281 the best was 60 (try 3: load first, 0x80 copied into a local inside the null check). Not tried: a different 0x2800 constant placement, or an extra statement ordering that makes $s1 set before the load.",
   "by": "manual-7e520ee415b04f21",
   "created_at": 1795775871.04488,
@@ -1841,7 +1841,7 @@
   "score_after": 280
  },
  {
-  "function": "func_8003791C",
+  "function": "initEmitterSpark",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8003791C: 12 tries.\n  best 60 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 280 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 400 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 400 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 440 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 60 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 6adbdda81a8dfa0cf357 (not applied).\n12 tries, no match. Own profile best 280 (saved start, unchanged). Moving the D_80075E30 lhu to the top or before 0x78 makes own worse (400-610): the compiler places the 0x2800 $s1 setup and the lhu differently, and the target keeps the global in $v1 while base is $v0. Under sn-n64-281 the best was 60 (try 3: load first, 0x80 copied into a local inside the null check). Not tried: a different 0x2800 constant placement, or an extra statement ordering that makes $s1 set before the load.",
   "by": "manual-7e520ee415b04f21",
   "created_at": 1795775872.458953,
@@ -1849,7 +1849,7 @@
   "score_after": 280
  },
  {
-  "function": "func_80041434",
+  "function": "updateFallingBonus",
   "text": "Small-model attempt at func_80041434: 13 tries.\n  best 205 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 540 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 805 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 945 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 205 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 2be45c7477947c646487 (not applied).\n13 tries. Best under sn-n64-281 was 320 (saved start 205 was the same function, not improved). Remaining diff: target reloads 0x3C after the 0x44 store and computes the sum as temp+reloaded, and the lw of 0x34 sits after the sum; GCC keeps the 0x3C value and hoists the lw. Reordering and temp copies did not change the schedule.",
   "by": "manual-d4f75eafb8654445",
   "created_at": 1795775886.261184,
@@ -1857,7 +1857,7 @@
   "score_after": 380
  },
  {
-  "function": "func_80041434",
+  "function": "updateFallingBonus",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80041434: 13 tries.\n  best 205 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 540 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 805 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 945 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 205 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 2be45c7477947c646487 (not applied).\n13 tries. Best under sn-n64-281 was 320 (saved start 205 was the same function, not improved). Remaining diff: target reloads 0x3C after the 0x44 store and computes the sum as temp+reloaded, and the lw of 0x34 sits after the sum; GCC keeps the 0x3C value and hoists the lw. Reordering and temp copies did not change the schedule.",
   "by": "manual-d4f75eafb8654445",
   "created_at": 1795775887.243058,
@@ -1865,7 +1865,7 @@
   "score_after": 380
  },
  {
-  "function": "func_8004B704",
+  "function": "updateSoundEntityFade",
   "text": "Small-model attempt at func_8004B704: 12 tries.\n  best 60 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 255 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 275 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 435 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 775 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 60 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 08eb020e9b99a07889a2 (not applied).\n12 tries from the closest start (profile 1, 60). Remaining diff: the addiu on the 0x38 load sits in the load delay slot before sh 0x6a; target puts sh there and addiu after andi. Tried: fence removal (worse), load before sh with a temp, +0x20 after the store, andi as a temp, reused temp (worse), sltu, extra locals (stack grows). None beat 60.",
   "by": "manual-d0ab8049e3634aea",
   "created_at": 1795775977.825637,
@@ -1873,7 +1873,7 @@
   "score_after": 275
  },
  {
-  "function": "func_8004B704",
+  "function": "updateSoundEntityFade",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8004B704: 12 tries.\n  best 60 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 255 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 275 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 435 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 775 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 60 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 08eb020e9b99a07889a2 (not applied).\n12 tries from the closest start (profile 1, 60). Remaining diff: the addiu on the 0x38 load sits in the load delay slot before sh 0x6a; target puts sh there and addiu after andi. Tried: fence removal (worse), load before sh with a temp, +0x20 after the store, andi as a temp, reused temp (worse), sltu, extra locals (stack grows). None beat 60.",
   "by": "manual-d0ab8049e3634aea",
   "created_at": 1795775978.71661,
@@ -1897,7 +1897,7 @@
   "score_after": 220
  },
  {
-  "function": "func_80061F80",
+  "function": "pfsGetFileCount",
   "text": "Small-model attempt at func_80061F80: 12 tries.\n  best 500 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 500 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 760 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1240 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1695 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n12 tries. Target keeps arg0 in s1 and the loop counter in s0; the saved C has them the other way round (score 500). Tried: renaming the counter, copying arg0 into a local (worse, 515), declaring the counter before the pointer (515), rewriting the loop as do/while with an early return (still 500, same rows), changing the arg0 type (500), moving the counter init into the guarded branch (800), and init order (1025). Left: the register choice for arg0 vs counter; not solved by reordering declarations or loop shape.",
   "by": "manual-f4cec6284e64450e",
   "created_at": 1795776153.224288,
@@ -1905,7 +1905,7 @@
   "score_after": 500
  },
  {
-  "function": "func_80061F80",
+  "function": "pfsGetFileCount",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80061F80: 12 tries.\n  best 500 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 500 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 760 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1240 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1695 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n12 tries. Target keeps arg0 in s1 and the loop counter in s0; the saved C has them the other way round (score 500). Tried: renaming the counter, copying arg0 into a local (worse, 515), declaring the counter before the pointer (515), rewriting the loop as do/while with an early return (still 500, same rows), changing the arg0 type (500), moving the counter init into the guarded branch (800), and init order (1025). Left: the register choice for arg0 vs counter; not solved by reordering declarations or loop shape.",
   "by": "manual-f4cec6284e64450e",
   "created_at": 1795776154.5339131,
@@ -1922,7 +1922,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:16125b9667a8e9661ff15db8db9a5708af106a0ad9c5068c767b1368e9b63e63"
  },
  {
-  "function": "func_8000B0FC",
+  "function": "sendServiceCommand",
   "text": "Small-model attempt at func_8000B0FC: 12 tries.\n  best 373 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 533 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 625 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1378 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 1943 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n12 tries; best 373 (own) from try 3: saved C with sp10 declared [3]. Remaining gap: target frame 0x48 and sp1C words at 0x1c (ours at 0x20); tried struct for the words, reordered stores, removed the pad, dropped the base alias and the second receive branch (all worse).",
   "by": "manual-55b22ff902184537",
   "created_at": 1795776168.361154,
@@ -1963,7 +1963,7 @@
   "score_after": 275
  },
  {
-  "function": "func_80038754",
+  "function": "initEmitterHead",
   "text": "Small-model attempt at func_80038754: 12 tries.\n  best 240 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 525 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 525 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 685 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1000 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 240 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 237d9e3c155c7791a402 (not applied).\nfunc_80038754 (59 insns, gcc-2.7.2-kmc -O2). Best own score 525 (saved C, unchanged). Tried: hoisting the D_80075E30 load to the top (655/665/795 own), swapping the D99/B33 halfword stores (1193), in-place add without the wide_sum temp, assigning the call result inside the if, a block-scoped masked local for the 0x34 store. Left: the target keeps the call result in a1 and the constant 1 in a0 (ours uses a0 for the result), frame is 0x20 with s1 saved, and the first lhu sits before the li v0,3 stores.",
   "by": "manual-02684882c8014c11",
   "created_at": 1795776650.4350731,
@@ -1971,7 +1971,7 @@
   "score_after": 525
  },
  {
-  "function": "func_80038754",
+  "function": "initEmitterHead",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80038754: 12 tries.\n  best 240 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 525 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 525 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 685 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1000 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 240 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 237d9e3c155c7791a402 (not applied).\nfunc_80038754 (59 insns, gcc-2.7.2-kmc -O2). Best own score 525 (saved C, unchanged). Tried: hoisting the D_80075E30 load to the top (655/665/795 own), swapping the D99/B33 halfword stores (1193), in-place add without the wide_sum temp, assigning the call result inside the if, a block-scoped masked local for the 0x34 store. Left: the target keeps the call result in a1 and the constant 1 in a0 (ours uses a0 for the result), frame is 0x20 with s1 saved, and the first lhu sits before the li v0,3 stores.",
   "by": "manual-02684882c8014c11",
   "created_at": 1795776652.585154,
@@ -1979,7 +1979,7 @@
   "score_after": 525
  },
  {
-  "function": "func_8003BF38",
+  "function": "updateFadingSpark",
   "text": "Small-model attempt at func_8003BF38: 12 tries.\n  best 635 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 740 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 900 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1195 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 2335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 635 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 7a564fbd0e90f33a293b (not applied).\nfunc_8003BF38 (80 instr, gcc-2.7.2-kmc -O2 own profile): 12 tries, none under 740 on own. Target keeps the counter (lw 0x34 +1) in s1 and reloads 2 into v0 for bne; the draft computes the halfword sum into a0 and the counter into a0 (wrong register), and gcc sinks the sw 0x34 past the sh stores. Tried: separate counter var (own 1125-1315), operand order swaps (1025-1110), signed counter (own 1025, sn-n64 635), wider temporaries (no change). Left: getting the sw of 0x34 ahead of the sh stores and the lbu/subu bottom regalloc (target puts 0x96 in v0).",
   "by": "manual-b57374fa06194267",
   "created_at": 1795776719.406303,
@@ -1987,7 +1987,7 @@
   "score_after": 740
  },
  {
-  "function": "func_8003BF38",
+  "function": "updateFadingSpark",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8003BF38: 12 tries.\n  best 635 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 740 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 900 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1195 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 2335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 635 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 7a564fbd0e90f33a293b (not applied).\nfunc_8003BF38 (80 instr, gcc-2.7.2-kmc -O2 own profile): 12 tries, none under 740 on own. Target keeps the counter (lw 0x34 +1) in s1 and reloads 2 into v0 for bne; the draft computes the halfword sum into a0 and the counter into a0 (wrong register), and gcc sinks the sw 0x34 past the sh stores. Tried: separate counter var (own 1125-1315), operand order swaps (1025-1110), signed counter (own 1025, sn-n64 635), wider temporaries (no change). Left: getting the sw of 0x34 ahead of the sh stores and the lbu/subu bottom regalloc (target puts 0x96 in v0).",
   "by": "manual-b57374fa06194267",
   "created_at": 1795776720.778316,
@@ -1995,7 +1995,7 @@
   "score_after": 740
  },
  {
-  "function": "func_800383A4",
+  "function": "initEmitterBurst",
   "text": "Small-model attempt at func_800383A4: 12 tries.\n  best 345 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 345 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 505 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 575 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1560 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n12 tries from the saved best C. Best 345 under own profile (from 760). Wins: loading D_80075E30 into a local right after the E1C store, storing it to 0x6A just before the first call, and re-reading 0x6A into the local in the if-block then adding 2 to it. Left: regalloc (target uses $v0 for lui bases and $a0 for the second call's result, ours $at/$v1), and prologue save order. Tried and worse: removing the do-while fence (955), moving the in-block read after the 0x80 store (405), u8* temporaries (no change).",
   "by": "manual-392b02f23183449d",
   "created_at": 1795776817.6049469,
@@ -2013,7 +2013,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:fe4f5866564b451bf41d1cf5917c32093daf1ba60e26732f450a9bbdc06f2a5c"
  },
  {
-  "function": "func_8003962C",
+  "function": "updateBouncingPart",
   "text": "Small-model attempt at func_8003962C: 12 tries.\n  best 30 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 600 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 760 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1020 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 1620 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 30 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial ac9717ca941aa265c0a1 (not applied).\nfunc_8003962C (63 insns). Best own-profile C 600 (round 2: the temp_copy read moved before zeroing 0x34). Best under profile 1 is 30 (round 7: 0x190 kept in temp_copy, table compare unsigned with u32 cast). Left: lui order (target loads table base in v1 first) and 0x190 in v0 not v1, and sw of 0x34 before the lui pair. Tried and rejected: pointer-arithmetic table read, u32 tmp, index local, operand swap, u32 flag cast, drop u32 cast (goes slt).",
   "by": "manual-5076e4cd95f54f76",
   "created_at": 1795776982.640146,
@@ -2054,7 +2054,7 @@
   "score_after": 365
  },
  {
-  "function": "func_8000A6D4",
+  "function": "initDriveThread",
   "text": "Small-model attempt at func_8000A6D4: 12 tries.\n  best 480 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 640 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 800 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1302 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 4386 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 480 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 254b9c87e92ce71a7927 (not applied).\n12 tries, not matched. Best 480 under sn-n64-281 (own 740). Clean prototypes plus a (u8 *)&D_80084B00 - 0x10 second queue argument gave the gain. Left: the compiler shares the lui of D_80084B00 with the trick, so the first call uses $s0 instead of loading into $a0; arg0 lands in $s2 not $s1 and the thread's stack argument is not loaded again.",
   "by": "manual-0dcc1442b764464e",
   "created_at": 1795777190.9223459,
@@ -2062,7 +2062,7 @@
   "score_after": 640
  },
  {
-  "function": "func_8000A6D4",
+  "function": "initDriveThread",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8000A6D4: 12 tries.\n  best 480 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 640 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 800 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1302 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 4386 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 480 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 254b9c87e92ce71a7927 (not applied).\n12 tries, not matched. Best 480 under sn-n64-281 (own 740). Clean prototypes plus a (u8 *)&D_80084B00 - 0x10 second queue argument gave the gain. Left: the compiler shares the lui of D_80084B00 with the trick, so the first call uses $s0 instead of loading into $a0; arg0 lands in $s2 not $s1 and the thread's stack argument is not loaded again.",
   "by": "manual-0dcc1442b764464e",
   "created_at": 1795777191.493549,
@@ -2104,7 +2104,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:27e8509c0c59462f023add544f3dc76a96354d326c6d1e27ab3bdecb1ff75fa7"
  },
  {
-  "function": "func_8000FA38",
+  "function": "getImageLoadSize",
   "text": "Small-model attempt at func_8000FA38: 12 tries.\n  best 730 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 790 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 834 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1090 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1125 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nTried 12 rounds from the saved C (540 own). Adding the dummy first parameter (s32 arg0) so the struct arrives in a1 gave 730-860; the top-level s0 = 0x20 init, removing the do-while fences, the unsigned product and the extra store in the type-0 path all scored 860-1490. Left: frame/regalloc (target keeps the return in s0 and loads arg5 late, our nops after mflo).",
   "by": "manual-e7e24b225ba6467c",
   "created_at": 1795777589.765804,
@@ -2112,7 +2112,7 @@
   "score_after": 540
  },
  {
-  "function": "func_8000FA38",
+  "function": "getImageLoadSize",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8000FA38: 12 tries.\n  best 730 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 790 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 834 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1090 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1125 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nTried 12 rounds from the saved C (540 own). Adding the dummy first parameter (s32 arg0) so the struct arrives in a1 gave 730-860; the top-level s0 = 0x20 init, removing the do-while fences, the unsigned product and the extra store in the type-0 path all scored 860-1490. Left: frame/regalloc (target keeps the return in s0 and loads arg5 late, our nops after mflo).",
   "by": "manual-e7e24b225ba6467c",
   "created_at": 1795777590.095954,
@@ -2177,7 +2177,7 @@
   "score_after": 270
  },
  {
-  "function": "func_80043A2C",
+  "function": "updateEntityState",
   "text": "Small-model attempt at func_80043A2C: 12 tries.\n  best 10 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 615 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 615 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 775 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 885 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 10 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 1a19e3af56f0f03b5738 (not applied).\n12 tries; best stays the saved C under profile 1 at 10 (lw/move register order and store order differ). Tried: swapping temp roles, store orders, unsigned old value, decl order; none reached 0.",
   "by": "manual-d6f180118ce54885",
   "created_at": 1795777848.124444,
@@ -2185,7 +2185,7 @@
   "score_after": 615
  },
  {
-  "function": "func_80043A2C",
+  "function": "updateEntityState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80043A2C: 12 tries.\n  best 10 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 615 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 615 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 775 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 885 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 10 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 1a19e3af56f0f03b5738 (not applied).\n12 tries; best stays the saved C under profile 1 at 10 (lw/move register order and store order differ). Tried: swapping temp roles, store orders, unsigned old value, decl order; none reached 0.",
   "by": "manual-d6f180118ce54885",
   "created_at": 1795777848.59022,
@@ -2225,7 +2225,7 @@
   "score_after": 1105
  },
  {
-  "function": "func_80042DD0",
+  "function": "updateTimedHomingActor",
   "text": "Small-model attempt at func_80042DD0: 12 tries.\n  best 115 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 485 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 500 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 645 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1090 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 115 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial adca7d40286a39f4307f (not applied).\n12 tries, no match. Best: profile 1 score 115 (own 485), from try 3: moved the byte counter read (D_8007FC54 + 0x75) before the sb/sw stores. Left: the target reloads D_8007FC54 before the 0x75 read into $v0, and our compile keeps the pointer in $v1 (shared with the second halfword copy). Tried: temp for the 2nd or 1st copy (worse), indexing the global directly (same), no casts (same), split increment (same). Not tried: other ways to make the reload happen without a fence.",
   "by": "manual-3702356ba3024c05",
   "created_at": 1795778198.4599092,
@@ -2250,7 +2250,7 @@
   "score_after": 460
  },
  {
-  "function": "func_8004220C",
+  "function": "updatePingPongMover",
   "text": "Small-model attempt at func_8004220C: 12 tries.\n  best 450 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1495 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 2335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2495 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 2855 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 450 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial b9c10ee2f11c043a31ea (not applied).\n12 tries. Best under sn-n64-281: 450 (saved 765 start). Remaining diffs: register choice for the 0x34/0x40 loads (target v0/a0, ours a0/v1), lim load placement, and beql vs bnez for the 0x3000 default. Gain came from storing the call result straight into 0x3C and reloading it in the if; separating sum/diff statements also helped.",
   "by": "manual-d9d840caa7cc4cc9",
   "created_at": 1795778439.048873,
@@ -2258,7 +2258,7 @@
   "score_after": 980
  },
  {
-  "function": "func_8004220C",
+  "function": "updatePingPongMover",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8004220C: 12 tries.\n  best 450 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1495 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 2335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2495 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 2855 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 450 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial b9c10ee2f11c043a31ea (not applied).\n12 tries. Best under sn-n64-281: 450 (saved 765 start). Remaining diffs: register choice for the 0x34/0x40 loads (target v0/a0, ours a0/v1), lim load placement, and beql vs bnez for the 0x3000 default. Gain came from storing the call result straight into 0x3C and reloading it in the if; separating sum/diff statements also helped.",
   "by": "manual-d9d840caa7cc4cc9",
   "created_at": 1795778440.425594,
@@ -2339,7 +2339,7 @@
   "score_after": 905
  },
  {
-  "function": "func_8001A420",
+  "function": "getModelRadius",
   "text": "Small-model attempt at func_8001A420: 12 tries.\n  best 910 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 970 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1170 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 1335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1735 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 910 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial fb70179a3476ebc74a98 (not applied).\n12 tries, not matched. Best 970 (own): moved the x load before the y load in the sum, from the saved C. Tried sqrt() in place of the first helper call (worse, 1822-1922), splitting the sum (1495), dropping the do/while (1495), swapping pointer names (same), moving the constant load (1440). Target has sqrt.d inline and the helper only on NaN; sqrt() did not reproduce it.",
   "by": "manual-5d69f2a369824235",
   "created_at": 1795778940.293068,
@@ -2382,7 +2382,7 @@
   "score_after": 705
  },
  {
-  "function": "func_8004D6B8",
+  "function": "initLinkedPartPair",
   "text": "Small-model attempt at func_8004D6B8: 12 tries.\n  best 1285 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1305 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1365 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 2430 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nTried 13 variants. Best 1285 (own) = saved C with the second func_80048FB0 call's argument removed. Tried: named first pointer (1465-1755), fence removed (1665), u16/s32 counters (no change), reordering the back-pointer store (1480), reading the counter directly (1425). Left: regalloc of the pointer into s1 vs s3, constants 2/1 in s2/s3 vs s1/s2 (target keeps the pointer in a0 until after the beqz).",
   "by": "manual-c0590fa70950435f",
   "created_at": 1795779292.4651809,
@@ -2391,7 +2391,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:85d385d756902e0975d573a8a0314d1fed847c2772d7091c8875c2dec62e6713"
  },
  {
-  "function": "func_800374F8",
+  "function": "loadPsdSet",
   "text": "Small-model attempt at func_800374F8: 12 tries.\n  best 1160 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1669 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1669 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 1968 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 2218 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 1160 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial fd1f1ac4f2d6256218af (not applied).\n12 tries, no match. Best stayed the kept near-miss at 1160 (profile 1). Tried: masking arg1 before the == 4 check; a for(;;) loop with break in the first branch; a while for the else-branch goto; unsigned counter; while(1); dropping the do-while fence; a byte cast; an extra temporary. Target differences left: register order (s2 saved first, s3/s4 hoisted lui), and the andi placement.",
   "by": "manual-a2f9a416d89f4da1",
   "created_at": 1795779409.913683,
@@ -2399,7 +2399,7 @@
   "score_after": 1669
  },
  {
-  "function": "func_800374F8",
+  "function": "loadPsdSet",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800374F8: 12 tries.\n  best 1160 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1669 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1669 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 1968 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 2218 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 1160 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial fd1f1ac4f2d6256218af (not applied).\n12 tries, no match. Best stayed the kept near-miss at 1160 (profile 1). Tried: masking arg1 before the == 4 check; a for(;;) loop with break in the first branch; a while for the else-branch goto; unsigned counter; while(1); dropping the do-while fence; a byte cast; an extra temporary. Target differences left: register order (s2 saved first, s3/s4 hoisted lui), and the andi placement.",
   "by": "manual-a2f9a416d89f4da1",
   "created_at": 1795779411.064991,
@@ -2416,7 +2416,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:73e367dbd2034f1417100fc313818bd42220132f9763ebe789d3467cab74bdf5"
  },
  {
-  "function": "func_80043060",
+  "function": "updateTimedDespawn",
   "text": "Small-model attempt at func_80043060: 12 tries.\n  best 405 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1055 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1070 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 1215 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1920 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 405 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 59c0ecade45769c954d3 (not applied).\n12 tries, not matched. Best under profile 1 (sn-n64-281 -O2): 405. Own profile stays 1055 saved. Remaining gap: the target reloads the D_8007FC54 global before the two 0x20/0x24 stores and before the 0x6C store (gcc reuses the register in mine), plus a 1-instruction shift. Reordering the flag store, u32 stores, u8 global, base pointer and early-return variants all did not help or were worse.",
   "by": "manual-e9b45dc07d324308",
   "created_at": 1795779561.4696288,
@@ -2424,7 +2424,7 @@
   "score_after": 1055
  },
  {
-  "function": "func_80043060",
+  "function": "updateTimedDespawn",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80043060: 12 tries.\n  best 405 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1055 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1070 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 1215 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1920 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 405 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 59c0ecade45769c954d3 (not applied).\n12 tries, not matched. Best under profile 1 (sn-n64-281 -O2): 405. Own profile stays 1055 saved. Remaining gap: the target reloads the D_8007FC54 global before the two 0x20/0x24 stores and before the 0x6C store (gcc reuses the register in mine), plus a 1-instruction shift. Reordering the flag store, u32 stores, u8 global, base pointer and early-return variants all did not help or were worse.",
   "by": "manual-e9b45dc07d324308",
   "created_at": 1795779563.2976708,
@@ -2432,7 +2432,7 @@
   "score_after": 1055
  },
  {
-  "function": "func_8002EF08",
+  "function": "initControllerState",
   "text": "Small-model attempt at func_8002EF08: 12 tries.\n  best 80 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1924 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 2269 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 2383 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2813 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 80 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 088e573dfbffe782b20d (not applied).\nBest 80 under sn-n64-281 (own 1924). Float constants load via lui $v0 where target uses $at; lw a0 0x18(s0) should come before the constant loads (reorder). Tried: const float, float locals, pointer stores, arg-first ordering (215), typed base (no change).",
   "by": "manual-e3efef721411451f",
   "created_at": 1795779765.4939132,
@@ -2440,7 +2440,7 @@
   "score_after": 1210
  },
  {
-  "function": "func_8002EF08",
+  "function": "initControllerState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8002EF08: 12 tries.\n  best 80 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1924 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 2269 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 2383 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2813 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 80 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 088e573dfbffe782b20d (not applied).\nBest 80 under sn-n64-281 (own 1924). Float constants load via lui $v0 where target uses $at; lw a0 0x18(s0) should come before the constant loads (reorder). Tried: const float, float locals, pointer stores, arg-first ordering (215), typed base (no change).",
   "by": "manual-e3efef721411451f",
   "created_at": 1795779765.777205,
@@ -2473,7 +2473,7 @@
   "score_after": 1315
  },
  {
-  "function": "func_8001DFC8",
+  "function": "multiplyFixedMatrices",
   "text": "Small-model attempt at func_8001DFC8: 13 tries.\n  best 475 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 495 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 645 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1020 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 2538 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n13 tries. Best 475 under own profile (from saved 984): first guMtxL2F gets arg1, second gets arg2 via a live sp90 pointer variable (var_s2 = sp90 after the first call, loop uses var_v1 = var_s2), outer counter zeroed after the calls. Remaining diffs: row pointer and product temps are swapped between s0/s1 and f6/f8 (register choice), a2/a3 counter roles swapped, sp10 base not held in a3.",
   "by": "manual-8bfab6c3c9cf4032",
   "created_at": 1795779949.677377,
@@ -2482,7 +2482,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:ab4e5e8099c03bcea0d28141580f3953843ceaaf0b3f4cf8166e25d9d166f388"
  },
  {
-  "function": "func_8003BE44",
+  "function": "updateProximityTrigger",
   "text": "Small-model attempt at func_8003BE44: 12 tries.\n  best 480 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 480 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 500 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 560 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 960 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n12 tries, best 480 own profile (from 1305 start). Wins: shared +0x28 tail jumped to from the non-match path; zeroed counter on both joins. Left: compiler emits unconditional j for null path instead of beqz a0; addiu 0x12d hoisted into bnez delay slot; a1 setup order.",
   "by": "manual-b9e90fe9c1484ae1",
   "created_at": 1795780005.305425,
@@ -2507,7 +2507,7 @@
   "score_after": 1610
  },
  {
-  "function": "func_80038F80",
+  "function": "updateLevelSpawnTimer",
   "text": "Small-model attempt at func_80038F80: 12 tries.\n  best 590 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1270 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1270 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 1426 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 2400 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 590 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial f99f24723b53dbfd69a1 (not applied).\n12 tries, no match. Best: own 1420 -> 1270 (submitted), profile 1 1005 -> 590. Wins: u8/s32 flag read of D_8007FB1C into a local, char-array base for D_80075EE0 (the draft's s32 pointer scaled the index by 4). Left: target branches the 0xC8 compare positively into the body with the shared sw-zero tail; the compiler still uses a likely branch (bnel) and an extra j, which did not change with restructuring.",
   "by": "manual-31ecfbf17238455c",
   "created_at": 1795780086.435625,
@@ -2548,7 +2548,7 @@
   "score_after": 515
  },
  {
-  "function": "func_8003D384",
+  "function": "findNearestEntity",
   "text": "Small-model attempt at func_8003D384: 12 tries.\n  best 930 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1370 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1370 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 2225 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2250 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 930 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 7365a1e183e79b60d68d (not applied).\nStart from saved C (1235 under profile 1). Kept: first condition compares arg2 >= field (was arg2 > field-1), and var_t4/var_t3 initialised from var_t5. Best 930 under profile 1 (own 1370). Tried and reverted: splitting the distance sum with early square (own 1370 unchanged, profile 3/4 worse), a single temp for the 0x7E field (worse), temp for x difference (worse), swapped pointer compare, declaration reorder (no change). Left: register allocation of the loop (t5/t4/t3 vs ours), and loop body one instruction longer (bnez offset 0xd8 vs 0xd4) so the loop tail branch encodes differently; the mult by t0 is scheduled after the second pair loads.",
   "by": "manual-2ae3f489bd6b4bb7",
   "created_at": 1795780256.045724,
@@ -2565,7 +2565,7 @@
   "score_after": 390
  },
  {
-  "function": "func_8004E1DC",
+  "function": "updatePulseObject",
   "text": "Small-model attempt at func_8004E1DC: 12 tries.\n  best 1220 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1295 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1475 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 1805 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 2250 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 1220 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 2c2c46e968e15249d4b0 (not applied).\n12 tries, no match. Best under profile 1 (sn-n64-281) is 1220 (saved 1255). Own-profile best stays 1295 (saved). Start from saved C; changes that helped: call func_8003B97C(arg0, 0xC8, 0xC8) (a0 is still arg0 at the call), post-call stores use temp_s0 not a reload from 0xC. Left: target keeps the 0x3C load before the 0x34 store and loads the sum into v0 with lh into s0; reordering statements, register hints, declaration order and s32 temp did not change the score. Fences kept from the saved C (removing them raised the score to 1765+).",
   "by": "manual-6807c236b4eb4c29",
   "created_at": 1795780292.273846,
@@ -2581,7 +2581,7 @@
   "score_after": 390
  },
  {
-  "function": "func_8004E1DC",
+  "function": "updatePulseObject",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8004E1DC: 12 tries.\n  best 1220 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1295 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1475 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 1805 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 2250 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 1220 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 2c2c46e968e15249d4b0 (not applied).\n12 tries, no match. Best under profile 1 (sn-n64-281) is 1220 (saved 1255). Own-profile best stays 1295 (saved). Start from saved C; changes that helped: call func_8003B97C(arg0, 0xC8, 0xC8) (a0 is still arg0 at the call), post-call stores use temp_s0 not a reload from 0xC. Left: target keeps the 0x3C load before the 0x34 store and loads the sum into v0 with lh into s0; reordering statements, register hints, declaration order and s32 temp did not change the score. Fences kept from the saved C (removing them raised the score to 1765+).",
   "by": "manual-6807c236b4eb4c29",
   "created_at": 1795780292.3852549,
@@ -2630,7 +2630,7 @@
   "score_after": 200
  },
  {
-  "function": "func_8000A228",
+  "function": "loadCartBlockToRam",
   "text": "Matched (0): plain indexed for loop, bound size >> 2 written in the test, cursors as base + i*4. decomp-repair integer_cursor_for_loop (PR 1992) does it from the previous best.",
   "by": "manual-e5a1be7c56514fb3",
   "created_at": 1795787017.845108,
@@ -2772,7 +2772,7 @@
   "score_after": 15501
  },
  {
-  "function": "func_8006D1AC",
+  "function": "dmaCacheGet",
   "text": "[Released without compiling it once; notes not checked by a compile.] Global rename_symbol to dmaCacheUsed/dmaCacheFree left the saved C at score 600 and cannot be reverted via rename (rejected). Needs the D_800FD920/D_800FD924 names restored in the candidate before anything else. Do not rename globals without checking get_function on every caller first.",
   "by": "claude-haiku-34",
   "created_at": 1795791442.85961,
@@ -2788,7 +2788,7 @@
   "score_after": 310
  },
  {
-  "function": "func_8006D1AC",
+  "function": "dmaCacheGet",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried make_readable and polish; both need a descriptive name first. rename_symbol to dmaCacheGet and dmaBlockGet is rejected (\"compiles but no longer matches\"). Root cause is the earlier global rename regression (D_800FD920/D_800FD924 -> dmaCacheUsed/dmaCacheFree), so this function cannot be made readable until those globals are restored.\n\n[Released without compiling it once; notes not checked by a compile.] Still blocked by the global rename regression (see previous release). claim_readable returned this same function again, so I stopped rather than loop.",
   "by": "claude-haiku-34",
   "created_at": 1795791523.834422,
@@ -2804,7 +2804,7 @@
   "score_after": 900
  },
  {
-  "function": "func_8006D1AC",
+  "function": "dmaCacheGet",
   "text": "[Released without compiling it once; notes not checked by a compile.] Matched status conflicts with recheck (compile_and_diff: already matched; saved candidate d72f1db134ab267b4e4f rechecks at 600). rename_symbol to dmaCacheGetBlock rejected; polish_function local renames rejected; make_readable refused without a descriptive name. No file edits made.\n\n[Released without compiling it once; notes not checked by a compile.] Still blocked: claim_readable returns this function again after release. Matched-status conflict (see prior release) unresolved. No edits made.",
   "by": "claude-haiku-34",
   "created_at": 1795791638.4096751,
@@ -2812,7 +2812,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8006D1AC",
+  "function": "dmaCacheGet",
   "text": "[Released without compiling it once; notes not checked by a compile.] rename_symbol to dmaCacheGetBlock and dmaCacheLookup both rejected: 'renaming breaks 1 matched function (func_8006D140 caller), compiles but no longer matches'. Caller's saved C declares `void *func_8006D1AC();` and uses it as a block pointer. Needs the caller's declaration/call to be renamed together, or a rename path that updates matched callers.\n\n[Released without compiling it once; notes not checked by a compile.] Same blocker as the previous claim: claim_readable returns this function again. rename_symbol to dmaCacheGetBlock or dmaCacheLookup is rejected because matched caller func_8006D140 (saved C: unprototyped `void *func_8006D1AC();`) stops matching after the rename. Next step: fix the caller's declaration or the rename path for matched callers, then rename this function.",
   "by": "claude-haiku-34",
   "created_at": 1795791678.8058681,
@@ -2820,7 +2820,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8006D1AC",
+  "function": "dmaCacheGet",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, no readable change kept. rename_symbol func_8006D1AC -> dmaCacheGetBlock is rejected again: \"renaming breaks 1 matched function ... compiles but no longer matches\" (the caller func_8006D140 at revision 5a203bb281d736854639 declares `void *func_8006D1AC();` unprototyped). polish_function rejects renames of addr/handle/n/msg/end as not simple params/locals; make_readable refuses until the function has a descriptive name. Next step: the rename path must update the caller's declaration/relocation, or the caller must be re-matched with a prototype first. Prepared locals: romAddr, piHandle, block, prev, freeBlock, ioMsg, romEnd.",
   "by": "claude-haiku-34",
   "created_at": 1795791735.8470762,
@@ -2828,7 +2828,7 @@
   "score_after": 0
  },
  {
-  "function": "func_80046820",
+  "function": "loadMeshList",
   "text": "Best 1548 submitted: u16 i before a 64-pointer struct copy; target hoists the end string, 0x20 and D_80075FC4 hi but not D_80078E9C or D_80006C30, mine hoists all five (one saved register too many). Tried continue, goto loops, inner space-skipping loop.",
   "by": "manual-8fcd35ddbe77494b",
   "created_at": 1795791868.193465,
@@ -2895,7 +2895,7 @@
   "score_after": 220
  },
  {
-  "function": "func_80039C08",
+  "function": "updateTwinGunPod",
   "text": "Saved best (20) is a typed Actor rewrite; only the final turn value sits in $a0 instead of $v0 (4 rows). Needed: mode==1 block in do{}while(0); divisor read as ({u32 p = D_80075F78[D_80075F98]; p;}); the angle tail pointer reuses the shot local. Tried for turn: ternary, if/else, inline helpers, other widths, direct field stores, reuse of turn: none better.",
   "by": "manual-9063ddf599a04403",
   "created_at": 1795796467.225371,
@@ -2904,7 +2904,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:66310e8c47111d89d872105e674d76e08129d75dea47d39c0b8b7b4d9ac77258"
  },
  {
-  "function": "func_80039C08",
+  "function": "updateTwinGunPod",
   "text": "Typed rewrite at 20: only turn register a0 vs v0 remains.",
   "by": "manual-9063ddf599a04403",
   "created_at": 1795796476.053083,
@@ -2930,7 +2930,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8003CFB8",
+  "function": "updateBurstCloud",
   "text": "Saved best is a typed rewrite: handleEntityHit particle loop (while(1), free-slot search) fits. Left (385): entry fade byte (target addiu a0,v1,-1; move v1,a0; slti a0) and lui v1/move s4 order before the loop. angleSin/Cos return s16; partner pointer and the func_8003AD0C hit share one local.",
   "by": "manual-9063ddf599a04403",
   "created_at": 1795796718.904311,
@@ -2939,7 +2939,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:5bde2b3ec1707048a8d7e1746b566b90f0a50d3e1bebbddbf67a7080141c144d"
  },
  {
-  "function": "func_800164C0",
+  "function": "updateAlertActor",
   "text": "Saved best (460) is a typed rewrite, correct except the D_8007FB60 branch: target is beqz v0 with li a0,0x96 in the delay slot then sw D_8006E9D8; ours is bnel with the store annulled. Tried goto, do-while, volatile store, local sound id, if/else with two calls.",
   "by": "manual-9063ddf599a04403",
   "created_at": 1795797126.774139,
@@ -2974,7 +2974,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:81a55c33e72493ec0589b203b042fe1f409fe1e12942a19634265c8a0dd92e59"
  },
  {
-  "function": "func_80038F80",
+  "function": "updateLevelSpawnTimer",
   "text": "func_80038F80: score 0 in the isolated judge (sn-n64-281, function's own flags), NOT yet submitted: the app answered \"toolchain 'psyq-obj-parser' is not installed\". Once it is installed, submit this source as it is:\n\ntypedef struct {\n    s16 x;\n    s16 y;\n    u8 pad4[0x18];\n    s32 f1C;\n    u8 pad20[0x14];\n    s32 timer;\n    u8 pad38[8];\n    s32 f40;\n    u8 pad44[0x26];\n    u16 f6A;\n    u8 pad6C[9];\n    u8 f75;\n    u8 pad76[0xA];\n    s32 type;\n} Ent;\nextern s32 sLevelIndex;\nextern s32 D_80075EDC;\nextern Ent *sActorUpdateParam;\nextern u8 sTwoPlayerMode;\nextern s32 D_80075F60;\nextern s32 D_80075EE0[];\nEnt *allocEntity(void);\nvoid func_80038F80(Ent *o) {\n    s32 level = sLevelIndex;\n    Ent *p;\n    Ent *e;\n\n    if ((u32) level < 6 || D_80075EDC != 0 || (p = sActorUpdateParam) == 0 || p->f6A == 0xFFFF || p->type != 0xC8) {\n        o->timer = 0;\n        return;\n    }\n        o->timer++;\n        if (sTwoPlayerMode == 0 && D_80075F60 == 0) {\n            if (D_80075EE0[level] * 60 < o->timer) {\n                o->timer = 0;\n                e = allocEntity();\n                if (e != 0) {\n                    D_80075EDC = 1;\n                    e->f1C = 0x200; e->f40 = 0x200;\n                    e->x = -0x4268;\n                    e->y = 0x2EE0;\n                    e->type = 0x19C;\n                    e->f75 = 0;\n                }\n            }\n        }\n}",
   "by": "manual-529489fc266e40ea",
   "created_at": 1795800904.579,
@@ -2982,7 +2982,7 @@
   "score_after": 740
  },
  {
-  "function": "func_8004FD00",
+  "function": "wrapActorAngles",
   "text": "Exact C known (score 0 with this function's sn-n64-281 profile in the standalone judge of an older checkout; the running app refuses SN compiles until psyq-obj-parser is reinstalled under Compilers & tools). Submit this with compile_and_diff:\n\ntypedef struct {\n    s16 x;\n    s16 y;\n} Pos;\n\nextern s32 D_8006DF60;\n\nvoid func_8004FD00(Pos *p) {\n    if (D_8006DF60 != 0) {\n        if (p->x < -0x20C0) {\n            p->x += 0x4180;\n        } else if (p->x > 0x20C0) {\n            p->x -= 0x4180;\n        }\n        if (p->y < -0x1BB0) {\n            p->y += 0x3760;\n        } else if (p->y > 0x1BB0) {\n            p->y -= 0x3760;\n        }\n    } else {\n        if (p->y < -0x3000) {\n            p->y += 0x6000;\n        } else if (p->y > 0x3000) {\n            p->y -= 0x6000;\n        }\n        if (p->x < -0x4000 || p->x > 0x4000) {\n            p->x += 0x8000;\n        }\n    }\n}",
   "by": "manual-b6b1ff6a998d42f6",
   "created_at": 1795801072.2854762,
@@ -3054,7 +3054,7 @@
   "score_after": 5165
  },
  {
-  "function": "func_80038F80",
+  "function": "updateLevelSpawnTimer",
   "text": "[Released without compiling it once; notes not checked by a compile.] Solved in the isolated judge (score 0), not submitted: the app lacks psyq-obj-parser. The full source is in the note on this function; submit it unchanged once the tool is installed.",
   "by": "manual-529489fc266e40ea",
   "created_at": 1795802764.824045,
@@ -3062,7 +3062,7 @@
   "score_after": 740
  },
  {
-  "function": "func_8004FD00",
+  "function": "wrapActorAngles",
   "text": "Matched; the earlier note about the app refusing SN compiles is out of date. Shape: halfword range wrap as if/else-if compound updates (decomp-repair field_wrap_arms).",
   "by": "manual-b6b1ff6a998d42f6",
   "created_at": 1795804283.936588,
@@ -3079,11 +3079,223 @@
   "score_after": 60
  },
  {
-  "function": "func_8004FC00",
+  "function": "startShipRegen",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released without work: chose a near-miss function instead.",
   "by": "manual-41dd06dd8268421c",
   "created_at": 1795804840.29603,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "loadModelObject",
+  "text": "Matched (was func_8000DC10) under sn-n64-281 -mfp32, per function. Scaffolding: a scratch int reused for data[0] and the split scaled offset, the entry pointer held in the inner loop counter, three live pointers passed to the unprototyped func_8000DFB0 (its matched C takes none).",
+  "by": "manual-76544066bdee4146",
+  "created_at": 1795806043.924125,
+  "score_before": 10755,
+  "score_after": 0
+ },
+ {
+  "function": "queueSoundPageSounds",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Globals renamed (sPageSoundsOnePlayer, sPageSoundsTwoPlayer, sSoundQueue) and still match. rename_symbol of func_80046590 to queueCurrentSoundPage / queueSoundPageSounds is rejected ('compiles but no longer matches'), so make_readable and polish_function refuse until the function has a descriptive name. Next: investigate why the function rename breaks its own match (maybe the claim's struct-typed locals or the sSoundQueue extern type), then make_readable with the planned source (struct typedefs local, slot for i).\n\n[Released without compiling it once; notes not checked by a compile.] BLOCKED: rename_symbol func_80046590 -> queueCurrentSoundPage (and -> queueSoundPageSounds) is rejected with 'compiles but no longer matches', so make_readable and polish_function refuse (they need a descriptive name first). Globals were renamed OK: D_8000672C -> sPageSoundsOnePlayer, D_800067BC -> sPageSoundsTwoPlayer, sActorValueTable -> sSoundQueue. Untested idea: the function's caller hiscore_refresh_all or the sSoundQueue extern type may be the cause; check hiscore_refresh_all's match before retrying. Planned make_readable source: local struct typedefs, i -> slot, sounds -> onePlayerIds, sounds2 -> twoPlayerIds, comment on the page queue.",
+  "by": "claude-haiku-34",
+  "created_at": 1795814432.260789,
+  "score_before": 7464,
+  "score_after": 7464
+ },
+ {
+  "function": "queueSoundPageSounds",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Readable rewrite not applied. rename_symbol to queueCurrentSoundPage and queueSoundPageForMode both rejected: 'compiles but no longer matches' (only this function listed). make_readable refused with 'Give func_80046590 a descriptive function name' because the rename never lands. Untested idea: rename the callers first, or try make_readable keeping func_80046590 after a rename attempt fails; the cause is unknown. Intended readable body: SOUNDS_PER_PAGE=6 macro, onePlayer/twoPlayer local copies of the page tables, table/entry/id/volume block kept, queueSound/queueSoundPage/func_80046330 callees kept. Callee func_80046330 is still unnamed.\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed after the first release and got the same function. Still blocked: rename_symbol to queueCurrentSoundPage and queueSoundPageForMode both rejected ('compiles but no longer matches'), so make_readable and polish_function refuse on the missing descriptive name. Needs someone to find why renaming this function breaks its own match (check the link/symbol path for func_80046590 specifically, e.g. whether hiscore_refresh_all's call is resolved by the old name) before any readable rewrite.",
+  "by": "claude-haiku-34",
+  "created_at": 1795814587.133903,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "func_800215C4",
+  "text": "Profile probe: this saved C scores 230 under sn-n64-272-0001 -G8 -mips2 -O2 (its epilogue is `jr ra; nop`, which SN GCC 2.8.1 never leaves (it fills the slot)), 420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-103079215348",
+  "created_at": 1795814622.21913,
+  "score_before": 420,
+  "score_after": 230
+ },
+ {
+  "function": "queueSoundPageSounds",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Readable pass blocked. rename_symbol func_80046590 -> queueCurrentSoundPage and -> queueSoundPageSet are both rejected: \"renaming breaks 1 matched function: compiles but no longer matches\" (the function itself). polish_function rejects local renames (sounds/sounds2/i) as not simple. The brief's machine-draft check also fails with \"ctorValueTable' undeclared\" and \"sSoundVolumes' undeclared\" in /privatefunc.sn.i, so the draft's header is not picking up the matched source's extern declarations. Suspect: the rename path rebuilds the header/candidate without the extern Vol46590 sSoundVolumes and Entry46590 types. Next step: check why rename is judged against a candidate that lacks these externs (get_context for the function), then retry rename. Draft rewrite is ready: names queueCurrentSoundPage, twoPlayerPage/onePlayerPage, slot, keep table/entry/id/volume block and callees.\n\n[Released without compiling it once; notes not checked by a compile.] Second claim returned the same function. Still blocked: rename to queueCurrentSoundPage and queueSoundPageSet both fail with \"compiles but no longer matches\" on this function itself. polish_function rejects local renames as not simple. Do not repeat these without first fixing the header/extern issue shown in the brief (ctorValueTable / sSoundVolumes undeclared in the machine-draft check).",
+  "by": "claude-haiku-34",
+  "created_at": 1795814626.087374,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "queueSoundPageSounds",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Readable pass blocked: rename_symbol func_80046590 -> queueCurrentSoundPage and -> queueSoundPageForMode both rejected ('compiles but no longer matches'). make_readable and polish_function require a descriptive name first, so nothing could be applied. rename_symbol rejects addresses. Draft readable source is ready (locals pageIds, twoPlayerPageIds, index, queueTable, queueEntry, soundId, volume; comment on page dispatch). Needs the rename path fixed first.",
+  "by": "claude-haiku-34",
+  "created_at": 1795814696.914387,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "queueSoundPageSounds",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Readable pass still blocked. rename_symbol to queueSoundPageSounds (and earlier queueCurrentSoundPage/queueSoundPageSet) is rejected: \"renaming breaks 1 matched function: compiles but no longer matches\" (only this function). Adding prototypes/externs to context.h via edit_context is rejected because it breaks lookupActorValue, alResampleParam, alFxParamHdl and this function, so any header change is failing too. Suspect the matching check rejects any change to the shared declaration set or symbol name, not the C. Next step: someone with harness access should check why a symbol rename alone breaks a match; then the polish draft (sounds/sounds2/i locals, comment on page dispatch) can be applied.\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed the same function from claim_readable, so it is the only readable candidate on offer. Still blocked: rename_symbol (queueSoundPageSounds) and edit_context (prototype/extern additions to context.h) are both rejected as \"compiles but no longer matches\" on matched functions. See previous release notes.",
+  "by": "claude-haiku-34",
+  "created_at": 1795814819.859275,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "alResampleParam",
+  "text": "Readable rewrites were refused, and even comment-only polish now fails: the rechecked baseline scores 1, with D_80009348 (the jump table) differing. Not caused by my renames of this function. Check the data table and file state before retrying.",
+  "by": "claude-haiku-34",
+  "created_at": 1795815615.147922,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:dc03e8bcb18b03646e6ee1c94969c666163ea61c91e1f125442d9d2151837b02"
+ },
+ {
+  "function": "alResampleParam",
+  "text": "Still blocked. Polish (even comment-only) scores 0. The diff is the project's data for D_80009348 (the jump table), not the function text. The ROM table is 80006A2DC, A344, A344, A2E4, A344, A344, A330, A338, A310, 0, then the float 0x40D00000. The project's copy has A2E4 and A310 in different slots (its entries run A2DC, A2E4, A310, A330, A338, A35C...), so the table as written in source doesn't match the ROM. Fix the data definition (claim_data / compile_data) before retrying the readable pass. Do not touch the function body.\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed immediately after release and got the same function again, so the queue is stuck on it. Blocker is the D_80009348 data table in project source, which differs from the ROM (see the previous release note). Fix that data first, then this function can be readable.",
+  "by": "claude-haiku-34",
+  "created_at": 1795815657.14016,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:dc03e8bcb18b03646e6ee1c94969c666163ea61c91e1f125442d9d2151837b02"
+ },
+ {
+  "function": "alSynSetPan",
+  "text": "[Released without compiling it once; notes not checked by a compile.] polish_function refuses any rename here (\"Rename only simple parameters and locals\"), even with the names that are not shared. The #ifdef PORT / else block and the reused `handler` variable probably make it complex. A make_readable rewrite would need to keep the odd handler reuse (handler is assigned 0xC and the pan byte), so it is not a clean rewrite.\n\n[Released without compiling it once; notes not checked by a compile.] Still not polished. polish_function errors with \"Rename only simple parameters and locals here\" for every rename tried (voicePtr, synthPtr, panValue, param, obj, time). The #ifdef PORT/else block and the reused `handler` variable seem to be the cause. Needs a make_readable rewrite that keeps the handler reuse, or a split of the #ifdef-free path.",
+  "by": "claude-haiku-34",
+  "created_at": 1795819292.50394,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "setAllSoundsMutedAlt",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Byte-identical twin of setAllSoundsMuted (0x800170D8). Needs a distinct, honest name; left unpolished so a helper can decide whether it is a separate overlay copy.",
+  "by": "claude-haiku-34",
+  "created_at": 1795819592.6281338,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "initPageState",
+  "text": "Matched (was func_80047A48, 0x80047A48), profile unchanged (sn-n64-281 -O2). Edits: u8 first parameter; the first difficulty switch as an else-if chain of literal stores; sLevelIndex = 0 written at the end of every branch of the if/else before it. The do { } while (0) around those stores is scaffolding the match relies on (bare copies score 1235). Library family: join_store_into_leaves (decomprepair 0.6.431).",
+  "by": "manual-296e3dcc5d1d47e7",
+  "created_at": 1795819944.682056,
+  "score_before": 1595,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:e745bc394f9e0c9ce4bb215c242357e21c78ef75053535bd0de812f27f898093"
+ },
+ {
+  "function": "updateSparkState",
+  "text": "Renamed callee func_8003BDE4 -> startSparkLaunch (now stuck; generated-name revert is refused). The dispatcher's target asm still shows `jal func_8003BDE4`, so every polish/make_readable of updateSparkState scores 150 with the renamed callee. Also a rename of func_8003BDFC was rejected for the same reason. Next step: either the matcher must resolve the renamed callee label, or the callee rename must be undone by the owner; do not rename the callees again until that is fixed.",
+  "by": "claude-haiku-34",
+  "created_at": 1795819958.468322,
+  "score_before": 150,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:964efab5592a4d1acca6d609c7f85261a92a54a35d0e9e6f803326e6636a5ff8"
+ },
+ {
+  "function": "func_8005C610",
+  "text": "Profile probe: this saved C scores 360 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (11 of its 12 nearest matched neighbours were built with it), 990 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-103079216008",
+  "created_at": 1795820060.4132009,
+  "score_before": 990,
+  "score_after": 360
+ },
+ {
+  "function": "func_80011F4C",
+  "text": "Profile probe: this saved C scores 565 under sn-n64-272-0001 -G8 -mips2 -O2 (its epilogue is `jr ra; nop`, which SN GCC 2.8.1 never leaves (it fills the slot)), 655 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-103079215216",
+  "created_at": 1795820071.278904,
+  "score_before": 655,
+  "score_after": 565
+ },
+ {
+  "function": "func_80032428",
+  "text": "Profile probe: this saved C scores 1560 under sn-n64-281 -G0 -mips3 -O3 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1925 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-103079215417",
+  "created_at": 1795820071.2897952,
+  "score_before": 1925,
+  "score_after": 1560
+ },
+ {
+  "function": "func_800214C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary verdict: the first 3 words (0x800214c4..0x800214cc) belong to the preceding function; the real entry is +0xc (0x800214D0), as another function points there. Not compiled. Fix in Review function boundaries, then write it with u64 globals (D_80071FA8, D_80071FB0, D_80071FB8 are 64-bit) and a 64-bit time * 64 / 3 through the libgcc divide.",
+  "by": "manual-dbce3e1b82064007",
+  "created_at": 1795820074.803891,
+  "score_before": 3146,
+  "score_after": 3146
+ },
+ {
+  "function": "func_8004B578",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 710 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1075 under its own settings (the saved C: 220); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-103079215828",
+  "created_at": 1795820104.7810729,
+  "score_before": 220,
+  "score_after": 710
+ },
+ {
+  "function": "func_8003A824",
+  "text": "Profile probe: this saved C scores 135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (21 functions of this project were built with it), 430 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-103079215540",
+  "created_at": 1795820106.480294,
+  "score_before": 430,
+  "score_after": 135
+ },
+ {
+  "function": "func_80035698",
+  "text": "Profile probe: this saved C scores 270 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (21 functions of this project were built with it), 315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-103079215462",
+  "created_at": 1795820121.278837,
+  "score_before": 315,
+  "score_after": 270
+ },
+ {
+  "function": "func_80032510",
+  "text": "Profile probe: this saved C scores 890 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 1180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-103079215419",
+  "created_at": 1795820140.995469,
+  "score_before": 1180,
+  "score_after": 890
+ },
+ {
+  "function": "func_80015380",
+  "text": "Profile probe: this saved C scores 860 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 1550 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-103079215253",
+  "created_at": 1795820173.593981,
+  "score_before": 1550,
+  "score_after": 860
+ },
+ {
+  "function": "heapAlloc",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1125 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), the saved C scores 1400 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-103079215212",
+  "created_at": 1795820288.776675,
+  "score_before": 1400,
+  "score_after": 1125
+ },
+ {
+  "function": "func_8000BD44",
+  "text": "Profile probe: this saved C scores 4005 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (22 functions of this project were built with it), 4465 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-103079215150",
+  "created_at": 1795820295.2377942,
+  "score_before": 4465,
+  "score_after": 4005
+ },
+ {
+  "function": "func_80010FC0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3150 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 3560 under its own settings (the saved C: 2985); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-103079215193",
+  "created_at": 1795820751.2708511,
+  "score_before": 2985,
+  "score_after": 3150
+ },
+ {
+  "function": "func_8002F0C0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 5342 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (another optimisation level of its compiler), the saved C scores 6374 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-103079215401",
+  "created_at": 1795820853.5739992,
+  "score_before": 6374,
+  "score_after": 5342
  }
 ]

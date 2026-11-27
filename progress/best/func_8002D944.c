@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 
 M2C_UNK drawFontString(); /* extern */
 M2C_UNK drawFontStringAlt(M2C_UNK *, s32, s32, M2C_UNK, s32); /* extern */
-M2C_UNK func_80015564(M2C_UNK, M2C_UNK *, f32 *);   /* extern */
+M2C_UNK drawTextString(M2C_UNK, M2C_UNK *, f32 *);   /* extern */
 M2C_UNK func_80015630(f32 *, f32 *, s32 *, void *); /* extern */
-M2C_UNK func_800156C4(M2C_UNK);                     /* extern */
+M2C_UNK loadModelViewMatrix(M2C_UNK);                     /* extern */
 M2C_UNK func_80022BD4(); /* extern */
 M2C_UNK func_80023340(void *, s32, s32, M2C_UNK, s8 *, s32); /* extern */
-M2C_UNK func_8002E018();                            /* extern */
-s32 func_80058D20(M2C_UNK *, M2C_UNK *);            /* extern */
+M2C_UNK drawMenuIconColumn();                            /* extern */
+s32 strCompare(M2C_UNK *, M2C_UNK *);            /* extern */
 M2C_UNK memSet(f32 *, M2C_UNK, M2C_UNK);     /* extern */
 extern M2C_UNK D_800038E4;
 extern M2C_UNK D_800038E8;
@@ -124,11 +124,11 @@ void func_8002D944(void *arg0) {
         M2C_FIELD(temp_t0, s32 *, 4) = 0;
         sp30 = D_80004248;
         func_80015630(&sp38, &sp28, &sp48, temp_a3);
-        func_800156C4(0);
+        loadModelViewMatrix(0);
         if (D_80072834 == 0) {
             var_s0 = (0 * 8 * 8) + arg0;
 loop_11:
-            if (func_80058D20(var_s0, &D_80003E20) != 0) {
+            if (strCompare(var_s0, &D_80003E20) != 0) {
                 if (D_8007282C == 7) {
                     if ((D_80072834 == 0) || (var_s2 != 1)) {
                         goto block_16;
@@ -152,7 +152,7 @@ block_16:
                     M2C_FIELD(temp_v1_3, s32 *, 4) = 0;
                     sp28 = (f32) M2C_FIELD(var_s0, s32 *, 0x40);
                     sp2C = (f32) M2C_FIELD(var_s0, s32 *, 0x44);
-                    func_80015564(0, var_s0, &sp28);
+                    drawTextString(0, var_s0, &sp28);
                 }
                 var_s0 += 18;
                 var_s2 += 1;
@@ -172,7 +172,7 @@ loop_24:
         var_a0 = var_s0_2;
 loop_25:
 loop_26:
-        if (func_80058D20(var_a0, &D_80003E20) != 0) {
+        if (strCompare(var_a0, &D_80003E20) != 0) {
             var_v0 = D_8007282C - 0xC;
             if ((D_8007282C == 7) && (var_v0 = D_8007282C - 0xC, (D_80072834 != 0))) {
                 if (var_s2 == 1) {
@@ -296,7 +296,7 @@ block_74:
             func_80022BD4(*(s32 *)((D_80072818 * 4) + &D_80072A80), 0x50, 0x46, 0x3F800000, &sp20, 0);
         }
         if (((u32) (D_8007282C - 5) < 2U) || (D_8007282C == 0x13) || (D_8007282C == 0x14)) {
-            func_8002E018();
+            drawMenuIconColumn();
         }
     }
 }

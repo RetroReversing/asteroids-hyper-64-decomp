@@ -1,5 +1,5 @@
 s32 releaseEntity();
-extern void *sActorUpdateParam;
+extern void *sActorTarget;
 
 void func_8004CA44(void *arg0) {
     s32 temp_v1;
@@ -12,7 +12,7 @@ void func_8004CA44(void *arg0) {
     (*(s8 *)((char *)(arg0) + 0x73)) = temp_v0;
     (*(s8 *)((char *)(arg0) + 0x72)) = temp_v0;
     (*(s8 *)((char *)(arg0) + 0x71)) = temp_v0;
-    (*(s32 *)((char *)(arg0) + 0x1C)) = (s32) (*(s32 *)((char *)sActorUpdateParam + 0x1C));
+    (*(s32 *)((char *)(arg0) + 0x1C)) = (s32) (*(s32 *)((char *)sActorTarget + 0x1C));
     if ((*(s32 *)((char *)(arg0) + 0x34)) >= 0x21) {
         releaseEntity();
     }

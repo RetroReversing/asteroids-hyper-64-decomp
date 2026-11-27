@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003CEF0();                            /* extern */
-M2C_UNK func_8003CFB8();                            /* extern */
+M2C_UNK initLinkedChildEntity();                            /* extern */
+M2C_UNK updateBurstCloud();                            /* extern */
 M2C_UNK func_8003D2C4();                            /* extern */
 
 void func_8003D310(void *arg0) {
@@ -22,10 +22,10 @@ void func_8003D310(void *arg0) {
     temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
     switch (temp_v1) {                              /* irregular */
     case 0:
-        func_8003CEF0();
+        initLinkedChildEntity();
         return;
     case 1:
-        func_8003CFB8();
+        updateBurstCloud();
         return;
     case 2:
         func_8003D2C4();

@@ -53,8 +53,8 @@ typedef struct Particle {
 Obj *findHitInKindRange();
 Obj *allocEntity();
 s32 applyVelocity();
-s32 func_8004FD00();
-s32 func_800170B4();
+s32 wrapActorAngles();
+s32 stopSoundEffect();
 s32 playSoundEffect();
 s32 nextRandom();
 s16 angleCos();
@@ -66,7 +66,7 @@ s32 func_80017DC4();
 s32 func_80052C20();
 s32 lookupActorIndex();
 extern Particle sParticlePool[];
-extern Obj *sActorUpdateParam[];
+extern Obj *sActorTarget[];
 
 /* Advances a tracking shot, sparks and detonates on target hit, and resets the shot when its target is lost or it times out. */ void updateTrackingShot(Obj *obj) {
     Obj *target;
@@ -82,9 +82,9 @@ extern Obj *sActorUpdateParam[];
     obj->unk34++;
     target = findHitInKindRange(obj, 0x12C, 0x1F3);
     applyVelocity(obj);
-    func_8004FD00(obj);
+    wrapActorAngles(obj);
     if (target != NULL) {
-        func_800170B4(0x53);
+        stopSoundEffect(0x53);
         target->unk76 = 1;
         burstEntity = allocEntity();
         if (burstEntity != NULL) {
@@ -129,7 +129,7 @@ extern Obj *sActorUpdateParam[];
             }
             step++;
         }
-        func_800170B4(0x53);
+        stopSoundEffect(0x53);
         playSoundEffect(0xF);
     }
     obj->unk14 += 0x14;
@@ -151,8 +151,8 @@ extern Obj *sActorUpdateParam[];
     } else if (obj->unk6E == 3) {
         trackCount = func_80017DC4();
     }
-    if (obj->unk34 >= 601 || obj->unk76 != 0 || (trackCount == 0 && altTrackCount == 0) || sActorUpdateParam[obj->unk6E]->unk6A == 0xFFFF) {
-        func_800170B4(0x53);
+    if (obj->unk34 >= 601 || obj->unk76 != 0 || (trackCount == 0 && altTrackCount == 0) || sActorTarget[obj->unk6E]->unk6A == 0xFFFF) {
+        stopSoundEffect(0x53);
         func_80052C20(7);
         obj->unk78 = 2;
         obj->unk3C = 0;

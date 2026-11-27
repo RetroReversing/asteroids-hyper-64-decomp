@@ -21,8 +21,8 @@ extern s32 D_8006DF60;
 void func_8003DDF0(void *arg0) {
     s16 temp_a1;
     s16 temp_a1_2;
-    u16 temp_v1;
-    u16 temp_v1_2;
+    s32 temp_v1 ;
+    s32 temp_v1_2 ;
 
     if (D_8006DF60 != 0) {
         temp_a1 = M2C_FIELD(arg0, s16 *, 2);

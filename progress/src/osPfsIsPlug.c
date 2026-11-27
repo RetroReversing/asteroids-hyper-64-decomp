@@ -1,12 +1,12 @@
 /* identical to osPfsIsPlug in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u16 type; u8 status; u8 errno; } PfsChannelStatus;
-extern u8 D_800FAE1C;
+extern u8 gNumControllers;
 extern char D_800F301E[];
-s32 __osPfsRequestData(s32);
-void func_8005B7E0();
+s32 osPfsRequestData(s32);
+void contGetPakStatus();
 void func_8005B524();
 void func_8005B590();
-s32 __osSiRawStartDma();
+s32 osSiRawStartDma();
 s32 osRecvMesg(s32, s32 *, s32);
 
 /* Polls the controller pak status for every channel until all of them report
@@ -23,19 +23,19 @@ s32 osPfsIsPlug(s32 queue, u8 *pattern) {
     func_8005B524();
     pifRam = (u8*)(D_800F301E + 0x7E82);
     do {
-        __osPfsRequestData(0);
-        __osSiRawStartDma(1, pifRam);
+        osPfsRequestData(0);
+        osSiRawStartDma(1, pifRam);
         osRecvMesg(queue, &dummy, 1);
-        ret = __osSiRawStartDma(0, pifRam);
+        ret = osSiRawStartDma(0, pifRam);
         osRecvMesg(queue, &dummy, 1);
-        func_8005B7E0(&bitpattern, data);
-        for (channel = 0; channel < D_800FAE1C; channel++) {
+        contGetPakStatus(&bitpattern, data);
+        for (channel = 0; channel < gNumControllers; channel++) {
             if (!(data[channel].status & 4)) { retries--; break; }
         }
-        if (channel != D_800FAE1C) continue;
+        if (channel != gNumControllers) continue;
         retries = 0;
     } while (retries > 0);
-    for (channel = 0; channel < D_800FAE1C; channel++) {
+    for (channel = 0; channel < gNumControllers; channel++) {
         if (data[channel].errno == 0 && (data[channel].status & 1)) plugMask |= 1 << channel;
     }
     func_8005B590();

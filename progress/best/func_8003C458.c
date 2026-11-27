@@ -1,15 +1,15 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80027DA8();
+s32 getDifficultyLevel();
 void *findHitInKindRange();
-s32 func_8003C3BC();
+s32 spawnSpark();
 s16 angleSin();
 s16 angleCos();
 s32 vectorToAngle();
 s32 applyVelocity();
 void *allocEntity();
 s32 releaseEntity();
-s32 func_8004FD00();
+s32 wrapActorAngles();
 s32 nextRandom();
 extern s32 D_8006DF60;
 extern s32 D_80072808;
@@ -123,11 +123,11 @@ block_15:
     }
     if ((*(s32 *)((char *)(arg0) + 0x38)) != 1) {
         if ((sSoundPage != 5) || ((s16) (*(u16 *)((char *)(arg0) + 2)) < 0x1771)) {
-            func_8004FD00(arg0);
+            wrapActorAngles(arg0);
         }
-        func_8003C3BC(arg0);
+        spawnSpark(arg0);
         if ((sSoundPage != 5) || (temp_v1_6 = (s16) (*(u16 *)((char *)(arg0) + 2)), ((temp_v1_6 < 0x2EE1) != 0))) {
-            func_8004FD00(arg0);
+            wrapActorAngles(arg0);
             var_a2 = 0x1F3;
             goto block_36;
         }
@@ -179,7 +179,7 @@ block_36:
             } else if (((*(s32 *)((char *)(temp_v0) + 0x80)) == 0x13A) && ((*(s32 *)((char *)(temp_v0) + 0x34)) == 0)) {
                 if (sSoundPage == 6) {
                     var_s0 = 2;
-                    if (func_80027DA8() == 0) {
+                    if (getDifficultyLevel() == 0) {
                         var_s0 = 1;
                     }
                     if (((u8) (*(u8 *)((char *)(temp_v0) + 0x85)) >= var_s0) && (D_80072808 == 0)) {
@@ -196,7 +196,7 @@ block_36:
 block_67:
                 if (((*(s32 *)((char *)(temp_v0) + 0x80)) == 0x13B) && ((*(s32 *)((char *)(temp_v0) + 0x34)) == 0) && (sSoundPage == 6)) {
                     var_s0_2 = 2;
-                    if (func_80027DA8() == 0) {
+                    if (getDifficultyLevel() == 0) {
                         var_s0_2 = 1;
                     }
                     if (((u8) (*(u8 *)((char *)(temp_v0) + 0x85)) >= var_s0_2) && (D_80072808 == 0)) {
@@ -209,7 +209,7 @@ block_67:
                 } else if (((*(s32 *)((char *)(temp_v0) + 0x80)) == 0x13C) && ((*(s32 *)((char *)(temp_v0) + 0x34)) == 0)) {
                     if (sSoundPage == 6) {
                         var_s0_3 = 2;
-                        if (func_80027DA8() == 0) {
+                        if (getDifficultyLevel() == 0) {
                             var_s0_3 = 1;
                         }
                         if (((u8) (*(u8 *)((char *)(temp_v0) + 0x85)) >= var_s0_3) && (D_80072808 == 0)) {
@@ -232,7 +232,7 @@ block_86:
                         }
                     } else {
 block_92:
-                        if ((u8) (*(u8 *)((char *)(temp_v0) + 0x85)) >= (u32) (func_80027DA8() != 0)) {
+                        if ((u8) (*(u8 *)((char *)(temp_v0) + 0x85)) >= (u32) (getDifficultyLevel() != 0)) {
 block_93:
                             temp_v0_2 = allocEntity();
                             if (temp_v0_2 != NULL) {

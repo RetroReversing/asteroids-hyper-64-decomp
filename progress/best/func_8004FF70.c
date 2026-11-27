@@ -21,15 +21,13 @@ void * allocEntity(void); /* matched callee */
 s16 angleCos(s16); /* matched callee */
 s16 angleSin(s16); /* matched callee */
 void applyVelocity(void *); /* matched callee */
-s32 func_800170B4();
+s32 checkFireInput(void); /* matched callee */
 s32 func_80017280();
-s32 func_800172FC();
-s32 func_800173AC();
-s32 func_8001749C();
+s32 isConfirmPressed();
 s32 func_80017570();
 s32 func_800175EC();
 s32 func_80017660();
-s32 func_800176C8();
+s32 checkActionPressed();
 s32 func_80017764();
 s32 func_800177EC();
 s32 func_8001785C();
@@ -39,8 +37,9 @@ s32 func_80017950();
 s32 func_80017988();
 s32 func_800179D8();
 s32 func_80017AD0();
-s32 func_80010AA0();
 s32 func_80017B40();
+void *findHitInKindRange();
+s32 queueRumbleCommand();
 s32 func_80017B8C();
 s32 func_80017BC4();
 s32 func_80017BFC();
@@ -54,21 +53,22 @@ s32 func_80027DE8();
 s32 func_80027E24();
 s32 func_80027E34();
 s32 func_80027E44();
-void *findHitInKindRange();
-s32 setOrbitVelocity();
-s32 vectorLength();
-s32 vectorToAngle();
 void *func_800494E0();
-s32 func_8004FD00();
 s32 func_8004FDB8();
-s32 func_8004FE10();
-s16 nextRandom();
+s32 placeEntityClearOfOverlap();
 s32 isAltEntryFlagSet();
 s32 isCurrentEntryFlagSet();
 s32 isThirdEntryFlagSet();
+s16 nextRandom();
 s32 playSoundEffect();
 s32 pollAltEntryCooldown();
 s32 pollThirdEntryCooldown();
+s32 readFireInput();
+s32 setOrbitVelocity();
+s32 stopSoundEffect();
+s32 vectorLength();
+s32 vectorToAngle();
+s32 wrapActorAngles();
 extern f64 D_80008968;
 extern s32 D_8006DF60;
 extern s32 D_8006DF70;
@@ -78,18 +78,14 @@ extern s32 D_80072894;
 extern u16 D_80075E1C;
 extern u8 D_80075FA8;
 extern s32 D_80078DA0;
-extern char sSpriteSlotUsed[];
 extern char D_8007F890[];
 extern char D_8007F8A0[];
 extern char D_8007F90C[];
-extern u8 D_8007FA31;
 extern char D_8007FA80[];
 extern char D_8007FAD0[];
-extern char D_8007FAD8[];
 extern u8 D_8007FB10;
 extern void *D_8007FB14;
 extern s32 D_8007FB18;
-extern u8 sTwoPlayerMode;
 extern s32 D_8007FB20;
 extern s32 D_8007FB24;
 extern s32 D_8007FB28;
@@ -119,8 +115,7 @@ extern char D_8007FC04[];
 extern s32 D_8007FC2C;
 extern char D_8007FC68[];
 extern s32 D_8007FC90;
-extern s32 D_8007FC94;
-extern s32 D_8007FC98;
+extern s32 sActionPressPending;
 extern s32 D_8007FC9C;
 extern s32 D_8007FCA0;
 extern s32 D_8007FCA4;
@@ -132,8 +127,13 @@ extern s32 D_800F2120;
 extern char D_800F9EC0[];
 extern s32 sAltCooldownActive;
 extern s32 sCooldownActive;
+extern s32 sFireCooldownActive;
 extern s32 sSoundPage;
+extern u8 sSpawnLock;
+extern s32 sSpawnLockTable;
+extern s32 sSpriteSlotUsed;
 extern s32 sStateCounter;
+extern u8 sTwoPlayerMode;
 
 void func_8004FF70(void *arg0) {
     s16 sp16;
@@ -146,8 +146,11 @@ void func_8004FF70(void *arg0) {
     s32 var_a0;
     s32 var_a0_10;
     s32 var_a0_2;
+    s32 var_a0_3;
     s32 var_a0_4;
+    s32 var_a0_5;
     s32 var_a0_6;
+    s32 var_a0_7;
     s32 var_a0_8;
     s32 var_a0_9;
     f64 temp_fs0;
@@ -167,9 +170,6 @@ void func_8004FF70(void *arg0) {
     s16 temp_v0_16;
     s16 temp_v0_3;
     s16 temp_v0_6;
-    s16 var_a0_3;
-    s16 var_a0_5;
-    s16 var_a0_7;
     s16 var_s2_3;
     s32 *temp_a0_12;
     s32 *temp_a0_4;
@@ -309,7 +309,7 @@ block_12:
         if (func_80017280() != 0) {
             var_s2 = 1;
         } else {
-            var_v0 = func_800172FC();
+            var_v0 = isConfirmPressed();
             goto block_32;
         }
     } else if (temp_v1_2 == 1) {
@@ -415,13 +415,13 @@ block_64:
             var_a0_3 = 4;
             if (sTwoPlayerMode != 0) {
                 if (M2C_FIELD(arg0, u8 *, 0x6E) == 0) {
-                    func_800170B4(4);
+                    stopSoundEffect(4);
                 }
                 if (M2C_FIELD(arg0, u8 *, 0x6E) == 1) {
-                    func_800170B4(0x9B);
+                    stopSoundEffect(0x9B);
                 }
                 if (M2C_FIELD(arg0, u8 *, 0x6E) == 2) {
-                    func_800170B4(0x9E);
+                    stopSoundEffect(0x9E);
                 }
                 var_a0_3 = 0xA1;
                 if (M2C_FIELD(arg0, u8 *, 0x6E) == 3) {
@@ -429,19 +429,19 @@ block_64:
                 }
             } else {
 block_74:
-                func_800170B4(var_a0_3);
+                stopSoundEffect(var_a0_3);
             }
         }
-        temp_v1_6 = M2C_FIELD(arg0, s32 *, 0x18);
-        temp_v0 = temp_v1_6 - 0x20;
-        if ((u32) (temp_v1_6 - 1) < 0x100U) {
+        temp_v1_5 = M2C_FIELD(arg0, s32 *, 0x18);
+        temp_v0 = temp_v1_5 - 0x20;
+        if ((u32) (temp_v1_5 - 1) < 0x100U) {
             M2C_FIELD(arg0, s32 *, 0x18) = temp_v0;
             if (temp_v0 < 0) {
                 M2C_FIELD(arg0, s32 *, 0x18) = 0;
             }
         } else {
-            temp_v0_2 = temp_v1_6 + 0x20;
-            if (temp_v1_6 >= 0xF00) {
+            temp_v0_2 = temp_v1_5 + 0x20;
+            if (temp_v1_5 >= 0xF00) {
                 M2C_FIELD(arg0, s32 *, 0x18) = temp_v0_2;
                 if (temp_v0_2 > 0) {
                     M2C_FIELD(arg0, s32 *, 0x18) = 0;
@@ -511,18 +511,18 @@ block_98:
             }
 block_112:
             if (M2C_FIELD(arg0, u8 *, 0x6E) == 0) {
-                func_800170B4(4);
+                stopSoundEffect(4);
             }
             if (M2C_FIELD(arg0, u8 *, 0x6E) == 1) {
-                func_800170B4(0x9B);
+                stopSoundEffect(0x9B);
             }
             if (M2C_FIELD(arg0, u8 *, 0x6E) == 2) {
-                func_800170B4(0x9E);
+                stopSoundEffect(0x9E);
             }
             var_a0_5 = 0xA1;
             if (M2C_FIELD(arg0, u8 *, 0x6E) == 3) {
 block_119:
-                func_800170B4(var_a0_5);
+                stopSoundEffect(var_a0_5);
             }
         }
     }
@@ -534,7 +534,7 @@ block_119:
     sp1E = temp_v0_3;
     temp_v1_8 = M2C_FIELD(arg0, u8 *, 0x6E);
     if (temp_v1_8 == 0) {
-        var_s0 = func_800173AC() != 0;
+        var_s0 = checkFireInput() != 0;
     } else {
         if (temp_v1_8 == 1) {
             var_v0_5 = func_800177EC();
@@ -552,7 +552,7 @@ block_128:
             }
         }
     }
-    if ((0 != 0) || (var_s0 != 0) || (D_8007FA31 != 0)) {
+    if ((0 != 0) || (var_s0 != 0) || (sSpawnLock != 0)) {
         var_a0_6 = 0xA;
         if ((sTwoPlayerMode != 0) && (temp_v1_9 = M2C_FIELD(arg0, u8 *, 0x6E), (temp_v1_9 != 0))) {
             if (temp_v1_9 == 1) {
@@ -625,13 +625,13 @@ loop_149:
         var_a0_7 = 0xA;
         if (sTwoPlayerMode != 0) {
             if (M2C_FIELD(arg0, u8 *, 0x6E) == 0) {
-                func_800170B4(0xA);
+                stopSoundEffect(0xA);
             }
             if (M2C_FIELD(arg0, u8 *, 0x6E) == 1) {
-                func_800170B4(0x9A);
+                stopSoundEffect(0x9A);
             }
             if (M2C_FIELD(arg0, u8 *, 0x6E) == 2) {
-                func_800170B4(0x9D);
+                stopSoundEffect(0x9D);
             }
             if (M2C_FIELD(arg0, u8 *, 0x6E) == 3) {
                 var_a0_7 = 0xA0;
@@ -639,7 +639,7 @@ loop_149:
             }
         } else {
 block_165:
-            func_800170B4(var_a0_7);
+            stopSoundEffect(var_a0_7);
         }
         temp_a0_6 = M2C_FIELD(arg0, s32 *, 0x20);
         temp_v1_11 = *(s32 *)(((var_fp & 0xFF) * 4) + D_8007FBE4);
@@ -649,17 +649,17 @@ block_165:
             M2C_FIELD(arg0, s32 *, 0x20) = 0;
         }
         temp_v1_12 = *(s32 *)(((var_fp & 0xFF) * 4) + D_8007FBE4);
-        temp_a0_7 = M2C_FIELD(arg0, s32 *, 0x20);
-        if (temp_a0_7 < -temp_v1_12) {
-            M2C_FIELD(arg0, s32 *, 0x20) = (s32) (temp_a0_7 + temp_v1_12);
-        } else if (temp_a0_7 < 0) {
+        temp_a0_6 = M2C_FIELD(arg0, s32 *, 0x20);
+        if (temp_a0_6 < -temp_v1_12) {
+            M2C_FIELD(arg0, s32 *, 0x20) = (s32) (temp_a0_6 + temp_v1_12);
+        } else if (temp_a0_6 < 0) {
             M2C_FIELD(arg0, s32 *, 0x20) = 0;
         }
-        temp_a0_8 = M2C_FIELD(arg0, s32 *, 0x24);
+        temp_a0_6 = M2C_FIELD(arg0, s32 *, 0x24);
         temp_v1_13 = *(s32 *)(((var_fp & 0xFF) * 4) + D_8007FBE4);
-        if (temp_v1_13 < temp_a0_8) {
-            M2C_FIELD(arg0, s32 *, 0x24) = (s32) (temp_a0_8 - temp_v1_13);
-        } else if (temp_a0_8 > 0) {
+        if (temp_v1_13 < temp_a0_6) {
+            M2C_FIELD(arg0, s32 *, 0x24) = (s32) (temp_a0_6 - temp_v1_13);
+        } else if (temp_a0_6 > 0) {
             M2C_FIELD(arg0, s32 *, 0x24) = 0;
         }
         temp_v1_14 = *(s32 *)(((var_fp & 0xFF) * 4) + D_8007FBE4);
@@ -674,7 +674,7 @@ block_165:
     temp_v1_15 = M2C_FIELD(arg0, u8 *, 0x6E);
     var_s0_2 = 0;
     if (temp_v1_15 == 0) {
-        if (func_800176C8() != 0) {
+        if (checkActionPressed() != 0) {
             if (D_8007FB2C == 0) {
                 D_8007FB2C = 1;
                 var_s0_2 = 1;
@@ -763,7 +763,7 @@ block_165:
                 func_8004FDB8(arg0);
                 *((M2C_FIELD(arg0, u8 *, 0x6E) * 2) + D_8007FC68) = 0;
                 M2C_FIELD(arg0, s8 *, 0x78) = 4;
-                func_8004FE10(arg0);
+                placeEntityClearOfOverlap(arg0);
                 return;
             }
             goto block_230;
@@ -777,7 +777,7 @@ block_230:
 block_232:
     temp_v0_7 = findHitInKindRange(arg0, 0x12C, 0x257);
     if (temp_v0_7 != NULL) {
-        if (((M2C_FIELD(temp_v0_7, s32 *, 0x80) != 0x1C2) || (M2C_FIELD(temp_v0_7, u8 *, 0x78) != 0xE)) && (((D_80078DA0 == 1) && (*((M2C_FIELD(arg0, u8 *, 0x6E) * 2) + D_8007FAD8) == 0)) || (M2C_FIELD(temp_v0_7, s32 *, 0x80) == 0x1F4))) {
+        if (((M2C_FIELD(temp_v0_7, s32 *, 0x80) != 0x1C2) || (M2C_FIELD(temp_v0_7, u8 *, 0x78) != 0xE)) && (((D_80078DA0 == 1) && (*((M2C_FIELD(arg0, u8 *, 0x6E) * 2) + &sSpawnLockTable) == 0)) || (M2C_FIELD(temp_v0_7, s32 *, 0x80) == 0x1F4))) {
             if (M2C_FIELD(temp_v0_7, s32 *, 0x80) == 0x12D) {
                 M2C_FIELD(temp_v0_7, u16 *, 6) = (u16) M2C_FIELD(arg0, u16 *, 0);
                 M2C_FIELD(temp_v0_7, u16 *, 8) = (u16) M2C_FIELD(arg0, u16 *, 2);
@@ -800,20 +800,20 @@ block_232:
         if (D_80078DA0 == 0) {
             M2C_FIELD(arg0, u8 *, 0x76) = 0U;
         }
-    } else if ((temp_v0_7 == NULL) && ((temp_v1_17 = M2C_FIELD(arg0, u8 *, 0x6E) * 2, (*(s32 *)(temp_v1_17 + D_8007FAD8) != 0)) || (D_80078DA0 == 0) || (*(s32 *)(temp_v1_17 + D_8007FAD0) == 1))) {
+    } else if ((temp_v0_7 == NULL) && ((temp_v1_17 = M2C_FIELD(arg0, u8 *, 0x6E) * 2, (*(s32 *)(temp_v1_17 + &sSpawnLockTable) != 0)) || (D_80078DA0 == 0) || (*(s32 *)(temp_v1_17 + D_8007FAD0) == 1))) {
         if (M2C_FIELD(arg0, u8 *, 0x76) != 0) {
             M2C_FIELD(arg0, u8 *, 0x76) = 0U;
         }
     }
-    if ((D_8007FA31 == 1) && (M2C_FIELD(arg0, u8 *, 0x76) == D_8007FA31)) {
+    if ((sSpawnLock == 1) && (M2C_FIELD(arg0, u8 *, 0x76) == sSpawnLock)) {
         M2C_FIELD(arg0, u8 *, 0x76) = 0U;
     }
     if (M2C_FIELD(arg0, u8 *, 0x76) != 0) {
         var_a1_2 = 0;
         if (D_80078DA0 != 0) {
             D_8007FC90 = 0;
-            D_8007FC94 = 0;
-            D_8007FC98 = 0;
+            sFireCooldownActive = 0;
+            sActionPressPending = 0;
             D_8007FC9C = 0;
             D_8007FCA0 = 0;
             D_8007FCA4 = 0;
@@ -865,11 +865,11 @@ block_267:
                 D_80072894 += 1;
                 D_8006DF70 += 1;
             }
-            func_80010AA0(M2C_FIELD(arg0, u8 *, 0x6E), 1, 0);
+            queueRumbleCommand(M2C_FIELD(arg0, u8 *, 0x6E), 1, 0);
             return;
         }
     }
-    func_8004FD00(arg0);
+    wrapActorAngles(arg0);
     var_s7 = 0;
     if (D_8007F8A0 != NULL) {
         temp_v1_18 = M2C_FIELD(arg0, u8 *, 0x6E);
@@ -1068,7 +1068,7 @@ block_340:
         var_s3 = 0;
         sp34 = 0;
         if (temp_v1_25 == 0) {
-            if (func_8001749C() != 0) {
+            if (readFireInput() != 0) {
                 sp28 = 1;
                 if (D_8007FB20 == 0) {
                     D_8007FB20 = 1;
@@ -1173,13 +1173,13 @@ block_368:
                 }
             } else {
 block_389:
-                if ((s32) *(M2C_FIELD(arg0, u8 *, 0x6E) + sSpriteSlotUsed) < D_8007FB18) {
+                if ((s32) *(M2C_FIELD(arg0, u8 *, 0x6E) + &sSpriteSlotUsed) < D_8007FB18) {
                     temp_v0_13 = allocEntity();
                     if (temp_v0_13 != NULL) {
                         temp_v1_27 = (M2C_FIELD(arg0, u8 *, 0x6E) * 2) + D_800F9EC0;
                         *temp_v1_27 += 1;
                         playSoundEffect(1);
-                        temp_v1_28 = M2C_FIELD(arg0, u8 *, 0x6E) + sSpriteSlotUsed;
+                        temp_v1_28 = M2C_FIELD(arg0, u8 *, 0x6E) + &sSpriteSlotUsed;
                         *temp_v1_28 += 1;
                         M2C_FIELD(temp_v0_13, s32 *, 0x80) = 0x64;
                         M2C_FIELD(temp_v0_13, u8 *, 0x6E) = (u8) M2C_FIELD(arg0, u8 *, 0x6E);
@@ -1380,7 +1380,7 @@ block_452:
                     return;
                 }
                 if (vectorLength(M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x24)) < 0x800U) {
-                    if ((D_80078DA0 == 1) && (*((M2C_FIELD(arg0, u8 *, 0x6E) * 2) + D_8007FAD8) == 0)) {
+                    if ((D_80078DA0 == 1) && (*((M2C_FIELD(arg0, u8 *, 0x6E) * 2) + &sSpawnLockTable) == 0)) {
                         playSoundEffect(0x50);
                         temp_v0_18 = allocEntity();
                         if (temp_v0_18 != NULL) {

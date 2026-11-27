@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title desc">
-<title id="title">924 / 1,139 functions matched (81.1%)</title>
+<title id="title">1,025 / 1,139 functions matched (90.0%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="340" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">n64</text>
-<text x="20" y="59" font-size="16">924 / 1,139 functions matched (81.1%)</text>
+<text x="20" y="59" font-size="16">1,025 / 1,139 functions matched (90.0%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="648.990" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="719.930" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 924</text>
+<text x="36" y="118" font-size="13">Matched: 1,025</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 215</text>
+<text x="236" y="118" font-size="13">Attempt: 114</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 0</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -20,10 +20,10 @@
 <g><title>func_80001500: {&#x27;aside&#x27;: 1}</title>
 <rect x="20.000" y="160" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_80009510: {&#x27;matched&#x27;: 1}</title>
+<g><title>disableInterrupts: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80009544: {&#x27;matched&#x27;: 1}</title>
+<g><title>restoreInterrupts: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>storeWord: {&#x27;matched&#x27;: 1}</title>
@@ -32,11 +32,11 @@
 <g><title>readRomWord: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800095DC: {&#x27;attempt&#x27;: 1}</title>
+<g><title>spinDelay: {&#x27;attempt&#x27;: 1}</title>
 <rect x="70.000" y="160" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80009610: {&#x27;attempt&#x27;: 1}</title>
-<rect x="80.000" y="160" width="8.000" height="8" fill="#bf8700"/>
+<g><title>initTlbMemRegions: {&#x27;matched&#x27;: 1}</title>
+<rect x="80.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>readRomByte: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="160" width="8.000" height="8" fill="#238636"/>
@@ -44,7 +44,7 @@
 <g><title>func_8000979C: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800097D8: {&#x27;matched&#x27;: 1}</title>
+<g><title>readRomBlock: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>copyFromRomDma: {&#x27;matched&#x27;: 1}</title>
@@ -56,46 +56,46 @@
 <g><title>copyFromRomBytes: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80009B74: {&#x27;matched&#x27;: 1}</title>
+<g><title>storeByteAt: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>storeByte: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80009C5C: {&#x27;matched&#x27;: 1}</title>
+<g><title>storeBytes: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>copyToRamDma: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80009ED4: {&#x27;matched&#x27;: 1}</title>
+<g><title>fillBytes: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80009F9C: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000A00C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="210.000" y="160" width="8.000" height="8" fill="#bf8700"/>
+<g><title>transferCartBlock: {&#x27;matched&#x27;: 1}</title>
+<rect x="210.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000A228: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadCartBlockToRam: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000A324: {&#x27;attempt&#x27;: 1}</title>
-<rect x="230.000" y="160" width="8.000" height="8" fill="#bf8700"/>
+<g><title>initMemoryRegions: {&#x27;matched&#x27;: 1}</title>
+<rect x="230.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000A484: {&#x27;attempt&#x27;: 1}</title>
-<rect x="240.000" y="160" width="8.000" height="8" fill="#bf8700"/>
+<g><title>serviceCartCommands: {&#x27;matched&#x27;: 1}</title>
+<rect x="240.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000A6B4: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000A6D4: {&#x27;matched&#x27;: 1}</title>
+<g><title>initDriveThread: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000A7BC: {&#x27;attempt&#x27;: 1}</title>
 <rect x="270.000" y="160" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8000A870: {&#x27;attempt&#x27;: 1}</title>
+<g><title>driveThreadMain: {&#x27;attempt&#x27;: 1}</title>
 <rect x="280.000" y="160" width="8.000" height="8" fill="#bf8700"/>
 </g>
 <g><title>func_8000AA78: {&#x27;matched&#x27;: 1}</title>
@@ -107,7 +107,7 @@
 <g><title>sendDriveCommand303: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000AD28: {&#x27;matched&#x27;: 1}</title>
+<g><title>sendCartRequest: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>readFileChunked: {&#x27;matched&#x27;: 1}</title>
@@ -116,7 +116,7 @@
 <g><title>writeFileChunked: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000B0FC: {&#x27;matched&#x27;: 1}</title>
+<g><title>sendServiceCommand: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>main: {&#x27;matched&#x27;: 1}</title>
@@ -125,8 +125,8 @@
 <g><title>func_8000B230: {&#x27;attempt&#x27;: 1}</title>
 <rect x="370.000" y="160" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8000B558: {&#x27;attempt&#x27;: 1}</title>
-<rect x="380.000" y="160" width="8.000" height="8" fill="#bf8700"/>
+<g><title>initAudioScheduler: {&#x27;matched&#x27;: 1}</title>
+<rect x="380.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000B6A4: {&#x27;attempt&#x27;: 1}</title>
 <rect x="390.000" y="160" width="8.000" height="8" fill="#bf8700"/>
@@ -134,11 +134,11 @@
 <g><title>func_8000B6F4: {&#x27;attempt&#x27;: 1}</title>
 <rect x="400.000" y="160" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8000B750: {&#x27;attempt&#x27;: 1}</title>
-<rect x="410.000" y="160" width="8.000" height="8" fill="#bf8700"/>
+<g><title>allocScreenBuffers: {&#x27;matched&#x27;: 1}</title>
+<rect x="410.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000B8F0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="420.000" y="160" width="8.000" height="8" fill="#bf8700"/>
+<g><title>loadBootDataBlock: {&#x27;matched&#x27;: 1}</title>
+<rect x="420.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000B9FC: {&#x27;attempt&#x27;: 1}</title>
 <rect x="430.000" y="160" width="8.000" height="8" fill="#bf8700"/>
@@ -149,8 +149,8 @@
 <g><title>func_8000BB70: {&#x27;attempt&#x27;: 1}</title>
 <rect x="450.000" y="160" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8000BBFC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="460.000" y="160" width="8.000" height="8" fill="#bf8700"/>
+<g><title>appendZBufferClearDlist: {&#x27;matched&#x27;: 1}</title>
+<rect x="460.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000BD44: {&#x27;attempt&#x27;: 1}</title>
 <rect x="470.000" y="160" width="8.000" height="8" fill="#bf8700"/>
@@ -158,19 +158,19 @@
 <g><title>func_8000BE04: {&#x27;attempt&#x27;: 1}</title>
 <rect x="480.000" y="160" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8000C40C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="490.000" y="160" width="8.000" height="8" fill="#bf8700"/>
+<g><title>setScreenMode: {&#x27;matched&#x27;: 1}</title>
+<rect x="490.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000C530: {&#x27;attempt&#x27;: 1}</title>
 <rect x="500.000" y="160" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8000C708: {&#x27;matched&#x27;: 1}</title>
+<g><title>readControllerPorts: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000C7A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>refreshPfsPortState: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000C864: {&#x27;matched&#x27;: 1}</title>
+<g><title>initPakDevices: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initControllerPaks: {&#x27;matched&#x27;: 1}</title>
@@ -194,19 +194,19 @@
 <g><title>func_8000DB84: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000DC10: {&#x27;attempt&#x27;: 1}</title>
-<rect x="610.000" y="160" width="8.000" height="8" fill="#bf8700"/>
+<g><title>loadModelObject: {&#x27;matched&#x27;: 1}</title>
+<rect x="610.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000DFB0: {&#x27;matched&#x27;: 1}</title>
+<g><title>saveModelLoadState: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000E054: {&#x27;matched&#x27;: 1}</title>
+<g><title>restoreModelLoadState: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000E0F8: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000E15C: {&#x27;attempt&#x27;: 1}</title>
+<g><title>loadNamedAsset: {&#x27;attempt&#x27;: 1}</title>
 <rect x="650.000" y="160" width="8.000" height="8" fill="#bf8700"/>
 </g>
 <g><title>func_8000F114: {&#x27;matched&#x27;: 1}</title>
@@ -224,17 +224,17 @@
 <g><title>func_8000F8C0: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000F8EC: {&#x27;matched&#x27;: 1}</title>
+<g><title>addAssetSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000F9A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>convertPaletteToRgba16: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000FA38: {&#x27;attempt&#x27;: 1}</title>
-<rect x="730.000" y="160" width="8.000" height="8" fill="#bf8700"/>
+<g><title>getImageLoadSize: {&#x27;matched&#x27;: 1}</title>
+<rect x="730.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000FB24: {&#x27;attempt&#x27;: 1}</title>
-<rect x="740.000" y="160" width="8.000" height="8" fill="#bf8700"/>
+<g><title>parseTimImage: {&#x27;matched&#x27;: 1}</title>
+<rect x="740.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000FCB4: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="160" width="8.000" height="8" fill="#238636"/>
@@ -254,8 +254,8 @@
 <g><title>func_800104F4: {&#x27;attempt&#x27;: 1}</title>
 <rect x="800.000" y="160" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80010900: {&#x27;attempt&#x27;: 1}</title>
-<rect x="810.000" y="160" width="8.000" height="8" fill="#bf8700"/>
+<g><title>rumbleThreadMain: {&#x27;matched&#x27;: 1}</title>
+<rect x="810.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800109E0: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="170" width="8.000" height="8" fill="#238636"/>
@@ -263,20 +263,20 @@
 <g><title>func_80010A50: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80010AA0: {&#x27;attempt&#x27;: 1}</title>
+<g><title>queueRumbleCommand: {&#x27;attempt&#x27;: 1}</title>
 <rect x="40.000" y="170" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80010C48: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickRumbleTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80010CD4: {&#x27;matched&#x27;: 1}</title>
+<g><title>initAllRumblePaks: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80010DC0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="70.000" y="170" width="8.000" height="8" fill="#bf8700"/>
+<g><title>stopControllerRumble: {&#x27;matched&#x27;: 1}</title>
+<rect x="70.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80010EC0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="80.000" y="170" width="8.000" height="8" fill="#bf8700"/>
+<g><title>initPlayerShip: {&#x27;matched&#x27;: 1}</title>
+<rect x="80.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80010F9C: {&#x27;attempt&#x27;: 1}</title>
 <rect x="90.000" y="170" width="8.000" height="8" fill="#bf8700"/>
@@ -293,7 +293,7 @@
 <g><title>playTriangleSounds: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800118A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>setSceneLighting: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800119A0: {&#x27;matched&#x27;: 1}</title>
@@ -335,7 +335,7 @@
 <g><title>func_80011E94: {&#x27;attempt&#x27;: 1}</title>
 <rect x="270.000" y="170" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80011EDC: {&#x27;attempt&#x27;: 1}</title>
+<g><title>heapAlloc: {&#x27;attempt&#x27;: 1}</title>
 <rect x="280.000" y="170" width="8.000" height="8" fill="#bf8700"/>
 </g>
 <g><title>func_80011F34: {&#x27;matched&#x27;: 1}</title>
@@ -347,8 +347,8 @@
 <g><title>func_80011F44: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80011F4C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="320.000" y="170" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80011F4C: {&#x27;matched&#x27;: 1}</title>
+<rect x="320.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80011F68: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="170" width="8.000" height="8" fill="#238636"/>
@@ -371,10 +371,10 @@
 <g><title>func_80011F98: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80011FA0: {&#x27;matched&#x27;: 1}</title>
+<g><title>initAudioSystem: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80012070: {&#x27;matched&#x27;: 1}</title>
+<g><title>dmaRomToRam: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8001212C: {&#x27;attempt&#x27;: 1}</title>
@@ -386,11 +386,11 @@
 <g><title>func_80012C58: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80012C8C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="450.000" y="170" width="8.000" height="8" fill="#bf8700"/>
+<g><title>loadSlotAssets: {&#x27;matched&#x27;: 1}</title>
+<rect x="450.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80012DF0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="460.000" y="170" width="8.000" height="8" fill="#bf8700"/>
+<g><title>retriggerSoundEffect: {&#x27;matched&#x27;: 1}</title>
+<rect x="460.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80012EB0: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="170" width="8.000" height="8" fill="#238636"/>
@@ -398,20 +398,20 @@
 <g><title>stopSound: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80012FD8: {&#x27;matched&#x27;: 1}</title>
+<g><title>setSoundEffectMuted: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80013098: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800130C8: {&#x27;matched&#x27;: 1}</title>
+<g><title>requestSlotLoad: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80013168: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800131C0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="530.000" y="170" width="8.000" height="8" fill="#bf8700"/>
+<g><title>loadRequestedSlot: {&#x27;matched&#x27;: 1}</title>
+<rect x="530.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80013258: {&#x27;attempt&#x27;: 1}</title>
 <rect x="540.000" y="170" width="8.000" height="8" fill="#bf8700"/>
@@ -419,8 +419,8 @@
 <g><title>func_8001373C: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800137A8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="560.000" y="170" width="8.000" height="8" fill="#bf8700"/>
+<g><title>drawMessageLog: {&#x27;matched&#x27;: 1}</title>
+<rect x="560.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80013874: {&#x27;attempt&#x27;: 1}</title>
 <rect x="570.000" y="170" width="8.000" height="8" fill="#bf8700"/>
@@ -434,8 +434,8 @@
 <g><title>saveGameNewPak: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80014090: {&#x27;attempt&#x27;: 1}</title>
-<rect x="610.000" y="170" width="8.000" height="8" fill="#bf8700"/>
+<g><title>checkSaveFile: {&#x27;matched&#x27;: 1}</title>
+<rect x="610.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>saveGameToPak: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="170" width="8.000" height="8" fill="#238636"/>
@@ -464,16 +464,16 @@
 <g><title>func_8001541C: {&#x27;attempt&#x27;: 1}</title>
 <rect x="700.000" y="170" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80015564: {&#x27;attempt&#x27;: 1}</title>
-<rect x="710.000" y="170" width="8.000" height="8" fill="#bf8700"/>
+<g><title>drawTextString: {&#x27;matched&#x27;: 1}</title>
+<rect x="710.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80015630: {&#x27;attempt&#x27;: 1}</title>
 <rect x="720.000" y="170" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_800156C4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="730.000" y="170" width="8.000" height="8" fill="#bf8700"/>
+<g><title>loadModelViewMatrix: {&#x27;matched&#x27;: 1}</title>
+<rect x="730.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800157F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>appendScaledSceneMatrix: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800158A8: {&#x27;attempt&#x27;: 1}</title>
@@ -485,11 +485,11 @@
 <g><title>updateWarningBeep: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80015D04: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateActorVelocity: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80015D8C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="790.000" y="170" width="8.000" height="8" fill="#bf8700"/>
+<g><title>spawnAlertBurst: {&#x27;matched&#x27;: 1}</title>
+<rect x="790.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80015EF8: {&#x27;attempt&#x27;: 1}</title>
 <rect x="800.000" y="170" width="8.000" height="8" fill="#bf8700"/>
@@ -497,13 +497,13 @@
 <g><title>updateLaunchingActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800164C0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="20.000" y="180" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateAlertActor: {&#x27;matched&#x27;: 1}</title>
+<rect x="20.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateTimedBomb: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001688C: {&#x27;matched&#x27;: 1}</title>
+<g><title>advanceSlideCycle: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateBossWarningPhase: {&#x27;matched&#x27;: 1}</title>
@@ -515,7 +515,7 @@
 <g><title>func_80016A44: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80016A84: {&#x27;matched&#x27;: 1}</title>
+<g><title>updatePhaseCounters: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80016B20: {&#x27;attempt&#x27;: 1}</title>
@@ -527,7 +527,7 @@
 <g><title>readBits: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80016EEC: {&#x27;matched&#x27;: 1}</title>
+<g><title>readVarLength: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>readLzDistance: {&#x27;matched&#x27;: 1}</title>
@@ -536,16 +536,16 @@
 <g><title>playSoundEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800170B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>stopSoundEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800170D8: {&#x27;matched&#x27;: 1}</title>
+<g><title>setAllSoundsMuted: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>stopAllSounds: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800171AC: {&#x27;matched&#x27;: 1}</title>
+<g><title>setAllSoundsMutedAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80017238: {&#x27;matched&#x27;: 1}</title>
@@ -554,13 +554,13 @@
 <g><title>func_80017280: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800172FC: {&#x27;matched&#x27;: 1}</title>
+<g><title>isConfirmPressed: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800173AC: {&#x27;matched&#x27;: 1}</title>
+<g><title>checkFireInput: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001749C: {&#x27;matched&#x27;: 1}</title>
+<g><title>readFireInput: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80017570: {&#x27;matched&#x27;: 1}</title>
@@ -572,7 +572,7 @@
 <g><title>func_80017660: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800176C8: {&#x27;matched&#x27;: 1}</title>
+<g><title>checkActionPressed: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80017764: {&#x27;matched&#x27;: 1}</title>
@@ -653,8 +653,8 @@
 <g><title>func_800186D4: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800186E0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="540.000" y="180" width="8.000" height="8" fill="#bf8700"/>
+<g><title>loadAssetFromRom: {&#x27;matched&#x27;: 1}</title>
+<rect x="540.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8001894C: {&#x27;attempt&#x27;: 1}</title>
 <rect x="550.000" y="180" width="8.000" height="8" fill="#bf8700"/>
@@ -680,8 +680,8 @@
 <g><title>func_8001A02C: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001A040: {&#x27;attempt&#x27;: 1}</title>
-<rect x="630.000" y="180" width="8.000" height="8" fill="#bf8700"/>
+<g><title>loadModelAssetByName: {&#x27;matched&#x27;: 1}</title>
+<rect x="630.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8001A3D4: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="180" width="8.000" height="8" fill="#238636"/>
@@ -689,8 +689,8 @@
 <g><title>func_8001A3F8: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001A420: {&#x27;attempt&#x27;: 1}</title>
-<rect x="660.000" y="180" width="8.000" height="8" fill="#bf8700"/>
+<g><title>getModelRadius: {&#x27;matched&#x27;: 1}</title>
+<rect x="660.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>readAssetCount: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="180" width="8.000" height="8" fill="#238636"/>
@@ -713,8 +713,8 @@
 <g><title>func_8001D9CC: {&#x27;attempt&#x27;: 1}</title>
 <rect x="730.000" y="180" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8001DFC8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="740.000" y="180" width="8.000" height="8" fill="#bf8700"/>
+<g><title>multiplyFixedMatrices: {&#x27;matched&#x27;: 1}</title>
+<rect x="740.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8001E0B0: {&#x27;attempt&#x27;: 1}</title>
 <rect x="750.000" y="180" width="8.000" height="8" fill="#bf8700"/>
@@ -761,10 +761,10 @@
 <g><title>func_800219F8: {&#x27;attempt&#x27;: 1}</title>
 <rect x="90.000" y="190" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80021A80: {&#x27;matched&#x27;: 1}</title>
+<g><title>stepSoundPageCycle: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80021B1C: {&#x27;matched&#x27;: 1}</title>
+<g><title>advanceSoundPage: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80021BC0: {&#x27;matched&#x27;: 1}</title>
@@ -812,10 +812,10 @@
 <g><title>func_80025454: {&#x27;attempt&#x27;: 1}</title>
 <rect x="260.000" y="190" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80027A58: {&#x27;attempt&#x27;: 1}</title>
-<rect x="270.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>loadShellAsset: {&#x27;matched&#x27;: 1}</title>
+<rect x="270.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80027DA8: {&#x27;matched&#x27;: 1}</title>
+<g><title>getDifficultyLevel: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80027DD8: {&#x27;matched&#x27;: 1}</title>
@@ -839,8 +839,8 @@
 <g><title>func_8002D944: {&#x27;attempt&#x27;: 1}</title>
 <rect x="350.000" y="190" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8002E018: {&#x27;attempt&#x27;: 1}</title>
-<rect x="360.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>drawMenuIconColumn: {&#x27;matched&#x27;: 1}</title>
+<rect x="360.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8002E150: {&#x27;attempt&#x27;: 1}</title>
 <rect x="370.000" y="190" width="8.000" height="8" fill="#bf8700"/>
@@ -851,8 +851,8 @@
 <g><title>func_8002E7FC: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002E850: {&#x27;attempt&#x27;: 1}</title>
-<rect x="400.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>insertHighScore: {&#x27;matched&#x27;: 1}</title>
+<rect x="400.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8002EA54: {&#x27;attempt&#x27;: 1}</title>
 <rect x="410.000" y="190" width="8.000" height="8" fill="#bf8700"/>
@@ -869,8 +869,8 @@
 <g><title>func_8002EDF4: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002EE48: {&#x27;attempt&#x27;: 1}</title>
-<rect x="460.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>drawLatestMessageLine: {&#x27;matched&#x27;: 1}</title>
+<rect x="460.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8002EEF0: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="190" width="8.000" height="8" fill="#238636"/>
@@ -878,7 +878,7 @@
 <g><title>func_8002EEFC: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002EF08: {&#x27;matched&#x27;: 1}</title>
+<g><title>initControllerState: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8002EFE8: {&#x27;matched&#x27;: 1}</title>
@@ -902,8 +902,8 @@
 <g><title>func_8002F4C8: {&#x27;attempt&#x27;: 1}</title>
 <rect x="560.000" y="190" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8002FF74: {&#x27;attempt&#x27;: 1}</title>
-<rect x="570.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>decodeGameText: {&#x27;matched&#x27;: 1}</title>
+<rect x="570.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800300D8: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="190" width="8.000" height="8" fill="#238636"/>
@@ -911,14 +911,14 @@
 <g><title>func_80030140: {&#x27;attempt&#x27;: 1}</title>
 <rect x="590.000" y="190" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80030874: {&#x27;matched&#x27;: 1}</title>
+<g><title>startNewGame: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80030938: {&#x27;attempt&#x27;: 1}</title>
 <rect x="610.000" y="190" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_800309A0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="620.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>getStickDpadPresses: {&#x27;matched&#x27;: 1}</title>
+<rect x="620.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateMainMenuInput: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="190" width="8.000" height="8" fill="#238636"/>
@@ -938,14 +938,14 @@
 <g><title>func_80031E90: {&#x27;attempt&#x27;: 1}</title>
 <rect x="680.000" y="190" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_800321D4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="690.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>testTriangleOverlap: {&#x27;matched&#x27;: 1}</title>
+<rect x="690.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80032428: {&#x27;attempt&#x27;: 1}</title>
 <rect x="700.000" y="190" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80032478: {&#x27;attempt&#x27;: 1}</title>
-<rect x="710.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>flipTriangleIfNegative: {&#x27;matched&#x27;: 1}</title>
+<rect x="710.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80032510: {&#x27;attempt&#x27;: 1}</title>
 <rect x="720.000" y="190" width="8.000" height="8" fill="#bf8700"/>
@@ -959,10 +959,10 @@
 <g><title>func_800327C4: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800327D0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="760.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateCheatCodeInput: {&#x27;matched&#x27;: 1}</title>
+<rect x="760.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800329E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>applyScaledVelocity: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>lookupActorValue: {&#x27;matched&#x27;: 1}</title>
@@ -980,14 +980,14 @@
 <g><title>initEdgeParticlePosition: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80032D34: {&#x27;attempt&#x27;: 1}</title>
-<rect x="30.000" y="200" width="8.000" height="8" fill="#bf8700"/>
+<g><title>setEdgeDebrisVelocity: {&#x27;matched&#x27;: 1}</title>
+<rect x="30.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80032E40: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80032EC0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="50.000" y="200" width="8.000" height="8" fill="#bf8700"/>
+<g><title>placeOnRandomOpenEdge: {&#x27;matched&#x27;: 1}</title>
+<rect x="50.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setRandomEntityVelocity: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="200" width="8.000" height="8" fill="#238636"/>
@@ -1001,10 +1001,10 @@
 <g><title>updateVoiceEnvelope: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80033968: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnFragmentEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800339F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEntityByType: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initDebrisMotion: {&#x27;matched&#x27;: 1}</title>
@@ -1013,19 +1013,19 @@
 <g><title>func_80033C64: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80033CC4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateDebrisPiece: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80033D58: {&#x27;matched&#x27;: 1}</title>
+<g><title>initDriftingEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateFlashingItem: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80033FD4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEntityBrightness: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800340A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnAimedSpark: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateColorCycle: {&#x27;matched&#x27;: 1}</title>
@@ -1034,10 +1034,10 @@
 <g><title>updateColorEnvelope: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80034450: {&#x27;matched&#x27;: 1}</title>
+<g><title>advanceColorPulse: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80034514: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateKeyframeAnim: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEffectAnimation: {&#x27;matched&#x27;: 1}</title>
@@ -1052,28 +1052,28 @@
 <g><title>initSoundVoices: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80034CE4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="270.000" y="200" width="8.000" height="8" fill="#bf8700"/>
+<g><title>initRandomVelocityActor: {&#x27;matched&#x27;: 1}</title>
+<rect x="270.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80034EA0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="280.000" y="200" width="8.000" height="8" fill="#bf8700"/>
+<g><title>spawnDebrisSpark: {&#x27;matched&#x27;: 1}</title>
+<rect x="280.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003504C: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800350A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>moveAndCullActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateBouncingBall: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800352AC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="320.000" y="200" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateBurstEffect: {&#x27;matched&#x27;: 1}</title>
+<rect x="320.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80035520: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSweepingFlash: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800355BC: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateTimedEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80035698: {&#x27;attempt&#x27;: 1}</title>
@@ -1085,7 +1085,7 @@
 <g><title>updateSpawnerEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80035CF4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateActorBehaviour: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80035DDC: {&#x27;attempt&#x27;: 1}</title>
@@ -1094,31 +1094,31 @@
 <g><title>func_80036BD0: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80036C38: {&#x27;attempt&#x27;: 1}</title>
-<rect x="410.000" y="200" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateFadeEntity: {&#x27;matched&#x27;: 1}</title>
+<rect x="410.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateExhaustParticle: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80036E40: {&#x27;matched&#x27;: 1}</title>
+<g><title>initPulseEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updatePulsingTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003708C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updatePulseEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80037118: {&#x27;matched&#x27;: 1}</title>
+<g><title>initRandomDriftEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updatePulsingPickupTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80037338: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEntityLifetime: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80037388: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateActorEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80037440: {&#x27;attempt&#x27;: 1}</title>
@@ -1127,7 +1127,7 @@
 <g><title>func_800374BC: {&#x27;attempt&#x27;: 1}</title>
 <rect x="510.000" y="200" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_800374F8: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadPsdSet: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80037648: {&#x27;attempt&#x27;: 1}</title>
@@ -1136,25 +1136,25 @@
 <g><title>func_80037708: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80037710: {&#x27;matched&#x27;: 1}</title>
+<g><title>initFlashSpark: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80037804: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateFadeOutEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800378D4: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003791C: {&#x27;matched&#x27;: 1}</title>
+<g><title>initEmitterSpark: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800379D4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSparkleEmitter: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80037A70: {&#x27;attempt&#x27;: 1}</title>
-<rect x="600.000" y="200" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateProximityAlarm: {&#x27;matched&#x27;: 1}</title>
+<rect x="600.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80037BB8: {&#x27;matched&#x27;: 1}</title>
+<g><title>initLabelPair: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80037CA8: {&#x27;attempt&#x27;: 1}</title>
@@ -1163,7 +1163,7 @@
 <g><title>func_80037F50: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80037FD4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSoundEntityPlayback: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80038080: {&#x27;matched&#x27;: 1}</title>
@@ -1178,28 +1178,28 @@
 <g><title>initSoundEmitter: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800382CC: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSoundEmitterIdle: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800382D4: {&#x27;matched&#x27;: 1}</title>
+<g><title>advanceFirstSoundEmitter: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800382E4: {&#x27;matched&#x27;: 1}</title>
+<g><title>advanceSecondSoundEmitter: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80038318: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSoundEmitter: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800383A4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="730.000" y="200" width="8.000" height="8" fill="#bf8700"/>
+<g><title>initEmitterBurst: {&#x27;matched&#x27;: 1}</title>
+<rect x="730.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800384EC: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800384F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updatePulseTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800385CC: {&#x27;matched&#x27;: 1}</title>
+<g><title>rampSoundEmitterLevel: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80038658: {&#x27;matched&#x27;: 1}</title>
@@ -1208,7 +1208,7 @@
 <g><title>func_800386D0: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80038754: {&#x27;matched&#x27;: 1}</title>
+<g><title>initEmitterHead: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEnemySpawner: {&#x27;matched&#x27;: 1}</title>
@@ -1220,25 +1220,25 @@
 <g><title>func_80038B48: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80038B58: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEmitterState: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnEmitterChildren: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80038D38: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSpawnerHoldA: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80038D40: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSpawnerHoldB: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80038D48: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSpawnerSpin: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80038D90: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSpawner: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80038E1C: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginFadeState: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80038EBC: {&#x27;matched&#x27;: 1}</title>
@@ -1250,22 +1250,22 @@
 <g><title>func_80038F5C: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80038F80: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateLevelSpawnTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80039078: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800390C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>setEntityFrameRange: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800390F8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateStepRemainder: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800391B4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="170.000" y="210" width="8.000" height="8" fill="#bf8700"/>
+<g><title>initSegmentedActor: {&#x27;matched&#x27;: 1}</title>
+<rect x="170.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80039360: {&#x27;matched&#x27;: 1}</title>
+<g><title>reflectActorAtBounds: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80039404: {&#x27;matched&#x27;: 1}</title>
@@ -1277,26 +1277,26 @@
 <g><title>func_800395C0: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003962C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateBouncingPart: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80039728: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEnemyMotion: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800397B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEnemyAimAndFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateTurret: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80039ABC: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSeekingActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80039B80: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEntityAnimation: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80039C08: {&#x27;attempt&#x27;: 1}</title>
-<rect x="280.000" y="210" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateTwinGunPod: {&#x27;matched&#x27;: 1}</title>
+<rect x="280.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80039FAC: {&#x27;attempt&#x27;: 1}</title>
 <rect x="290.000" y="210" width="8.000" height="8" fill="#bf8700"/>
@@ -1316,8 +1316,8 @@
 <g><title>updateEnemyByState: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003A9D0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="350.000" y="210" width="8.000" height="8" fill="#bf8700"/>
+<g><title>checkGroupCollision: {&#x27;matched&#x27;: 1}</title>
+<rect x="350.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>checkPlayerHit: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="210" width="8.000" height="8" fill="#238636"/>
@@ -1325,8 +1325,8 @@
 <g><title>findHitInKindRange: {&#x27;attempt&#x27;: 1}</title>
 <rect x="370.000" y="210" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8003B3D8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="380.000" y="210" width="8.000" height="8" fill="#bf8700"/>
+<g><title>findTouchingEntity: {&#x27;matched&#x27;: 1}</title>
+<rect x="380.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>handleEntityHit: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="210" width="8.000" height="8" fill="#238636"/>
@@ -1334,38 +1334,38 @@
 <g><title>checkEntityCollisions: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003BDE4: {&#x27;matched&#x27;: 1}</title>
+<g><title>startSparkLaunch: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003BDFC: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003BE44: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateProximityTrigger: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003BF38: {&#x27;attempt&#x27;: 1}</title>
-<rect x="440.000" y="210" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateFadingSpark: {&#x27;matched&#x27;: 1}</title>
+<rect x="440.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C078: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSparkState: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C104: {&#x27;attempt&#x27;: 1}</title>
-<rect x="460.000" y="210" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateEntityFade: {&#x27;matched&#x27;: 1}</title>
+<rect x="460.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnEffectFromEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C3BC: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnSpark: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003C458: {&#x27;attempt&#x27;: 1}</title>
 <rect x="490.000" y="210" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8003CEF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>initLinkedChildEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003CFB8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="510.000" y="210" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateBurstCloud: {&#x27;matched&#x27;: 1}</title>
+<rect x="510.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003D2C4: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="210" width="8.000" height="8" fill="#238636"/>
@@ -1373,10 +1373,10 @@
 <g><title>func_8003D310: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003D384: {&#x27;matched&#x27;: 1}</title>
+<g><title>findNearestEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003D49C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateOrbitSteering: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003D568: {&#x27;matched&#x27;: 1}</title>
@@ -1400,10 +1400,10 @@
 <g><title>func_8003DBDC: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003DC2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>positionOrbitingSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003DCD0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateOrbitingSpriteState: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003DD60: {&#x27;matched&#x27;: 1}</title>
@@ -1436,8 +1436,8 @@
 <g><title>func_8003DDF0: {&#x27;attempt&#x27;: 1}</title>
 <rect x="740.000" y="210" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8003DE64: {&#x27;attempt&#x27;: 1}</title>
-<rect x="750.000" y="210" width="8.000" height="8" fill="#bf8700"/>
+<g><title>turnActorTowardTarget: {&#x27;matched&#x27;: 1}</title>
+<rect x="750.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>respawnOnOpenEdge: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="210" width="8.000" height="8" fill="#238636"/>
@@ -1445,7 +1445,7 @@
 <g><title>setRandomHeadingVelocity: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003E3AC: {&#x27;matched&#x27;: 1}</title>
+<g><title>randomTargetSpread: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEdgeSpawnTimer: {&#x27;matched&#x27;: 1}</title>
@@ -1460,25 +1460,25 @@
 <g><title>onDeathSpawnPickup: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003EBC0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEnemyState: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003EC4C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="40.000" y="220" width="8.000" height="8" fill="#bf8700"/>
+<g><title>spawnEnemyChain: {&#x27;matched&#x27;: 1}</title>
+<rect x="40.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003EF58: {&#x27;matched&#x27;: 1}</title>
+<g><title>steerTowardTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003F00C: {&#x27;matched&#x27;: 1}</title>
+<g><title>steerToFollowTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003F0F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>homeOnUpdateTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003F1D4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="80.000" y="220" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateSeekingShot: {&#x27;matched&#x27;: 1}</title>
+<rect x="80.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003F570: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateTargetLock: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003F62C: {&#x27;matched&#x27;: 1}</title>
@@ -1490,19 +1490,19 @@
 <g><title>func_8003F810: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003F88C: {&#x27;matched&#x27;: 1}</title>
+<g><title>stepChainSegment: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateVoiceSegment: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003FABC: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateOrbitingActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateHitState: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003FCC8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEnemyRespawn: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateSparkBurst: {&#x27;matched&#x27;: 1}</title>
@@ -1514,16 +1514,16 @@
 <g><title>updateTimedEnemyLauncher: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800401E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateGrowingPhase: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80040260: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateShrinkingPhase: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800402D0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateHoldPhase: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80040334: {&#x27;matched&#x27;: 1}</title>
+<g><title>despawnEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>splitIntoFragments: {&#x27;matched&#x27;: 1}</title>
@@ -1532,19 +1532,19 @@
 <g><title>splitIntoShards: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800405BC: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEntityPhase: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80040690: {&#x27;matched&#x27;: 1}</title>
+<g><title>accelTowardActorTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80040740: {&#x27;matched&#x27;: 1}</title>
+<g><title>initRandomOrientation: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateDelayedAimedShot: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80040940: {&#x27;matched&#x27;: 1}</title>
+<g><title>triggerBonusBurst: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80040A28: {&#x27;matched&#x27;: 1}</title>
@@ -1556,13 +1556,13 @@
 <g><title>func_80040B00: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80040B5C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateAimedShotState: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEnemyWaitState: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80040CF8: {&#x27;matched&#x27;: 1}</title>
+<g><title>triggerSmallBurst: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80040DE0: {&#x27;matched&#x27;: 1}</title>
@@ -1577,7 +1577,7 @@
 <g><title>func_80041004: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004100C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateTimedSpawnerState: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80041098: {&#x27;matched&#x27;: 1}</title>
@@ -1586,40 +1586,40 @@
 <g><title>updateEdgeSpawnWaitVariant: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80041244: {&#x27;attempt&#x27;: 1}</title>
-<rect x="450.000" y="220" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateScoreBonusChain: {&#x27;matched&#x27;: 1}</title>
+<rect x="450.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80041434: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateFallingBonus: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004150C: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnReplacementAndRelease: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEdgeSpawnFragment: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004169C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEdgeSpawnState: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>launchEdgeEnemy: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80041878: {&#x27;matched&#x27;: 1}</title>
+<g><title>triggerMediumBurst: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80041960: {&#x27;matched&#x27;: 1}</title>
+<g><title>setVelocityFromAngle: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800419E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnEnemyShot: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEnemyChase: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80041C08: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnAltReplacementAndRelease: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80041C98: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateActorLaunchPhase: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateActorCountdown: {&#x27;matched&#x27;: 1}</title>
@@ -1631,25 +1631,25 @@
 <g><title>launchEdgeHazard: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80041FC8: {&#x27;matched&#x27;: 1}</title>
+<g><title>triggerAltBurst: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800420B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>setVelocityFromAltSpeed: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80042138: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnEnemyShotAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004220C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updatePingPongMover: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80042308: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnCopyAndRelease: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004239C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateActorHoming: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80042448: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateActorCountdownPhase: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800424E0: {&#x27;matched&#x27;: 1}</title>
@@ -1658,37 +1658,37 @@
 <g><title>updateEdgeSpawnWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004269C: {&#x27;matched&#x27;: 1}</title>
+<g><title>handleActorHit: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004277C: {&#x27;matched&#x27;: 1}</title>
+<g><title>applyAltVelocityAndHit: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80042804: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSpriteChase: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800428A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>stopSoundCopyAndRelease: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateWindJet: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80042A40: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEdgeEntityState: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateRespawnCooldown: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80042C60: {&#x27;matched&#x27;: 1}</title>
+<g><title>handleActorKilled: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80042D48: {&#x27;matched&#x27;: 1}</title>
+<g><title>applyAltVelocityAndKill: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80042DD0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateTimedHomingActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80042E90: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnSidePart: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80042F80: {&#x27;matched&#x27;: 1}</title>
@@ -1697,25 +1697,25 @@
 <g><title>func_80043004: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80043060: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateTimedDespawn: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004312C: {&#x27;matched&#x27;: 1}</title>
+<g><title>replaceEntityOnRelease: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800431B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSpawnerPhase: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80043284: {&#x27;attempt&#x27;: 1}</title>
-<rect x="50.000" y="230" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateEnemyLaunchTimer: {&#x27;matched&#x27;: 1}</title>
+<rect x="50.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004345C: {&#x27;matched&#x27;: 1}</title>
+<g><title>awardSparkBonus: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80043538: {&#x27;matched&#x27;: 1}</title>
+<g><title>moveActorAlongHeading: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800435C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>fireEnemyShot: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800436A4: {&#x27;matched&#x27;: 1}</title>
@@ -1730,14 +1730,14 @@
 <g><title>spawnChainSparks: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80043A2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEntityState: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80043AE4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="140.000" y="230" width="8.000" height="8" fill="#bf8700"/>
+<g><title>spawnSegmentChain: {&#x27;matched&#x27;: 1}</title>
+<rect x="140.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80043CE8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="150.000" y="230" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateWaypointSpawner: {&#x27;matched&#x27;: 1}</title>
+<rect x="150.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateChainSegment: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="230" width="8.000" height="8" fill="#238636"/>
@@ -1748,10 +1748,10 @@
 <g><title>activateEnemy: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044268: {&#x27;matched&#x27;: 1}</title>
+<g><title>awardTargetHitScore: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004435C: {&#x27;matched&#x27;: 1}</title>
+<g><title>moveActorAndAwardHit: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800443E4: {&#x27;matched&#x27;: 1}</title>
@@ -1763,41 +1763,41 @@
 <g><title>func_800444E8: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004455C: {&#x27;matched&#x27;: 1}</title>
+<g><title>launchAfterDelay: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateDamagedEnemy: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044754: {&#x27;matched&#x27;: 1}</title>
+<g><title>idleEntityState: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004475C: {&#x27;matched&#x27;: 1}</title>
+<g><title>releaseEntityWithChild: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800447FC: {&#x27;matched&#x27;: 1}</title>
+<g><title>dispatchEntityState: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>respawnActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044A48: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateChargeBurst: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateSaucerMotion: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044C40: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnSaucerShot: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateSaucer: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800450DC: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnChildEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80045180: {&#x27;attempt&#x27;: 1}</title>
-<rect x="350.000" y="230" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateSaucerApproach: {&#x27;matched&#x27;: 1}</title>
+<rect x="350.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80045250: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="230" width="8.000" height="8" fill="#238636"/>
@@ -1823,8 +1823,8 @@
 <g><title>func_800453E8: {&#x27;attempt&#x27;: 1}</title>
 <rect x="430.000" y="230" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>queueSound: {&#x27;attempt&#x27;: 1}</title>
-<rect x="440.000" y="230" width="8.000" height="8" fill="#bf8700"/>
+<g><title>queueSound: {&#x27;matched&#x27;: 1}</title>
+<rect x="440.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>queueSoundPage: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="230" width="8.000" height="8" fill="#238636"/>
@@ -1838,17 +1838,17 @@
 <g><title>queueTwoPlayerSoundPage: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046590: {&#x27;attempt&#x27;: 1}</title>
-<rect x="490.000" y="230" width="8.000" height="8" fill="#bf8700"/>
+<g><title>queueSoundPageSounds: {&#x27;matched&#x27;: 1}</title>
+<rect x="490.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046820: {&#x27;attempt&#x27;: 1}</title>
-<rect x="500.000" y="230" width="8.000" height="8" fill="#bf8700"/>
+<g><title>loadMeshList: {&#x27;matched&#x27;: 1}</title>
+<rect x="500.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046950: {&#x27;attempt&#x27;: 1}</title>
-<rect x="510.000" y="230" width="8.000" height="8" fill="#bf8700"/>
+<g><title>setSoundPageMatrices: {&#x27;matched&#x27;: 1}</title>
+<rect x="510.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046A2C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="520.000" y="230" width="8.000" height="8" fill="#bf8700"/>
+<g><title>setSoundPageParams: {&#x27;matched&#x27;: 1}</title>
+<rect x="520.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>absS32: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="230" width="8.000" height="8" fill="#238636"/>
@@ -1859,8 +1859,8 @@
 <g><title>angleCos: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046C6C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="560.000" y="230" width="8.000" height="8" fill="#bf8700"/>
+<g><title>fixedSqrt: {&#x27;matched&#x27;: 1}</title>
+<rect x="560.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80046D14: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="230" width="8.000" height="8" fill="#238636"/>
@@ -1889,7 +1889,7 @@
 <g><title>func_80046D84: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046DA0: {&#x27;matched&#x27;: 1}</title>
+<g><title>debugPrintStub: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80046DA8: {&#x27;matched&#x27;: 1}</title>
@@ -1910,14 +1910,14 @@
 <g><title>func_80046DD0: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046DD8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="730.000" y="230" width="8.000" height="8" fill="#bf8700"/>
+<g><title>insertHighScores: {&#x27;matched&#x27;: 1}</title>
+<rect x="730.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80046FA4: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046FAC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="750.000" y="230" width="8.000" height="8" fill="#bf8700"/>
+<g><title>addHighScore: {&#x27;matched&#x27;: 1}</title>
+<rect x="750.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800470F0: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="230" width="8.000" height="8" fill="#238636"/>
@@ -1931,7 +1931,7 @@
 <g><title>hiscore_refresh_all: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80047134: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadBootAssets: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004722C: {&#x27;matched&#x27;: 1}</title>
@@ -1946,7 +1946,7 @@
 <g><title>func_8004728C: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80047294: {&#x27;matched&#x27;: 1}</title>
+<g><title>startPageAudio: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetLevelObjects: {&#x27;matched&#x27;: 1}</title>
@@ -1964,14 +1964,14 @@
 <g><title>func_80047A24: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80047A48: {&#x27;attempt&#x27;: 1}</title>
-<rect x="110.000" y="240" width="8.000" height="8" fill="#bf8700"/>
+<g><title>initPageState: {&#x27;matched&#x27;: 1}</title>
+<rect x="110.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80047EC8: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80047ED0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="130.000" y="240" width="8.000" height="8" fill="#bf8700"/>
+<g><title>resetGameSession: {&#x27;matched&#x27;: 1}</title>
+<rect x="130.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80048040: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="240" width="8.000" height="8" fill="#238636"/>
@@ -2003,7 +2003,7 @@
 <g><title>func_800480C0: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800480C8: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadModelSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800481A0: {&#x27;matched&#x27;: 1}</title>
@@ -2012,8 +2012,8 @@
 <g><title>setOrbitVelocity: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>vectorLength: {&#x27;attempt&#x27;: 1}</title>
-<rect x="270.000" y="240" width="8.000" height="8" fill="#bf8700"/>
+<g><title>vectorLength: {&#x27;matched&#x27;: 1}</title>
+<rect x="270.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>vectorToAngle: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="240" width="8.000" height="8" fill="#238636"/>
@@ -2060,7 +2060,7 @@
 <g><title>func_8004952C: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80049560: {&#x27;matched&#x27;: 1}</title>
+<g><title>clearParticle: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004958C: {&#x27;matched&#x27;: 1}</title>
@@ -2069,13 +2069,13 @@
 <g><title>func_800495A8: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800495B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateFlashParticle: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80049604: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateFastFadeParticle: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80049670: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSlowFadeParticle: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800496DC: {&#x27;matched&#x27;: 1}</title>
@@ -2093,8 +2093,8 @@
 <g><title>func_800496FC: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80049704: {&#x27;attempt&#x27;: 1}</title>
-<rect x="540.000" y="240" width="8.000" height="8" fill="#bf8700"/>
+<g><title>collectParticleDrawList: {&#x27;matched&#x27;: 1}</title>
+<rect x="540.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>placeOnOpenEdge: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="240" width="8.000" height="8" fill="#238636"/>
@@ -2102,49 +2102,49 @@
 <g><title>func_80049AB8: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80049B38: {&#x27;attempt&#x27;: 1}</title>
-<rect x="570.000" y="240" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateSpawnPoint: {&#x27;matched&#x27;: 1}</title>
+<rect x="570.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80049D44: {&#x27;attempt&#x27;: 1}</title>
-<rect x="580.000" y="240" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateExplosionSpark: {&#x27;matched&#x27;: 1}</title>
+<rect x="580.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80049F7C: {&#x27;attempt&#x27;: 1}</title>
+<g><title>updateKillScore: {&#x27;attempt&#x27;: 1}</title>
 <rect x="590.000" y="240" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8004A310: {&#x27;matched&#x27;: 1}</title>
+<g><title>explodeEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004A3C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>dispatchExplosionState: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004A450: {&#x27;attempt&#x27;: 1}</title>
-<rect x="620.000" y="240" width="8.000" height="8" fill="#bf8700"/>
+<g><title>initPlayerHud: {&#x27;matched&#x27;: 1}</title>
+<rect x="620.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004A668: {&#x27;attempt&#x27;: 1}</title>
 <rect x="630.000" y="240" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8004A6E4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="640.000" y="240" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateChildSpawnChain: {&#x27;matched&#x27;: 1}</title>
+<rect x="640.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004A894: {&#x27;attempt&#x27;: 1}</title>
-<rect x="650.000" y="240" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updatePlayerScoreDisplay: {&#x27;matched&#x27;: 1}</title>
+<rect x="650.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004A9B8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updatePlayerHudEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004A9EC: {&#x27;matched&#x27;: 1}</title>
+<g><title>idlePlayerHudState: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004A9F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>dispatchPlayerHudState: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setupLevelStart: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004AD38: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateLevelMessageFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004ADC4: {&#x27;matched&#x27;: 1}</title>
+<g><title>dispatchLevelIntroState: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004AE0C: {&#x27;attempt&#x27;: 1}</title>
@@ -2165,8 +2165,8 @@
 <g><title>spawnChildPiece: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004B4FC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="780.000" y="240" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8004B4FC: {&#x27;matched&#x27;: 1}</title>
+<rect x="780.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004B578: {&#x27;attempt&#x27;: 1}</title>
 <rect x="790.000" y="240" width="8.000" height="8" fill="#bf8700"/>
@@ -2174,10 +2174,10 @@
 <g><title>func_8004B5E0: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004B654: {&#x27;matched&#x27;: 1}</title>
+<g><title>initSoundEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004B704: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSoundEntityFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004B78C: {&#x27;matched&#x27;: 1}</title>
@@ -2186,7 +2186,7 @@
 <g><title>updateLevelTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004B928: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateFlashingEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004B9F0: {&#x27;matched&#x27;: 1}</title>
@@ -2195,19 +2195,19 @@
 <g><title>spawnExplosionPieces: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004BBD8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="80.000" y="250" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateFadingEntity: {&#x27;matched&#x27;: 1}</title>
+<rect x="80.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004BDAC: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateFadeWithCollision: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004BE34: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateFadeWithStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004BEAC: {&#x27;matched&#x27;: 1}</title>
+<g><title>dispatchFadeEntityState: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004BF38: {&#x27;matched&#x27;: 1}</title>
+<g><title>initRotatingBeam: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateRotatingBeam: {&#x27;matched&#x27;: 1}</title>
@@ -2228,8 +2228,8 @@
 <g><title>func_8004CAAC: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004CB20: {&#x27;attempt&#x27;: 1}</title>
-<rect x="190.000" y="250" width="8.000" height="8" fill="#bf8700"/>
+<g><title>initSpawnedEntity: {&#x27;matched&#x27;: 1}</title>
+<rect x="190.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateFragmentFollower: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="250" width="8.000" height="8" fill="#238636"/>
@@ -2240,28 +2240,28 @@
 <g><title>func_8004CE50: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004CEB4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateGrowingEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004CF94: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004D018: {&#x27;matched&#x27;: 1}</title>
+<g><title>initTrackingShot: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateTrackingShot: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004D540: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateCyclingEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004D588: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateFlashingEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004D62C: {&#x27;matched&#x27;: 1}</title>
+<g><title>dispatchShotEffectState: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004D6B8: {&#x27;matched&#x27;: 1}</title>
+<g><title>initLinkedPartPair: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateImpactEffect: {&#x27;matched&#x27;: 1}</title>
@@ -2288,13 +2288,13 @@
 <g><title>func_8004E158: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004E1DC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="390.000" y="250" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updatePulseObject: {&#x27;matched&#x27;: 1}</title>
+<rect x="390.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004E2C0: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004E308: {&#x27;matched&#x27;: 1}</title>
+<g><title>initEnemyActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004E3B0: {&#x27;attempt&#x27;: 1}</title>
@@ -2318,10 +2318,10 @@
 <g><title>func_8004E5F8: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004E600: {&#x27;matched&#x27;: 1}</title>
+<g><title>initFadeSoundEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004E688: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateRumbleEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004E768: {&#x27;matched&#x27;: 1}</title>
@@ -2336,7 +2336,7 @@
 <g><title>func_8004E97C: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004E9C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>initSoundOverrideEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004EA50: {&#x27;attempt&#x27;: 1}</title>
@@ -2348,7 +2348,7 @@
 <g><title>func_8004EB10: {&#x27;attempt&#x27;: 1}</title>
 <rect x="580.000" y="250" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8004EE40: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnLinkedEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateBonusChain: {&#x27;matched&#x27;: 1}</title>
@@ -2357,7 +2357,7 @@
 <g><title>func_8004F224: {&#x27;attempt&#x27;: 1}</title>
 <rect x="610.000" y="250" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8004F2C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>initAutoShieldLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004F378: {&#x27;attempt&#x27;: 1}</title>
@@ -2369,17 +2369,17 @@
 <g><title>func_8004F764: {&#x27;attempt&#x27;: 1}</title>
 <rect x="650.000" y="250" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8004FC00: {&#x27;attempt&#x27;: 1}</title>
-<rect x="660.000" y="250" width="8.000" height="8" fill="#bf8700"/>
+<g><title>startShipRegen: {&#x27;matched&#x27;: 1}</title>
+<rect x="660.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004FD00: {&#x27;matched&#x27;: 1}</title>
+<g><title>wrapActorAngles: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004FDB8: {&#x27;attempt&#x27;: 1}</title>
 <rect x="680.000" y="250" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8004FE10: {&#x27;attempt&#x27;: 1}</title>
-<rect x="690.000" y="250" width="8.000" height="8" fill="#bf8700"/>
+<g><title>placeEntityClearOfOverlap: {&#x27;matched&#x27;: 1}</title>
+<rect x="690.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004FF70: {&#x27;attempt&#x27;: 1}</title>
 <rect x="700.000" y="250" width="8.000" height="8" fill="#bf8700"/>
@@ -2393,7 +2393,7 @@
 <g><title>func_8005247C: {&#x27;attempt&#x27;: 1}</title>
 <rect x="730.000" y="250" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80052898: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateActorState: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateSpinEffect: {&#x27;matched&#x27;: 1}</title>
@@ -2417,16 +2417,16 @@
 <g><title>updateSlotPlacement: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80052FDC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="20.000" y="260" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateTransitionStep: {&#x27;matched&#x27;: 1}</title>
+<rect x="20.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEffectSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800533AC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="40.000" y="260" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateSlotIndicator: {&#x27;matched&#x27;: 1}</title>
+<rect x="40.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800534D0: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnLinkedPart: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateFlashGrowth: {&#x27;matched&#x27;: 1}</title>
@@ -2435,16 +2435,16 @@
 <g><title>func_800536B8: {&#x27;attempt&#x27;: 1}</title>
 <rect x="70.000" y="260" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80053AD4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="80.000" y="260" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateLatchActor: {&#x27;matched&#x27;: 1}</title>
+<rect x="80.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80053D08: {&#x27;matched&#x27;: 1}</title>
+<g><title>dispatchActorMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80053DD0: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80053E38: {&#x27;matched&#x27;: 1}</title>
+<g><title>initRandomDriftActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80053F28: {&#x27;attempt&#x27;: 1}</title>
@@ -2456,10 +2456,10 @@
 <g><title>func_80054560: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800545C8: {&#x27;matched&#x27;: 1}</title>
+<g><title>initDriftingActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005468C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateScoringTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800548A0: {&#x27;matched&#x27;: 1}</title>
@@ -2474,10 +2474,10 @@
 <g><title>func_80057E48: {&#x27;aside&#x27;: 1}</title>
 <rect x="200.000" y="260" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_80057E64: {&#x27;aside&#x27;: 1}</title>
+<g><title>getCop0Status: {&#x27;aside&#x27;: 1}</title>
 <rect x="210.000" y="260" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_80057E70: {&#x27;aside&#x27;: 1}</title>
+<g><title>setCop0Status: {&#x27;aside&#x27;: 1}</title>
 <rect x="220.000" y="260" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>func_80057E7C: {&#x27;aside&#x27;: 1}</title>
@@ -2498,7 +2498,7 @@
 <g><title>func_80058CF0: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80058D20: {&#x27;matched&#x27;: 1}</title>
+<g><title>strCompare: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80058D60: {&#x27;attempt&#x27;: 1}</title>
@@ -2528,11 +2528,11 @@
 <g><title>approxCos: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80059140: {&#x27;attempt&#x27;: 1}</title>
-<rect x="390.000" y="260" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80059140: {&#x27;matched&#x27;: 1}</title>
+<rect x="390.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80059160: {&#x27;attempt&#x27;: 1}</title>
-<rect x="400.000" y="260" width="8.000" height="8" fill="#bf8700"/>
+<g><title>approxAtan2: {&#x27;matched&#x27;: 1}</title>
+<rect x="400.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80059330: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="260" width="8.000" height="8" fill="#238636"/>
@@ -2657,10 +2657,10 @@
 <g><title>osContInit: {&#x27;aside&#x27;: 1}</title>
 <rect x="810.000" y="260" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_8005B2BC: {&#x27;matched&#x27;: 1}</title>
+<g><title>contGetInitData: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>__osPackRequestData: {&#x27;matched&#x27;: 1}</title>
+<g><title>packContRequestData: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>osSetTimer: {&#x27;matched&#x27;: 1}</title>
@@ -2678,10 +2678,10 @@
 <g><title>osPfsIsPlug: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>__osPfsRequestData: {&#x27;matched&#x27;: 1}</title>
+<g><title>osPfsRequestData: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005B7E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>contGetPakStatus: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>osPiStartDma: {&#x27;matched&#x27;: 1}</title>
@@ -2768,10 +2768,10 @@
 <g><title>__scTaskReady: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>__scTaskComplete: {&#x27;matched&#x27;: 1}</title>
+<g><title>scTaskComplete: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>__scAppendList: {&#x27;matched&#x27;: 1}</title>
+<g><title>scAppendList: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>__scExec: {&#x27;aside&#x27;: 1}</title>
@@ -2804,7 +2804,7 @@
 <g><title>osSpTaskStartGo: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005EF40: {&#x27;matched&#x27;: 1}</title>
+<g><title>__osSpDeviceBusy: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005EF60: {&#x27;matched&#x27;: 1}</title>
@@ -2843,7 +2843,7 @@
 <g><title>osContGetReadData: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>__osPackReadData: {&#x27;matched&#x27;: 1}</title>
+<g><title>packContReadData: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>__osMotorAccess: {&#x27;matched&#x27;: 1}</title>
@@ -2882,7 +2882,7 @@
 <g><title>__osGetId: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>__osCheckId: {&#x27;matched&#x27;: 1}</title>
+<g><title>pfsCheckId: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>__osPfsRWInode: {&#x27;aside&#x27;: 1}</title>
@@ -2900,8 +2900,8 @@
 <g><title>__osPfsReleasePages: {&#x27;aside&#x27;: 1}</title>
 <rect x="20.000" y="280" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_800610E0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="30.000" y="280" width="8.000" height="8" fill="#bf8700"/>
+<g><title>pfsGetFileState: {&#x27;matched&#x27;: 1}</title>
+<rect x="30.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>osPfsFreeBlocks: {&#x27;aside&#x27;: 1}</title>
 <rect x="40.000" y="280" width="8.000" height="8" fill="#b54747"/>
@@ -2930,17 +2930,17 @@
 <g><title>pfsCountInodePageCopies: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80061F80: {&#x27;attempt&#x27;: 1}</title>
-<rect x="130.000" y="280" width="8.000" height="8" fill="#bf8700"/>
+<g><title>pfsGetFileCount: {&#x27;matched&#x27;: 1}</title>
+<rect x="130.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80062080: {&#x27;attempt&#x27;: 1}</title>
-<rect x="140.000" y="280" width="8.000" height="8" fill="#bf8700"/>
+<g><title>readWritePakFile: {&#x27;matched&#x27;: 1}</title>
+<rect x="140.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>osPfsRepairId: {&#x27;aside&#x27;: 1}</title>
 <rect x="150.000" y="280" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_80062520: {&#x27;attempt&#x27;: 1}</title>
-<rect x="160.000" y="280" width="8.000" height="8" fill="#bf8700"/>
+<g><title>osPfsFindFile: {&#x27;matched&#x27;: 1}</title>
+<rect x="160.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>__osPfsSelectBank: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="280" width="8.000" height="8" fill="#238636"/>
@@ -2984,7 +2984,7 @@
 <g><title>pi_raw_start_dma: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>__osSiRawStartDma: {&#x27;matched&#x27;: 1}</title>
+<g><title>osSiRawStartDma: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>__osSpRawStartDma: {&#x27;matched&#x27;: 1}</title>
@@ -3023,43 +3023,43 @@
 <g><title>__osPopThread: {&#x27;aside&#x27;: 1}</title>
 <rect x="430.000" y="280" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_8006451C: {&#x27;aside&#x27;: 1}</title>
+<g><title>threadTail: {&#x27;aside&#x27;: 1}</title>
 <rect x="440.000" y="280" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>osDestroyThread: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80064780: {&#x27;attempt&#x27;: 1}</title>
-<rect x="460.000" y="280" width="8.000" height="8" fill="#bf8700"/>
+<g><title>initHardware: {&#x27;matched&#x27;: 1}</title>
+<rect x="460.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800649A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>saveCartTimingRegs: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80064A60: {&#x27;aside&#x27;: 1}</title>
+<g><title>getCauseReg: {&#x27;aside&#x27;: 1}</title>
 <rect x="480.000" y="280" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_80064A70: {&#x27;aside&#x27;: 1}</title>
+<g><title>getStatusReg: {&#x27;aside&#x27;: 1}</title>
 <rect x="490.000" y="280" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>osInvalICache: {&#x27;aside&#x27;: 1}</title>
 <rect x="500.000" y="280" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_80064B00: {&#x27;matched&#x27;: 1}</title>
+<g><title>setFpcsr: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80064B10: {&#x27;aside&#x27;: 1}</title>
+<g><title>setStatusReg: {&#x27;aside&#x27;: 1}</title>
 <rect x="520.000" y="280" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>func_80064B20: {&#x27;aside&#x27;: 1}</title>
 <rect x="530.000" y="280" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_80064B80: {&#x27;matched&#x27;: 1}</title>
+<g><title>siRawReadIo: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80064BD0: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80064BF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>siRawWriteIo: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>osDisableInt: {&#x27;aside&#x27;: 1}</title>
@@ -3092,13 +3092,13 @@
 <g><title>playVoiceClip: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800655A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>fadeVoiceChannels: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80065674: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800656F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>stopOwnerVoices: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800657A8: {&#x27;matched&#x27;: 1}</title>
@@ -3113,7 +3113,7 @@
 <g><title>func_800658D0: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80065940: {&#x27;matched&#x27;: 1}</title>
+<g><title>setSoundVoiceVolume: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800659CC: {&#x27;matched&#x27;: 1}</title>
@@ -3185,34 +3185,34 @@
 <g><title>func_80065E34: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80065EB4: {&#x27;matched&#x27;: 1}</title>
+<g><title>enqueueAudioEvent: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateAudioVoices: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80066244: {&#x27;attempt&#x27;: 1}</title>
-<rect x="200.000" y="290" width="8.000" height="8" fill="#bf8700"/>
+<g><title>stepChannelSequence: {&#x27;matched&#x27;: 1}</title>
+<rect x="200.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800667B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>restartChannelVoice: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateVoiceVolumePan: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800669A0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="230.000" y="290" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateVoicePitch: {&#x27;matched&#x27;: 1}</title>
+<rect x="230.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80066AB4: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80066B24: {&#x27;attempt&#x27;: 1}</title>
-<rect x="250.000" y="290" width="8.000" height="8" fill="#bf8700"/>
+<g><title>stepVoiceEnvelope: {&#x27;matched&#x27;: 1}</title>
+<rect x="250.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80066D00: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80066D1C: {&#x27;matched&#x27;: 1}</title>
+<g><title>stepVoiceLfo: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80066DD4: {&#x27;matched&#x27;: 1}</title>
@@ -3221,11 +3221,11 @@
 <g><title>func_80066E2C: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80066E90: {&#x27;matched&#x27;: 1}</title>
+<g><title>advanceSoundTrack: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80066F54: {&#x27;attempt&#x27;: 1}</title>
-<rect x="310.000" y="290" width="8.000" height="8" fill="#bf8700"/>
+<g><title>advanceVoiceSequence: {&#x27;matched&#x27;: 1}</title>
+<rect x="310.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>approxExp: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="290" width="8.000" height="8" fill="#238636"/>
@@ -3233,7 +3233,7 @@
 <g><title>musRelocateBank: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80067394: {&#x27;matched&#x27;: 1}</title>
+<g><title>randomUpTo: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetSeqChannel: {&#x27;matched&#x27;: 1}</title>
@@ -3245,14 +3245,14 @@
 <g><title>musAddOffsetToEntries: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80067764: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupVoiceClip: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80067814: {&#x27;attempt&#x27;: 1}</title>
-<rect x="390.000" y="290" width="8.000" height="8" fill="#bf8700"/>
+<g><title>allocSeqSlotVoice: {&#x27;matched&#x27;: 1}</title>
+<rect x="390.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800679BC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="400.000" y="290" width="8.000" height="8" fill="#bf8700"/>
+<g><title>startSeqBank: {&#x27;matched&#x27;: 1}</title>
+<rect x="400.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80067C28: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="290" width="8.000" height="8" fill="#238636"/>
@@ -3272,7 +3272,7 @@
 <g><title>readEnvelopeHeader: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80067E20: {&#x27;matched&#x27;: 1}</title>
+<g><title>seqCmdTrackVolume: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80067F04: {&#x27;matched&#x27;: 1}</title>
@@ -3320,7 +3320,7 @@
 <g><title>func_80068120: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006818C: {&#x27;matched&#x27;: 1}</title>
+<g><title>stepActorKeyframe: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80068228: {&#x27;matched&#x27;: 1}</title>
@@ -3371,7 +3371,7 @@
 <g><title>func_80068474: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80068484: {&#x27;matched&#x27;: 1}</title>
+<g><title>seqCmdAllocVoice: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80068554: {&#x27;matched&#x27;: 1}</title>
@@ -3395,7 +3395,7 @@
 <g><title>alSynAllocVoice: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>_allocatePVoice: {&#x27;matched&#x27;: 1}</title>
+<g><title>allocatePVoice: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>alInit: {&#x27;matched&#x27;: 1}</title>
@@ -3437,7 +3437,7 @@
 <g><title>alAudioFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>__allocParam: {&#x27;matched&#x27;: 1}</title>
+<g><title>allocParam: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80069198: {&#x27;matched&#x27;: 1}</title>
@@ -3452,7 +3452,7 @@
 <g><title>_timeToSamplesNoRound: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>_timeToSamples: {&#x27;matched&#x27;: 1}</title>
+<g><title>timeToSamples: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>__nextSampleTime: {&#x27;matched&#x27;: 1}</title>
@@ -3494,7 +3494,7 @@
 <g><title>alCopy: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006A400: {&#x27;matched&#x27;: 1}</title>
+<g><title>allocSynthFxSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>alFxFillDecay: {&#x27;matched&#x27;: 1}</title>
@@ -3563,10 +3563,10 @@
 <g><title>_saveBuffer: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>_filterBuffer: {&#x27;matched&#x27;: 1}</title>
+<g><title>appendFilterCommands: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>_doModFunc: {&#x27;matched&#x27;: 1}</title>
+<g><title>stepModulator: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>alSavePull: {&#x27;aside&#x27;: 1}</title>
@@ -3587,8 +3587,8 @@
 <g><title>initSynFxBuffers: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006CB14: {&#x27;attempt&#x27;: 1}</title>
-<rect x="720.000" y="300" width="8.000" height="8" fill="#bf8700"/>
+<g><title>loadSynFxParams: {&#x27;matched&#x27;: 1}</title>
+<rect x="720.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006CDF4: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="300" width="8.000" height="8" fill="#238636"/>
@@ -3605,7 +3605,7 @@
 <g><title>initDmaPool: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006D064: {&#x27;matched&#x27;: 1}</title>
+<g><title>dmaCacheSweep: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006D134: {&#x27;matched&#x27;: 1}</title>
@@ -3614,7 +3614,7 @@
 <g><title>func_8006D140: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006D1AC: {&#x27;matched&#x27;: 1}</title>
+<g><title>dmaCacheGet: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>osEPiStartDma: {&#x27;matched&#x27;: 1}</title>
@@ -3632,7 +3632,7 @@
 <g><title>func_8006D5E0: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006D640: {&#x27;matched&#x27;: 1}</title>
+<g><title>submitRspTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setupAudioSynthThread: {&#x27;matched&#x27;: 1}</title>
@@ -3647,7 +3647,7 @@
 <g><title>func_8006D9F0: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>ai_dma_start: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioDmaStart: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006DAA0: {&#x27;matched&#x27;: 1}</title>

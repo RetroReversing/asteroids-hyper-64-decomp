@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800130C8(M2C_UNK);                     /* extern */
+M2C_UNK requestSlotLoad(M2C_UNK);                     /* extern */
 M2C_UNK func_80013168();                            /* extern */
 M2C_UNK playSoundEffect(M2C_UNK);                     /* extern */
-M2C_UNK func_800170B4(M2C_UNK);                     /* extern */
+M2C_UNK stopSoundEffect(M2C_UNK);                     /* extern */
 M2C_UNK func_8001D9BC();                            /* extern */
 M2C_UNK func_8001D9CC(s32, M2C_UNK);                /* extern */
 s32 func_800214D0(u16, u16 *);                      /* extern */
@@ -28,7 +28,7 @@ M2C_UNK func_80037708();                            /* extern */
 M2C_UNK func_800485C8(s32);                         /* extern */
 M2C_UNK func_80048A6C(s32);                         /* extern */
 void *allocEntity();                              /* extern */
-M2C_UNK func_80049704();                            /* extern */
+M2C_UNK collectParticleDrawList();                            /* extern */
 M2C_UNK func_80058E20(M2C_UNK);                     /* extern */
 extern M2C_UNK D_80007704;
 extern s32 D_8006DF38;
@@ -46,12 +46,12 @@ extern s32 D_80078DC4;
 extern s32 D_80078DC8;
 extern s32 D_80078DD0;
 extern M2C_UNK sEnemyCounts;
-extern s32 D_80078DE4;
+extern s32 sParticleState;
 extern s16 D_80078EA0;
 extern s16 D_80078EA2;
 extern s32 D_80078EA4;
 extern s32 D_80078EA8;
-extern s32 D_80078EAC;
+extern s32 sActorUpdateTag;
 extern u16 D_80078EB2;
 extern s32 D_80078EBC;
 extern s32 D_80078EC0;
@@ -104,10 +104,10 @@ int *__repair_home0 = &arg0;
     D_80078DC8 = temp_v0;
     if (temp_v0 > 0) {
 loop_4:
-        temp_v0_2 = D_80078EAC + 1;
-        D_80078EAC = temp_v0_2;
+        temp_v0_2 = sActorUpdateTag + 1;
+        sActorUpdateTag = temp_v0_2;
         if (temp_v0_2 == 0) {
-            D_80078EAC = 1;
+            sActorUpdateTag = 1;
         }
         D_80078EC0 = D_80078EBC;
         __base_D_80075F60 = &D_80075F60;
@@ -118,7 +118,7 @@ loop_4:
             D_80075E24 = 0;
             sLevelIndex += 1;
             if (D_80075FA0 != 0) {
-                func_800170B4(0x28);
+                stopSoundEffect(0x28);
                 playSoundEffect(0xF);
                 D_80075FA0 = 0;
             }
@@ -131,7 +131,7 @@ loop_4:
                     temp_v0_3 = allocEntity();
                     if (temp_v0_3 != NULL) {
                         func_80013168();
-                        func_800130C8(0xE);
+                        requestSlotLoad(0xE);
                         var_v0 = 0x1C2;
                         goto block_28;
                     }
@@ -148,7 +148,7 @@ loop_4:
                         func_80013168();
                         var_a0 = 0xE;
 block_27:
-                        func_800130C8(var_a0);
+                        requestSlotLoad(var_a0);
                         var_v0 = 0x1A2;
 block_28:
                         M2C_FIELD(temp_v0_3, s32 *, 0x80) = var_v0;
@@ -224,7 +224,7 @@ block_58:
                 break;
             }
         }
-        if (D_80078DE4 == 1) {
+        if (sParticleState == 1) {
             D_80078EA4 += 1;
         }
         if (D_80078DD0 == 0) {
@@ -233,15 +233,15 @@ block_58:
                 func_80048A6C((*__repair_home0));
             }
         }
-        if (D_80078DE4 == 6) {
-            D_80078DE4 = 1;
+        if (sParticleState == 6) {
+            sParticleState = 1;
             D_8006DF38 = 1;
             if (D_80078DC4 == 0) {
                 func_80013168();
             }
         } else {
             if (D_80078DD0 == 0) {
-                func_80049704();
+                collectParticleDrawList();
             }
             var_s3 += 1;
             if (var_s3 >= D_80078DC8) {

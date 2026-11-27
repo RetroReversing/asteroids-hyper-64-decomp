@@ -55,10 +55,10 @@ extern s32 sMarker2Enabled;
 extern s32 sMarker3Enabled;
 extern s32 D_8007FA34;
 extern u8 sTwoPlayerMode;
-extern s32 D_8007FB60;
-extern s32 D_8007FB64;
-extern s32 D_8007FB68;
-extern s32 D_8007FB6C;
+extern s32 sRegenPhase0;
+extern s32 sRegenPhase1;
+extern s32 sRegenPhase2;
+extern s32 sRegenPhase3;
 extern s32 sSoundOverrideMode;
 extern s32 sSoundPage;
 
@@ -333,7 +333,7 @@ block_86:
         }
         func_80024FCC();
         if (D_8006DF18 != 3) {
-            if (D_8007FB60 != 0) {
+            if (sRegenPhase0 != 0) {
                 if (sTwoPlayerMode == 0) {
                     if (sSoundPage == 5) {
                         sp28 = M2C_FIELD(&D_8000371C, f32 *, 0);
@@ -359,7 +359,7 @@ block_86:
                     drawFontString((u8 *) &sp128, 0x1E, 0x50, 0x3FA66666, (s32) &sp20, 0, 0);
                 }
             }
-            if (D_8007FB64 != 0) {
+            if (sRegenPhase1 != 0) {
                 sp128 = M2C_FIELD(&D_80003744, s32 *, 0);
                 sp12C = M2C_FIELD(&D_80003744, s32 *, 4);
                 sp130 = M2C_FIELD(&D_80003744, s32 *, 8);
@@ -367,7 +367,7 @@ block_86:
                 sp138 = M2C_FIELD(&D_80003744, s32 *, 0x10);
                 drawFontString((u8 *) &sp128, 0x1E, 0x64, 0x3FA66666, (s32) &sp20, 0, 0);
             }
-            if (D_8007FB68 != 0) {
+            if (sRegenPhase2 != 0) {
                 sp128 = M2C_FIELD(&D_80003758, s32 *, 0);
                 sp12C = M2C_FIELD(&D_80003758, s32 *, 4);
                 sp130 = M2C_FIELD(&D_80003758, s32 *, 8);
@@ -375,7 +375,7 @@ block_86:
                 sp138 = M2C_FIELD(&D_80003758, s32 *, 0x10);
                 drawFontString((u8 *) &sp128, 0x1E, 0x6E, 0x3FA66666, (s32) &sp20, 0, 0);
             }
-            if (D_8007FB6C != 0) {
+            if (sRegenPhase3 != 0) {
                 sp128 = M2C_FIELD(&D_8000376C, s32 *, 0);
                 sp12C = M2C_FIELD(&D_8000376C, s32 *, 4);
                 sp130 = M2C_FIELD(&D_8000376C, s32 *, 8);

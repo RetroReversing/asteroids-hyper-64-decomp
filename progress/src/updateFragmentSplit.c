@@ -1,6 +1,6 @@
 s32 lookupActorIndex(void *);
 void *allocEntity(void);
-extern void *sActorUpdateParam;
+extern void *sActorTarget;
 #define F(p, T, o) (*(T *)((char *)(p) + (o)))
 
 /* Shrinks and drifts a fragment each frame; after 17 frames it resets to double scale and spawns a linked child fragment. */ /* Shrinks and drifts a fragment each frame; after 17 frames it resets to full scale and spawns a linked child fragment. */ void updateFragmentSplit(void *fragment) {
@@ -11,9 +11,9 @@ extern void *sActorUpdateParam;
     F(fragment, s32, 0x3C) += 0x7800;
     F(fragment, u16, 0xC) = F(fragment, u16, 0xE) = F(fragment, u16, 0x10) -= 0x300;
     F(fragment, u8, 0x71) = F(fragment, u8, 0x72) = F(fragment, u8, 0x73) = (F(fragment, s32, 0x3C) >> 12) + 8;
-    if (F(sActorUpdateParam, u16, 0x6A) != 0xFFFF) {
-        F(fragment, u16, 0) = F(sActorUpdateParam, u16, 0);
-        F(fragment, u16, 2) = F(sActorUpdateParam, u16, 2);
+    if (F(sActorTarget, u16, 0x6A) != 0xFFFF) {
+        F(fragment, u16, 0) = F(sActorTarget, u16, 0);
+        F(fragment, u16, 2) = F(sActorTarget, u16, 2);
     }
     F(fragment, s32, 0x1C) += 0x51;
     if (F(fragment, s32, 0x34) >= 0x11) {

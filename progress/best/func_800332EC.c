@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void * allocEntity(void); /* matched callee */
 void setRandomEntityVelocity(void *); /* matched callee */
-M2C_UNK func_80032EC0(void *);                      /* extern */
+M2C_UNK placeOnRandomOpenEdge(void *);                      /* extern */
 extern s32 D_80072800;
 extern s32 D_80072804;
 extern s32 D_80072808;
@@ -82,7 +82,7 @@ loop_1:
                 (((Rec_func_800332EC_temp_v0 *) temp_v0)->m40) = (s32) (((Rec_func_800332EC_temp_a0 *) temp_a0)->m18);
             }
             setRandomEntityVelocity(temp_v0);
-            func_80032EC0(temp_v0);
+            placeOnRandomOpenEdge(temp_v0);
             if (D_80072800 != 0) {
                 temp_v0_2 = var_s2 & 0xFF;
                 if (D_80072804 != 0) {

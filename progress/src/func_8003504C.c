@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80034EA0(void *);                      /* extern */
+M2C_UNK spawnDebrisSpark(void *);                      /* extern */
 M2C_UNK applyVelocity();                            /* extern */
 
 void func_8003504C(void *arg0) {
     applyVelocity();
-    func_80034EA0(arg0);
+    spawnDebrisSpark(arg0);
     if (M2C_FIELD(arg0, s16 *, 0) >= 0x55F1) {
         M2C_FIELD(arg0, s16 *, 0x10) = 0xCCC;
         M2C_FIELD(arg0, s16 *, 0xE) = 0xCCC;

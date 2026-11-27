@@ -19,18 +19,18 @@ extern s32 D_8006DFD8;
 extern s32 D_8006DFDC;
 extern s32 D_8006DFE0;
 extern s32 D_8006DFE4;
-extern s32 D_8006DFE8;
-extern s32 D_8006DFEC;
-extern s32 D_8006DFF0;
+extern s32 sSlotCount;
+extern s32 sType4Count;
+extern s32 sType8Count;
 extern s32 D_8006E004;
 extern s32 D_8006E008;
 
 void func_8000F114(void) {
     D_8006DFE0 = 0;
     D_8006DFE4 = 0;
-    D_8006DFE8 = 0;
-    D_8006DFEC = 0;
-    D_8006DFF0 = 0;
+    sSlotCount = 0;
+    sType4Count = 0;
+    sType8Count = 0;
     D_8006DFD8 = D_8006DE8C + 0xF040;
     D_8006DFDC = D_8006DE98;
     D_8006E004 = D_8006DE8C;

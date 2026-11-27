@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *__allocParam();
+void *allocParam();
 
 /* Stops a voice by queuing a stop event: if the voice has a handler, allocates a parameter block, fills it with event type 0xF and the synth time plus the handler's offset, then sends it to the handler's owner as message 3. */
 void alSynStopVoice(void *synth, void *voice) {
@@ -27,7 +27,7 @@ void alSynStopVoice(void *synth, void *voice) {
 
     fn = M2C_FIELD(voice, s32 (**)(void *, s32, void *), 8);
     if (fn != NULL) {
-        evt = __allocParam();
+        evt = allocParam();
         if (evt != NULL) {
             fn = M2C_FIELD(voice, s32 (**)(void *, s32, void *), 8);
             time = *(s32 *)((char *)synth + 0x1C);

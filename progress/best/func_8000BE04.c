@@ -16,7 +16,7 @@ M2C_UNK func_8000B6F4();                            /* extern */
 void *func_8000B9FC(void *, void *, f32 *);         /* extern */
 void *func_8000BB2C(void *, void *, void *, void *); /* extern */
 M2C_UNK func_8000BB70(s16, s16);                    /* extern */
-void *func_8000BBFC(void *, s32);                   /* extern */
+void *appendZBufferClearDlist(void *, s32);                   /* extern */
 void *func_8000BD44(void *);                        /* extern */
 void *func_8000CBA0(void *);                        /* extern */
 void *func_8001541C(void *);                        /* extern */
@@ -38,8 +38,8 @@ extern M2C_UNK D_80056B80;
 extern s32 D_8006DE60;
 extern s32 D_8006DEA0;
 extern s32 D_8006DEA4;
-extern s16 D_8006DEA8;
-extern s16 D_8006DEAA;
+extern s16 gScreenWidth;
+extern s16 gScreenHeight;
 extern s32 D_8006DF20;
 extern s32 D_8006DF60;
 extern M2C_UNK D_8006E8C8;
@@ -49,7 +49,7 @@ extern M2C_UNK D_80081460;
 extern M2C_UNK D_80081B40;
 extern M2C_UNK D_8008F630;
 extern void *D_8008F670;
-extern void *D_80091B98;
+extern void *sSceneLights;
 extern s32 D_80091B9C;
 extern f32 D_800DFE98;
 extern void *D_800DFE9C;
@@ -85,16 +85,16 @@ s32 func_8000BE04(void *arg0) {
     temp_s1 = arg0 + 0x58;
     D_8008F670 = arg0 + 0x1110;
     D_8006DEA0 = M2C_FIELD(arg0, s32 *, 0x27168);
-    D_80091B98 = temp_s1;
+    sSceneLights = temp_s1;
     D_8006DEA4 = D_800DFEA0;
-    __base_D_8006DEA8 = &D_8006DEA8;
-    func_8000BB70((*__base_D_8006DEA8), D_8006DEAA);
+    __base_D_8006DEA8 = &gScreenWidth;
+    func_8000BB70((*__base_D_8006DEA8), gScreenHeight);
     D_800DFE98 = (f32) ((s16) (u16) (*__base_D_8006DEA8) / 2);
-    D_800DFEA4 = (f32) ((s16) (u16) D_8006DEAA / 2);
+    D_800DFEA4 = (f32) ((s16) (u16) gScreenHeight / 2);
     temp_v0 = func_8000B9FC(D_8008F670, temp_s1, &D_800DFEA4);
     D_8008F670 = temp_v0;
     if (D_8006DF60 == 0) {
-        D_8008F670 = func_8000BBFC(temp_v0, D_800DFEA0);
+        D_8008F670 = appendZBufferClearDlist(temp_v0, D_800DFEA0);
     }
     temp_s0 = D_8008F670;
     ((__repair_record_temp_s0*)temp_s0)->field_0 = (s32) ((((*__base_D_8006DEA8) - 1) & 0xFFF) | 0xFF100000);
@@ -105,7 +105,7 @@ s32 func_8000BE04(void *arg0) {
         D_8008F670 = func_8000BD44(D_8008F670);
     }
     temp_ft2 = (f32) (*__base_D_8006DEA8);
-    temp_ft1 = (f32) D_8006DEAA;
+    temp_ft1 = (f32) gScreenHeight;
     if (D_8006DF60 != 0) {
         /*__repair_pointer_balance*/if ((unsigned long)__base_D_8006DEA8 & 0x100) {
 guPerspective(temp_s1, &sp20, 52.0f, temp_ft2 / temp_ft1, D_800004B4, D_800004B8, D_800004BC);

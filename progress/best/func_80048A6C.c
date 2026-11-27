@@ -16,18 +16,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003C078(void *);                      /* extern */
+M2C_UNK updateSparkState(void *);                      /* extern */
 M2C_UNK func_8003C458(void *);                      /* extern */
 M2C_UNK func_8003D310(void *);                      /* extern */
 M2C_UNK func_8003D7FC(void *);                      /* extern */
-M2C_UNK func_8003DCD0(void *);                      /* extern */
+M2C_UNK updateOrbitingSpriteState(void *);                      /* extern */
 M2C_UNK func_80048504(void *);                      /* extern */
 M2C_UNK func_80048520(void *);                      /* extern */
 M2C_UNK func_80048544();                            /* extern */
 M2C_UNK func_8004F764(void *);                      /* extern */
-M2C_UNK func_80052898(void *);                      /* extern */
+M2C_UNK updateActorState(void *);                      /* extern */
 extern void *sEntityPool;
-extern s32 D_80078DE4;
+extern s32 sParticleState;
 
 void func_80048A6C(void) {
     s32 temp_v0;
@@ -39,7 +39,7 @@ void func_80048A6C(void) {
     var_s0 = sEntityPool;
     do {
         temp_v1 = M2C_FIELD(var_s0, s32 *, 0x80);
-        if ((temp_v1 != 0) && ((temp_v1 >= 0x407) || (temp_v1 == 3) || (D_80078DE4 != 2)) && (temp_v0 = M2C_FIELD(var_s0, s32 *, 0x80), (((u32) (temp_v0 - 1) < 0x419U) != 0))) {
+        if ((temp_v1 != 0) && ((temp_v1 >= 0x407) || (temp_v1 == 3) || (sParticleState != 2)) && (temp_v0 = M2C_FIELD(var_s0, s32 *, 0x80), (((u32) (temp_v0 - 1) < 0x419U) != 0))) {
             switch (temp_v0) {
             case 0x2:
                 func_80048520(var_s0);
@@ -50,7 +50,7 @@ void func_80048A6C(void) {
                 var_s1 += 1;
                 break;
             case 0xC8:
-                func_80052898(var_s0);
+                updateActorState(var_s0);
                 var_s1 += 1;
                 break;
             case 0x66:
@@ -58,11 +58,11 @@ void func_80048A6C(void) {
                 var_s1 += 1;
                 break;
             case 0xC9:
-                func_8003DCD0(var_s0);
+                updateOrbitingSpriteState(var_s0);
                 var_s1 += 1;
                 break;
             case 0x65:
-                func_8003C078(var_s0);
+                updateSparkState(var_s0);
                 var_s1 += 1;
                 break;
             case 0x67:

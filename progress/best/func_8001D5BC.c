@@ -31,12 +31,12 @@ extern s32 D_8006DF60;
 extern s32 D_80071758;
 extern s32 D_8007175C;
 extern s32 D_80071760;
-extern u32 D_80071768;
+extern u32 sSceneMatrixIndex;
 extern u32 D_80071774;
-extern M2C_UNK D_80078578;
+extern M2C_UNK sModelHandles;
 extern s32 sAssetHeap;
 extern s32 D_80083AB4;
-extern s32 D_80091B98;
+extern s32 sSceneLights;
 
 typedef struct {
     s16 m0;
@@ -147,16 +147,16 @@ void func_8001D5BC(M2C_UNK *arg0) {
     temp_v1 = (((Rec_func_8001D5BC_arg0 *) arg0)->m80);
     if (temp_v1 == 0x64) {
         (((Rec_func_8001D5BC_arg0 *) arg0)->m77) = 0U;
-        func_8001A620(&D_80078578, NULL, 0, 0);
+        func_8001A620(&sModelHandles, NULL, 0, 0);
         return;
     }
     if (D_8006DF60 != 0) {
         if ((temp_v1 == 0x25A) && ((((Rec_func_8001D5BC_arg0 *) arg0)->m86) == 1)) {
-            func_8001A620(arg0, &D_80078578, 0, 0, 0);
+            func_8001A620(arg0, &sModelHandles, 0, 0, 0);
         }
     } else if ((u32) D_80071774 < 8U) {
         D_80071774 += 1;
-        if ((u32) D_80071768 < 0x80U) {
+        if ((u32) sSceneMatrixIndex < 0x80U) {
             if (D_8006DE58 == 0) {
                 var_v1 = sAssetHeap;
             } else {
@@ -188,16 +188,16 @@ void func_8001D5BC(M2C_UNK *arg0) {
                 sp48 = D_80001AB0;
                 temp_fv0_2 = -(f32) (((Rec_func_8001D5BC_arg0 *) arg0)->m2) / D_80001AAC;
                 sp44 = temp_fv0_2;
-                guPosition(D_80091B98 + ((D_80071768 << 6) + 0xB8), sp30, sp34, sp38, sp20, temp_fv0, temp_fv0_2, D_80001AB0);
+                guPosition(sSceneLights + ((sSceneMatrixIndex << 6) + 0xB8), sp30, sp34, sp38, sp20, temp_fv0, temp_fv0_2, D_80001AB0);
                 sp50 = 1;
                 temp_t0 = gDisplayListPtr;
                 temp_a0_2 = gDisplayListPtr + 8;
-                temp_v0 = (D_80071768 << 6) + 0xB8;
+                temp_v0 = (sSceneMatrixIndex << 6) + 0xB8;
                 (((Rec_func_8001D5BC_temp_t0 *) temp_t0)->m0) = 0xDA380003;
-                temp_a3 = D_80071768 + 1;
+                temp_a3 = sSceneMatrixIndex + 1;
                 gDisplayListPtr = temp_a0_2;
-                D_80071768 = temp_a3;
-                (((Rec_func_8001D5BC_temp_t0 *) temp_t0)->m4) = (s32) (D_80091B98 + temp_v0 + 0x80000000);
+                sSceneMatrixIndex = temp_a3;
+                (((Rec_func_8001D5BC_temp_t0 *) temp_t0)->m4) = (s32) (sSceneLights + temp_v0 + 0x80000000);
                 gDisplayListPtr = func_800104F4(temp_a0_2, var_s2 - 1, &sp50, temp_a3);
                 if (sp50 != 0) {
                     D_80071760 = 0;

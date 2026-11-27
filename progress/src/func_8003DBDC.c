@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK playSoundEffect(M2C_UNK);                     /* extern */
-M2C_UNK func_800170B4(M2C_UNK);                     /* extern */
+M2C_UNK stopSoundEffect(M2C_UNK);                     /* extern */
 M2C_UNK releaseEntity(s32);                   /* extern */
 extern s32 D_80075FA0;
 extern u8 D_80075FA8;
 
 void func_8003DBDC(s32 arg0) {
     u8 *__base_D_80075FA8;
-    func_800170B4(0x28);
+    stopSoundEffect(0x28);
     playSoundEffect(0xF);
     D_80075FA0 = 0;
     __base_D_80075FA8 = &D_80075FA8;

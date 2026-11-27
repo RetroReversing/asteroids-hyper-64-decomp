@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8000F114();                            /* extern */
-M2C_UNK func_80027A58(M2C_UNK);                     /* extern */
+M2C_UNK loadShellAsset(M2C_UNK);                     /* extern */
 extern s32 D_8006DF14;
 extern s32 D_8007281C;
 extern s32 D_80072828;
@@ -24,7 +24,7 @@ void func_8002ED44(void) {
     func_8000F114();
     D_8007282C = 0;
     D_80072828 = 1;
-    func_80027A58(3);
+    loadShellAsset(3);
     D_80072890 = 1;
     D_8006DF14 = 1;
     D_8007281C = 0;

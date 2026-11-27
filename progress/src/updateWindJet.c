@@ -23,17 +23,17 @@ typedef struct {
 s32 playSoundEffect(s16);
 s16 angleSin(s16);
 s16 angleCos(s16);
-s16 func_8003DE64(void *, s32, s32, void *);
+s16 turnActorTowardTarget(void *, s32, s32, void *);
 u32 vectorLength(s32, s32);
 extern Pos sSpriteScreenPos;
-extern Ship *sActorUpdateParam;
+extern Ship *sActorTarget;
 
 /* Wind jet hazard: while the player is in range and inside the jet's cone, pushes the player along the jet's heading (with a sound every 30 frames); the jet releases itself when the player is out of range or gone. */
 void updateWindJet(Obj *jet) {
     s16 angleError;
 
-    angleError = func_8003DE64(jet, 0x11, 0, sActorUpdateParam);
-    if (vectorLength(sSpriteScreenPos.x - jet->x, sSpriteScreenPos.y - jet->y) >= 0x2001U || sActorUpdateParam->state == 0xFFFF) {
+    angleError = turnActorTowardTarget(jet, 0x11, 0, sActorTarget);
+    if (vectorLength(sSpriteScreenPos.x - jet->x, sSpriteScreenPos.y - jet->y) >= 0x2001U || sActorTarget->state == 0xFFFF) {
         jet->dead = 1;
         return;
     }
@@ -42,7 +42,7 @@ void updateWindJet(Obj *jet) {
             playSoundEffect(0x3A);
             jet->timer = 0x1E;
         }
-        sActorUpdateParam->vx += angleCos(jet->angle) >> 2;
-        sActorUpdateParam->vy -= angleSin(jet->angle) >> 2;
+        sActorTarget->vx += angleCos(jet->angle) >> 2;
+        sActorTarget->vy -= angleSin(jet->angle) >> 2;
     }
 }

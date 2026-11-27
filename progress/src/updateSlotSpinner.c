@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void releaseEntity(void *); /* matched callee */
 extern M2C_UNK D_8007FA80;
 extern s32 D_8007FC90;
-extern s32 D_8007FC94;
+extern s32 sFireCooldownActive;
 extern s32 D_8007FC9C;
 extern s32 D_8007FCA0;
 extern s32 D_8007FCA8;
@@ -65,7 +65,7 @@ extern s32 sCooldownActive;
     } else {
         slotIndexAlt = M2C_FIELD(entity, u8 *, 0x6E);
         if (slotIndexAlt == 0) {
-            cooldownFlag = D_8007FC94;
+            cooldownFlag = sFireCooldownActive;
             goto block_19;
         }
         if (slotIndexAlt == 1) {

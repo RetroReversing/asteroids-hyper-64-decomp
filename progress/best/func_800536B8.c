@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 void * allocEntity(void); /* matched callee */
-s32 func_800170B4(s16); /* matched callee */
+s32 stopSoundEffect(s16); /* matched callee */
 void func_8002ED44(void); /* matched callee */
 void releaseEntity(void *); /* matched callee */
 void initSoundVoices(void); /* matched callee */
-M2C_UNK func_80010DC0(u8);                          /* extern */
+M2C_UNK stopControllerRumble(u8);                          /* extern */
 M2C_UNK func_80021970(s32, u32 *, s32);             /* extern */
 extern s32 D_8006DF28;
 extern s32 D_8006DF2C;
@@ -32,7 +32,7 @@ extern s32 D_80072804;
 extern s32 D_80072808;
 extern s32 D_8007280C;
 extern s32 D_80078B00;
-extern s32 D_80078DE4;
+extern s32 sParticleState;
 extern s32 D_80078EA8;
 extern u32 sLevelIndex;
 extern M2C_UNK D_8007F99C;
@@ -64,7 +64,7 @@ void func_800536B8(void *arg0) {
     M2C_FIELD(arg0, u16 *, 0xE) = temp_v1;
     M2C_FIELD(arg0, u16 *, 0xC) = temp_v1;
     if (((u32) (temp_v0 & 0xFF) < 0x20U) || (D_8006DF60 != 0)) {
-        func_800170B4(5);
+        stopSoundEffect(5);
         var_a2 = 1;
         if (M2C_FIELD(arg0, s32 *, 0x3C) == 0) {
             if (((sLevelIndex != 0) || (sSoundPage != 1) || (D_8006DFA0 != 0)) && (M2C_FIELD(arg0, u8 *, 0x6E) == 0)) {
@@ -133,7 +133,7 @@ void func_800536B8(void *arg0) {
         }
         if ((((u8) M2C_FIELD(arg0, u8 *, 0x6E) < 4U) && (sTwoPlayerMode == 0)) || (var_a2 != 0)) {
             if (((u32) sLevelIndex >= 0xFU) && (sTwoPlayerMode == 0)) {
-                D_80078DE4 = 3;
+                sParticleState = 3;
                 sLevelIndex = 0;
                 switch (sSoundPage) {
                 case 1:
@@ -148,7 +148,7 @@ block_61:
                     if ((D_8006DF2C == 0) && (sTwoPlayerMode == 0)) {
                         func_8002ED44();
                     }
-                    func_80010DC0(M2C_FIELD(arg0, u8 *, 0x6E));
+                    stopControllerRumble(M2C_FIELD(arg0, u8 *, 0x6E));
                     return;
                 case 2:
                     var_v0 = 3;
@@ -160,7 +160,7 @@ block_61:
                     goto block_61;
                 case 6:
                     sSoundPage = 7;
-                    D_80078DE4 = 6;
+                    sParticleState = 6;
                     D_8006DF2C = 1;
                     return;
                 case 3:
@@ -178,7 +178,7 @@ block_61:
             }
         } else {
 block_68:
-            func_80010DC0(M2C_FIELD(arg0, u8 *, 0x6E));
+            stopControllerRumble(M2C_FIELD(arg0, u8 *, 0x6E));
             releaseEntity(arg0);
         }
     }

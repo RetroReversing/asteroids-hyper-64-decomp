@@ -1,13 +1,13 @@
-extern s32 D_8006DE24;
-extern u8 D_80084D80[];
-extern u8 D_80084F50[];
+extern s32 sServiceState;
+extern u8 sServiceMsgQueue[];
+extern u8 sServiceReplyQueue[];
 void osSendMesg(void *, void *, s32);
 void osRecvMesg(void *, void *, s32);
-s32 func_80009510(void);
-void func_80009C5C(u32, u8 *, u32);
-void func_800097D8(u32, u8 *, u32);
+s32 disableInterrupts(void);
+void storeBytes(u32, u8 *, u32);
+void readRomBlock(u32, u8 *, u32);
 s32 func_8000A7BC(s32, s32, s32, s32);
-void func_80009544(s32);
+void restoreInterrupts(s32);
 
 typedef struct {
     s32 src;
@@ -28,7 +28,7 @@ s32 writeFileChunked(s32 handle, u8 *buffer, u32 size) {
     u32 chunk;
     s32 total = 0;
 
-    if (D_8006DE24 == 2) {
+    if (sServiceState == 2) {
         while (size != 0) {
             chunk = size;
             if (size > 0x8000) {
@@ -41,9 +41,9 @@ s32 writeFileChunked(s32 handle, u8 *buffer, u32 size) {
             msg.handle2 = handle;
             msg.dst = chunk;
             msg.unk18 = 0;
-            msg.reply = D_80084F50;
-            osSendMesg(D_80084D80, &msg, 1);
-            osRecvMesg(D_80084F50, &bytesWritten, 1);
+            msg.reply = sServiceReplyQueue;
+            osSendMesg(sServiceMsgQueue, &msg, 1);
+            osRecvMesg(sServiceReplyQueue, &bytesWritten, 1);
             if (bytesWritten == 0) {
                 break;
             }
@@ -52,13 +52,13 @@ s32 writeFileChunked(s32 handle, u8 *buffer, u32 size) {
             total += bytesWritten;
         }
     } else {
-        savedMask = func_80009510();
+        savedMask = disableInterrupts();
         while (size != 0) {
             chunk = size;
             if (size > 0x8000) {
                 chunk = 0x8000;
             }
-            func_80009C5C(0xB1FF0000, buffer, chunk);
+            storeBytes(0xB1FF0000, buffer, chunk);
             bytesWritten = func_8000A7BC(0x606, handle, chunk, 0);
             if (bytesWritten == 0) {
                 break;
@@ -67,7 +67,7 @@ s32 writeFileChunked(s32 handle, u8 *buffer, u32 size) {
             size -= bytesWritten;
             total += bytesWritten;
         }
-        func_80009544(savedMask);
+        restoreInterrupts(savedMask);
     }
     return total;
 }

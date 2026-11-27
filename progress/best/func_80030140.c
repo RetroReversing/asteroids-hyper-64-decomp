@@ -17,16 +17,16 @@ extern f32 m2c_fbits;
 #endif
 
 void drawFontString(u8 *, s32, s32, s32, s32, s32, s32); /* matched callee */
+s32 drawTextString(s32, u8 *, f32 *); /* matched callee */
 void func_8000F114(void); /* matched callee */
 s32 func_80021BC0(void); /* matched callee */
 void func_80023340(u8 *, s32, s32, s32, s32, s32); /* matched callee */
 s32 func_8002E7FC(void); /* matched callee */
 void * memSet(void *, s32, u32); /* matched callee */
-M2C_UNK func_80015564(); /* extern */
+void updateMainMenuInput(void); /* matched callee */
 M2C_UNK func_80015630(M2C_UNK *, f32 *, s32 *, void **); /* extern */
-M2C_UNK func_800156C4(M2C_UNK);                     /* extern */
+M2C_UNK loadModelViewMatrix(M2C_UNK);                     /* extern */
 M2C_UNK func_800219F8(M2C_UNK, s32 *);              /* extern */
-M2C_UNK updateMainMenuInput();                            /* extern */
 M2C_UNK sprintf();              /* extern */
 extern u8 D_80005AAC;
 extern u8 D_80005ABC;
@@ -39,7 +39,7 @@ extern M2C_UNK D_80005AF4;
 extern M2C_UNK D_80005B04;
 extern M2C_UNK D_80005B18;
 extern u8 D_80005B2C;
-extern M2C_UNK D_80005B3C;
+extern u8 D_80005B3C;
 extern f32 D_80005B48;
 extern s32 D_80005B4C;
 extern s32 D_80005B50;
@@ -47,7 +47,6 @@ extern s32 D_80005B54;
 extern f32 D_80005B58;
 extern f32 D_80005B5C;
 extern s32 D_8006DEFC;
-extern void *gDisplayListPtr;
 extern s32 D_8006DF14;
 extern s32 D_8006DF28;
 extern s32 D_8006DF34;
@@ -57,7 +56,7 @@ extern s32 D_8007281C;
 extern s32 D_80072820;
 extern s32 D_8007288C;
 extern u32 D_80075C80;
-extern M2C_UNK D_80075CAC;
+extern u8 D_80075CAC;
 extern M2C_UNK D_80075D3C;
 extern u8 **D_80075D40;
 extern s32 D_80075D4C;
@@ -68,6 +67,7 @@ extern s32 D_80075D5C;
 extern s32 D_80075D60;
 extern s32 D_80078DA0;
 extern s32 D_80078DC4;
+extern void *gDisplayListPtr;
 
 void func_80030140(void) {
     f32 sp20[3];
@@ -78,7 +78,6 @@ void func_80030140(void) {
     u8 sp88;
     u8 sp89;
     M2C_UNK *var_a1;
-    M2C_UNK *var_s1_2;
     f32 temp_fs0;
     s32 temp_fs0_2;
     s32 temp_fs0_3;
@@ -90,6 +89,7 @@ void func_80030140(void) {
     u32 var_s0_2;
     u8 **temp_s2;
     u8 **var_s2;
+    u8 *var_s1_2;
     void *temp_a0;
     void *temp_t0;
     void *temp_t1;
@@ -164,7 +164,7 @@ block_14:
         M2C_FIELD(temp_t1, s32 *, 4) = 0;
         sp20[2] = temp_fs0;
         func_80015630(&sp30, sp20, sp40, &gDisplayListPtr);
-        func_800156C4(0);
+        loadModelViewMatrix(0);
         sp20[2] = temp_fs0;
     } else {
         if (D_8006DF38 != 0) {
@@ -220,7 +220,7 @@ block_14:
                 D_80075C80 += 1;
                 sp20[0] = D_80005B58;
                 sp20[1] = D_80005B5C;
-                func_80015564(0, &D_80005B3C, sp20, &D_80075C80);
+                drawTextString(0, &D_80005B3C, sp20);
                 return;
             }
             D_8006DF14 = 1;
@@ -258,7 +258,7 @@ block_14:
                     M2C_FIELD(temp_v1_3, s32 *, 4) = 0;
                     sp20[0] = (f32) M2C_FIELD(var_s1_2, s32 *, 0x40);
                     sp20[1] = (f32) M2C_FIELD(var_s1_2, s32 *, 0x44);
-                    func_80015564(0, var_s1_2, sp20);
+                    drawTextString(0, var_s1_2, sp20);
                 }
                 var_s0_2 += 1;
                 var_s1_2 += 0x48;

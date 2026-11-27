@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800329E0(void *);                      /* extern */
+M2C_UNK applyScaledVelocity(void *);                      /* extern */
 M2C_UNK applyVelocity();                            /* extern */
 M2C_UNK releaseEntity(void *);                      /* extern */
 
@@ -30,5 +30,5 @@ void func_8003A824(void *arg0) {
         do { releaseEntity(arg0); } while (0);
         return;
     }
-    func_800329E0(arg0);
+    applyScaledVelocity(arg0);
 }

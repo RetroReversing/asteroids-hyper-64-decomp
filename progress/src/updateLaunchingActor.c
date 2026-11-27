@@ -1,5 +1,5 @@
 extern s32 D_8006E9E8;
-extern s32 sActorUpdateParam;
+extern s32 sActorTarget;
 /* Per-frame update for an actor in its launch phase. For the first 0x15 frames it only counts up. After that it
  * starts the launch: it sets full scale on the actor and its partner, moves the actor along its heading, and
  * copies its spin and motion state to the partner. Each pending hit spawns a sound slot and counts down. */
@@ -16,14 +16,14 @@ void updateLaunchingActor(void *actor) {
         playSoundEffect(0x53);
         (*(s32 *)((char *)(actor) + 0x34)) = 0x1000;
         (*(s32 *)((char *)((*(void **)((char *)(actor) + 0x48))) + 0x34)) = 0x1000;
-        func_8003DE64(actor, (*(u8 *)((char *)(actor) + 0x86)), 0, sActorUpdateParam);
+        turnActorTowardTarget(actor, (*(u8 *)((char *)(actor) + 0x86)), 0, sActorTarget);
         (*(s32 *)((char *)(actor) + 0x20)) = (s32) ((s32) ((s16) angleCos((*(s16 *)((char *)(actor) + 0x1E))) * (*(s32 *)((char *)(actor) + 0x34))) >> 9);
         (*(s32 *)((char *)(actor) + 0x24)) = (s32) ((s32) -((s16) angleSin((*(s16 *)((char *)(actor) + 0x1E))) * (*(s32 *)((char *)(actor) + 0x34))) >> 9);
     }
     applyVelocity(actor);
-    func_8004FD00(actor);
+    wrapActorAngles(actor);
     applyVelocity((*(void **)((char *)(actor) + 0x48)));
-    func_8004FD00((*(void **)((char *)(actor) + 0x48)));
+    wrapActorAngles((*(void **)((char *)(actor) + 0x48)));
     spinAngle = (*(s32 *)((char *)(actor) + 0x18)) + 0x51;
     (*(s32 *)((char *)(actor) + 0x18)) = spinAngle;
     (*(s32 *)((char *)((*(void **)((char *)(actor) + 0x48))) + 0x18)) = spinAngle;
@@ -47,7 +47,7 @@ void updateLaunchingActor(void *actor) {
         remainingHits = D_8006E9E8 - 1;
         D_8006E9E8 = (unsigned)remainingHits;
         if (remainingHits == 0) {
-            func_800170B4(0x53);
+            stopSoundEffect(0x53);
         }
     }
 }

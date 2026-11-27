@@ -21,8 +21,8 @@ extern M2C_UNK D_1000000;
 extern f32 D_800004B0;
 extern M2C_UNK D_8006DE78;
 extern s32 D_8006DE9C;
-extern s16 D_8006DEA8;
-extern s16 D_8006DEAA;
+extern s16 gScreenWidth;
+extern s16 gScreenHeight;
 
 typedef struct {
     s32 m0;
@@ -77,6 +77,6 @@ s32 func_8000B9FC(void *arg0, s32 arg1) {
     (((Rec_func_8000B9FC_temp_s0_4 *) temp_s0_4)->m8) = 0xDE000000;
     (((Rec_func_8000B9FC_temp_s0_5 *) temp_s0_5)->m4) = &D_1000000;
     (((Rec_func_8000B9FC_temp_s0_5 *) temp_s0_5)->m8) = 0xED000000;
-    (((Rec_func_8000B9FC_temp_s0 *) temp_s0)->m4) = (s32) ((((s32) ((f32) D_8006DEA8 * D_800004B0) & 0xFFF) << 0xC) | ((s32) ((f32) D_8006DEAA * D_800004B0) & 0xFFF));
+    (((Rec_func_8000B9FC_temp_s0 *) temp_s0)->m4) = (s32) ((((s32) ((f32) gScreenWidth * D_800004B0) & 0xFFF) << 0xC) | ((s32) ((f32) gScreenHeight * D_800004B0) & 0xFFF));
     return temp_s0 + 8;
 }

@@ -18,7 +18,7 @@ s32 angleSin(s16);                             /* extern */
 s32 angleCos(s16);                             /* extern */
 M2C_UNK applyVelocity();                            /* extern */
 void *allocEntity(void);                            /* extern */
-M2C_UNK func_8004FD00(void *);                      /* extern */
+M2C_UNK wrapActorAngles(void *);                      /* extern */
 extern s32 D_80075E20;
 extern s32 D_80075F60;
 extern M2C_UNK sEnemyCounts;
@@ -29,7 +29,7 @@ extern M2C_UNK sEnemyCounts;
     void *spark;
 
     applyVelocity();
-    do { func_8004FD00(emitter); } while (0);
+    do { wrapActorAngles(emitter); } while (0);
     i = 0;
     M2C_FIELD(emitter, s32 *, 0x34) = (s32) (M2C_FIELD(emitter, s32 *, 0x34) + 1);
     M2C_FIELD(emitter, s32 *, 0x1C) = (s32) (M2C_FIELD(emitter, s32 *, 0x1C) + 0x20);

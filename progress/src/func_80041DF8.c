@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK launchEdgeEnemy();                            /* extern */
 M2C_UNK updateEnemyChase();                            /* extern */
-M2C_UNK func_80041C08();                            /* extern */
-M2C_UNK func_80041C98();                            /* extern */
+M2C_UNK spawnAltReplacementAndRelease();                            /* extern */
+M2C_UNK updateActorLaunchPhase();                            /* extern */
 M2C_UNK updateActorCountdown();                            /* extern */
 
 void func_80041DF8(void *arg0) {
@@ -27,13 +27,13 @@ void func_80041DF8(void *arg0) {
         launchEdgeEnemy();
         return;
     case 2:
-        func_80041C08();
+        spawnAltReplacementAndRelease();
         return;
     case 1:
         updateEnemyChase();
         return;
     case 3:
-        func_80041C98();
+        updateActorLaunchPhase();
         return;
     case 4:
         updateActorCountdown();

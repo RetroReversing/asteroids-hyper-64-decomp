@@ -7,36 +7,37 @@ s32 osDisableInt();
 s32 osRestoreInt();
 s32 __osDequeueThread();
 extern void *D_80081FA8;
-extern void *D_80081FB0;
+extern void *sRunningThread;
 static inline s32 *inline_fn(int arg0)
 {
   return (s32 *) (((char *) D_80081FA8) + arg0);
 }
 
-void osSetThreadPri(void *arg0, s32 arg1)
+/* Sets a thread's priority (NULL means the running thread). If the thread is queued it is re-queued, and the scheduler is asked to switch if the running thread now has lower priority. */
+void osSetThreadPri(void *thread, s32 priority)
 {
   int new_var;
-  s32 temp_s2;
-  arg0 = arg0;
-  temp_s2 = osDisableInt();
-  if (arg0 == NULL)
+  s32 savedInt;
+  thread = thread;
+  savedInt = osDisableInt();
+  if (thread == NULL)
   {
-    arg0 = D_80081FB0;
+    thread = sRunningThread;
   }
-  if ((*((s32 *) (((char *) arg0) + 4))) != arg1)
+  if ((*((s32 *) (((char *) thread) + 4))) != priority)
   {
-    new_var = arg0 != D_80081FB0;
-    *((s32 *) (((char *) arg0) + 4)) = arg1;
-    if (new_var && ((*((u16 *) (((char *) arg0) + 0x10))) != 1))
+    new_var = thread != sRunningThread;
+    *((s32 *) (((char *) thread) + 4)) = priority;
+    if (new_var && ((*((u16 *) (((char *) thread) + 0x10))) != 1))
     {
-      __osDequeueThread(*((s32 *) (((char *) arg0) + 8)), arg0);
-      __osEnqueueThread(*((s32 *) (((char *) arg0) + 8)), arg0);
+      __osDequeueThread(*((s32 *) (((char *) thread) + 8)), thread);
+      __osEnqueueThread(*((s32 *) (((char *) thread) + 8)), thread);
     }
-    if ((*((s32 *) (((char *) D_80081FB0) + 4))) < (*inline_fn(4)))
+    if ((*((s32 *) (((char *) sRunningThread) + 4))) < (*inline_fn(4)))
     {
-      *((s16 *) (((char *) D_80081FB0) + 0x10)) = 2;
+      *((s16 *) (((char *) sRunningThread) + 0x10)) = 2;
       func_800643BC(&D_80081FA8);
     }
   }
-  osRestoreInt(temp_s2);
+  osRestoreInt(savedInt);
 }

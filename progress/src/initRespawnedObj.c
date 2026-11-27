@@ -30,12 +30,12 @@ void playSoundEffect(s32);
 void stopAllSounds(void);
 u16 lookupSoundPageValue(void *);
 void respawnOnOpenEdge(void *);
-s32 func_8003E3AC(void *);
+s32 randomTargetSpread(void *);
 s16 angleSin(s16);
 s16 angleCos(s16);
 s16 vectorToAngle(s32, s32);
 s32 nextRandom(void);
-extern s32 D_8006E9D0, D_8006E9D4, D_8006E9D8, bossWarningTimer, bossWarningBlinkTimer, D_8006E9E4, D_8006E9E8, D_8006E9EC, D_8006E9F0, D_8006E9F4, sBombTimer, D_8006E9FC;
+extern s32 D_8006E9D0, D_8006E9D4, sSlideReverse, bossWarningTimer, bossWarningBlinkTimer, D_8006E9E4, D_8006E9E8, D_8006E9EC, D_8006E9F0, D_8006E9F4, sBombTimer, D_8006E9FC;
 
 /* Re-initializes an object when it respawns: waits out its respawn delay, then
  * clears its motion, places it at the spawn point, sets its velocity from the
@@ -56,7 +56,7 @@ void initRespawnedObj(Obj15AF0 *obj) {
     obj->x38 = 0;
     obj->x34 = 0;
     respawnOnOpenEdge(obj);
-    startValue = func_8003E3AC(obj);
+    startValue = randomTargetSpread(obj);
     if (startValue == 0) {
         obj->x34 = 0x3000;
     } else {
@@ -85,7 +85,7 @@ void initRespawnedObj(Obj15AF0 *obj) {
     D_8006E9F4 = 0;
     sBombTimer = 0;
     obj->x0 = -0x61A8;
-    D_8006E9D8 = 0;
+    sSlideReverse = 0;
     D_8006E9D0 = 0;
     D_8006E9E4 = 0;
     obj->x14 = 0;

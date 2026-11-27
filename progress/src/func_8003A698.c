@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800390F8();                            /* extern */
+M2C_UNK updateStepRemainder();                            /* extern */
 M2C_UNK releaseEntity(void *);                      /* extern */
 extern s32 D_80075F60;
 extern s32 playerScores;
@@ -24,7 +24,7 @@ void func_8003A698(void *arg0) {
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x34) + 1;
     M2C_FIELD(arg0, s32 *, 0x34) = temp_v0;
     M2C_FIELD(arg0, s32 *, 0x30) = (s32) (temp_v0 >> 2);
-    func_800390F8();
+    updateStepRemainder();
     temp_v0_2 = 0x78 - M2C_FIELD(arg0, u8 *, 0x37);
     M2C_FIELD(arg0, s8 *, 0x73) = temp_v0_2;
     M2C_FIELD(arg0, s8 *, 0x72) = temp_v0_2;

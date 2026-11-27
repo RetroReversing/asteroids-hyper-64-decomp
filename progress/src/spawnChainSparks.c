@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800170B4();
+s32 stopSoundEffect();
 s32 spawnEffectFromEntity();
 void *allocEntity();
 s32 releaseEntity();
@@ -26,7 +26,7 @@ s32 nextRandom();
     void *segment;
     u16 segY;
 
-    func_800170B4(0x60);
+    stopSoundEffect(0x60);
     if (M2C_FIELD(head, u8 *, 0x6C) == 0) {
         segment = head;
         if (head != NULL) {

@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 extern s32 D_80071754;
 extern s32 D_80071758;
 extern s32 D_80071760;
-extern s32 D_80071768;
+extern s32 sSceneMatrixIndex;
 extern s32 D_80071774;
 
 void func_8001D990(void) {
-    D_80071768 = 0;
+    sSceneMatrixIndex = 0;
     D_80071758 = 0;
     D_80071760 = 0;
     D_80071754 = 0;

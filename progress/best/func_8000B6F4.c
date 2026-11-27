@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern u16 D_8006DEB4;
-extern void *D_800DFE8C;
-extern void *D_800DFE94;
+extern void *sFrameBuffer0;
+extern void *sFrameBuffer1;
 
 void func_8000B6F4(void) {
     s16 *temp_v1;
@@ -25,8 +25,8 @@ void func_8000B6F4(void) {
 
     var_a1 = 0;
     if ((*(s32 *)&D_8006DEB4) != 0) {
-        var_a2 = D_800DFE8C;
-        var_a0 = D_800DFE94;
+        var_a2 = sFrameBuffer0;
+        var_a0 = sFrameBuffer1;
         do {
             temp_v1 = var_a2 + 0x12C78;
             *temp_v1 = 0xFFFF;

@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80037648();                            /* extern */
-M2C_UNK func_80046590();                            /* extern */
-M2C_UNK func_80046820();                            /* extern */
+M2C_UNK queueSoundPageSounds();                            /* extern */
+M2C_UNK loadMeshList();                            /* extern */
 
 void hiscore_refresh_all(void) {
-    func_80046820();
-    func_80046590();
+    loadMeshList();
+    queueSoundPageSounds();
     func_80037648();
 }

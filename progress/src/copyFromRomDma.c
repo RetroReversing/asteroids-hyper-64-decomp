@@ -2,14 +2,14 @@ u8 func_8000979C(u32);
 u32 readRomWord(u32);
 s32 func_8005B8A0(void *, s32, s32, u32, void *, u32, void *);
 s32 func_8005A650(void *, void *, s32);
-extern s32 D_8006DE20;
+extern s32 sDriveThreadStarted;
 extern u8 piMsgQueue[], piIoMsg[];
 
 /* Copies len bytes from ROM address src into dst, using PI DMA for 16-byte aligned blocks when available. */ void copyFromRomDma(u32 src, u8 *dst, u32 len) {
     s32 dmaStatus = 0;
     u32 word;
 
-    if (D_8006DE20 == 0) {
+    if (sDriveThreadStarted == 0) {
         dmaStatus = -1;
     }
     while (len != 0 && (src & 3) != 0) {

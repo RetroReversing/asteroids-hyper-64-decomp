@@ -57,11 +57,11 @@ void func_80037CA8(void *arg0) {
         goto block_4;
     }
 block_4:
-    temp_a1_2 = M2C_FIELD(arg0, s32 *, 0x38);
-    temp_a2 = temp_a1_2 - 1;
+    temp_a1 = M2C_FIELD(arg0, s32 *, 0x38);
+    temp_a2 = temp_a1 - 1;
     temp_v0_2 = *(s32 *)((temp_a2 * 8) + D_80075E48);
     temp_a0_2 = *(s32 *)(((temp_a2 * 8) | 4) + D_80075E48);
-    temp_a1_3 = ((s32) ((*(s32 *)(((temp_a1_2 * 8) | 4) + D_80075E48) - temp_a0_2) * ((s32) ((M2C_FIELD(arg0, s32 *, 0x34) - (temp_v0_2 * 4)) << 0xC) / (s32) ((*(s32 *)((temp_a1_2 * 8) + D_80075E48) - temp_v0_2) * 4))) >> 0xC) + temp_a0_2;
+    temp_a1_3 = ((s32) ((*(s32 *)(((temp_a1 * 8) | 4) + D_80075E48) - temp_a0_2) * ((s32) ((M2C_FIELD(arg0, s32 *, 0x34) - (temp_v0_2 * 4)) << 0xC) / (s32) ((*(s32 *)((temp_a1 * 8) + D_80075E48) - temp_v0_2) * 4))) >> 0xC) + temp_a0_2;
     M2C_FIELD(arg0, s16 *, 0x10) = temp_a1_3;
     M2C_FIELD(arg0, s16 *, 0xE) = temp_a1_3;
     M2C_FIELD(arg0, s16 *, 0xC) = temp_a1_3;

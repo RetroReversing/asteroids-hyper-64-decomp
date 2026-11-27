@@ -4172,12 +4172,12 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
 void            _collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  
@@ -7559,7 +7559,7 @@ f32 _getVol(f32 ivol, s32 samples, s16 ratem, u16 ratel);
 
 
 
-f64
+/* Splits value into a mantissa in [0.5, 1) and a power of two stored in *eptr (C frexpf). */ f64
 _frexpf(f64 value, s32 *eptr)
 {
     f64 absvalue;

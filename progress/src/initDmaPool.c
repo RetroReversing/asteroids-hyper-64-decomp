@@ -14,21 +14,21 @@ s32 func_8006DCEC(s32);
 void func_8006DD40(DmaBuf *, s32, s32);
 void osCreateMesgQueue(void *, s32, s32);
 s32 func_8006D134(void);
-extern s32 dmaCacheUsed;
-extern DmaBuf *dmaCacheFree;
+extern s32 sDmaCacheUsed;
+extern DmaBuf *sDmaCacheFree;
 extern DmaBuf *dmaBlocks;
-extern s32 D_800FD92C;
+extern s32 sDmaMsgPool;
 extern s32 D_800FD930;
 extern s32 dmaBufSize;
-extern s32 D_800FD938;
-extern u8 dmaMsgQueue[];
-extern s32 D_800FD958;
+extern s32 sDmaMsgCount;
+extern u8 sDmaMsgQueue[];
+extern s32 sRomPiHandle;
 
 /* Sets up the DMA block pool: allocates blockCount blocks, each with its own bufSize buffer, links them into the free list, and creates the DMA message queue. Returns the DMA read function. */ /* Sets up the DMA block pool: allocates blockCount blocks, each with its own bufSize buffer, links them into the free list, and creates the DMA message queue. Returns the DMA read function. */ void *initDmaPool(s32 blockCount, s32 bufSize) {
     s32 blockIndex;
 
-    D_800FD958 = osCartRomInit();
-    D_800FD92C = func_8006DCEC(blockCount * 48);
+    sRomPiHandle = osCartRomInit();
+    sDmaMsgPool = func_8006DCEC(blockCount * 48);
     D_800FD930 = func_8006DCEC(blockCount * 8);
     dmaBlocks = (DmaBuf *)func_8006DCEC(blockCount * sizeof(DmaBuf));
     func_8006DD40(dmaBlocks, 0, blockCount * sizeof(DmaBuf));
@@ -41,9 +41,9 @@ extern s32 D_800FD958;
     dmaBlocks[blockIndex].f10 = func_8006DCEC(bufSize);
     dmaBlocks[blockIndex].fC = -1;
     dmaBufSize = bufSize;
-    D_800FD938 = 0;
-    dmaCacheUsed = 0;
-    dmaCacheFree = dmaBlocks;
-    osCreateMesgQueue(dmaMsgQueue, D_800FD930, blockCount * 2);
+    sDmaMsgCount = 0;
+    sDmaCacheUsed = 0;
+    sDmaCacheFree = dmaBlocks;
+    osCreateMesgQueue(sDmaMsgQueue, D_800FD930, blockCount * 2);
     return func_8006D134;
 }

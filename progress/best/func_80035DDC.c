@@ -21,17 +21,17 @@ void * allocEntity(void); /* matched callee */
 s16 angleCos(s16); /* matched callee */
 s16 angleSin(s16); /* matched callee */
 void applyVelocity(void *); /* matched callee */
-void setRandomEntityVelocity(void *); /* matched callee */
-s16 vectorToAngle(s32, s32); /* matched callee */
-void func_80052C20(void); /* matched callee */
-s32 nextRandom(void); /* matched callee */
+void wrapActorAngles(void *); /* matched callee */
+void initEdgeParticlePosition(void *); /* matched callee */
 u16 lookupActorValue(void *); /* matched callee */
+s32 nextRandom(void); /* matched callee */
+void placeOnRandomOpenEdge(void *); /* matched callee */
 s32 playSoundEffect(s16); /* matched callee */
 void releaseEntity(void *); /* matched callee */
-M2C_UNK func_80032EC0(void *);                      /* extern */
-u32 vectorLength(s16, s32);                        /* extern */
-M2C_UNK func_8004FD00(void *);                      /* extern */
-M2C_UNK initEdgeParticlePosition(void *);                    /* extern */
+void setRandomEntityVelocity(void *); /* matched callee */
+s16 vectorToAngle(s32, s32); /* matched callee */
+M2C_UNK func_80052C20(M2C_UNK);                     /* extern */
+u32 vectorLength(s16, s32);                         /* extern */
 extern s32 D_8006DF60;
 extern u32 D_8006DF64;
 extern s32 D_800728A4;
@@ -40,14 +40,14 @@ extern s32 D_80075E04;
 extern s32 D_80075E08;
 extern s32 D_80075E0C;
 extern u32 D_80075E10;
-extern M2C_UNK D_80075E14;
 extern u16 D_80075E1C;
-extern M2C_UNK sEnemyCounts;
-extern s32 D_80078EAC;
-extern u8 sTwoPlayerMode;
+extern s32 sActorUpdateTag;
 extern M2C_UNK playerScores;
+extern M2C_UNK sEnemyCounts;
+extern M2C_UNK sScoreTable;
 extern s32 sSoundOverrideMode;
 extern s32 sSoundPage;
+extern u8 sTwoPlayerMode;
 
 typedef struct {
     u16 m0;
@@ -362,7 +362,7 @@ block_72:
             var_a0 = M2C_FIELD(arg0, u8 *, 0x6E);
 block_77:
             temp_a0 = (var_a0 * 4) + &playerScores;
-            *temp_a0 += *(s32 *)((M2C_FIELD(arg0, s32 *, 0x34) * 2) + &D_80075E14);
+            *temp_a0 += *(s32 *)((M2C_FIELD(arg0, s32 *, 0x34) * 2) + &sScoreTable);
         }
         var_s4 = 0;
         if (M2C_FIELD(arg0, s32 *, 0x34) < 2) {
@@ -456,7 +456,7 @@ loop_80:
                 (((Rec_func_80035DDC_temp_v0_5 *) temp_v0_5)->m80) = 0x12C;
                 (((Rec_func_80035DDC_temp_v0_5 *) temp_v0_5)->m5C) = (s32) M2C_FIELD(arg0, s32 *, 0x5C);
                 setRandomEntityVelocity(temp_v0_5);
-                func_80032EC0(temp_v0_5);
+                placeOnRandomOpenEdge(temp_v0_5);
                 M2C_FIELD(&sEnemyCounts, u8 *, 0) = (u8) (M2C_FIELD(&sEnemyCounts, u8 *, 0) + 1);
                 (((Rec_func_80035DDC_temp_v0_5 *) temp_v0_5)->m40) = (s32) (M2C_FIELD(arg0, s32 *, 0x40) - 1);
             }
@@ -473,7 +473,7 @@ loop_80:
         playSoundEffect(var_a0_2);
         temp_v1_11 = M2C_FIELD(arg0, s32 *, 0x34) + &sEnemyCounts;
         *temp_v1_11 -= 1;
-        func_80052C20();
+        func_80052C20(3);
         if ((D_8006DF60 != 0) && (M2C_FIELD(&sEnemyCounts, u8 *, 0) == 0) && (M2C_FIELD(&sEnemyCounts, u8 *, 1) == 0) && (M2C_FIELD(&sEnemyCounts, u8 *, 2) == 0)) {
             temp_v0_6 = D_8006DF64 + 1;
             D_8006DF64 = temp_v0_6;
@@ -517,7 +517,7 @@ loop_133:
         }
         goto block_167;
     }
-    if (M2C_FIELD(arg0, u8 *, 0x79) != D_80078EAC) {
+    if (M2C_FIELD(arg0, u8 *, 0x79) != sActorUpdateTag) {
         applyVelocity(arg0);
     }
     if (M2C_FIELD(arg0, u8 *, 0x70) != 0) {
@@ -527,7 +527,7 @@ loop_133:
         }
         if (var_s0_4 != 0) {
             M2C_FIELD(&sEnemyCounts, u8 *, 1) = (u8) (M2C_FIELD(&sEnemyCounts, u8 *, 1) - 1);
-            func_80052C20();
+            func_80052C20(3);
             goto block_167;
         }
         goto block_146;
@@ -599,7 +599,7 @@ block_146:
                         (((Rec_func_80035DDC_temp_v0_14 *) temp_v0_14)->m80) = 0x12C;
                         (((Rec_func_80035DDC_temp_v0_14 *) temp_v0_14)->m5C) = (s32) M2C_FIELD(arg0, s32 *, 0x5C);
                         setRandomEntityVelocity(temp_v0_14);
-                        func_80032EC0(temp_v0_14);
+                        placeOnRandomOpenEdge(temp_v0_14);
                         M2C_FIELD(&sEnemyCounts, u8 *, 0) = (u8) (M2C_FIELD(&sEnemyCounts, u8 *, 0) + 1);
                         (((Rec_func_80035DDC_temp_v0_14 *) temp_v0_14)->m40) = (s32) (M2C_FIELD(arg0, s32 *, 0x40) - 1);
                     }
@@ -630,7 +630,7 @@ block_167:
                         (((Rec_func_80035DDC_temp_v0_16 *) temp_v0_16)->m80) = 0x12C;
                         (((Rec_func_80035DDC_temp_v0_16 *) temp_v0_16)->m5C) = (s32) M2C_FIELD(arg0, s32 *, 0x5C);
                         setRandomEntityVelocity(temp_v0_16);
-                        func_80032EC0(temp_v0_16);
+                        placeOnRandomOpenEdge(temp_v0_16);
                         M2C_FIELD(&sEnemyCounts, u8 *, 0) = (u8) (M2C_FIELD(&sEnemyCounts, u8 *, 0) + 1);
                         (((Rec_func_80035DDC_temp_v0_16 *) temp_v0_16)->m40) = (s32) (M2C_FIELD(arg0, s32 *, 0x40) - 1);
                     }
@@ -642,7 +642,7 @@ block_167:
         }
     } else if (M2C_FIELD(arg0, s32 *, 0x3C) != 0x4D2) {
         if (M2C_FIELD(arg0, u8 *, 0x70) == 0) {
-            func_8004FD00(arg0);
+            wrapActorAngles(arg0);
         }
     } else {
         temp_v1_14 = (s16) M2C_FIELD(arg0, u16 *, 0);

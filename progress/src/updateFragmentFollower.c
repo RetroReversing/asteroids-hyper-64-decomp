@@ -1,13 +1,13 @@
 s32 playSoundEffect();
-s32 func_800170B4();
+s32 stopSoundEffect();
 void applyVelocity();
 void releaseEntity();
 s32 checkEntityCollisions();
-extern s8 D_8007FA31;
-extern u16 D_8007FAD8[];
-extern void *sActorUpdateParam;
+extern s8 sSpawnLock;
+extern u16 sSpawnLockTable[];
+extern void *sActorTarget;
 #define F(p, T, o) (*(T *)((char *)(p) + (o)))
-#define P (((struct { void *p; } *)&sActorUpdateParam)->p)
+#define P (((struct { void *p; } *)&sActorTarget)->p)
 
 /* Per-frame update for a fragment: ages and fades it, spins it, checks hits, follows its parent's position, and releases it when the parent is gone. */ void updateFragmentFollower(void *fragment) {
     F(fragment, s32, 0x34) += 1;
@@ -25,16 +25,16 @@ extern void *sActorUpdateParam;
             goto alive;
         }
     }
-    D_8007FA31 = 0;
+    sSpawnLock = 0;
     releaseEntity(fragment);
     return;
 alive:
     F(fragment, s32, 0x1C) += 0x51;
     if (F(fragment, s32, 0x34) >= 0x101) {
-        D_8007FAD8[F(fragment, u8, 0x6E)] = 0;
-        func_800170B4(0x42);
+        sSpawnLockTable[F(fragment, u8, 0x6E)] = 0;
+        stopSoundEffect(0x42);
         playSoundEffect(0x40);
         releaseEntity(fragment);
-        D_8007FA31 = 0;
+        sSpawnLock = 0;
     }
 }

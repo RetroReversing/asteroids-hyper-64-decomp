@@ -1,12 +1,12 @@
 typedef struct { s32 handle; s32 unk4; s32 voice; u8 playing; u8 paused; u8 pad[2]; } Sound12F1C;
-extern Sound12F1C D_800F9280[];
+extern Sound12F1C sSoundSlots[];
 extern s32 D_8006DF60;
-void func_800656F4(s32, s32);
+void stopOwnerVoices(s32, s32);
 
-void stopSound(s16 id) {
-    if (id < 0xA3) {
+/* Stops a sound effect's voice when it is playing; during restricted mode only a fixed set of sound ids may be stopped. */ void stopSound(s16 soundId) {
+    if (soundId < 0xA3) {
         if (D_8006DF60 != 0) {
-            switch (id) {
+            switch (soundId) {
             case 1:
             case 6:
             case 10:
@@ -23,11 +23,11 @@ void stopSound(s16 id) {
                 return;
             }
         }
-        if (D_800F9280[id].handle != 0) {
-            if (D_800F9280[id].playing != 0 && D_800F9280[id].paused != 0) {
-                D_800F9280[id].paused = 0;
+        if (sSoundSlots[soundId].handle != 0) {
+            if (sSoundSlots[soundId].playing != 0 && sSoundSlots[soundId].paused != 0) {
+                sSoundSlots[soundId].paused = 0;
             }
-            func_800656F4(D_800F9280[id].voice, 0);
+            stopOwnerVoices(sSoundSlots[soundId].voice, 0);
         }
     }
 }

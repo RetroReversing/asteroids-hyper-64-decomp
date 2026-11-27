@@ -23,7 +23,7 @@ extern void *sEntityPool;
 extern M2C_UNK sSpriteSlotUsed;
 extern M2C_UNK sEnemyCounts;
 extern M2C_UNK sParticlePool;
-extern s8 D_8007FA31;
+extern s8 sSpawnLock;
 extern s32 D_8007FA38;
 extern s32 D_8007FA3C;
 
@@ -53,7 +53,7 @@ extern s32 D_8007FA3C;
     M2C_FIELD(&sSpriteSlotUsed, s8 *, 0) = 0;
     M2C_FIELD(&sSpriteSlotUsed, s8 *, 1) = 0;
     D_80075FA8 = 0;
-    D_8007FA31 = 0;
+    sSpawnLock = 0;
     D_8007FA3C = 0;
     D_8007FA38 = 0;
     stopAllSounds();

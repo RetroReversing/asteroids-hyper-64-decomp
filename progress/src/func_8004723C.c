@@ -17,13 +17,13 @@ extern s32 sSoundVolumes;
 extern s32 D_80075FC8;
 extern s32 D_80075FD4;
 extern s32 D_80075FD8;
-extern M2C_UNK D_80078578;
+extern M2C_UNK sModelHandles;
 extern s16 D_80078C74;
 
 void func_8004723C(void) {
     sSoundVolumes = 0;
     D_80075FC8 = 0;
-    memSet(&D_80078578, 0, 0x578);
+    memSet(&sModelHandles, 0, 0x578);
     D_80075FD8 = 0;
     D_80075FD4 = 0;
     D_80078C74 = 0;

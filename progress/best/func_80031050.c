@@ -26,7 +26,7 @@ extern s32 D_8006DF60;
 extern u32 D_80071758;
 extern s32 D_8007175C;
 extern s32 D_80071760;
-extern u32 D_80071768;
+extern u32 sSceneMatrixIndex;
 extern s32 D_80072800;
 extern s16 sParticlePool;
 extern s32 sAssetHeap;
@@ -58,7 +58,7 @@ void func_80031050(void) {
 
     if ((D_8006DF60 == 0) && ((u32) D_80071758 < 0x176CU) && (D_80072800 == 0)) {
         var_s0 = &sParticlePool;
-        if ((u32) D_80071768 < 0x80U) {
+        if ((u32) sSceneMatrixIndex < 0x80U) {
             if (D_8006DE58 == 0) {
                 var_v1 = sAssetHeap;
             } else {

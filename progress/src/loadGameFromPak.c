@@ -1,20 +1,20 @@
 typedef struct { char c[16]; } GameName;
 
 void *memSet(void *, s32, u32);
-s32 func_80062520(void *, u16, u32, void *, void *, s32 *);
-s32 func_80062080(void *, s32, u8, s32, s32, void *);
+s32 osPfsFindFile(void *, u16, u32, void *, void *, s32 *);
+s32 readWritePakFile(void *, s32, u8, s32, s32, void *);
 void *memcpy(void *, const void *, u32);
-extern GameName D_800017D0;
+extern GameName sSaveGameName;
 extern u8 sPakReady;
 extern u8 sPfsPaks[];
 extern u8 D_8006EA00[], D_8006EA08[], D_8006EA10[], D_8006EA18[];
 extern u8 D_800728A3, D_8006DF5F, D_8006DF5B, D_8006DF4B, D_8006DF4F, D_8006DF53, D_8006DF57, D_800728B1, D_800728B3;
-extern u8 D_800729E0[], D_80072A08[];
-extern s32 D_80072948, D_8007294C, D_80072950, D_80072958, D_8007295C;
+extern u8 sHighScoreNamesMain[], sHighScoresMain[];
+extern s32 D_80072948, D_8007294C, D_80072950, sSaveBadFlag, sSaveBadCount;
 
 void copyDefaultStateBlocks(void *, void *, void *, void *);
 void func_80065164(s32, s32);
-extern u8 D_800F9F58[], D_800F9F60[], D_800F9F68[], D_800F9F70[], D_800738F8[], D_800729E0[];
+extern u8 D_800F9F58[], D_800F9F60[], D_800F9F68[], D_800F9F70[], D_800738F8[], sHighScoreNamesMain[];
 extern s32 D_80072954, D_800728A0, D_8006DF5C, D_8006DF58, D_8006DF48, D_8006DF4C, D_8006DF50, D_8006DF54;
 extern void *D_800FA19C;
 extern s16 D_800728B0, D_800728B2, D_800728B4;
@@ -28,29 +28,29 @@ s32 loadGameFromPak(void) {
     s32 fileNo = 0;
     s32 err;
 
-    fileName = D_800017D0;
+    fileName = sSaveGameName;
     memSet(fileExt, 0, 4);
     if (sPakReady != 1) {
         return 1;
     }
-    err = func_80062520(sPfsPaks, 0x345A, 0x4E414845, &fileName, fileExt, &fileNo);
+    err = osPfsFindFile(sPfsPaks, 0x345A, 0x4E414845, &fileName, fileExt, &fileNo);
     if (err != 0) {
         if (err == 4) {
-            D_80072958 = 1;
-            D_8007295C = 0;
+            sSaveBadFlag = 1;
+            sSaveBadCount = 0;
         } else if (err == 3) {
-            D_80072958 = 1;
-            D_8007295C = 0;
+            sSaveBadFlag = 1;
+            sSaveBadCount = 0;
         }
     } else {
-    err = func_80062080(sPfsPaks, fileNo, 0, 0, 0x100, saveBuf);
+    err = readWritePakFile(sPfsPaks, fileNo, 0, 0, 0x100, saveBuf);
     if (err != 0) {
         if (err == 4) {
             D_80072954 = 1;
-            D_8007295C = 0;
+            sSaveBadCount = 0;
         } else if (err == 3) {
-            D_80072958 = 1;
-            D_8007295C = 0;
+            sSaveBadFlag = 1;
+            sSaveBadCount = 0;
         }
     } else {
     memcpy(D_8006EA00, saveBuf, 8);
@@ -72,8 +72,8 @@ s32 loadGameFromPak(void) {
     D_800728B2 = saveBuf[0x28];
     func_80065164(2, D_800728B0 * D_800728B4);
     func_80065164(1, D_800728B2 * D_800728B4);
-    memcpy(D_800729E0, saveBuf + 0x29, 0x50);
-    memcpy(D_80072A08, saveBuf + 0x7A, 0x50);
+    memcpy(sHighScoreNamesMain, saveBuf + 0x29, 0x50);
+    memcpy(sHighScoresMain, saveBuf + 0x7A, 0x50);
     return 0;
     }
     }

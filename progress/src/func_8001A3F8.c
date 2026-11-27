@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 D_8006F668;
-extern s32 D_8006F670;
+extern s32 sAssetLoadAddr;
 extern s32 D_8006F67C;
 
 void func_8001A3F8(void) {
     u8 __repair_frame[768];
     if (D_8006F668 != 0) {
-        D_8006F67C = D_8006F670;
+        D_8006F67C = sAssetLoadAddr;
     }
 }

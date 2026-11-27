@@ -1,7 +1,7 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 playSoundEffect();
-s32 func_800170B4();
+s32 stopSoundEffect();
 void *allocEntity();
 s32 releaseEntity();
 s32 func_80052C20();
@@ -49,7 +49,7 @@ void updateTimedBomb(void *bomb) {
             (*(s16 *)((char *)(burstNorthEast) + 2)) = (s16) (temp_y + 0xBB8); }
         }
         (*__repair_phase_storage.pointer) = 0;
-        func_800170B4(0x48);
+        stopSoundEffect(0x48);
         D_80075F60 = 0;
         func_80052C20(3);
         releaseEntity(bomb);

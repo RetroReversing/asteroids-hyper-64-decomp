@@ -1,0 +1,39 @@
+s32 loadSlotAssets(s32);
+s32 func_80065190(s32);
+s32 func_80065A90(s32);
+extern s32 D_8006DF60;
+extern s32 sSlotAssetsLoaded;
+extern s16 sRequestedSlot;
+extern s32 sSlotLoadAddrs;
+
+/* Loads slot 0x11's assets the first time it is requested, then records the requested slot id. Does nothing while D_8006DF60 is set. */
+void requestSlotLoad(s16 slotId)
+{
+  s32 *slotBase;
+  void *slotEntry;
+  if (!(slotId < 0x13))
+  {
+    return;
+  }
+  if (!(D_8006DF60 == 0))
+  {
+    return;
+  }
+  if (!(sSlotAssetsLoaded == 0))
+  {
+    return;
+  }
+  if (!(slotId == 0x11))
+  {
+    return;
+  }
+  {
+    loadSlotAssets(0x11);
+    slotEntry = (void *) (&sSlotLoadAddrs);
+    func_80065A90(*((s32 *) (((char *) slotEntry) + 0x110)));
+    slotEntry = (void *) (((char *) slotEntry) + 0x110);
+    *((s32 *) (((char *) slotEntry) + 8)) = func_80065190(*((s32 *) (((char *) slotEntry) + 4)));
+    sSlotAssetsLoaded = 1;
+    do { sRequestedSlot = slotId; } while (0);
+  }
+}

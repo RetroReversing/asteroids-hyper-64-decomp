@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 readBits();
+s32 func_80016E84();
 s32 func_80016EEC();
-s32 readLzDistance();
+s32 func_80016F84();
 
 s32 decompressAsset(void *arg0, u32 arg1) {
   s32 sentinel_neg0 = -1;
@@ -49,21 +49,21 @@ s32 decompressAsset(void *arg0, u32 arg1) {
     sp10 = arg0 + 0xC;
     temp_t0_2 = temp_t0 >> 0x10;
     temp_s5 = var_s1 + (((((temp_t0 & 0xFF) << 8) + ((u32) (temp_t0 & 0xFF00) >> 8)) << 0x10) + (((temp_t0_2 & 0xFF) << 8) + (temp_t0_2 >> 8)));
-    readBits(&sp10, &sp14, &sp18, 2);
+    func_80016E84(&sp10, &sp14, &sp18, 2);
     if (var_s1 < temp_s5) {
         sp10_arg = &sp10;
         do {
 loop_2:
-            if (readBits(sp10_arg, &sp14, &sp18, 1) == 0) {
+            if (func_80016E84(sp10_arg, &sp14, &sp18, 1) == 0) {
                 *(s32 *)var_s1 = (u8) *sp10;
                 /*__repair_loop_weight*/do { var_s1 += 1; } while (0);
                 sp10 += 1;
                 goto loop_2;
             }
-            if (readBits(sp10_arg, &sp14, &sp18, 1) == 0) {
+            if (func_80016E84(sp10_arg, &sp14, &sp18, 1) == 0) {
                 temp_v0 = func_80016EEC(sp10_arg, &sp14, &sp18);
                 if (temp_v0 == 9) {
-                    var_s0 = (readBits(sp10_arg, &sp14, &sp18, 4) * 4) + 0xB;
+                    var_s0 = (func_80016E84(sp10_arg, &sp14, &sp18, 4) * 4) + 0xB;
                     if (var_s0 != (-1)) {
                         do {
                             __repair_phase_storage_pointer = sp10;
@@ -74,7 +74,7 @@ loop_2:
                         } while (var_s0 != sentinel_neg0);
                     }
                 } else {
-                    var_v1 = var_s1 - readLzDistance(sp10_arg, &sp14, &sp18);
+                    var_v1 = var_s1 - func_80016F84(sp10_arg, &sp14, &sp18);
                     __repair_phase_storage_value = temp_v0 - 1;
                     if (__repair_phase_storage_value != sentinel_neg0) {
                         do {
@@ -88,7 +88,7 @@ loop_2:
                 }
                 goto loop_2;
             }
-            if (readBits(sp10_arg, &sp14, &sp18, 1) == 0) {
+            if (func_80016E84(sp10_arg, &sp14, &sp18, 1) == 0) {
                 var_s0_3 = 2;
                 temp_v1 = *sp10;
                 sp10 += 1;
@@ -108,9 +108,9 @@ block_10:
                 goto loop_2;
             }
             var_s0_3 = 3;
-            if (readBits(sp10_arg, &sp14, &sp18, 1) == 0) {
+            if (func_80016E84(sp10_arg, &sp14, &sp18, 1) == 0) {
 block_9:
-                var_v0 = readLzDistance(sp10_arg, &sp14, &sp18);
+                var_v0 = func_80016F84(sp10_arg, &sp14, &sp18);
                 do { goto block_10; } while (0);
             }
             temp_v1_2 = __repair_inline(*sp10);
@@ -119,7 +119,7 @@ block_9:
             if (temp_v1_2 != 0) {
                 goto block_9;
             }
-            readBits(sp10_arg, &sp14, &sp18, 1);
+            func_80016E84(sp10_arg, &sp14, &sp18, 1);
         } while (var_s1 < temp_s5);
     }
     return 0;

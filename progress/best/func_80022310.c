@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000E15C(); /* extern */
+s32 loadNamedAsset(); /* extern */
 extern M2C_UNK D_800034F0;
 extern M2C_UNK D_80003500;
 extern M2C_UNK D_80003510;
@@ -221,14 +221,14 @@ loop_4:
     M2C_FIELD(&D_80072198, s16 *, 0x2FC) = 0x400;
     M2C_FIELD(&D_80072198, s16 *, 0x2FE) = 0x600;
     sp10 = 0;
-    D_80072184 = func_8000E15C(&D_800034F0, &sp10, 0, 0x400);
-    D_80072188 = func_8000E15C(&D_80003500, &sp10, 0);
-    D_8007218C = func_8000E15C(&D_80003510, &sp10, 0);
-    D_80072190 = func_8000E15C(&D_80003524, &sp10, 0);
-    D_80072194 = func_8000E15C(&D_80003538, &sp10, 0);
-    D_80072170 = func_8000E15C(&D_8000354C, &sp10, 0);
-    D_80072174 = func_8000E15C(&D_8000355C, &sp10, 0);
-    D_80072178 = func_8000E15C(&D_8000356C, &sp10, 0);
-    D_8007217C = func_8000E15C(&D_8000357C, &sp10, 0);
-    D_80072180 = func_8000E15C(&D_8000358C, &sp10, 0);
+    D_80072184 = loadNamedAsset(&D_800034F0, &sp10, 0, 0x400);
+    D_80072188 = loadNamedAsset(&D_80003500, &sp10, 0);
+    D_8007218C = loadNamedAsset(&D_80003510, &sp10, 0);
+    D_80072190 = loadNamedAsset(&D_80003524, &sp10, 0);
+    D_80072194 = loadNamedAsset(&D_80003538, &sp10, 0);
+    D_80072170 = loadNamedAsset(&D_8000354C, &sp10, 0);
+    D_80072174 = loadNamedAsset(&D_8000355C, &sp10, 0);
+    D_80072178 = loadNamedAsset(&D_8000356C, &sp10, 0);
+    D_8007217C = loadNamedAsset(&D_8000357C, &sp10, 0);
+    D_80072180 = loadNamedAsset(&D_8000358C, &sp10, 0);
 }

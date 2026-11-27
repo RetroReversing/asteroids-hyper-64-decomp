@@ -11,13 +11,13 @@ typedef struct OSTimer_s {
     OSMesgQueue *mq;
     OSMesg msg;
 } OSTimer;
-extern OSTimer *D_80081FC0;
+extern OSTimer *__osTimerList;
 extern OSTime __osInsertTimer(OSTimer *);
 extern void __osSetTimerIntr(OSTime);
 
 /* Arms timer t. A zero countdown means "first fire after one interval". The timer is linked into the
  * timer list; if it is now the head, the hardware timer interrupt is reprogrammed to its time. */
-int osSetTimer(OSTimer *timer, OSTime countdown, OSTime interval, OSMesgQueue *mq, OSMesg msg) {
+/* Arms a libultra timer: links it into the timer list and reprograms the hardware interrupt if it becomes the head. */ int osSetTimer(OSTimer *timer, OSTime countdown, OSTime interval, OSMesgQueue *mq, OSMesg msg) {
     OSTime time;
 
     timer->next = 0;
@@ -28,7 +28,7 @@ int osSetTimer(OSTimer *timer, OSTime countdown, OSTime interval, OSMesgQueue *m
     timer->msg = msg;
 
     time = __osInsertTimer(timer);
-    if (D_80081FC0->next == timer) {
+    if (__osTimerList->next == timer) {
         __osSetTimerIntr(time);
     }
 

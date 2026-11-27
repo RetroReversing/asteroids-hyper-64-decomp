@@ -1,15 +1,15 @@
 s32 alSynStopVoice(s32 *, s32);
 s32 func_80065E34(s32);
-s32 func_80066244(s32 *, s32);
-s32 func_800667B0(s32 *, s32);
+s32 stepChannelSequence(s32 *, s32);
+s32 restartChannelVoice(s32 *, s32);
 s32 updateVoiceVolumePan(s32 *, s32);
-s32 func_800669A0(s32 *, s32, f32);
-s32 func_80066B24(s32 *);
-s32 func_80066D1C(s32 *);
+s32 updateVoicePitch(s32 *, s32, f32);
+s32 stepVoiceEnvelope(s32 *);
+s32 stepVoiceLfo(s32 *);
 f32 func_80066DD4(s32 *);
 f32 func_80066E2C(s32 *);
-s32 func_80066E90(s32 *);
-s32 func_80066F54(s32 *);
+s32 advanceSoundTrack(s32 *);
+s32 advanceVoiceSequence(s32 *);
 extern s32 gAudioVoiceCount;
 extern s32 gAudioSynVoiceBase;
 extern s32 *gAudioVoices;
@@ -61,7 +61,7 @@ inline static int inline_fn(int arg0)
       {
         if ((*((s32 *) (((s8 *) voiceFields) + inline_fn(0xA2)))) != 0)
         {
-          func_800667B0(voice, voiceIndex);
+          restartChannelVoice(voice, voiceIndex);
         }
         newPos = (*((s32 *) (((s8 *) voiceFields) + (-0x9E)))) + (*((u16 *) (((s8 *) voiceFields) + (-0xE))));
         *((s32 *) (((s8 *) voiceFields) + inline_fn(0x9E))) = newPos;
@@ -72,7 +72,7 @@ inline static int inline_fn(int arg0)
             loop_12:
             if ((*((s32 *) (((s8 *) voiceFields) + (-0xA6)))) != 0)
             {
-              func_80066244(voice, voiceIndex);
+              stepChannelSequence(voice, voiceIndex);
               if (((*((s32 *) (((s8 *) voiceFields) + inline_fn(0x6E)))) - (*((s32 *) (((s8 *) voiceFields) + inline_fn(0x9E))))) >= 0)
               {
                 goto block_14;
@@ -96,12 +96,12 @@ inline static int inline_fn(int arg0)
           block_15:
           if (((*((s32 *) (((s8 *) voiceFields) + (-0x72)))) != 0) && (((*((s32 *) (((s8 *) voiceFields) + (-0x96)))) - (*((s32 *) (((s8 *) voiceFields) + (-0x9E))))) < 0))
           {
-            func_80066E90(voice);
+            advanceSoundTrack(voice);
           }
 
           if (((*((s32 *) (((s8 *) voiceFields) + (-0x76)))) != 0) && (((*((s32 *) (((s8 *) voiceFields) + (-0x92)))) - (*((s32 *) (((s8 *) voiceFields) + inline_fn(0x9E))))) < 0))
           {
-            func_80066F54(voice);
+            advanceVoiceSequence(voice);
           }
           remaining = *((s32 *) (((s8 *) voiceFields) + (-0x9A)));
           if ((remaining != noRemaining) && ((*((s32 *) (((s8 *) voiceFields) + inline_fn(0x9A))) = remaining - 1, (remaining - 1) == noRemaining)))
@@ -127,11 +127,11 @@ inline static int inline_fn(int arg0)
             {
               if ((*((u8 *) (((s8 *) voiceFields) + 0x19))) != 0)
               {
-                func_80066B24(voice);
+                stepVoiceEnvelope(voice);
               }
               if (((*((u8 *) (((s8 *) voiceFields) + 0x2A))) != 0) && (((*((s32 *) (((s8 *) voiceFields) + inline_fn(0x16)))) - (*((s32 *) (((s8 *) voiceFields) + (-0x9E))))) < 0))
               {
-                func_80066D1C(voice);
+                stepVoiceLfo(voice);
               }
               gain = *((f32 *) (((s8 *) voiceFields) + inline_fn(0x7A)));
               if ((*((u8 *) (((s8 *) voiceFields) + 0x2B))) != 0)
@@ -144,7 +144,7 @@ inline static int inline_fn(int arg0)
               }
               if ((*((s32 *) (((s8 *) voiceFields) + inline_fn(0xA2)))) == 0)
               {
-                func_800669A0(voice, voiceIndex, gain);
+                updateVoicePitch(voice, voiceIndex, gain);
                 updateVoiceVolumePan(voice, voiceIndex);
               }
             }

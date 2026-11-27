@@ -10,7 +10,7 @@ typedef struct OSMesgQueue_s {
     OSMesg      *msg;
 } OSMesgQueue;
 
-extern OSThread *D_80081FB0;
+extern OSThread *sRunningThread;
 extern u32 osDisableInt(void);
 extern void osRestoreInt(u32);
 extern void func_800643BC(OSThread **);
@@ -26,7 +26,7 @@ s32 osSendMesg(OSMesgQueue *mq, OSMesg msg, s32 flags) {
 
     while (mq->validCount >= mq->msgCount) {
         if (flags == 1) {
-            D_80081FB0->state = (1 << 3);
+            sRunningThread->state = (1 << 3);
             func_800643BC(&mq->fullqueue);
         } else {
             osRestoreInt(saveMask);

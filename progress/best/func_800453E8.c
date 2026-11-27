@@ -24,12 +24,12 @@ s32 func_80019FFC(void); /* matched callee */
 s32 func_8001A00C(void); /* matched callee */
 s32 func_8001A01C(void); /* matched callee */
 s32 func_8001A02C(void); /* matched callee */
-s32 func_80027DA8(void); /* matched callee */
+s32 getDifficultyLevel(void); /* matched callee */
 u8 * func_800453A0(u8 *); /* matched callee */
-s32 func_80058D20(u8 *, u8 *); /* matched callee */
+s32 strCompare(u8 *, u8 *); /* matched callee */
 s32 func_80058D80(u8 *, u8 *, s32); /* matched callee */
 s32 nextRandom(void); /* matched callee */
-s32 func_800186E0(u8 *, u8);                        /* extern */
+s32 loadAssetFromRom(u8 *, u8);                        /* extern */
 s32 func_80058D60(u8 *);                            /* extern */
 M2C_UNK sprintf(u8 *, M2C_UNK *, u32, u32);         /* extern */
 extern u8 D_8000622C;
@@ -53,7 +53,7 @@ extern s32 D_80078D54;
 extern s32 D_80078D58;
 extern u32 sLevelIndex;
 extern u8 sTwoPlayerMode;
-extern s32 sActorValueTable;
+extern s32 sSoundQueue;
 extern s32 sSoundOverrideMode;
 extern u32 sSoundPage;
 
@@ -155,7 +155,7 @@ block_8:
         }
     }
     if (sTwoPlayerMode == 0) {
-        if (func_80027DA8() == 0) {
+        if (getDifficultyLevel() == 0) {
             var_v1_3 = &sp10;
             if (sp10 != 0) {
 loop_18:
@@ -282,7 +282,7 @@ block_50:
     M2C_FIELD(temp_v1, s8 *, 1) = 0x4B;
     M2C_FIELD((temp_v1 + 1), s8 *, 1) = 0;
     var_s6 = 0;
-    D_80078B30 = func_800186E0(&sp10, sTwoPlayerMode);
+    D_80078B30 = loadAssetFromRom(&sp10, sTwoPlayerMode);
     D_80078D40 = func_80019FCC();
     D_80078D44 = func_80019FDC();
     D_80078D48 = func_80019FEC();
@@ -292,7 +292,7 @@ block_50:
     D_80078D58 = func_8001A02C();
     var_v0_3 = 0 & 0xFFFF;
     do {
-        M2C_FIELD(((var_v0_3 * 8) + &sActorValueTable), s8 *, 6) = 0;
+        M2C_FIELD(((var_v0_3 * 8) + &sSoundQueue), s8 *, 6) = 0;
         var_s6 += 1;
         var_v0_3 = var_s6 & 0xFFFF;
     } while ((u32) (var_s6 & 0xFFFF) < 7U);
@@ -304,7 +304,7 @@ block_50:
 loop_56:
             temp_v0 = var_s3 & 0xFFFF;
             temp_s1 = (temp_v0 * 4) + &D_80078B34;
-            if (func_80058D20(*temp_s1, &D_8000622C) != 0) {
+            if (strCompare(*temp_s1, &D_8000622C) != 0) {
                 temp_s0 = func_800453A0(D_80078D44 + (*(s32 *)(temp_s5 + D_80078D50) * 0x58));
                 if (func_80058D80(*temp_s1, temp_s0, func_80058D60(*temp_s1)) != 0) {
                     var_s3 += 1;
@@ -312,16 +312,16 @@ loop_56:
                 }
                 var_a1 = 0;
                 temp_v0_2 = (&sp40[0])[temp_v0];
-                if (sActorValueTable != temp_v0_2) {
+                if (sSoundQueue != temp_v0_2) {
 loop_62:
                     temp_a0 = var_a1 & 0xFFFF;
-                    temp_v1_2 = *(s32 *)((temp_a0 * 8) + &sActorValueTable);
+                    temp_v1_2 = *(s32 *)((temp_a0 * 8) + &sSoundQueue);
                     if ((temp_v1_2 != 0x138) || (var_v0_4 = var_a1 & 0xFFFF, ((&sp40[0])[temp_v0] != 0x130))) {
                         if (temp_v1_2 != 0x2710) {
                             var_v0_4 = var_a1 & 0xFFFF;
                             if ((&sp40[0])[temp_a0] != 0x2710) {
                                 var_a1 += 1;
-                                if (*(s32 *)(((var_a1 & 0xFFFF) * 8) + &sActorValueTable) == temp_v0_2) {
+                                if (*(s32 *)(((var_a1 & 0xFFFF) * 8) + &sSoundQueue) == temp_v0_2) {
                                     goto block_67;
                                 }
                                 goto loop_62;
@@ -335,7 +335,7 @@ loop_62:
 block_67:
                     var_v0_4 = var_a1 & 0xFFFF;
 block_68:
-                    temp_v1_3 = (var_v0_4 * 8) + &sActorValueTable;
+                    temp_v1_3 = (var_v0_4 * 8) + &sSoundQueue;
                     if (M2C_FIELD(temp_v1_3, s32 *, 0) != 0x2710) {
                         M2C_FIELD(temp_v1_3, u8 *, 6) = (u8) (M2C_FIELD(temp_v1_3, u8 *, 6) + 1);
                         M2C_FIELD((temp_s5 + D_80078D50), s32 *, 0x20) = (s32) M2C_FIELD(temp_v1_3, s32 *, 0);
@@ -359,7 +359,7 @@ loop_72:
             if (temp_v0_3 == NULL) {
                 var_s6_3 += 1;
             } else {
-                temp_v0_4 = func_80027DA8() < 2;
+                temp_v0_4 = getDifficultyLevel() < 2;
                 if ((M2C_FIELD(((temp_s0_2 * 0x50) + D_80078D58), s32 *, 0x10) >= 0xE) || (var_v0_5 = var_s6_3 & 0xFFFF, (temp_v0_4 != 0))) {
                     M2C_FIELD(temp_v0_3, s32 *, 0x80) = 0x1F4;
                     var_v0_5 = var_s6_3 & 0xFFFF;
@@ -399,7 +399,7 @@ loop_72:
 loop_99:
                     temp_s4 = (var_s3_2 & 0xFFFF) * 4;
                     temp_s2 = temp_s4 + &D_80078C28;
-                    if (func_80058D20(*temp_s2, &D_8000622C) != 0) {
+                    if (strCompare(*temp_s2, &D_8000622C) != 0) {
                         temp_s0_3 = func_800453A0(D_80078D48 + (*(s32 *)(((var_s6_4 & 0xFFFF) * 0x50) + D_80078D54) * 0x58));
                         var_s3_2 += 1;
                         if (func_80058D80(*temp_s2, temp_s0_3, func_80058D60(*temp_s2)) == 0) {

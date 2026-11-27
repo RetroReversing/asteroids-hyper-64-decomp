@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000C864(M2C_UNK);                     /* extern */
+M2C_UNK initPakDevices(M2C_UNK);                     /* extern */
 M2C_UNK memSet(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_80061F80(M2C_UNK *, s32 *, s32 *);     /* extern */
-s32 func_80062520(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK *, s32 *); /* extern */
+M2C_UNK pfsGetFileCount(M2C_UNK *, s32 *, s32 *);     /* extern */
+s32 osPfsFindFile(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK *, s32 *); /* extern */
 M2C_UNK osPfsFreeBlocks(M2C_UNK *, s32 *);          /* extern */
 extern M2C_UNK D_800017C0;
-extern M2C_UNK D_800017D0;
+extern M2C_UNK sSaveGameName;
 extern s32 D_80072948;
 extern s32 D_8007294C;
 extern s32 D_80072950;
@@ -44,9 +44,9 @@ s32 func_80014DFC(s32 arg0) {
     sp238 = 0;
     sp23C = 0;
     sp240 = 0;
-    func_8000C864(0);
+    initPakDevices(0);
     osPfsFreeBlocks(&sPfsPaks, &sp238);
-    func_80061F80(&sPfsPaks, &sp23C, &sp240);
+    pfsGetFileCount(&sPfsPaks, &sp23C, &sp240);
     if (arg0 != 0) {
         sp244 = 0;
         sp218 = M2C_UNALIGNED32(M2C_FIELD(&D_800017C0, M2C_UNK *, 0));
@@ -56,7 +56,7 @@ s32 func_80014DFC(s32 arg0) {
         memSet(&sp228, 0, 4);
         if (sPakReady == 1) {
             var_v0 = 1;
-            if (func_80062520(&sPfsPaks, 0x345A, 0x4E414845, &sp218, &sp228, &sp244) == 5) {
+            if (osPfsFindFile(&sPfsPaks, 0x345A, 0x4E414845, &sp218, &sp228, &sp244) == 5) {
                 if (sp238 >= 0x300) {
                     goto block_9;
                 }
@@ -67,14 +67,14 @@ s32 func_80014DFC(s32 arg0) {
         }
     } else {
         sp248 = 0;
-        sp218 = M2C_UNALIGNED32(M2C_FIELD(&D_800017D0, M2C_UNK *, 0));
-        sp21C = M2C_UNALIGNED32(M2C_FIELD(&D_800017D0, M2C_UNK *, 4));
-        sp220 = M2C_UNALIGNED32(M2C_FIELD(&D_800017D0, M2C_UNK *, 8));
-        sp224 = M2C_UNALIGNED32(M2C_FIELD(&D_800017D0, M2C_UNK *, 0xC));
+        sp218 = M2C_UNALIGNED32(M2C_FIELD(&sSaveGameName, M2C_UNK *, 0));
+        sp21C = M2C_UNALIGNED32(M2C_FIELD(&sSaveGameName, M2C_UNK *, 4));
+        sp220 = M2C_UNALIGNED32(M2C_FIELD(&sSaveGameName, M2C_UNK *, 8));
+        sp224 = M2C_UNALIGNED32(M2C_FIELD(&sSaveGameName, M2C_UNK *, 0xC));
         memSet(&sp230, 0, 4);
         if (sPakReady == 1) {
             var_v0 = 1;
-            if (func_80062520(&sPfsPaks, 0x345A, 0x4E414845, &sp218, &sp230, &sp248) == 5) {
+            if (osPfsFindFile(&sPfsPaks, 0x345A, 0x4E414845, &sp218, &sp230, &sp248) == 5) {
                 if (sp238 < 0x100) {
 block_8:
                     var_s1 = 0;

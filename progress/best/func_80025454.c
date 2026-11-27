@@ -19,29 +19,29 @@ extern f32 m2c_fbits;
 M2C_UNK drawFontString(); /* extern */
 M2C_UNK func_80010FC0(u8);                          /* extern */
 M2C_UNK playStereoSoundPair(u8, u8);                      /* extern */
-M2C_UNK func_800130C8(M2C_UNK);                     /* extern */
+M2C_UNK requestSlotLoad(M2C_UNK);                     /* extern */
 s32 func_80013260();                         /* extern */
-M2C_UNK func_800137A8();                            /* extern */
-M2C_UNK func_80015564(M2C_UNK, M2C_UNK *, f32 *);   /* extern */
+M2C_UNK drawMessageLog();                            /* extern */
+M2C_UNK drawTextString(M2C_UNK, M2C_UNK *, f32 *);   /* extern */
 M2C_UNK func_80015630(f32 *, f32 *, s32 *, void **); /* extern */
-M2C_UNK func_800156C4(M2C_UNK);                     /* extern */
+M2C_UNK loadModelViewMatrix(M2C_UNK);                     /* extern */
 M2C_UNK func_8001E440(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_800219F8(u8);                          /* extern */
 s32 func_80021BC0(M2C_UNK *);                       /* extern */
 M2C_UNK func_80022BD4(M2C_UNK *, M2C_UNK, M2C_UNK, f32, s8 *, s32); /* extern */
 M2C_UNK func_80023340(); /* extern */
 M2C_UNK initSessionState();                            /* extern */
-M2C_UNK func_80027A58(M2C_UNK);                     /* extern */
+M2C_UNK loadShellAsset(M2C_UNK);                     /* extern */
 M2C_UNK func_80027E54();                            /* extern */
 M2C_UNK func_8002D944(s32);                         /* extern */
 M2C_UNK func_8002E150();                            /* extern */
 M2C_UNK func_8002E3E8();                            /* extern */
 M2C_UNK func_8002EA54(s32);                         /* extern */
-M2C_UNK func_8002EE48();                            /* extern */
+M2C_UNK drawLatestMessageLine();                            /* extern */
 M2C_UNK func_8002F0C0(M2C_UNK *);                   /* extern */
 M2C_UNK func_8002F300(M2C_UNK, M2C_UNK, s16);       /* extern */
 M2C_UNK func_8002F4C8();                            /* extern */
-s32 func_80058D20(s32, M2C_UNK *);                  /* extern */
+s32 strCompare(s32, M2C_UNK *);                  /* extern */
 M2C_UNK memSet(f32 *, M2C_UNK, M2C_UNK);     /* extern */
 M2C_UNK playQuadrantSounds(u8, u8, u8, u8);         /* extern */
 M2C_UNK playTriangleSounds(u8, u8, u8);             /* extern */
@@ -241,8 +241,8 @@ extern s32 D_80072948;
 extern s32 D_8007294C;
 extern s32 D_80072950;
 extern s32 D_80072954;
-extern s32 D_80072958;
-extern s32 D_8007295C;
+extern s32 sSaveBadFlag;
+extern s32 sSaveBadCount;
 extern s32 D_80072960;
 extern s32 D_80072964;
 extern s32 D_8007296C;
@@ -355,7 +355,7 @@ void func_80025454(void) {
     }
     if (D_80072980 == 1) {
         if (D_80072820 == 0) {
-            func_80027A58(3);
+            loadShellAsset(3);
             D_80072820 = 1;
         }
         func_8001E440(0, 1);
@@ -390,10 +390,10 @@ void func_80025454(void) {
         if (D_800728C0 != 0) {
             drawFontString(&D_8000395C, 0x2D, 0x5A, temp_fs0_3, &sp40, 0, 1);
         }
-        if (D_8007295C == 0) {
+        if (sSaveBadCount == 0) {
             drawFontString(&D_80003974, 0x2D, 0xAA, temp_fs0_3, &sp40, 1, 1);
             drawFontString(&D_8000397C, 0x2D, 0xB4, temp_fs0_3, &sp40, 0, 1);
-        } else if (D_8007295C == 1) {
+        } else if (sSaveBadCount == 1) {
             drawFontString(&D_80003974, 0x2D, 0xAA, temp_fs0_3, &sp40, 0, 1);
             drawFontString(&D_8000397C, 0x2D, 0xB4, temp_fs0_3, &sp40, 1, 1);
         }
@@ -405,10 +405,10 @@ void func_80025454(void) {
         func_80023340(&D_80003900, 0x2D, 0x2D, temp_fs0_4, &sp40, 1);
         drawFontString(&D_800039A4, 0x2D, 0x50, temp_fs0_4, &sp40, 0, 1);
         drawFontString(&D_800039B8, 0x2D, 0x5A, temp_fs0_4, &sp40, 0, 1);
-        if (D_8007295C == 0) {
+        if (sSaveBadCount == 0) {
             drawFontString(&D_80003974, 0x2D, 0xAA, temp_fs0_4, &sp40, 1, 1);
             drawFontString(&D_8000397C, 0x2D, 0xB4, temp_fs0_4, &sp40, 0, 1);
-        } else if (D_8007295C == 1) {
+        } else if (sSaveBadCount == 1) {
             drawFontString(&D_80003974, 0x2D, 0xAA, temp_fs0_4, &sp40, 0, 1);
             drawFontString(&D_8000397C, 0x2D, 0xB4, temp_fs0_4, &sp40, 1, 1);
         }
@@ -505,16 +505,16 @@ block_60:
         drawFontString(&D_80003AB0, 0x2D, 0x55, temp_fs0_11, &sp40, 0, 1);
         drawFontString(&D_80003ACC, 0x2D, 0x5F, temp_fs0_11, &sp40, 0, 1);
         drawFontString(&D_80003900, 0x2D, 0x69, temp_fs0_11, &sp40, 0, 1);
-        if (D_8007295C == 0) {
+        if (sSaveBadCount == 0) {
             drawFontString(&D_80003974, 0x2D, 0xAA, temp_fs0_11, &sp40, 1, 1);
             drawFontString(&D_8000397C, 0x2D, 0xB4, temp_fs0_11, &sp40, 0, 1);
-        } else if (D_8007295C == 1) {
+        } else if (sSaveBadCount == 1) {
             drawFontString(&D_80003974, 0x2D, 0xAA, temp_fs0_11, &sp40, 0, 1);
             drawFontString(&D_8000397C, 0x2D, 0xB4, temp_fs0_11, &sp40, 1, 1);
         }
         goto block_12;
     }
-    if (D_80072958 == 1) {
+    if (sSaveBadFlag == 1) {
         func_8001E440(0, 1);
         temp_fs0_12 = D_8000411C;
         func_80023340(&D_80003900, 0x2D, 0x2D, temp_fs0_12, &sp40, 1);
@@ -522,15 +522,15 @@ block_60:
         drawFontString(&D_80003AF4, 0x2D, 0x5F, temp_fs0_12, &sp40, 0, 1);
         drawFontString(&D_80003B08, 0x2D, 0x69, temp_fs0_12, &sp40, 0, 1);
         drawFontString(&D_80003B24, 0x2D, 0x73, temp_fs0_12, &sp40, 0, 1);
-        if (D_8007295C == 0) {
+        if (sSaveBadCount == 0) {
             drawFontString(&D_80003B40, 0x2D, 0xA0, temp_fs0_12, &sp40, 1, 1);
             drawFontString(&D_80003974, 0x2D, 0xAA, temp_fs0_12, &sp40, 0, 1);
             drawFontString(&D_8000397C, 0x2D, 0xB4, temp_fs0_12, &sp40, 0, 1);
-        } else if (D_8007295C == 1) {
+        } else if (sSaveBadCount == 1) {
             drawFontString(&D_80003B40, 0x2D, 0xA0, temp_fs0_12, &sp40, 0, 1);
             drawFontString(&D_80003974, 0x2D, 0xAA, temp_fs0_12, &sp40, 1, 1);
             drawFontString(&D_8000397C, 0x2D, 0xB4, temp_fs0_12, &sp40, 0, 1);
-        } else if (D_8007295C == 2) {
+        } else if (sSaveBadCount == 2) {
             drawFontString(&D_80003B40, 0x2D, 0xA0, temp_fs0_12, &sp40, 0, 1);
             drawFontString(&D_80003974, 0x2D, 0xAA, temp_fs0_12, &sp40, 0, 1);
             var_a0 = &D_8000397C;
@@ -543,7 +543,7 @@ block_75:
     }
     if (D_8006DE54 == 1) {
         if (D_80072820 == 0) {
-            func_80027A58(3);
+            loadShellAsset(3);
             D_80072820 = 1;
         }
         func_8001E440(0, 1);
@@ -553,7 +553,7 @@ block_75:
     } else {
         if (D_8006DEEC == 1) {
             if (D_80072820 == 0) {
-                func_80027A58(3);
+                loadShellAsset(3);
                 D_80072820 = 1;
             }
             func_8001E440(0, 1);
@@ -572,7 +572,7 @@ block_75:
         }
         if (D_8006DEF4 == 1) {
             if (D_80072820 == 0) {
-                func_80027A58(3);
+                loadShellAsset(3);
                 D_80072820 = 1;
             }
             func_8001E440(0, 1);
@@ -605,7 +605,7 @@ block_12:
         }
         if (D_8006DEF8 != 0) {
             if (D_80072820 == 0) {
-                func_80027A58(3);
+                loadShellAsset(3);
                 D_80072820 = 1;
             }
             func_8001E440(0, 1);
@@ -623,7 +623,7 @@ block_12:
             }
             func_80027E54();
             if (D_8006DEF8 == 0) {
-                func_800130C8(0x11);
+                requestSlotLoad(0x11);
             }
         } else {
             if (D_8007282C == 0) {
@@ -665,7 +665,7 @@ block_106:
 block_117:
                     var_a0_3 = 4;
 block_118:
-                    func_80027A58(var_a0_3);
+                    loadShellAsset(var_a0_3);
                 }
                 D_80072820 = 1;
             }
@@ -674,7 +674,7 @@ block_118:
             var_s0 = *(s32 *)((D_8007282C * 4) + &D_800FA198);
 loop_122:
             var_s0 += 0x48;
-            if (func_80058D20(var_s0, &D_80003E20) != 0) {
+            if (strCompare(var_s0, &D_80003E20) != 0) {
                 D_80072830 += 1;
                 goto loop_122;
             }
@@ -868,13 +868,13 @@ block_187:
                                 M2C_FIELD(temp_t0_2, s32 *, 4) = 0;
                                 sp50 = D_80004160;
                                 func_80015630(sp58, &sp48, &sp68, &gDisplayListPtr);
-                                func_800156C4(0);
+                                loadModelViewMatrix(0);
                                 sp48 = D_80004164;
                                 sp4C = D_80004168;
-                                func_80015564(0, &D_80004010, &sp48);
+                                drawTextString(0, &D_80004010, &sp48);
                                 sp48 = D_8000416C;
                                 sp4C = D_80004170;
-                                func_80015564(0, &D_80004024, &sp48);
+                                drawTextString(0, &D_80004024, &sp48);
                             } else {
                                 func_80022BD4(&D_80004038, 0x46, 0xC8, 1.0f, &sp40, 0);
                             }
@@ -899,7 +899,7 @@ block_205:
                     }
                     if (D_800728C0 != 0) {
                         if ((D_80072924 == 0) && (D_80072940 == 0) && (D_800728C4 == 0)) {
-                            func_800137A8();
+                            drawMessageLog();
                         }
                         if (D_800728DC != 0) {
                             temp_fs0_28 = D_80004178;
@@ -915,12 +915,12 @@ block_205:
                     }
                     temp_v1_2 = D_8007282C;
                     if (temp_v1_2 == 0xF) {
-                        func_800137A8();
+                        drawMessageLog();
                     }
                     if (temp_v1_2 == 0xE) {
                         if (D_800728C8 != 0) {
                             if ((D_80072840 == 1) && (D_800728C0 == D_80072840)) {
-                                func_8002EE48();
+                                drawLatestMessageLine();
                             }
                         }
                     }

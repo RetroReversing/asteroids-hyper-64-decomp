@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80038F5C();                            /* extern */
-M2C_UNK func_80038F80();                            /* extern */
+M2C_UNK updateLevelSpawnTimer();                            /* extern */
 
 void func_80039078(void *arg0) {
     u8 temp_v1;
@@ -24,7 +24,7 @@ void func_80039078(void *arg0) {
         func_80038F5C();
         return;
     case 1:
-        func_80038F80();
+        updateLevelSpawnTimer();
         return;
     }
 }

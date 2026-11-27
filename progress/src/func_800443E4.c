@@ -12,17 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003DE64();
-s32 func_8004435C();
-extern s32 sActorUpdateParam;
+s32 turnActorTowardTarget();
+s32 moveActorAndAwardHit();
+extern s32 sActorTarget;
 
 void func_800443E4(void *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
     int temp;
 
-    func_8003DE64(arg0, 4, 0, sActorUpdateParam);
-    func_8004435C(arg0);
+    turnActorTowardTarget(arg0, 4, 0, sActorTarget);
+    moveActorAndAwardHit(arg0);
     temp_v0 = (*(s32 *)((s8 *)arg0 + 0x34));
     temp_v0_2 = temp_v0 + 1;
     (*(volatile s32 *)((s8 *)arg0 + 0x34)) = temp_v0_2;

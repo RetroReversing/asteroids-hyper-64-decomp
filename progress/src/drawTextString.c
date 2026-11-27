@@ -1,0 +1,26 @@
+s32 func_800158A8();
+extern s32 sCharGlyphIds[];
+extern s8 sCharAdvances[];
+
+/* Walks a string, drawing each character's glyph (when it has one) and advancing the x position by the character's advance width; spaces advance a fixed 14 units. */ s32 drawTextString(s32 ctx, u8 *text, f32 *xPos) {
+    u8 *cursor = text;
+    for (;;) {
+        switch (*cursor) {
+        case 0:
+            goto done;
+        default:
+            if (sCharGlyphIds[*cursor] != 0) {
+                ctx = func_800158A8(ctx, sCharGlyphIds[*cursor], xPos);
+            }
+            *xPos += sCharAdvances[*cursor];
+            break;
+        case 32:
+            *xPos += 14.0f;
+            break;
+        }
+        cursor++;
+    }
+done:
+    return ctx;
+}
+

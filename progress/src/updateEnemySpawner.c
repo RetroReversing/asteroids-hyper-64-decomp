@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 playSoundEffect(s16); /* matched callee */
-s32 func_80027DA8(void); /* matched callee */
+s32 getDifficultyLevel(void); /* matched callee */
 u16 lookupActorValue(void *); /* matched callee */
 s16 angleSin(s16); /* matched callee */
 s16 angleCos(s16); /* matched callee */
@@ -29,7 +29,7 @@ extern M2C_UNK sEnemyCounts;
 extern u32 sLevelIndex;
 extern u8 sTwoPlayerMode;
 extern M2C_UNK sSpriteScreenPos;
-extern void *sActorUpdateParam;
+extern void *sActorTarget;
 
 /* Counts frames and, on each level's spawn interval, spawns an aimed enemy shot with a linked trail sprite, while fewer than 10 enemies are active. */ void updateEnemySpawner(void *spawner) {
     s16 aimAngle;
@@ -48,7 +48,7 @@ extern void *sActorUpdateParam;
         quarterAdj = tickQuarter + 0x1F;
     }
     M2C_FIELD(spawner, s16 *, 0x6A) = (s16) (M2C_FIELD(spawner, u16 *, 0x36) + (tickQuarter - ((quarterAdj >> 5) << 5)));
-    if ((sActorUpdateParam != NULL) && (M2C_FIELD(sActorUpdateParam, u16 *, 0x6A) != 0xFFFF) && (D_80075F60 == 0) && (sTwoPlayerMode == 0) && ((u32) sLevelIndex >= 6U) && (((s32) M2C_FIELD(spawner, s32 *, 0x38) % (s32) (*(s32 *)((sLevelIndex * 4) + sSpawnIntervalSecs) * 0x3C)) == 0)) {
+    if ((sActorTarget != NULL) && (M2C_FIELD(sActorTarget, u16 *, 0x6A) != 0xFFFF) && (D_80075F60 == 0) && (sTwoPlayerMode == 0) && ((u32) sLevelIndex >= 6U) && (((s32) M2C_FIELD(spawner, s32 *, 0x38) % (s32) (*(s32 *)((sLevelIndex * 4) + sSpawnIntervalSecs) * 0x3C)) == 0)) {
         aimAngle = vectorToAngle(0x3C18 - M2C_FIELD(&sSpriteScreenPos, s16 *, 0), 0x2328 - M2C_FIELD(&sSpriteScreenPos, s16 *, 2));
         if ((M2C_FIELD(&sEnemyCounts, u8 *, 0) + M2C_FIELD(&sEnemyCounts, u8 *, 1) + M2C_FIELD(&sEnemyCounts, u8 *, 2)) < 0xA) {
             enemy = allocEntity();
@@ -65,7 +65,7 @@ extern void *sActorUpdateParam;
                 M2C_FIELD(enemy, s16 *, 2) = 0x2328;
                 M2C_FIELD(enemy, s8 *, 0x70) = 1;
                 M2C_FIELD(&sEnemyCounts, u8 *, 1) = (u8) (M2C_FIELD(&sEnemyCounts, u8 *, 1) + 1);
-                if (func_80027DA8() > 0) {
+                if (getDifficultyLevel() > 0) {
                     M2C_FIELD(enemy, s32 *, 0x20) = (s32) (M2C_FIELD(enemy, s32 *, 0x20) * 2);
                     M2C_FIELD(enemy, s32 *, 0x24) = (s32) (M2C_FIELD(enemy, s32 *, 0x24) * 2);
                 }

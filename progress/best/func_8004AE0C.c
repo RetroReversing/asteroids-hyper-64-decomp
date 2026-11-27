@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80046DA0(void); /* matched callee */
+M2C_UNK debugPrintStub(void *, void *);             /* extern */
 s32 func_80058D60(void *);                          /* extern */
 M2C_UNK sprintf(void *, M2C_UNK *, s32, s32);       /* extern */
 extern M2C_UNK D_80008914;
@@ -131,7 +131,7 @@ block_12:
             (((Rec_func_8004AE0C_arg0 *) arg0)->m0) = 0x244U;
             (((Rec_func_8004AE0C_arg0 *) arg0)->m0) = (u16) ((((Rec_func_8004AE0C_arg0 *) arg0)->m0) - (func_80058D60(((((Rec_func_8004AE0C_arg0 *) arg0)->m6E) * 0x32) + &D_8007F9C0) * 0x10));
         }
-        func_80046DA0();
+        debugPrintStub(arg0, ((((Rec_func_8004AE0C_arg0 *) arg0)->m6E) * 0x32) + &D_8007F9C0);
         (((Rec_func_8004AE0C_arg0 *) arg0)->m73) = 0xFF;
         (((Rec_func_8004AE0C_arg0 *) arg0)->m72) = 0xFF;
         (((Rec_func_8004AE0C_arg0 *) arg0)->m71) = 0xFF;

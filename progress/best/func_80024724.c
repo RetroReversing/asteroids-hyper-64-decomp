@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80015564(M2C_UNK, s32 *, M2C_UNK32 *); /* extern */
+M2C_UNK drawTextString(M2C_UNK, s32 *, M2C_UNK32 *); /* extern */
 M2C_UNK func_80015630(M2C_UNK *, M2C_UNK32 *, s32 *); /* extern */
-M2C_UNK func_800156C4(M2C_UNK);                     /* extern */
+M2C_UNK loadModelViewMatrix(M2C_UNK);                     /* extern */
 M2C_UNK drawFontString(s32 *, M2C_UNK, M2C_UNK, M2C_UNK, s8 *, s32, s32); /* extern */
 M2C_UNK memSet(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK sprintf(s32 *, M2C_UNK *, u32);             /* extern */
@@ -36,7 +36,7 @@ extern u8 D_8006DFA8;
 extern s32 D_80072804;
 extern s32 D_80072808;
 extern s32 D_8007280C;
-extern u32 D_80072A58;
+extern u32 sHighScoresAlt;
 extern u32 playerScores;
 extern u32 D_8007F900;
 extern u32 D_8007F904;
@@ -44,8 +44,8 @@ extern u32 D_8007F908;
 extern M2C_UNK D_8007F99C;
 extern u8 sTwoPlayerMode;
 extern s32 D_8007FC90;
-extern s32 D_8007FC94;
-extern s32 D_8007FC98;
+extern s32 sFireCooldownActive;
+extern s32 sActionPressPending;
 extern s32 D_8007FC9C;
 extern s32 D_8007FCA0;
 extern s32 D_8007FCA4;
@@ -113,23 +113,23 @@ void func_80024724(void) {
             sp14C = M2C_FIELD(&D_80003790, s32 *, 4);
             sp150 = M2C_FIELD(&D_80003790, s32 *, 8);
             func_80015630(&sp128, &sp138, &sp148);
-            func_800156C4(0);
+            loadModelViewMatrix(0);
             sprintf(&sp28, &D_8000379C, playerScores);
             temp_fs0 = D_800037C4;
             temp_fs1 = D_800037C8;
             sp13C = temp_fs0;
             sp140 = temp_fs1;
             sp138 = D_800037C0;
-            func_80015564(0, &sp28, &sp138);
+            drawTextString(0, &sp28, &sp138);
             var_v1 = playerScores;
-            if ((u32) D_80072A58 >= var_v1) {
-                var_v1 = D_80072A58;
+            if ((u32) sHighScoresAlt >= var_v1) {
+                var_v1 = sHighScoresAlt;
             }
             sprintf(&sp28, &D_8000379C, var_v1);
             sp13C = temp_fs0;
             sp140 = temp_fs1;
             sp138 = D_800037CC;
-            func_80015564(0, &sp28, &sp138);
+            drawTextString(0, &sp28, &sp138);
             return;
         }
         if ((sTwoPlayerMode == 0) || (M2C_FIELD(&D_8007F99C, s32 *, 0) != 0)) {
@@ -168,13 +168,13 @@ block_20:
                     sp2C = M2C_FIELD(&D_800037A4, s16 *, 4);
                     drawFontString(&sp28, 0x1E, 0x5A, 0x3FA66666, sp20, 0, 0);
                 }
-                if (D_8007FC94 != 0) {
+                if (sFireCooldownActive != 0) {
                     sp28 = M2C_FIELD(&D_800037AC, s32 *, 0);
                     sp2C = M2C_FIELD(&D_800037AC, s16 *, 4);
                     sp2E = M2C_FIELD(&D_800037AC, s8 *, 6);
                     drawFontString(&sp28, 0x1E, 0x64, 0x3FA66666, sp20, 0, 0);
                 }
-                if (D_8007FC98 != 0) {
+                if (sActionPressPending != 0) {
                     var_a1 = 0x1E;
                     var_a2_2 = 0x6E;
                     goto block_55;
@@ -186,13 +186,13 @@ block_20:
                 sp2C = M2C_FIELD(&D_800037A4, s16 *, 4);
                 drawFontString(&sp28, 0x19, 0x28, 0x3FA66666, sp20, 0, 0);
             }
-            if (D_8007FC94 != 0) {
+            if (sFireCooldownActive != 0) {
                 sp28 = M2C_FIELD(&D_800037AC, s32 *, 0);
                 sp2C = M2C_FIELD(&D_800037AC, s16 *, 4);
                 sp2E = M2C_FIELD(&D_800037AC, s8 *, 6);
                 drawFontString(&sp28, 0x19, 0x32, 0x3FA66666, sp20, 0, 0);
             }
-            if (D_8007FC98 != 0) {
+            if (sActionPressPending != 0) {
                 sp28 = M2C_FIELD(&D_800037B4, s32 *, 0);
                 sp2C = M2C_FIELD(&D_800037B4, s32 *, 4);
                 sp30 = M2C_FIELD(&D_800037B4, s8 *, 8);

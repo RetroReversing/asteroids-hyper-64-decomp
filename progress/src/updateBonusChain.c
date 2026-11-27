@@ -21,7 +21,7 @@ typedef struct Obj {
     u8 unk7B;
 } Obj;
 s32 playSoundEffect();
-s32 func_800170B4();
+s32 stopSoundEffect();
 s32 func_800175EC();
 s32 func_80017918();
 s32 func_80017B8C();
@@ -35,7 +35,7 @@ extern s32 D_8007FAA0;
 extern s32 D_8007FAA4;
 extern s32 D_8007FAA8;
 extern s32 D_8007FAAC;
-extern u16 D_8007FAD8[];
+extern u16 sSpawnLockTable[];
 extern u32 D_8007FAE4[];
 extern u8 sTwoPlayerMode;
 
@@ -46,7 +46,7 @@ void updateBonusChain(Obj *head) {
     s32 otherCount = 0;
     u8 levelIndex = 0;
 
-    D_8007FAD8[head->unk6E] = 1;
+    sSpawnLockTable[head->unk6E] = 1;
     if (head->unk6E == 0) {
         levelIndex = func_80027DE8();
     } else if (head->unk6E == 1) {
@@ -77,15 +77,15 @@ void updateBonusChain(Obj *head) {
     }
     if ((count == 0 && otherCount == 0) || D_8007FAE4[levelIndex] < head->unk7B) {
         if (!sTwoPlayerMode || head->unk6E == 0) {
-            func_800170B4(7);
+            stopSoundEffect(7);
         } else if (head->unk6E == 1) {
-            func_800170B4(0x9C);
+            stopSoundEffect(0x9C);
         } else if (head->unk6E == 2) {
-            func_800170B4(0x9F);
+            stopSoundEffect(0x9F);
         } else if (head->unk6E == 3) {
-            func_800170B4(0xA2);
+            stopSoundEffect(0xA2);
         }
-        D_8007FAD8[head->unk6E] = 0;
+        sSpawnLockTable[head->unk6E] = 0;
         head->unk78 = 0x63;
         for (node = head; node != NULL; node = node->next) {
             node->unk6A = 0xFFFF;

@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK launchEdgeHazard();                            /* extern */
-M2C_UNK func_8004220C();                            /* extern */
-M2C_UNK func_80042308();                            /* extern */
-M2C_UNK func_8004239C();                            /* extern */
-M2C_UNK func_80042448();                            /* extern */
+M2C_UNK updatePingPongMover();                            /* extern */
+M2C_UNK spawnCopyAndRelease();                            /* extern */
+M2C_UNK updateActorHoming();                            /* extern */
+M2C_UNK updateActorCountdownPhase();                            /* extern */
 
 void func_800424E0(void *arg0) {
     u8 temp_v1;
@@ -27,16 +27,16 @@ void func_800424E0(void *arg0) {
         launchEdgeHazard();
         return;
     case 2:
-        func_80042308();
+        spawnCopyAndRelease();
         return;
     case 1:
-        func_8004220C();
+        updatePingPongMover();
         return;
     case 3:
-        func_8004239C();
+        updateActorHoming();
         return;
     case 4:
-        func_80042448();
+        updateActorCountdownPhase();
         /* fallthrough */
     default:
         return;

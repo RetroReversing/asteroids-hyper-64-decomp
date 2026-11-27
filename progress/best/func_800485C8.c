@@ -16,20 +16,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8003DDA8(void); /* matched callee */
 void func_8003DDC8(s32, s32); /* matched callee */
 void * memSet(void *, s32, u32); /* matched callee */
 M2C_UNK func_8001A620(); /* extern */
-M2C_UNK func_80046950(s32);                         /* extern */
-M2C_UNK func_80046A2C(s32);                         /* extern */
-extern void *sFirstEmitter;
-extern void *sSecondEmitter;
-extern M2C_UNK D_80078578;
+M2C_UNK func_8003DDA8(s32, void *);                 /* extern */
+M2C_UNK setSoundPageMatrices(s32);                         /* extern */
+M2C_UNK setSoundPageParams(s32);                         /* extern */
+extern M2C_UNK sModelHandles;
 extern u32 D_80078DE8;
 extern M2C_UNK D_800794A4;
 extern u8 D_8007A444[];
 extern u32 D_8007DB10;
 extern s32 sEntityPool;
+extern void *sFirstEmitter;
+extern void *sSecondEmitter;
 extern s32 sSoundPage;
 
 void func_800485C8(s32 arg0) {
@@ -104,10 +104,10 @@ void func_800485C8(s32 arg0) {
     } while ((var_s1_2 & 0xFFFF) != 0x64);
     if ((sSoundPage == 1) || (var_s3 = 0, (sSoundPage == 6))) {
         if (sSecondEmitter != NULL) {
-            func_8001A620(sSecondEmitter, &D_80078578, 0, 1, 0);
+            func_8001A620(sSecondEmitter, &sModelHandles, 0, 1, 0);
         }
         if (sFirstEmitter != NULL) {
-            func_8001A620(sFirstEmitter, &D_80078578, 0, 1, 0);
+            func_8001A620(sFirstEmitter, &sModelHandles, 0, 1, 0);
         }
         var_s3 = 0;
     }
@@ -124,11 +124,11 @@ void func_800485C8(s32 arg0) {
                     if ((temp_v0 == 0x3EB) || (temp_v0 == 0x3F1) || (temp_v0 == 0x3E9) || (temp_v0 == 0x3F3) || (temp_v0 == 0x3F2)) {
                         if (var_s3 != 2) {
                             var_s3 = 2;
-                            func_80046A2C(var_a0);
+                            setSoundPageParams(var_a0);
                         }
                     } else if (var_s3 != 1) {
                         var_s3 = 1;
-                        func_80046950(var_a0);
+                        setSoundPageMatrices(var_a0);
                     }
                 }
                 temp_v1_5 = M2C_FIELD(temp_s0, s32 *, 0x80);
@@ -148,10 +148,10 @@ void func_800485C8(s32 arg0) {
                     if (temp_v1_6 != 1) {
                         var_a3 = 0;
 block_58:
-                        func_8001A620(temp_s0, &D_80078578, 0, var_a3);
+                        func_8001A620(temp_s0, &sModelHandles, 0, var_a3);
                     } else {
-                        func_8001A620(temp_s0, &D_80078578, 0, 1, 0);
-                        func_8003DDA8();
+                        func_8001A620(temp_s0, &sModelHandles, 0, 1, 0);
+                        func_8003DDA8(arg0, temp_s0);
                     }
                     temp_v1_7 = M2C_FIELD(temp_s0, s32 *, 0x80);
                     if (((temp_v1_7 == 0x3EB) || (temp_v1_7 == 0x3F1) || (temp_v1_7 == 0x3E9) || (temp_v1_7 == 0x3F3) || (temp_v1_7 == 0x3F2)) && ((u32) D_8007DB10 >= (u32) D_80078DE8)) {

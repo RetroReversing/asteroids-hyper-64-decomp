@@ -1,7 +1,7 @@
 s32 playSoundEffect(s32);
 s16 lookupSoundPageValue(void *);
 s32 respawnOnOpenEdge(void *, s32 *);
-s32 func_8003E3AC(void *);
+s32 randomTargetSpread(void *);
 s32 angleSin(s16);
 s32 angleCos(s16);
 s16 vectorToAngle(s16, s16);
@@ -29,7 +29,7 @@ extern s32 sEnemyCounts;
     (*(s32 *)((char *)(enemy) + 0x34)) = 0;
     if ((u8) (*(u8 *)((char *)(&sEnemyCounts) + 0)) <= (u8) (*(u8 *)((char *)(enemy) + 0x7C)) && (u8) (*(u8 *)((char *)(&sEnemyCounts) + 1)) <= (u8) (*(u8 *)((char *)(enemy) + 0x7D)) && (u8) (*(u8 *)((char *)(&sEnemyCounts) + 2)) <= (u8) (*(u8 *)((char *)(enemy) + 0x7E)) && (u32) D_80075E20 <= (u8) (*(u8 *)((char *)(enemy) + 0x7D))) {
         respawnOnOpenEdge(enemy, &sEnemyCounts);
-        lifeTicks = func_8003E3AC(enemy);
+        lifeTicks = randomTargetSpread(enemy);
         if (lifeTicks == 0) {
             (*(s32 *)((char *)(enemy) + 0x34)) = 0x3000;
         } else {

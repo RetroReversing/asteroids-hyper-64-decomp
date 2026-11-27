@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80037710();                            /* extern */
-M2C_UNK func_80037804();                            /* extern */
+M2C_UNK initFlashSpark();                            /* extern */
+M2C_UNK updateFadeOutEntity();                            /* extern */
 
 void func_800378D4(void *arg0) {
     u8 temp_v1;
@@ -21,10 +21,10 @@ void func_800378D4(void *arg0) {
     temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
     switch (temp_v1) {                              /* irregular */
     case 0:
-        func_80037710();
+        initFlashSpark();
         return;
     case 1:
-        func_80037804();
+        updateFadeOutEntity();
         return;
     }
 }

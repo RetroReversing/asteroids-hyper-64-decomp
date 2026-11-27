@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800655A8(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK fadeVoiceChannels(M2C_UNK, M2C_UNK);            /* extern */
 s32 func_80065674(M2C_UNK);                         /* extern */
 
 void func_80013098(void) {
-    func_800655A8(1, 0);
+    fadeVoiceChannels(1, 0);
     do {
 
     } while (func_80065674(1) != 0);

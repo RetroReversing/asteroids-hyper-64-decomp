@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 void drawFontString(u8 *, s32, s32, s32, s32, s32, s32); /* matched callee */
 void func_80022BD4(s32, s32, s32, s32, s32, s32); /* matched callee */
 void * memSet(void *, s32, u32); /* matched callee */
-M2C_UNK func_80015564(M2C_UNK, M2C_UNK *, f32 *);   /* extern */
+M2C_UNK drawTextString(M2C_UNK, M2C_UNK *, f32 *);   /* extern */
 M2C_UNK func_80015630(M2C_UNK *, f32 *, s32 *, s32 *); /* extern */
-M2C_UNK func_800156C4(M2C_UNK);                     /* extern */
+M2C_UNK loadModelViewMatrix(M2C_UNK);                     /* extern */
 M2C_UNK sprintf(M2C_UNK *, M2C_UNK *, u32);         /* extern */
 extern M2C_UNK D_800038E4;
 extern M2C_UNK D_800038E8;
@@ -32,11 +32,11 @@ extern s32 D_80004294;
 extern s32 *gDisplayListPtr;
 extern s32 D_8006DF60;
 extern s32 D_80072834;
-extern s32 D_80072838;
-extern u8 D_800729E0;
-extern u32 D_80072A08;
-extern M2C_UNK D_80072A30;
-extern M2C_UNK D_80072A58;
+extern s32 sNewScoreRank;
+extern u8 sHighScoreNamesMain;
+extern u32 sHighScoresMain;
+extern M2C_UNK sHighScoreNamesAlt;
+extern M2C_UNK sHighScoresAlt;
 
 void func_8002E3E8(void) {
     u8 sp20[0x20];
@@ -101,7 +101,7 @@ void func_8002E3E8(void) {
         M2C_FIELD(temp_t0, s32 *, 4) = 0;
         sp50 = D_80004290;
         func_80015630(sp58, &sp48, &sp68, temp_a3);
-        func_800156C4(0);
+        loadModelViewMatrix(0);
         var_s3_2 = 0x32;
         temp_v0_2 = gDisplayListPtr + 8;
         M2C_FIELD(gDisplayListPtr, s32 *, 0) = 0xFA000000;
@@ -112,7 +112,7 @@ void func_8002E3E8(void) {
         M2C_FIELD(temp_v0_2, s32 *, 4) = 0;
         do {
             if (D_80072834 != 0) {
-                if (var_s4 == D_80072838) {
+                if (var_s4 == sNewScoreRank) {
                     temp_a0 = gDisplayListPtr;
                     var_v1 = gDisplayListPtr + 8;
                     M2C_FIELD(temp_a0, s32 *, 4) = -1;
@@ -138,31 +138,31 @@ block_6:
             temp_fs0 = (f32) var_s3_2;
             sp48 = (f32) -0x5A;
             sp4C = temp_fs0;
-            func_80015564(0, sp20, &sp48);
+            drawTextString(0, sp20, &sp48);
             var_s3_2 -= 0x14;
             temp_s0 = var_s4 * 4;
-            temp_a2 = *(u32 *)(temp_s0 + &D_80072A58);
+            temp_a2 = *(u32 *)(temp_s0 + &sHighScoresAlt);
             var_s4 = temp_s1;
             sprintf(sp20, &D_80004288, temp_a2);
             sp48 = (f32) -0x32;
             sp4C = temp_fs0;
-            func_80015564(0, sp20, &sp48);
+            drawTextString(0, sp20, &sp48);
             sp48 = (f32) 0x3C;
             sp4C = temp_fs0;
-            func_80015564(0, temp_s0 + &D_80072A30, &sp48);
+            drawTextString(0, temp_s0 + &sHighScoreNamesAlt, &sp48);
         } while (var_s4 < 0xAU);
         return;
     }
     temp_fs0_2 = D_80004294;
-    var_s0 = &D_800729E0;
-    var_s2 = &D_80072A08;
+    var_s0 = &sHighScoreNamesMain;
+    var_s2 = &sHighScoresMain;
     do {
         sprintf(sp20, &D_80004050, var_s4 + 1);
         func_80022BD4((s32) sp20, 0x5C, var_s3, temp_fs0_2, (s32) &sp40, 0);
         sprintf(sp20, &D_80004288, *var_s2);
         func_80022BD4((s32) sp20, 0x84, var_s3, temp_fs0_2, (s32) &sp40, 0);
         if (D_80072834 != 0) {
-            if (var_s4 == D_80072838) {
+            if (var_s4 == sNewScoreRank) {
                 drawFontString(var_s0, 0xDC, var_s3, temp_fs0_2, (s32) &sp40, 1, 0);
                 var_s3 += 0xA;
             } else {

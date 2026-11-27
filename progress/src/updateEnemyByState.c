@@ -12,17 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800391B4();                            /* extern */
+M2C_UNK initSegmentedActor();                            /* extern */
 M2C_UNK func_80039404();                            /* extern */
 M2C_UNK updateHomingShot();                            /* extern */
 M2C_UNK func_800395C0();                            /* extern */
-M2C_UNK func_8003962C();                            /* extern */
-M2C_UNK func_80039728();                            /* extern */
-M2C_UNK func_800397B4();                            /* extern */
+M2C_UNK updateBouncingPart();                            /* extern */
+M2C_UNK updateEnemyMotion();                            /* extern */
+M2C_UNK updateEnemyAimAndFrame();                            /* extern */
 M2C_UNK updateTurret();                            /* extern */
-M2C_UNK func_80039ABC();                            /* extern */
-M2C_UNK func_80039B80();                            /* extern */
-M2C_UNK func_80039C08();                            /* extern */
+M2C_UNK updateSeekingActor();                            /* extern */
+M2C_UNK updateEntityAnimation();                            /* extern */
+M2C_UNK updateTwinGunPod();                            /* extern */
 M2C_UNK func_80039FAC();                            /* extern */
 M2C_UNK func_8003A698();                            /* extern */
 M2C_UNK func_8003A710();                            /* extern */
@@ -35,7 +35,7 @@ M2C_UNK func_8003A824();                            /* extern */
     state = M2C_FIELD(obj, u8 *, 0x78);
     switch (state) {
     case 0:
-        func_800391B4();
+        initSegmentedActor();
         return;
     case 1:
         updateHomingShot();
@@ -44,28 +44,28 @@ M2C_UNK func_8003A824();                            /* extern */
         func_800395C0();
         return;
     case 3:
-        func_8003962C();
+        updateBouncingPart();
         return;
     case 4:
-        func_80039728();
+        updateEnemyMotion();
         return;
     case 5:
         updateTurret();
         return;
     case 6:
-        func_800397B4();
+        updateEnemyAimAndFrame();
         return;
     case 7:
-        func_80039ABC();
+        updateSeekingActor();
         return;
     case 8:
-        func_80039B80();
+        updateEntityAnimation();
         return;
     case 9:
         func_80039404();
         return;
     case 10:
-        func_80039C08();
+        updateTwinGunPod();
         return;
     case 12:
         func_8003A790();

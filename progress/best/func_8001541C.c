@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s16 D_8006DEA8;
-extern s16 D_8006DEAA;
+extern s16 gScreenWidth;
+extern s16 gScreenHeight;
 extern s32 *D_8006E110;
 extern s32 D_8006E8C0;
 
@@ -52,9 +52,9 @@ void *func_8001541C(void *arg0) {
 loop_1:
     if (var_t6 < D_8006E8C0) {
         temp_v1 = *(s32 *)var_t4;
-        if ((temp_v1 >= 0) && (temp_v1 < D_8006DEA8)) {
+        if ((temp_v1 >= 0) && (temp_v1 < gScreenWidth)) {
             temp_a0 = *(s32 *)var_a1;
-            if ((temp_a0 >= 0) && (temp_a0 < D_8006DEAA)) {
+            if ((temp_a0 >= 0) && (temp_a0 < gScreenHeight)) {
                 var_t5 += 8;
                 var_t3 += 8;
                 M2C_FIELD(var_t5, s32 *, -4) = (s32) (((temp_v1 & 0x3FF) << 0xE) | (((temp_a0 & 0x3FF) * 4) | 0xF6000000));

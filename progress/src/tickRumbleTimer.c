@@ -1,0 +1,22 @@
+extern s32 D_8006DFA0;
+extern s32 sRumbleDuration[];
+extern s32 sRumbleElapsed[];
+extern u8 sRumbleReady[];
+extern s32 D_800F9050[];
+void queueRumbleCommand(s32, s32, s32);
+
+/* Counts one frame for a controller slot's rumble. When the slot's rumble is active and its
+ * elapsed count reaches the duration, queues a stop command for it. */
+void tickRumbleTimer(s32 slot) {
+    s32 elapsed;
+
+    if (sRumbleReady[slot] != 0 && D_8006DFA0 == 0) {
+        if (D_800F9050[slot] == 1) {
+            elapsed = sRumbleElapsed[slot] + 1;
+            sRumbleElapsed[slot] = elapsed;
+            if (elapsed >= sRumbleDuration[slot]) {
+                queueRumbleCommand(slot, 2, 0);
+            }
+        }
+    }
+}

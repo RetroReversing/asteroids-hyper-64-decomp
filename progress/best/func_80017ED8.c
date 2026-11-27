@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 #endif
 
 s32 sendDriveRequest(s32, s32); /* matched callee */
-s32 func_8000AD28(s32); /* matched callee */
+s32 sendCartRequest(s32); /* matched callee */
 void func_8002EDF4(void); /* matched callee */
 s32 writeFileChunked(s32, u8 *, u32); /* matched callee */
 extern M2C_UNK D_80001860;
 extern s32 D_8006DFA0;
 extern s32 D_8006DFA4;
-extern u16 D_8006DFAC;
+extern u16 sPadIndex;
 extern M2C_UNK D_8006E080;
-extern u8 D_800F1100;
+extern u8 sPadButtons;
 extern u16 **D_800F2120;
 extern M2C_UNK sAltEntryFlags;
 extern M2C_UNK sEntryFlags;
@@ -187,12 +187,12 @@ block_5:
             M2C_FIELD(&D_8006E080, s8 *, 0xD) = 0;
         }
         if (D_8006DFA4 != 0) {
-            if ((u16) D_8006DFAC >= 0x400U) {
+            if ((u16) sPadIndex >= 0x400U) {
                 D_8006DFA4 = 0;
                 temp_v0_2 = sendDriveRequest((s32) &D_80001860, 0);
                 if (temp_v0_2 != -1) {
-                    writeFileChunked(temp_v0_2, &D_800F1100, 0x1000U);
-                    func_8000AD28(temp_v0_2);
+                    writeFileChunked(temp_v0_2, &sPadButtons, 0x1000U);
+                    sendCartRequest(temp_v0_2);
                 }
             } else {
                 var_a1 = temp_t8 != 0;
@@ -217,18 +217,18 @@ block_5:
                 if (temp_t6 != 0) {
                     var_a1 |= 0x80;
                 }
-                *((D_8006DFAC * 4) + &D_800F1100) = var_a1;
-                D_8006DFAC += 1;
+                *((sPadIndex * 4) + &sPadButtons) = var_a1;
+                sPadIndex += 1;
             }
             goto block_33;
         }
         if (D_8006DFA0 != 0) {
-            if ((u16) D_8006DFAC >= 0x3FFU) {
+            if ((u16) sPadIndex >= 0x3FFU) {
                 D_8006DFA0 = 0;
                 func_8002EDF4();
                 return;
             }
-            D_8006DFAC += 1;
+            sPadIndex += 1;
             goto block_32;
         }
 block_32:

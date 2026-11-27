@@ -23,7 +23,7 @@ void func_80011E94(void) {
     if (M2C_FIELD(D_800F9068, u8 *, 0xD) != 0) {
         M2C_FIELD(D_800F9068, u8 *, 0xD) = temp_v0;
         temp_a0 = M2C_FIELD((((temp_v0 & 0xFF) * 4) + D_800F9068), s32 *, 0x10);
-        temp_v1 = M2C_FIELD(D_800F9068, s32 *, 0);
+        do { temp_v1 = M2C_FIELD(D_800F9068, s32 *, 0); } while (0);
         M2C_FIELD(D_800F9068, s32 *, 0) = temp_a0;
         M2C_FIELD(D_800F9068, s32 *, 8) = (s32) (M2C_FIELD(D_800F9068, s32 *, 8) + (temp_v1 - temp_a0));
     }

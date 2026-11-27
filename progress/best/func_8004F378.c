@@ -30,13 +30,13 @@ u8 func_80027DE8();
 u8 func_80027E24();
 u8 func_80027E34();
 u8 func_80027E44();
-void func_8004F2C0();
+void initAutoShieldLabel();
 s32 func_8004EB10();
 extern s32 D_8006DF60;
 extern s32 D_80072804;
 extern s32 D_80072808;
 extern s32 D_8007280C;
-extern s32 D_80078DE4;
+extern s32 sParticleState;
 extern u8 sTwoPlayerMode;
 extern s32 sSoundPage;
 
@@ -55,7 +55,7 @@ void func_8004F378(void *arg0) {
         D_8007FAD2 = 0;
         return;
     }
-    if (D_80078DE4 != 2) {
+    if (sParticleState != 2) {
         M2C_FIELD(arg0, s32 *, 0x34) += 1;
     }
     temp_v1 = M2C_FIELD(arg0, u8 *, 0x6E);
@@ -146,8 +146,8 @@ block_36:
             }
             if (var_a0_3 != 0) {
 block_64:
-                func_8004F2C0(arg0);
-                if (D_80078DE4 != 2) {
+                initAutoShieldLabel(arg0);
+                if (sParticleState != 2) {
                     *((M2C_FIELD(arg0, u8 *, 0x6E) * 2) + &D_8007FAD0) = 1;
                     func_8004EB10(arg0, 0x12C, 0x1F3);
                 }

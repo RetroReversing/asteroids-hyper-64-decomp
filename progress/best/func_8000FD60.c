@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80058D20();
+s32 strCompare();
 extern char D_8000084C[];
 extern char D_80000854[];
 extern char D_80000860[];
@@ -101,15 +101,15 @@ void *func_8000FD60(void *arg0, u32 arg1, s32 arg2) {
     var_s3 = 0;
     if (var_s5 < (u32) D_8006DFE0) {
         temp_s2 = (var_s5 * 0x18) + D_800FDD38;
-        if (func_80058D20(temp_s2, D_8000084C) == 0) {
+        if (strCompare(temp_s2, D_8000084C) == 0) {
             var_s5 = (arg2 & 0xFF) + 0x76;
-        } else if (func_80058D20(temp_s2, D_80000854) == 0) {
+        } else if (strCompare(temp_s2, D_80000854) == 0) {
             var_s5 = (arg2 & 0xFF) + 0x7A;
-        } else if (func_80058D20(temp_s2, D_80000860) == 0) {
+        } else if (strCompare(temp_s2, D_80000860) == 0) {
             var_s5 = (arg2 & 0xFF) + 0x7E;
-        } else if (func_80058D20(temp_s2, D_80000870) == 0) {
+        } else if (strCompare(temp_s2, D_80000870) == 0) {
             var_s5 = (arg2 & 0xFF) + 0x82;
-        } else if (func_80058D20(temp_s2, D_80000880) == 0) {
+        } else if (strCompare(temp_s2, D_80000880) == 0) {
             var_s5 = (arg2 & 0xFF) + 0x86;
         }
         if (D_8006E034 != 0) {

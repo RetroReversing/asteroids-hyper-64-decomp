@@ -27,7 +27,7 @@ typedef struct Ent {
 
 typedef struct { u16 x, y; char pad4[4]; s32 vx, vy; char pad10[4]; u8 r, g, b, pad17; s32 active; } Particle;
 s32 nextRandom(void);
-u32 func_80046C6C();
+u32 fixedSqrt();
 s16 angleSin();
 s16 angleCos();
 void playSoundEffect();
@@ -73,7 +73,7 @@ extern Ent *sEntityPool;
                         otherRadius = (u32) (sTypeSizeTable[other->type] * other->scale) >> 12;
                         dx *= dx;
                         dy *= dy;
-                        if (func_80046C6C(((u32) dx >> 12) + ((u32) dy >> 12)) < radius + otherRadius) {
+                        if (fixedSqrt(((u32) dx >> 12) + ((u32) dy >> 12)) < radius + otherRadius) {
                             if (entity->kind == 0x65) {
                                 if (other->kind == 0x12D) {
                                     goto next;

@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK initRespawnedObj();                            /* extern */
 M2C_UNK updateLaunchingActor();                            /* extern */
-M2C_UNK func_800164C0();                            /* extern */
+M2C_UNK updateAlertActor();                            /* extern */
 M2C_UNK updateTimedBomb();                            /* extern */
-M2C_UNK func_8001688C();                            /* extern */
+M2C_UNK advanceSlideCycle();                            /* extern */
 M2C_UNK updateBossWarningPhase();                            /* extern */
 M2C_UNK func_80016A3C();                            /* extern */
 M2C_UNK func_80016A44();                            /* extern */
-M2C_UNK func_80016A84();                            /* extern */
+M2C_UNK updatePhaseCounters();                            /* extern */
 
 void func_80016B20(void *arg0) {
     u8 temp_v1;
@@ -34,10 +34,10 @@ void func_80016B20(void *arg0) {
         updateTimedBomb();
         return;
     case 1:
-        func_800164C0();
+        updateAlertActor();
         return;
     case 3:
-        func_8001688C();
+        advanceSlideCycle();
         return;
     case 4:
         updateLaunchingActor();
@@ -52,7 +52,7 @@ void func_80016B20(void *arg0) {
         func_80016A44();
         return;
     case 8:
-        func_80016A84();
+        updatePhaseCounters();
         /* fallthrough */
     default:
         return;

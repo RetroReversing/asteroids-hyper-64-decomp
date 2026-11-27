@@ -8,10 +8,10 @@ s32 func_800643BC();
 s32 osDisableInt();
 s32 osRestoreInt();
 extern char D_80081FA8[];
-extern void *D_80081FB0;
+extern void *sRunningThread;
 static inline char *inline_fn()
 {
-  return ((char *) D_80081FB0) + 0x10;
+  return ((char *) sRunningThread) + 0x10;
 }
 
 void osYieldThread(void)

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 alHeapDBAlloc();
 s32 func_8006ACD0();
-s32 func_8006CB14();
+s32 loadSynFxParams();
 s32 func_8006CE0C();
 s32 func_8006CE50();
 extern s32 D_800FD900;
@@ -37,5 +37,5 @@ extern s32 alFxParamHdl;
     D_800FD90C = alHeapDBAlloc(0, 0, heap, 1, 0x20);
     D_800FD910 = alHeapDBAlloc(0, 0, heap, 1, 0x30);
     D_800FD914 = alHeapDBAlloc(0, 0, heap, 1, 8);
-    func_8006CB14(M2C_FIELD(synth, s32 *, 0x20));
+    loadSynFxParams(M2C_FIELD(synth, s32 *, 0x20));
 }
