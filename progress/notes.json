@@ -1931,22 +1931,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:77a3fc11e3228fc852bf600b0bef2662ebd2fa53dd3841131dac681601de0d3a"
  },
  {
-  "function": "updateRisingEffect",
-  "text": "Small-model attempt at func_8004B278: 12 tries.\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 355 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 555 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1020 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 kept as compiler trial 5dbbe99d114874c49632 (not applied).\nfunc_8004B278 (33 insns, a counter and halfword update on a struct, then a conditional call to func_8004904C and a decrement of D_8007FA38). Not matched in 12 tries. Best saved C scored 180 under sn-n64-281 (295 own). Rewrites without the do-while fences scored 340 under -O1 but worse under own/sn; reordering loads and stores changed register choice (counter lands in v1 instead of a0; halfword in a0 instead of v1). Global via block pointer made the -O1 tail worse. Next: find the register that holds the counter (a0 in target), maybe a shift temp declared as a separate statement or a u16 cast on the counter.",
-  "by": "manual-3a689fbbbe214f4f",
-  "created_at": 1795776269.4117272,
-  "score_before": 295,
-  "score_after": 295
- },
- {
-  "function": "updateRisingEffect",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8004B278: 12 tries.\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 355 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 555 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1020 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 kept as compiler trial 5dbbe99d114874c49632 (not applied).\nfunc_8004B278 (33 insns, a counter and halfword update on a struct, then a conditional call to func_8004904C and a decrement of D_8007FA38). Not matched in 12 tries. Best saved C scored 180 under sn-n64-281 (295 own). Rewrites without the do-while fences scored 340 under -O1 but worse under own/sn; reordering loads and stores changed register choice (counter lands in v1 instead of a0; halfword in a0 instead of v1). Global via block pointer made the -O1 tail worse. Next: find the register that holds the counter (a0 in target), maybe a shift temp declared as a separate statement or a u16 cast on the counter.",
-  "by": "manual-3a689fbbbe214f4f",
-  "created_at": 1795776271.3954601,
-  "score_before": 295,
-  "score_after": 295
- },
- {
   "function": "func_8004E064",
   "text": "Small-model attempt at func_8004E064: 12 tries.\n  best 210 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 505 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 600 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 720 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 210 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 26a836f37e20ae6f09f7 (not applied).\n12 tries, no match. Best own-profile score 505 (try 7: the increment of 0x34 moved first in the saved C). Remaining diffs: the target loads 0x34 before 0x3C and reloads the global pointer (lui after the sb stores) for each halfword copy; the compiler keeps the lui earlier and the halfword copies swap order, which costs points under own. Twin profile best 250 (attempt 4: halfword order swapped).",
   "by": "manual-436f7c65a3f64d94",
@@ -3338,5 +3322,21 @@
   "created_at": 1795822898.66919,
   "score_before": 1155,
   "score_after": 1280
+ },
+ {
+  "function": "updateRisingEffect",
+  "text": "Small-model attempt at func_8004B278: 12 tries.\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 355 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 555 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1020 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 kept as compiler trial 5dbbe99d114874c49632 (not applied).\nfunc_8004B278 (33 insns, a counter and halfword update on a struct, then a conditional call to func_8004904C and a decrement of D_8007FA38). Not matched in 12 tries. Best saved C scored 180 under sn-n64-281 (295 own). Rewrites without the do-while fences scored 340 under -O1 but worse under own/sn; reordering loads and stores changed register choice (counter lands in v1 instead of a0; halfword in a0 instead of v1). Global via block pointer made the -O1 tail worse. Next: find the register that holds the counter (a0 in target), maybe a shift temp declared as a separate statement or a u16 cast on the counter.",
+  "by": "manual-3a689fbbbe214f4f",
+  "created_at": 1795776269.4117272,
+  "score_before": 295,
+  "score_after": 295
+ },
+ {
+  "function": "updateRisingEffect",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8004B278: 12 tries.\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 355 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 555 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1020 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 kept as compiler trial 5dbbe99d114874c49632 (not applied).\nfunc_8004B278 (33 insns, a counter and halfword update on a struct, then a conditional call to func_8004904C and a decrement of D_8007FA38). Not matched in 12 tries. Best saved C scored 180 under sn-n64-281 (295 own). Rewrites without the do-while fences scored 340 under -O1 but worse under own/sn; reordering loads and stores changed register choice (counter lands in v1 instead of a0; halfword in a0 instead of v1). Global via block pointer made the -O1 tail worse. Next: find the register that holds the counter (a0 in target), maybe a shift temp declared as a separate statement or a u16 cast on the counter.",
+  "by": "manual-3a689fbbbe214f4f",
+  "created_at": 1795776271.3954601,
+  "score_before": 295,
+  "score_after": 295
  }
 ]

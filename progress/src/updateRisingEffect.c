@@ -12,13 +12,14 @@ typedef struct {
 } Effect;
 void releaseEntity(void *);
 extern s32 gActiveEffectCount;
-void updateRisingEffect(Effect *arg0) {
-    arg0->timer++;
-    arg0->height = (u16) arg0->base + (arg0->timer >> 1);
-    arg0->phase += 0x3DD1;
-    arg0->b = arg0->g = arg0->r = ~(arg0->phase >> 12);
-    if (arg0->height > arg0->base + 0x20) {
-        releaseEntity(arg0);
+/* Advances a rising effect one frame: moves it up, cycles its grey colour, and releases it after it has risen 32 units past its base. */
+void updateRisingEffect(Effect *effect) {
+    effect->timer++;
+    effect->height = (u16) effect->base + (effect->timer >> 1);
+    effect->phase += 0x3DD1;
+    effect->b = effect->g = effect->r = ~(effect->phase >> 12);
+    if (effect->height > effect->base + 0x20) {
+        releaseEntity(effect);
         gActiveEffectCount--;
     }
 }

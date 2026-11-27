@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795822922.956377,
- "revision": 2605,
+ "saved_at": 1795823035.30461,
+ "revision": 2606,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5941,6 +5941,22 @@
    "timeout": 20,
    "function": "updateAttachedPartPositions",
    "vram": 2147779908
+  },
+  "310904:2147791480": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "updateRisingEffect",
+   "vram": 2147791480
   }
  },
  "instructions": "",
@@ -6162,7 +6178,8 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h"
+  "local_source_103079216336": "common_local_source_103079216336.h",
+  "code_80036BD0": "common_code_80036BD0.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -9713,7 +9730,7 @@
   "updateRisingEffect": {
    "vram": 2147791480,
    "matched_by": "manual-946c13d0a0ed4516",
-   "readable": false
+   "readable": true
   },
   "func_8004B2FC": {
    "vram": 2147791612,
@@ -24717,7 +24734,7 @@
   {
    "name": "gActiveEffectCount",
    "address": 2148006456,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
