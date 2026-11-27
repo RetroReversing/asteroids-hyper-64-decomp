@@ -3,17 +3,18 @@
 /* adapted from similar verified C in setVoiceVolumeById in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct {
     u8 pad0[0x44];
-    s32 i44;
+    s32 soundId;
     u8 pad48[0xCB - 0x48];
-    u8 bCB;
-    u8 bCC;
+    u8 volume;
+    u8 panOrFlags;
     u8 padCD[0x13C - 0xCD];
 } Rec;
 
 extern s32 gAudioVoiceCount;
 extern Rec *gAudioVoices;
 
-/* Sets the volume (clamped to 0..127) on every voice channel playing soundId, and returns how many channels matched. */ s32 func_800659CC(s32 soundId, s32 volume) {
+/* Sets the volume (clamped to 0..127) on every voice channel playing soundId, and returns how many channels matched. */
+s32 setSoundVolumeById(s32 soundId, s32 volume) {
     s32 i;
     s32 matchCount;
     Rec *channel;
@@ -29,10 +30,10 @@ extern Rec *gAudioVoices;
     matchCount = 0;
     channel = gAudioVoices;
     for (i = 0; i < gAudioVoiceCount; i++, channel++) {
-        if (channel->i44 == soundId) {
+        if (channel->soundId == soundId) {
             matchCount++;
-            channel->bCB = volume;
-            channel->bCC = 0xFF;
+            channel->volume = volume;
+            channel->panOrFlags = 0xFF;
         }
     }
     return matchCount;

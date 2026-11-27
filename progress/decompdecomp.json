@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795821224.2340648,
- "revision": 2572,
+ "saved_at": 1795821329.046442,
+ "revision": 2575,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -3181,7 +3181,7 @@
   },
   "232272:2147712848": {
    "vram": 2147712848,
-   "function": "func_80037F50",
+   "function": "dispatchEntityEffect",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -6581,8 +6581,8 @@
   },
   "func_80010FC0": {
    "vram": 2147553216,
-   "best_score": 2985,
-   "best_by": "permuter-103079215193"
+   "matched_by": "manual-3f42484959ce4eeb",
+   "readable": false
   },
   "playStereoSoundPair": {
    "vram": 2147553476,
@@ -8039,10 +8039,10 @@
    "best_score": 4900,
    "best_by": "permuter-103079215489"
   },
-  "func_80037F50": {
+  "dispatchEntityEffect": {
    "vram": 2147712848,
    "matched_by": "permuter-103079215490",
-   "readable": false
+   "readable": true
   },
   "updateSoundEntityPlayback": {
    "vram": 2147712980,
@@ -10697,7 +10697,7 @@
   "osContStartReadData": {
    "vram": 2147873904,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osContGetReadData": {
    "vram": 2147874040,
@@ -11084,10 +11084,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800659CC": {
+  "setSoundVolumeById": {
    "vram": 2147899852,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80065A54": {
    "vram": 2147899988,
@@ -12082,7 +12082,7 @@
   "initRandomDriftEntity": "local_source_103079215473",
   "updateEntityLifetime": "local_source_103079215475",
   "updateFadeOutEntity": "local_source_103079215483",
-  "func_80037F50": "local_source_103079215490",
+  "dispatchEntityEffect": "local_source_103079215490",
   "func_80038080": "local_source_103079215492",
   "initSoundEmitter": "local_source_103079215495",
   "rampSoundEmitterLevel": "local_source_103079215503",
@@ -14539,7 +14539,7 @@
    "status": "open"
   },
   {
-   "name": "func_80037F50",
+   "name": "dispatchEntityEffect",
    "vram": 2147712848,
    "size": 132,
    "status": "open"
@@ -18457,7 +18457,7 @@
    "status": "open"
   },
   {
-   "name": "func_800659CC",
+   "name": "setSoundVolumeById",
    "vram": 2147899852,
    "size": 136,
    "status": "open"
@@ -20868,6 +20868,12 @@
    "name": "initLabelPair",
    "address": 2147711928,
    "size": 240,
+   "kind": "func"
+  },
+  {
+   "name": "dispatchEntityEffect",
+   "address": 2147712848,
+   "size": 132,
    "kind": "func"
   },
   {
@@ -23403,6 +23409,12 @@
    "kind": "func"
   },
   {
+   "name": "setSoundVolumeById",
+   "address": 2147899852,
+   "size": 136,
+   "kind": "func"
+  },
+  {
    "name": "enqueueAudioEvent",
    "address": 2147901108,
    "size": 152,
@@ -25446,7 +25458,7 @@
   },
   {
    "address": 2147976568,
-   "type": "char[]",
+   "type": "u8[]",
    "source": "match"
   },
   {

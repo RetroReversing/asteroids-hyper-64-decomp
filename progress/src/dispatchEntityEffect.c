@@ -18,11 +18,11 @@ M2C_UNK updateProximityAlarm();                            /* extern */
 M2C_UNK initLabelPair();                            /* extern */
 M2C_UNK func_80037CA8();                            /* extern */
 
-void func_80037F50(void *arg0) {
-    u8 temp_v1;
+/* Runs the init or update routine for an entity's effect kind (stored at offset 0x78). */ void dispatchEntityEffect(void *entity) {
+    u8 effectKind;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {
+    effectKind = M2C_FIELD(entity, u8 *, 0x78);
+    switch (effectKind) {
     case 0:
         initEmitterSpark();
         return;
