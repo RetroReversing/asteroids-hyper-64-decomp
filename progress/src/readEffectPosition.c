@@ -15,25 +15,25 @@ typedef struct S8CA48 {
     s16 dirty_z;
 } S8CA48;
 
-s32 readEffectPosition(S8CA48 *obj, u8 *data)
+/* Reads packed 16-bit X/Y/Z offsets from the script, sets the position relative to the base, and returns the new X. */ s32 readEffectPosition(S8CA48 *effect, u8 *cursor)
 {
     s32 x, y, hi_x, lo_x, hi_y, lo_y, hi_z, lo_z;
 
-    x = *data++;
-    hi_x = *data++;
-    hi_y = *data++;
-    lo_y = *data++;
-    obj->dirty_y = 1;
+    x = *cursor++;
+    hi_x = *cursor++;
+    hi_y = *cursor++;
+    lo_y = *cursor++;
+    effect->dirty_y = 1;
     y = hi_y << 8;
     y += lo_y;
-    obj->pos_y = obj->base_y + y;
-    hi_z = *data++;
-    lo_z = *data++;
+    effect->pos_y = effect->base_y + y;
+    hi_z = *cursor++;
+    lo_z = *cursor++;
     y = hi_z << 8;
     y += lo_z;
-    obj->dirty_z = 1;
-    obj->pos_z = obj->base_z + y;
+    effect->dirty_z = 1;
+    effect->pos_z = effect->base_z + y;
     x <<= 8;
     x += hi_x;
-    return obj->base_x + x;
+    return effect->base_x + x;
 }
