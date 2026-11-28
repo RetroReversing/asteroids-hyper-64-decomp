@@ -85992,6 +85992,106 @@
    "vram": 2147807780,
    "unit": "code_80036BD0",
    "mode": "rom"
+  },
+  "func_8000BB70": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
+   },
+   "symbols_sha256": "9ffe7ee32dec1a21fc4ecf6a226026f7c15acbbf88ca09ede90f9bfc17b5e8c7",
+   "recorded_at": 1795825826.450596,
+   "attempt_id": 103079240228,
+   "source_sha256": "24a22cd95b8fdcbb0b167ed5e798f2d5c66c8f98f06562485cfa46353f9d119f",
+   "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe",
+     "game_code": "NAHE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
+     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
+    "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
+   },
+   "target_sha256": "aa827beab168d0a4999abc761e75b02890e67e168c8aa98944858626e9483715",
+   "relocations_sha256": "6f8762c58fb273a17fb3a4d36ad1ef30eacd4dd102cb2998e2ba884d26fe16d4",
+   "vram": 2147531632,
+   "unit": "code_80009510",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -87041,7 +87141,8 @@
   "df08ff5545fd109ac4a9af7e6735db4a98970928a09d7d73e5633915785d3305": "/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid debugPrintStub();\nextern u8 D_80008950[];\nextern s32 sRegenPhase0;\nextern s32 sRegenPhase1;\nextern s32 sRegenPhase2;\nextern s32 sRegenPhase3;\nextern M2C_UNK sRegenTint;\n\n/* Starts a ship's regeneration: shrinks its size, copies its tint into sRegenTint,\n * clears the regen phase flags, then sets the flag for the ship's regen type. */\nvoid startShipRegen(void *ship)\n{\n    u16 savedX;\n    u16 savedY;\n    u8 regenType;\n\n    savedX = M2C_FIELD(ship, u16 *, 0);\n    M2C_FIELD(ship, s16 *, 0x10) = 0xCCC;\n    M2C_FIELD(ship, s16 *, 0xE) = 0xCCC;\n    M2C_FIELD(ship, s16 *, 0xC) = 0xCCC;\n    M2C_FIELD(ship, u16 *, 0) = 0x28U;\n    savedY = M2C_FIELD(ship, u16 *, 2);\n    if (M2C_FIELD(ship, u8 *, 0x6E) != 0) {\n        M2C_FIELD(ship, u16 *, 0) = 0x168U;\n    }\n    M2C_FIELD(ship, u16 *, 2) = 0x50U;\n    debugPrintStub(ship, D_80008950);\n    M2C_FIELD(ship, u16 *, 0) = savedX;\n    M2C_FIELD(ship, u16 *, 2) = savedY;\n    M2C_FIELD(&sRegenTint, u8 *, 0) = (u8) M2C_FIELD(ship, u8 *, 0x71);\n    M2C_FIELD(&sRegenTint, u8 *, 1) = (u8) M2C_FIELD(ship, u8 *, 0x72);\n    M2C_FIELD(&sRegenTint, u8 *, 2) = (u8) M2C_FIELD(ship, u8 *, 0x73);\n    sRegenPhase0 = 0;\n    sRegenPhase1 = 0;\n    sRegenPhase2 = 0;\n    sRegenPhase3 = 0;\n    regenType = M2C_FIELD(ship, u8 *, 0x6E);\n    if (regenType == 0) {\n        sRegenPhase0 = 1;\n        return;\n    }\n    if (regenType == 1) {\n        sRegenPhase1 = 1;\n        return;\n    }\n    if (regenType == 2) {\n        sRegenPhase2 = 1;\n        return;\n    }\n    if (regenType == 3) {\n        sRegenPhase3 = 1;\n    }\n}",
   "7eb6993e4aef3587ec841eb35af6cad93f9cd95620ec130d8efd2e24e2663b62": "typedef struct { u32 w0; u32 w1; } GfxCmd;\ntypedef struct { s16 x, y, z, flag; } ModelVert;\ntypedef struct { s16 v0, v1, unk4, unk6; } ModelLine;\ntypedef struct {\n    u32 numVerts;\n    u32 numLines;\n    u32 unk8;\n    ModelVert *verts;\n    ModelLine *lines;\n} Model;\ntypedef struct { s16 ob[3]; u16 flag; s16 tc[2]; u8 cn[4]; } Vtx;\n\nextern void *gDisplayListPtr;\nextern char D_8006E8C8[];\nextern char sModelViewMatrix[];\nextern s32 D_80071758;\nextern s32 D_8007175C;\n\ns32 transformPointToScreen();\ns32 guMtxCatL();\ns32 guMtxL2F();\n\nGfxCmd *func_800158A8(GfxCmd *gdl, Model *model, f32 *position) {\n    s32 mtx[16];\n    f32 mf[4][4];\n    f32 point[3];\n    f32 screen[3];\n    u32 i;\n    u32 numVerts;\n    u32 numLines;\n    ModelVert *verts;\n    ModelLine *line;\n    Vtx *vtx;\n    Vtx *out;\n\n    guMtxCatL(sModelViewMatrix, D_8006E8C8, mtx);\n    guMtxL2F(mf, mtx);\n\n    numVerts = model->numVerts;\n    verts = model->verts;\n    i = 0;\n    while (1) {\n        if (i < numVerts) {\n            point[0] = verts->x + position[0];\n            point[2] = -verts->y + position[1];\n            point[1] = verts->z;\n            transformPointToScreen(screen, point, mf);\n            screen[1] = 0;\n            i++;\n            verts++;\n        } else {\n            break;\n        }\n    }\n\n    verts = model->verts;\n    numLines = model->numLines;\n    vtx = (Vtx *) D_8007175C + D_80071758;\n    out = vtx;\n    for (i = 0; i < numVerts; i++) {\n        out->ob[0] = verts->x + position[0];\n        out->ob[1] = -verts->y + position[1];\n        out->ob[2] = 0;\n        D_80071758++;\n        verts++;\n        out++;\n    }\n\n    {\n        GfxCmd *cmd = (*(GfxCmd **) &gDisplayListPtr)++;\n\n        cmd->w0 = 0x01000000 | ((numVerts & 0xFF) << 12) | ((numVerts & 0x7F) << 1);\n        cmd->w1 = (u32) vtx + 0x80000000;\n    }\n    line = model->lines;\n    i = 0;\n    while (1) {\n        GfxCmd *cmd;\n\n        if (!(i < numLines)) {\n            break;\n        }\n        i++;\n        cmd = (*(GfxCmd **) &gDisplayListPtr)++;\n\n        cmd->w0 = (((line->v0 * 2) & 0xFF) << 16) | (((line->v1 * 2) & 0xFF) << 8) | 0x08000000;\n        cmd->w1 = 0;\n        line++;\n    }\n    return gdl;\n}\n",
   "78af2944d50e140ee2998a2999d77d43d7114f9e025d90d6883394c5f783064e": "typedef struct Entity {\n    s16 x;\n    s16 y;\n    u8 pad4[8];\n    s16 scale;\n    u8 padE[0xE];\n    s32 unk1C;\n    s32 velX;\n    s32 velY;\n    u8 pad28[0x20];\n    struct Entity *next;\n    struct Entity *prev;\n    u8 pad50[0x1A];\n    u16 type;\n    u8 pad6C[5];\n    u8 unk71;\n    u8 unk72;\n    u8 unk73;\n    u8 unk74;\n    u8 pad75;\n    u8 unk76;\n    u8 pad77;\n    u8 unk78;\n    u8 unk79;\n    u8 unk7A;\n    u8 unk7B;\n    u8 pad7C[4];\n    s32 kind;\n    u8 pad84[4];\n} Entity;\ns32 playSoundEffect(s16 arg0);\ns16 angleSin(s16 arg0);\ns16 angleCos(s16 arg0);\nu32 fixedSqrt(u32 value);\ns16 vectorToAngle(s32 x, s32 y);\ns32 applyVelocity();\nEntity *allocEntity();\nextern Entity *sEntityPool;\nextern s32 sSoundPage;\nextern u8 sActorUpdateTag[];\nextern s32 sTypeSizeTable[];\nextern u32 D_8007FAE0;\n\ns32 func_8004EB10(Entity *self, s32 minKind, s32 maxKind) {\n    u16 i;\n    Entity *other;\n    Entity *node;\n    Entity *link;\n    s16 angle = 0;\n    u32 radius;\n    u32 size;\n    u32 dx;\n    u32 dy;\n\n    other = sEntityPool;\n    radius = (u32) (sTypeSizeTable[0x12] * self->scale) >> 12;\n    for (i = 0; i < 100; i++, other++) {\n        if (other->kind >= minKind && other->kind <= maxKind && other != self && other->type != 0xFFFF && other->kind != 0xC8) {\n            dx = self->x - other->x;\n            dx *= dx;\n            dx >>= 12;\n            dy = self->y - other->y;\n            dy *= dy;\n            dy >>= 12;\n            size = (u32) (sTypeSizeTable[other->type] * other->scale) >> 12;\n            if (other->kind == 0x1C2 && other->unk78 == 5) {\n                size = 0x1068;\n            }\n            if (fixedSqrt(dx + dy) < radius + size) {\n                if (other->kind != 0x1F4) {\n                    self->unk76 = 1;\n                }\n                if (D_8007FAE0 < 5) {\n                    playSoundEffect(9);\n                    node = allocEntity();\n                    if (node != NULL) {\n                        node->kind = 3;\n                        D_8007FAE0++;\n                        node->unk7A = 2;\n                        node->unk73 = 0x20;\n                        node->unk72 = 0x20;\n                        node->unk71 = 0x20;\n                        node->unk74 = 2;\n                        node->unk78 = 2;\n                        angle = node->unk1C = vectorToAngle(other->x - self->x, other->y - self->y) + 0x800;\n                        for (link = self; link->next != NULL; link = link->next) {\n                        }\n                        link->next = node;\n                        node->prev = link;\n                    }\n                }\n                if (self->unk78 == 1) {\n                    for (node = self; node->prev != NULL; node = node->prev) {\n                    }\n                    self->unk7B++;\n                    node->velX = angleSin(angle) * 2;\n                    node->velY = angleCos(angle) * 2;\n                } else if (other->kind != 0x130 && sSoundPage != 5) {\n                    if (other->next != NULL) {\n                        if (other->next->kind == 0x258) {\n                            other->next->unk1C += 0x800;\n                        }\n                    }\n                    if (other->kind != 0x12D) {\n                        u8 tag;\n                        other->velX = -other->velX;\n                        tag = sActorUpdateTag[3];\n                        other->velY = -other->velY;\n                        other->unk79 = tag;\n                        applyVelocity(other);\n                    }\n                }\n            }\n        }\n    }\n    return 0;\n}\n",
-  "169bced86a2b7483453313436cff8d9c01644895f26dc0a559a163e55a3dd990": "extern s32 D_8007FAE0;\ntypedef struct Spark {\n    char pad0[0x34];\n    s32 fading;\n    char pad38[0x10];\n    struct Spark *next;\n    struct Spark *prev;\n    char pad50[0x1A];\n    s16 kind;\n    char pad6C[5];\n    u8 red;\n    u8 green;\n    u8 blue;\n    char pad74[0xC];\n    s32 active;\n} Spark;\n\nvoid func_8004F224(Spark *spark) {\n    spark->kind = 0x11;\n    if (spark->fading != 0) {\n        spark->red = spark->green = spark->blue -= 4;\n        if (spark->red < 0xA) {\n            if (spark->next != NULL) {\n                spark->next->prev = spark->prev;\n            }\n            spark->prev->next = spark->next;\n            spark->active = 0;\n            D_8007FAE0--;\n        }\n    } else {\n        spark->red = spark->green = spark->blue += 8;\n        if (spark->red >= 0x39) {\n            spark->fading = 1;\n        }\n    }\n}\n"
+  "169bced86a2b7483453313436cff8d9c01644895f26dc0a559a163e55a3dd990": "extern s32 D_8007FAE0;\ntypedef struct Spark {\n    char pad0[0x34];\n    s32 fading;\n    char pad38[0x10];\n    struct Spark *next;\n    struct Spark *prev;\n    char pad50[0x1A];\n    s16 kind;\n    char pad6C[5];\n    u8 red;\n    u8 green;\n    u8 blue;\n    char pad74[0xC];\n    s32 active;\n} Spark;\n\nvoid func_8004F224(Spark *spark) {\n    spark->kind = 0x11;\n    if (spark->fading != 0) {\n        spark->red = spark->green = spark->blue -= 4;\n        if (spark->red < 0xA) {\n            if (spark->next != NULL) {\n                spark->next->prev = spark->prev;\n            }\n            spark->prev->next = spark->next;\n            spark->active = 0;\n            D_8007FAE0--;\n        }\n    } else {\n        spark->red = spark->green = spark->blue += 8;\n        if (spark->red >= 0x39) {\n            spark->fading = 1;\n        }\n    }\n}\n",
+  "24a22cd95b8fdcbb0b167ed5e798f2d5c66c8f98f06562485cfa46353f9d119f": "extern s16 D_8006DE78[];\nextern s16 D_800DFE80;\nextern s16 D_800DFE82;\nextern s16 D_800DFE84;\nextern s16 D_800DFE86;\nextern s16 D_800DFE88;\nextern s16 D_800DFE90;\nvoid func_8000BB70(s16 arg0, s16 arg1) {\n    D_8006DE78[0] = arg0 * 2;\n    D_8006DE78[4] = arg0 * 2;\n    D_8006DE78[1] = arg1 * 2;\n    D_8006DE78[5] = arg1 * 2;\n    D_800DFE86 = D_800DFE80 = D_8006DE78[0] >> 2;\n    D_800DFE88 = D_800DFE82 = D_8006DE78[1] >> 2;\n    D_800DFE84 = D_8006DE78[2] >> 2;\n    D_800DFE90 = D_8006DE78[6] >> 2;\n}\n"
  },
  "headers": {
   "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643": "/* context.h for Asteroids Hyper 64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
