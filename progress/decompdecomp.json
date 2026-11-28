@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795834911.023813,
- "revision": 2800,
+ "saved_at": 1795835024.264159,
+ "revision": 2801,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -3626,7 +3626,8 @@
     "-mfp32",
     "-O2",
     "-fno-schedule-insns"
-   ]
+   ],
+   "timeout": 20
   },
   "266104:2147746680": {
    "vram": 2147746680,
@@ -8565,7 +8566,7 @@
   "randomTargetSpread": {
    "vram": 2147738540,
    "matched_by": "manual-4113cedcef164129",
-   "readable": false
+   "readable": true
   },
   "updateEdgeSpawnTimer": {
    "vram": 2147738648,
