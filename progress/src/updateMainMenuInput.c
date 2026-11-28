@@ -4,7 +4,7 @@ void setAllSoundsMutedAlt(s32);
 void func_80017238(void);
 void func_8002F00C(void);
 void startNewGame(void);
-void func_80030938(void);
+void handleMainMenuToggle(void);
 s32 getStickDpadPresses(void);
 void setSoundPage(s32);
 void resetGameSession(s32);
@@ -152,7 +152,7 @@ extern u8 D_80075D3C[];
                             func_80017238();
                             func_80013168();
                         } else {
-                            func_80030938();
+                            handleMainMenuToggle();
                         }
                     } else {
                         startNewGame();
@@ -162,7 +162,7 @@ extern u8 D_80075D3C[];
             case 2:
                 if (D_8006DF60 == 0) {
                     if (D_8007288C != 0) {
-                        func_80030938();
+                        handleMainMenuToggle();
                     } else {
                         startNewGame();
                     }

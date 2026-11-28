@@ -6,7 +6,7 @@ extern s32 D_8006DF28;
 extern s32 D_8006DF34;
 extern s32 D_80075D54;
 
-void func_80030938(void) {
+/* Toggles the menu flag between 0 and 1; any other value resets the menu state and redraws. */ void handleMainMenuToggle(void) {
     if (D_80075D54 == 1) {
         D_80075D54 = 0;
     } else if (D_80075D54 == 0) {

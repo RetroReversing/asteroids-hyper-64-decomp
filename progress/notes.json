@@ -3422,5 +3422,13 @@
   "score_before": 28245,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:d0cd54b97379e0f1e4abc82a524d8b721006fcfa9ed68768e0ba2f7417461b63"
+ },
+ {
+  "function": "func_80013258",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary problem, not one function: the extent (332 insns from 0x80013258) holds several functions. The first ends with jr ra at 0x80013258+0xF8/+0x124 region (two returns of the demo-timer code, after an unmatched addiu sp/sw s1 prologue pair with no epilogue); then a second leaf starting 'lui v1,D_80078DA0', then stray words (lw v0,0x34(s0); ori v1,0x6667; ...) before a framed save routine (addiu sp,-0x20, calls initPakDevices/checkPakSpaceForSave), then a leaf record loader, a leaf record writer, and a small framed record filler calling func_80027DE8/getDifficultyLevel. Needs Review function boundaries before any C can match.",
+  "by": "manual-37c9c5a90a8f4d27",
+  "created_at": 1795836420.9166589,
+  "score_before": 24200,
+  "score_after": 24200
  }
 ]

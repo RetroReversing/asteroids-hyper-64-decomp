@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795836425.8420281,
- "revision": 2817,
+ "saved_at": 1795836879.516696,
+ "revision": 2820,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5959,38 +5959,6 @@
     "-mhard-float",
     "-mfp64"
    ]
-  },
-  "449856:2147930432": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "dmaRomToRamAddr",
-   "vram": 2147930432
-  },
-  "96900:2147577476": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "readBits",
-   "vram": 2147577476
   }
  },
  "instructions": "",
@@ -6225,9 +6193,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80051EDC_06DC64": "common_code_80051EDC_06DC64.h",
-  "code_8000F114": "common_code_8000F114.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -7140,10 +7106,10 @@
    "matched_by": "manual-31446ec9be854e85",
    "readable": true
   },
-  "func_80017660": {
+  "isStateInputHeld": {
    "vram": 2147579488,
    "matched_by": "manual-31446ec9be854e85",
-   "readable": false
+   "readable": true
   },
   "checkActionPressed": {
    "vram": 2147579592,
@@ -7710,10 +7676,10 @@
    "matched_by": "manual-9766213473b44a1b",
    "readable": true
   },
-  "func_80030938": {
+  "handleMainMenuToggle": {
    "vram": 2147682616,
    "matched_by": "manual-429c5555c0e24d8e",
-   "readable": false
+   "readable": true
   },
   "getStickDpadPresses": {
    "vram": 2147682720,
@@ -8392,8 +8358,8 @@
   },
   "findHitInKindRange": {
    "vram": 2147724556,
-   "best_score": 8830,
-   "best_by": "permuter-103079215544"
+   "best_score": 10,
+   "best_by": "manual-400069e4dd3c4c82"
   },
   "findTouchingEntity": {
    "vram": 2147726296,
@@ -8452,8 +8418,8 @@
   },
   "func_8003C458": {
    "vram": 2147730520,
-   "best_score": 13681,
-   "best_by": "permuter-103079215556"
+   "best_score": 2370,
+   "best_by": "manual-3aae38aacd644e48"
   },
   "initLinkedChildEntity": {
    "vram": 2147733232,
@@ -9442,8 +9408,8 @@
   },
   "func_80047430": {
    "vram": 2147775536,
-   "best_score": 17423,
-   "best_by": "permuter-103079215755"
+   "matched_by": "manual-fe6e4863aef54de8",
+   "readable": false
   },
   "func_80047A14": {
    "vram": 2147777044,
@@ -13439,7 +13405,7 @@
    "status": "open"
   },
   {
-   "name": "func_80017660",
+   "name": "isStateInputHeld",
    "vram": 2147579488,
    "size": 104,
    "status": "open"
@@ -14141,7 +14107,7 @@
    "status": "open"
   },
   {
-   "name": "func_80030938",
+   "name": "handleMainMenuToggle",
    "vram": 2147682616,
    "size": 104,
    "status": "open"
@@ -20635,6 +20601,12 @@
    "kind": "func"
   },
   {
+   "name": "isStateInputHeld",
+   "address": 2147579488,
+   "size": 104,
+   "kind": "func"
+  },
+  {
    "name": "checkActionPressed",
    "address": 2147579592,
    "size": 156,
@@ -20902,6 +20874,12 @@
    "name": "startNewGame",
    "address": 2147682420,
    "size": 196,
+   "kind": "func"
+  },
+  {
+   "name": "handleMainMenuToggle",
+   "address": 2147682616,
+   "size": 104,
    "kind": "func"
   },
   {
@@ -25563,7 +25541,7 @@
   {
    "name": "sLevelState",
    "address": 2148006136,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -26989,6 +26967,11 @@
   {
    "address": 2148006048,
    "type": "s32[]",
+   "source": "match"
+  },
+  {
+   "address": 2148006136,
+   "type": "s32",
    "source": "match"
   },
   {

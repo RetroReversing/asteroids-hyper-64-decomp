@@ -26,7 +26,7 @@ s32 isActionHeld();
 s32 isConfirmPressed();
 s32 isAltActionHeld();
 s32 isChainInputP1();
-s32 func_80017660();
+s32 isStateInputHeld();
 s32 checkActionPressed();
 s32 func_80017764();
 s32 isEntryReady();
@@ -719,7 +719,7 @@ block_165:
     temp_v1_16 = M2C_FIELD(arg0, u8 *, 0x6E);
     var_s0_3 = 0;
     if (temp_v1_16 == 0) {
-        if (func_80017660() != 0) {
+        if (isStateInputHeld() != 0) {
             if (D_8007FB28 == 0) {
                 D_8007FB28 = 1;
                 var_s0_3 = 1;

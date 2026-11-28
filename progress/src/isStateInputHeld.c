@@ -7,7 +7,7 @@ extern u8 D_8006EA07;
 static inline s32 held(s32 mask) {
     return (sPadButtons[sPadIndex] & mask) != 0;
 }
-s32 func_80017660(void) {
+/* Returns whether the current state's input is active: while the state counter is running, either the held-button check (flag set) or a per-state table flag. */ s32 isStateInputHeld(void) {
     if (sStateCounter <= 0) {
         return 0;
     }
