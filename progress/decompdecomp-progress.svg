@@ -2006,7 +2006,7 @@
 <g><title>loadModelSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800481A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>fixedRatioToAngle: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setOrbitVelocity: {&#x27;matched&#x27;: 1}</title>
@@ -2237,7 +2237,7 @@
 <g><title>updateFragmentSplit: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004CE50: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateFragmentFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateGrowingEffect: {&#x27;matched&#x27;: 1}</title>

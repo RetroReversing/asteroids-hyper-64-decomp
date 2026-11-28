@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK initSpawnedEntity();                            /* extern */
 M2C_UNK updateFragmentFollower();                            /* extern */
 M2C_UNK updateFragmentSplit();                            /* extern */
-M2C_UNK func_8004CE50();                            /* extern */
+M2C_UNK updateFragmentFade();                            /* extern */
 M2C_UNK updateGrowingEffect();                            /* extern */
 
 /* Runs the update for the fragment's current mode: 0 init, 1 follower, 2 split, 3 extra phase, 4 growing effect. */ void dispatchFragmentMode(void *fragment) {
@@ -33,7 +33,7 @@ M2C_UNK updateGrowingEffect();                            /* extern */
         updateFragmentSplit();
         return;
     case 3:
-        func_8004CE50();
+        updateFragmentFade();
         return;
     case 4:
         updateGrowingEffect();

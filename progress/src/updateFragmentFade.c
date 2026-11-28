@@ -2,7 +2,7 @@
 
 s32 releaseEntity();                            /* extern */
 
-void func_8004CE50(void *arg0_in) {
+void updateFragmentFade(void *arg0_in) {
   void * arg0;
     s32 temp_v1;
     s8 temp_v0;

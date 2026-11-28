@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795840799.841168,
- "revision": 2841,
+ "saved_at": 1795841306.447723,
+ "revision": 2844,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -4871,7 +4871,7 @@
   },
   "298400:2147778976": {
    "vram": 2147778976,
-   "function": "func_800481A0",
+   "function": "fixedRatioToAngle",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5983,38 +5983,6 @@
     "-mhard-float",
     "-mfp32"
    ]
-  },
-  "189764:2147670340": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_8002D944",
-   "vram": 2147670340
-  },
-  "265936:2147746512": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "updateHoldPhase",
-   "vram": 2147746512
   }
  },
  "instructions": "",
@@ -6252,9 +6220,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_8002D944": "common_code_8002D944.h",
-  "code_80036BD0": "common_code_80036BD0.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -9557,10 +9523,10 @@
    "matched_by": "manual-4c24f63830504591",
    "readable": true
   },
-  "func_800481A0": {
+  "fixedRatioToAngle": {
    "vram": 2147778976,
    "matched_by": "manual-ae471f62a9be446f",
-   "readable": false
+   "readable": true
   },
   "setOrbitVelocity": {
    "vram": 2147779076,
@@ -9942,7 +9908,7 @@
    "matched_by": "manual-95fbb1a6806d4a4b",
    "readable": true
   },
-  "func_8004CE50": {
+  "updateFragmentFade": {
    "vram": 2147798608,
    "matched_by": "permuter-103079215851",
    "readable": false
@@ -12275,7 +12241,7 @@
   "fixedSqrt": "local_source_103079215724",
   "func_8004723C": "local_source_103079215751",
   "resetLevelObjects": "local_source_103079215754",
-  "func_800481A0": "local_source_103079215773",
+  "fixedRatioToAngle": "local_source_103079215773",
   "applyVelocity": "local_source_103079215777",
   "updateAttachedPartPositions": "local_source_103079215782",
   "updateEntityPool": "local_source_103079215784",
@@ -16355,7 +16321,7 @@
    "status": "open"
   },
   {
-   "name": "func_800481A0",
+   "name": "fixedRatioToAngle",
    "vram": 2147778976,
    "size": 100,
    "status": "open"
@@ -16817,7 +16783,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004CE50",
+   "name": "updateFragmentFade",
    "vram": 2147798608,
    "size": 100,
    "status": "open"
@@ -19867,6 +19833,24 @@
    "kind": "data"
   },
   {
+   "name": "fixedPointScale",
+   "address": 2147514128,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "angleUnitsPerTurn",
+   "address": 2147514136,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "radiansPerTurn",
+   "address": 2147514144,
+   "size": 8,
+   "kind": "data"
+  },
+  {
    "name": "sLabelFormatSingle",
    "address": 2147518740,
    "size": 0,
@@ -22609,6 +22593,12 @@
    "kind": "func"
   },
   {
+   "name": "fixedRatioToAngle",
+   "address": 2147778976,
+   "size": 100,
+   "kind": "func"
+  },
+  {
    "name": "setOrbitVelocity",
    "address": 2147779076,
    "size": 272,
@@ -22972,6 +22962,12 @@
    "name": "updateFragmentSplit",
    "address": 2147798284,
    "size": 324,
+   "kind": "func"
+  },
+  {
+   "name": "updateFragmentFade",
+   "address": 2147798608,
+   "size": 100,
    "kind": "func"
   },
   {
@@ -26611,6 +26607,21 @@
   {
    "address": 2147513560,
    "type": "Names47134",
+   "source": "match"
+  },
+  {
+   "address": 2147514128,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2147514136,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2147514144,
+   "type": "f64",
    "source": "match"
   },
   {
