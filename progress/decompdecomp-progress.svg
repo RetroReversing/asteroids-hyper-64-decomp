@@ -3110,7 +3110,7 @@
 <g><title>setAudioVoicesByOwner: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800658D0: {&#x27;matched&#x27;: 1}</title>
+<g><title>setAudioVoiceGainByOwner: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setSoundVoiceVolume: {&#x27;matched&#x27;: 1}</title>

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795833280.51368,
- "revision": 2785,
+ "saved_at": 1795833363.551163,
+ "revision": 2786,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5085,7 +5085,7 @@
   },
   "419024:2147899600": {
    "vram": 2147899600,
-   "function": "func_800658D0",
+   "function": "setAudioVoiceGainByOwner",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -5959,35 +5959,6 @@
     "-mhard-float",
     "-mfp64"
    ]
-  },
-  "325200:2147805776": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "updateDimmingEntity",
-   "vram": 2147805776
-  },
-  "418912:2147899488": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "setAudioVoicesByOwner",
-   "vram": 2147899488
   }
  },
  "instructions": "",
@@ -6222,9 +6193,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80036BD0": "common_code_80036BD0.h",
-  "code_80051EDC_066400": "common_code_80051EDC_066400.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -11152,10 +11121,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800658D0": {
+  "setAudioVoiceGainByOwner": {
    "vram": 2147899600,
    "matched_by": "manual-55dab9e199c9443c",
-   "readable": false
+   "readable": true
   },
   "setSoundVoiceVolume": {
    "vram": 2147899712,
@@ -12303,7 +12272,7 @@
   "osPfsFindFile": "local_source_103079216085",
   "initHardware": "local_source_103079216117",
   "loadEnvelopeByIndex": "local_source_103079216131",
-  "func_800658D0": "local_source_103079216144",
+  "setAudioVoiceGainByOwner": "local_source_103079216144",
   "getAudioVoiceLevel": "local_source_103079216165",
   "stepChannelSequence": "local_source_103079216171",
   "updateVoicePitch": "local_source_103079216174",
@@ -18536,7 +18505,7 @@
    "status": "open"
   },
   {
-   "name": "func_800658D0",
+   "name": "setAudioVoiceGainByOwner",
    "vram": 2147899600,
    "size": 112,
    "status": "open"
@@ -24154,6 +24123,12 @@
    "kind": "func"
   },
   {
+   "name": "setAudioVoiceGainByOwner",
+   "address": 2147899600,
+   "size": 112,
+   "kind": "func"
+  },
+  {
    "name": "setSoundVoiceVolume",
    "address": 2147899712,
    "size": 140,
@@ -27300,7 +27275,7 @@
   },
   {
    "address": 2148522124,
-   "type": "Ent65D4C *",
+   "type": "AudioVoice *",
    "source": "match"
   },
   {

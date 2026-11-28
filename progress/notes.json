@@ -1708,7 +1708,7 @@
   "score_after": 110
  },
  {
-  "function": "func_800658D0",
+  "function": "setAudioVoiceGainByOwner",
   "text": "Small-model attempt at func_800658D0: 12 tries.\n  best 100 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 100 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 260 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 875 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1040 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nTries 1-12 (best 100, own profile). Start: saved near-miss (120). Gains: loading the channel base before the count check and swapping the two counter names fixed the loop body; left: the lui/lw order of the count (target loads D_800FD884 first) and the addiu of the base after the branch. Not matched.",
   "by": "manual-4255049b3fe746bb",
   "created_at": 1795775103.478703,
