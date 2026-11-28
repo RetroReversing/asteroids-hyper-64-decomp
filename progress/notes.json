@@ -886,14 +886,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:c2b06e311525b305bd72bb33f51e8e3d45d1f9207503ae996297670bb48fdae9"
  },
  {
-  "function": "alSynStopVoice",
-  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 124-byte function fingerprint 8df89180a1d0a570a88ff0002b9658e36efd520c; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
-  "by": "autopilot",
-  "created_at": 1795257250.908799,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "alSynStartVoice",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 148-byte function fingerprint b6797613d4ac91295d60294380304995023a1419; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
@@ -3379,5 +3371,13 @@
   "created_at": 1795827763.7219698,
   "score_before": 280,
   "score_after": 280
+ },
+ {
+  "function": "alSynStopVoice",
+  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 124-byte function fingerprint 8df89180a1d0a570a88ff0002b9658e36efd520c; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1795257250.908799,
+  "score_before": null,
+  "score_after": null
  }
 ]
