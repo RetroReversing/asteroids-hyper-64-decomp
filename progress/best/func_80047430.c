@@ -19,7 +19,7 @@ M2C_UNK stopSoundEffect(M2C_UNK);                     /* extern */
 M2C_UNK func_8001D9BC();                            /* extern */
 M2C_UNK func_8001D9CC(s32, M2C_UNK);                /* extern */
 s32 func_800214D0(u16, u16 *);                      /* extern */
-M2C_UNK func_80023740(s8 *);                        /* extern */
+M2C_UNK drawLeaderBanner(s8 *);                        /* extern */
 M2C_UNK drawWeaponLabel(s8 *);                        /* extern */
 M2C_UNK func_80023D88();                            /* extern */
 M2C_UNK func_80024724();                            /* extern */
@@ -262,7 +262,7 @@ block_71:
         drawWeaponLabel(&sp10);
         if (D_8007F8F4 != 0) {
             if (sLevelState != 0) {
-                func_80023740(&sp10);
+                drawLeaderBanner(&sp10);
             }
         }
         if (D_8007FAB0 != 0) {

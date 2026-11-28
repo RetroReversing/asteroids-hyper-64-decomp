@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK drawFontString(); /* extern */
 M2C_UNK drawFontStringAlt(M2C_UNK *, s32, s32, M2C_UNK, s32); /* extern */
 M2C_UNK drawTextString(M2C_UNK, M2C_UNK *, f32 *);   /* extern */
-M2C_UNK func_80015630(f32 *, f32 *, s32 *, void *); /* extern */
+M2C_UNK buildPositionMatrix(f32 *, f32 *, s32 *, void *); /* extern */
 M2C_UNK func_800156C4(M2C_UNK);                     /* extern */
 M2C_UNK func_80022BD4(); /* extern */
 M2C_UNK func_80023340(void *, s32, s32, M2C_UNK, s8 *, s32); /* extern */
@@ -123,7 +123,7 @@ void func_8002D944(void *arg0) {
         M2C_FIELD(temp_v1, s32 *, 0x18) = 0xE7000000;
         M2C_FIELD(temp_t0, s32 *, 4) = 0;
         sp30 = D_80004248;
-        func_80015630(&sp38, &sp28, &sp48, temp_a3);
+        buildPositionMatrix(&sp38, &sp28, &sp48, temp_a3);
         func_800156C4(0);
         if (D_80072834 == 0) {
             var_s0 = (0 * 8 * 8) + arg0;

@@ -23,7 +23,7 @@ M2C_UNK requestSlotLoad(M2C_UNK);                     /* extern */
 s32 func_80013260();                         /* extern */
 M2C_UNK drawMessageLog();                            /* extern */
 M2C_UNK drawTextString(M2C_UNK, M2C_UNK *, f32 *);   /* extern */
-M2C_UNK func_80015630(f32 *, f32 *, s32 *, void **); /* extern */
+M2C_UNK buildPositionMatrix(f32 *, f32 *, s32 *, void **); /* extern */
 M2C_UNK func_800156C4(M2C_UNK);                     /* extern */
 M2C_UNK func_8001E440(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK setSoundPage(u8);                          /* extern */
@@ -867,7 +867,7 @@ block_187:
                                 M2C_FIELD(temp_v0_3, s32 *, 0x20) = 0xE7000000;
                                 M2C_FIELD(temp_t0_2, s32 *, 4) = 0;
                                 sp50 = D_80004160;
-                                func_80015630(sp58, &sp48, &sp68, &gDisplayListPtr);
+                                buildPositionMatrix(sp58, &sp48, &sp68, &gDisplayListPtr);
                                 func_800156C4(0);
                                 sp48 = D_80004164;
                                 sp4C = D_80004168;

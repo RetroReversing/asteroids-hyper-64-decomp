@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK drawTextString(M2C_UNK, s32 *, M2C_UNK32 *); /* extern */
-M2C_UNK func_80015630(M2C_UNK *, M2C_UNK32 *, s32 *); /* extern */
+M2C_UNK buildPositionMatrix(M2C_UNK *, M2C_UNK32 *, s32 *); /* extern */
 M2C_UNK func_800156C4(M2C_UNK);                     /* extern */
 M2C_UNK drawFontString(s32 *, M2C_UNK, M2C_UNK, M2C_UNK, s8 *, s32, s32); /* extern */
 M2C_UNK memSet(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
@@ -112,7 +112,7 @@ void func_80024724(void) {
             sp148 = M2C_FIELD(&D_80003790, s32 *, 0);
             sp14C = M2C_FIELD(&D_80003790, s32 *, 4);
             sp150 = M2C_FIELD(&D_80003790, s32 *, 8);
-            func_80015630(&sp128, &sp138, &sp148);
+            buildPositionMatrix(&sp128, &sp138, &sp148);
             func_800156C4(0);
             sprintf(&sp28, &D_8000379C, playerScores);
             temp_fs0 = D_800037C4;

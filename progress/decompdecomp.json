@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795826965.442218,
- "revision": 2687,
+ "saved_at": 1795827160.822596,
+ "revision": 2690,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5943,22 +5943,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "327204:2147807780": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "updateSparkFade",
-   "vram": 2147807780
   }
  },
  "instructions": "",
@@ -6186,8 +6170,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80036BD0": "common_code_80036BD0.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -6592,8 +6575,8 @@
   },
   "queueRumbleCommand": {
    "vram": 2147551904,
-   "best_score": 3505,
-   "best_by": "autopilot"
+   "matched_by": "manual-d5358c5b5f8b4baa",
+   "readable": false
   },
   "tickRumbleTimer": {
    "vram": 2147552328,
@@ -6930,10 +6913,10 @@
    "matched_by": "manual-f9b6bc2a13744355",
    "readable": true
   },
-  "func_80015630": {
+  "buildPositionMatrix": {
    "vram": 2147571248,
    "matched_by": "manual-10faebea1bac441f",
-   "readable": false
+   "readable": true
   },
   "loadModelViewMatrix": {
    "vram": 2147571396,
@@ -7465,10 +7448,10 @@
    "matched_by": "manual-8fcd35ddbe77494b",
    "readable": false
   },
-  "func_80023740": {
+  "drawLeaderBanner": {
    "vram": 2147628864,
-   "best_score": 5416,
-   "best_by": "autopilot"
+   "matched_by": "manual-a3216cb9627346d5",
+   "readable": true
   },
   "drawWeaponLabel": {
    "vram": 2147629832,
@@ -7637,8 +7620,8 @@
   },
   "func_8002F0C0": {
    "vram": 2147676352,
-   "best_score": 6374,
-   "best_by": "autopilot"
+   "best_score": 215,
+   "best_by": "manual-161966aa61d8466e"
   },
   "drawDotMeter": {
    "vram": 2147676928,
@@ -7707,8 +7690,8 @@
   },
   "func_80031E90": {
    "vram": 2147688080,
-   "best_score": 7065,
-   "best_by": "permuter-103079215415"
+   "best_score": 5715,
+   "best_by": "manual-b12f2820ce13471d"
   },
   "testTriangleOverlap": {
    "vram": 2147688916,
@@ -13188,7 +13171,7 @@
    "status": "open"
   },
   {
-   "name": "func_80015630",
+   "name": "buildPositionMatrix",
    "vram": 2147571248,
    "size": 148,
    "status": "open"
@@ -13848,7 +13831,7 @@
    "status": "open"
   },
   {
-   "name": "func_80023740",
+   "name": "drawLeaderBanner",
    "vram": 2147628864,
    "size": 968,
    "status": "open"
@@ -20324,6 +20307,12 @@
    "kind": "func"
   },
   {
+   "name": "buildPositionMatrix",
+   "address": 2147571248,
+   "size": 148,
+   "kind": "func"
+  },
+  {
    "name": "loadModelViewMatrix",
    "address": 2147571396,
    "size": 300,
@@ -20621,6 +20610,12 @@
    "name": "drawHudIcon",
    "address": 2147627008,
    "size": 832,
+   "kind": "func"
+  },
+  {
+   "name": "drawLeaderBanner",
+   "address": 2147628864,
+   "size": 968,
    "kind": "func"
   },
   {
@@ -26284,7 +26279,7 @@
   },
   {
    "address": 2148006140,
-   "type": "s32[]",
+   "type": "u32[]",
    "source": "match"
   },
   {

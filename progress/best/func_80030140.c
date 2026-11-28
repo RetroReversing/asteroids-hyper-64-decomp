@@ -26,7 +26,7 @@ void * memSet(void *, s32, u32); /* matched callee */
 void resetObjectPools(void); /* matched callee */
 void setSoundPage(s32); /* matched callee */
 void updateMainMenuInput(void); /* matched callee */
-M2C_UNK func_80015630(M2C_UNK *, f32 *, s32 *, void **); /* extern */
+M2C_UNK buildPositionMatrix(M2C_UNK *, f32 *, s32 *, void **); /* extern */
 M2C_UNK sprintf();              /* extern */
 extern u8 D_80005AAC;
 extern u8 D_80005ABC;
@@ -163,7 +163,7 @@ block_14:
         M2C_FIELD(temp_v1, s32 *, 0x10) = 0xE7000000;
         M2C_FIELD(temp_t1, s32 *, 4) = 0;
         sp20[2] = temp_fs0;
-        func_80015630(&sp30, sp20, sp40, &gDisplayListPtr);
+        buildPositionMatrix(&sp30, sp20, sp40, &gDisplayListPtr);
         loadModelViewMatrix(0);
         sp20[2] = temp_fs0;
     } else {
