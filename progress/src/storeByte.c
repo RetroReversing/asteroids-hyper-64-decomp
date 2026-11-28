@@ -18,10 +18,10 @@ typedef s32 M2C_UNK32;
 M2C_UNK storeWord(s32, s32);                    /* extern */
 s32 readRomWord(s32);                             /* extern */
 
-void storeByte(s32 arg0, u8 arg1) {
-    s32 sh;
+/* Writes one byte into the aligned 32-bit word containing address, by read-modify-write of that word. */ void storeByte(s32 address, u8 value) {
+    s32 shift;
 
-    sh = (~arg0 & 3) * 8;
-    arg0 &= ~3;
-    storeWord(arg0, (readRomWord(arg0) & ~(0xFF << sh)) | (arg1 << sh));
+    shift = (~address & 3) * 8;
+    address &= ~3;
+    storeWord(address, (readRomWord(address) & ~(0xFF << shift)) | (value << shift));
 }
