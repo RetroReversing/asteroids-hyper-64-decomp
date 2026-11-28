@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795833363.551163,
- "revision": 2786,
+ "saved_at": 1795833490.21792,
+ "revision": 2788,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5093,8 +5093,7 @@
     "-mgp32",
     "-mfp32",
     "-O2"
-   ],
-   "timeout": 20
+   ]
   },
   "420172:2147900748": {
    "vram": 2147900748,
@@ -11277,10 +11276,10 @@
    "matched_by": "manual-959d9f3b546b42c1",
    "readable": true
   },
-  "func_80066AB4": {
+  "initNoteReleaseTiming": {
    "vram": 2147904180,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "stepVoiceEnvelope": {
    "vram": 2147904292,
@@ -18692,7 +18691,7 @@
    "status": "open"
   },
   {
-   "name": "func_80066AB4",
+   "name": "initNoteReleaseTiming",
    "vram": 2147904180,
    "size": 112,
    "status": "open"
@@ -24193,6 +24192,12 @@
    "name": "updateVoicePitch",
    "address": 2147903904,
    "size": 276,
+   "kind": "func"
+  },
+  {
+   "name": "initNoteReleaseTiming",
+   "address": 2147904180,
+   "size": 112,
    "kind": "func"
   },
   {

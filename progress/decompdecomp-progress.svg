@@ -3203,7 +3203,7 @@
 <g><title>updateVoicePitch: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80066AB4: {&#x27;matched&#x27;: 1}</title>
+<g><title>initNoteReleaseTiming: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>stepVoiceEnvelope: {&#x27;matched&#x27;: 1}</title>

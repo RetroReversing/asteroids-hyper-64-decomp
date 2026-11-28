@@ -115,7 +115,7 @@ s32 alSynSetFXMix();
 s32 alSynSetVol();
 s32 alSynStopVoice();
 void restartChannelVoice();
-void func_80066AB4();
+void initNoteReleaseTiming();
 void func_80066D00();
 
 static __inline__ void setEnvelope(Channel *cp, Envelope *envelope)
@@ -225,7 +225,7 @@ loop:
             pitch = chan->drums[pitch].semitone;
         }
         if (!chan->envFlag)
-            func_80066AB4(chan);
+            initNoteReleaseTiming(chan);
         if (chan->sweepFlag)
             func_80066D00(chan);
         waveIdx = chan->wave;

@@ -78153,7 +78153,7 @@
    "unit": "local_source_103079216174",
    "mode": "rom"
   },
-  "func_80066AB4": {
+  "initNoteReleaseTiming": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -78163,48 +78163,52 @@
     "platform": "n64",
     "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
    },
-   "symbols_sha256": "fa0413f02ba2e9a74e74b80cf366537d7443a2c3ab74fd07715d3c26a3216d5f",
-   "recorded_at": 1795375205.654536,
-   "attempt_id": 103079219405,
-   "source_sha256": "e6acb5361a7a0188a8664ffd21a3afb506eb3e03981b33937321a0d56fde7657",
+   "symbols_sha256": "5041babeab253691d773fb383939fbf4e99cd9c3aff20c6a1ec8026294ad42b8",
+   "recorded_at": 1795833477.310684,
+   "attempt_id": 103079241163,
+   "source_sha256": "89a3ff6e5b30dbcaf9ececb4dde099f440da09fb23a7c750a3e71aeb04f77e7d",
    "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
    "context_version": 1,
    "compiler": {
-    "toolchain": "gcc-2.7.2-kmc",
+    "toolchain": "sn-n64-281",
     "flags": [
      "-G0",
      "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2"
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
     ],
     "timeout": 20
    },
    "compiler_identity": {
-    "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "ea35d2ef7416a25966f2558f8acd707b49fb85ea5ea655867abc5ebe8a865134",
-    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
     "executables": {
-     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
-     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
-     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
     }
    },
    "settings": {
     "mode": "rom",
     "platform": "n64",
     "compiler": {
-     "toolchain": "gcc-2.7.2-kmc",
+     "toolchain": "sn-n64-281",
      "flags": [
       "-G0",
       "-mips3",
-      "-mgp32",
-      "-mfp32",
-      "-O2"
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -78213,23 +78217,8 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "6a9f09d881d6098341dc853dae4782fe57100c35c36c886a33acf5155fe79f6d",
+    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
     "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
    },
    "target_sha256": "ae485a77f926f28f2b07baac8aeccf2dcdf8dcaa80c7de293c20c49d0281aeab",
@@ -91571,7 +91560,7 @@
   "d3efb82afc39eb8c4bd90549a2556019839be1b80998310052e56c6763440243": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK alSynStartVoice(M2C_UNK *, s32, s32);       /* extern */\nM2C_UNK alSynStopVoice(M2C_UNK *, s32);             /* extern */\nextern s32 gAudioSynVoiceBase;\nextern M2C_UNK gAudioSynth;\n\n/* Restarts a channel's synth voice: stops it if playing, marks it playing, then starts it on the pending sample and clears that sample. */ void restartChannelVoice(void *chan, s32 voiceIdx) {\n    if (M2C_FIELD(chan, u8 *, 0xC9) != 0) {\n        alSynStopVoice(&gAudioSynth, gAudioSynVoiceBase + (voiceIdx * 0x1C));\n    }\n    M2C_FIELD(chan, u8 *, 0xC9) = 1U;\n    alSynStartVoice(&gAudioSynth, gAudioSynVoiceBase + (voiceIdx * 0x1C), M2C_FIELD(chan, s32 *, 8));\n    M2C_FIELD(chan, s32 *, 8) = 0;\n}\n",
   "64ee6e8a6b924e62812c2c91f8f5cfb60c775b28a6af7bb1c4e4a1e611804bd8": "/* adapted from similar verified C in updateChannelVolumePan in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */\nvoid alSynSetPan(void *synth, void *voice, s32 pan);\nvoid alSynSetVol(void *synth, void *voice, s16 vol, s32 t);\nextern u8 *gAudioSynVoiceBase;\nextern s32 gAudioFrameUsec;\nextern u16 D_800FD89C;\nextern u16 D_800FD89E;\nextern u8 gAudioSynth[];\n\n/* Recomputes one voice's volume and pan from its channel and master levels, and\n   sends each to the synth only when it has changed. */\n/* Recomputes one voice's volume and pan from its channel and master levels, and sends each to the synth only when it has changed. */ void updateVoiceVolumePan(u8 *channel, s32 voiceIndex) {\n    u32 volume;\n    u32 masterVol;\n\n    volume = (u32) (channel[0xBC] * channel[0xC4] * channel[0xBB] * *(s16 *) (channel + 0x9E)) >> 13;\n    if (volume > 0x7FFF) {\n        volume = 0x7FFF;\n    }\n    if (*(s32 *) (channel + 0x78) == 0) {\n        masterVol = D_800FD89E;\n    } else {\n        masterVol = D_800FD89C;\n    }\n    volume *= masterVol;\n    volume >>= 15;\n    if (*(s32 *) (channel + 0x10) != -1) {\n        volume = (volume * *(s32 *) (channel + 0x10)) / *(u32 *) (channel + 0x1C);\n    }\n    if (volume != *(u16 *) (channel + 0xA0)) {\n        *(u16 *) (channel + 0xA0) = volume;\n        alSynSetVol(gAudioSynth, gAudioSynVoiceBase + voiceIndex * 0x1C, volume, gAudioFrameUsec);\n    }\n    volume = ((channel[0xBD] * *(s16 *) (channel + 0xB0)) >> 7) & 0x7F;\n    if (volume != channel[0xBE]) {\n        channel[0xBE] = volume;\n        alSynSetPan(gAudioSynth, gAudioSynVoiceBase + voiceIndex * 0x1C, volume);\n    }\n}\n",
   "3a9282343bcb6b0a91f283d66db4f01ef21b98197e614efc8545a284c57b411c": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid alSynSetPitch(void *, void *, f32); /* matched callee */\nf32 approxExp(f32); /* matched callee */\nextern f64 D_80009250;\nextern f64 D_80009258;\nextern s32 gAudioSynVoiceBase;\nextern M2C_UNK gAudioSynth;\n\n/* Advances a voice's pitch, gliding toward its target over the glide length, then sets the synth voice pitch from the exponential of the result. */ void updateVoicePitch(void *voice, s32 voiceIndex, f32 pitchDelta) {\n    f32 glideStart;\n    f32 pitch;\n    s32 glideTicks;\n    f64 expArg;\n    u16 glideLength;\n    u8 glideTimer;\n\n    glideTimer = M2C_FIELD(voice, u8 *, 0xB8);\n    pitch = M2C_FIELD(voice, f32 *, 0x2C);\n    glideTicks = glideTimer & 0xFF;\n    if (glideTicks != 0) {\n        glideLength = M2C_FIELD(voice, u16 *, 0xAA);\n        if (glideTimer >= glideLength) {\n            glideStart = M2C_FIELD(voice, f32 *, 0x4C);\n            pitch = glideStart + (((pitch - glideStart) / (f32) glideTicks) * (f32) glideLength);\n        }\n        M2C_FIELD(voice, f32 *, 0x50) = pitch;\n    }\n    pitch += (pitchDelta + M2C_FIELD(voice, f32 *, 0x24));\n    if (pitch != M2C_FIELD(voice, f32 *, 0x28)) {\n        expArg = (f64) pitch * D_80009250;\n        M2C_FIELD(voice, f32 *, 0x28) = pitch;\n        pitch = approxExp((f32) expArg);\n        if (D_80009258 < (f64) pitch) {\n            pitch = 2.0f;\n            M2C_FIELD(voice, s8 *, 0xBB) = 0;\n        }\n        alSynSetPitch(&gAudioSynth, gAudioSynVoiceBase + (voiceIndex * 0x1C), pitch);\n    }\n}\n",
-  "e6acb5361a7a0188a8664ffd21a3afb506eb3e03981b33937321a0d56fde7657": "/* identical to func_80088A50 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */\n/* Partial candidate from function #103079216175 in project #24; rechecked locally. */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ntypedef struct { unsigned char pad[64]; int value; } __repair_field_40;\ntypedef struct { unsigned char pad[84]; int value; } __repair_field_54;\nvoid func_80066AB4(void *arg0) {\n    u16 temp_v1;\n\n    if (M2C_FIELD(arg0, u16 *, 0x9A) != 0x7FFF) {\n        temp_v1 = M2C_FIELD(arg0, u16 *, 0xB2);\n        if (temp_v1 != 0) {\n            s32 var_v0_a1;\n            var_v0_a1 = ((((__repair_field_40 *)arg0)->value)) + (((temp_v1 << 8)));\n            ((__repair_field_54 *)arg0)->value = var_v0_a1; goto block_5;\n        }\n        ((__repair_field_54 *)arg0)->value = (s32) (M2C_FIELD(arg0, s32 *, 0x3C) - (M2C_FIELD(arg0, u16 *, 0xB4) << 8));\n    } else {\n        s32 var_v0_a2;\n        var_v0_a2 = ((__repair_field_40 *)arg0)->value + 0x7FFFFFFF;\n((__repair_field_54 *)arg0)->value = var_v0_a2;\nblock_5: ;\n    }\n    M2C_FIELD(arg0, s8 *, 0xC3) = 1;\n    M2C_FIELD(arg0, u8 *, 0xC4) = (u8) M2C_FIELD(arg0, u8 *, 0xC0);\n    M2C_FIELD(arg0, u8 *, 0xC5) = (u8) M2C_FIELD(arg0, u8 *, 0xBF);\n}\n",
+  "89a3ff6e5b30dbcaf9ececb4dde099f440da09fb23a7c750a3e71aeb04f77e7d": "/* identical to func_80088A50 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */\n/* Partial candidate from function #103079216175 in project #24; rechecked locally. */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ntypedef struct { unsigned char pad[64]; int value; } __repair_field_40;\ntypedef struct { unsigned char pad[84]; int value; } __repair_field_54;\n/* Sets releaseStart from the note's hold length (or its end) and starts the envelope in its attack phase. */ void initNoteReleaseTiming(void *chan) {\n    u16 holdTicks;\n\n    if (M2C_FIELD(chan, u16 *, 0x9A) != 0x7FFF) {\n        holdTicks = M2C_FIELD(chan, u16 *, 0xB2);\n        if (holdTicks != 0) {\n            s32 releaseStart;\n            releaseStart = ((((__repair_field_40 *)chan)->value)) + (((holdTicks << 8)));\n            ((__repair_field_54 *)chan)->value = releaseStart; goto block_5;\n        }\n        ((__repair_field_54 *)chan)->value = (s32) (M2C_FIELD(chan, s32 *, 0x3C) - (M2C_FIELD(chan, u16 *, 0xB4) << 8));\n    } else {\n        s32 releaseStartDefault;\n        releaseStartDefault = ((__repair_field_40 *)chan)->value + 0x7FFFFFFF;\n((__repair_field_54 *)chan)->value = releaseStartDefault;\nblock_5: ;\n    }\n    M2C_FIELD(chan, s8 *, 0xC3) = 1;\n    M2C_FIELD(chan, u8 *, 0xC4) = (u8) M2C_FIELD(chan, u8 *, 0xC0);\n    M2C_FIELD(chan, u8 *, 0xC5) = (u8) M2C_FIELD(chan, u8 *, 0xBF);\n}\n",
   "d301a8850952e7eee06479fc179e01324667aaf2d9fbbe88d122b2ed0b133138": "typedef struct {\n  char pad0[0xC];\n  unsigned int frame;      /* 0xC */\n  char pad1[0x30];\n  unsigned int start_frame; /* 0x40 */\n  char pad2[0x10];\n  unsigned int stop_frame;  /* 0x54 */\n  f32 attack;               /* 0x58 */\n  f32 decay;                /* 0x5C */\n  f32 release;              /* 0x60 */\n  s32 speed_calc;           /* 0x64 */\n  char pad3[0x57];\n  u8 env_speed;             /* 0xBF */\n  u8 env_init_vol;          /* 0xC0 */\n  u8 env_max_vol;           /* 0xC1 */\n  u8 env_sustain_vol;       /* 0xC2 */\n  u8 env_phase;             /* 0xC3 */\n  u8 env_current;           /* 0xC4 */\n  u8 env_count;             /* 0xC5 */\n  u8 env_attack_speed;      /* 0xC6 */\n  u8 env_decay_speed;       /* 0xC7 */\n  u8 env_release_speed;     /* 0xC8 */\n  char pad4[4];\n  u8 env_trigger_off_vol;   /* 0xCD */\n} EnvChannel;\n\n/* Advances a voice's ADSR envelope one update: enters release when the note is off, then moves the current volume through the attack, decay, sustain or release phase. */ void stepVoiceEnvelope(EnvChannel *voice)\n{\n  u8 phase;\n  int steps;\n\n  if ((int) (voice->stop_frame - voice->frame) < 0 && voice->env_phase < 4)\n  {\n    voice->env_phase = 4;\n    voice->env_count = 1;\n    voice->env_trigger_off_vol = voice->env_current;\n  }\n  phase = voice->env_phase;\n  voice->env_count = voice->env_speed;\n  switch (phase)\n  {\n    case 1:\n      steps = (((voice->frame - voice->start_frame) >> 8) * voice->speed_calc) >> 10;\n      if (steps < voice->env_attack_speed)\n        voice->env_current = voice->env_init_vol + (int) (voice->attack * steps);\n      else\n      {\n        voice->env_phase = phase + 1;\n        voice->env_current = voice->env_max_vol;\n      }\n      break;\n    case 2:\n      steps = ((((voice->frame - voice->start_frame) >> 8) - voice->env_attack_speed) * voice->speed_calc) >> 10;\n      if (steps < voice->env_decay_speed)\n        voice->env_current = voice->env_max_vol + (int) (voice->decay * steps);\n      else\n      {\n        voice->env_phase = phase + 1;\n        voice->env_current = voice->env_sustain_vol;\n      }\n      break;\n    case 3:\n      break;\n    case 4:\n      steps = (((voice->frame - voice->stop_frame) >> 8) * voice->speed_calc) >> 10;\n      if (steps < voice->env_release_speed)\n        voice->env_current = voice->env_trigger_off_vol - (int) (voice->release * steps * voice->env_trigger_off_vol);\n      else\n      {\n        voice->env_phase = phase + 1;\n        voice->env_current = 0;\n      }\n      break;\n  }\n}\n",
   "9c0a016011c86c98973789de8f2ba3336dae33b2db3e4a9e9eef2f94488d9a12": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_80066D00(void *arg0) {\n    M2C_FIELD(arg0, s8 *, 0xD9) = 0;\n    M2C_FIELD(arg0, s32 *, 0x94) = (s32) M2C_FIELD(arg0, s32 *, 0x40);\n    M2C_FIELD(arg0, s8 *, 0xDA) = (s8) (M2C_FIELD(arg0, u8 *, 0xBD) & 0x40);\n}\n",
   "3527828336c79ecdd2c78a551f02c471ca27952617fdd1ca23e5380fe17e5af7": "/* identical to func_8003502C in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */\n/* Partial candidate from function #158913791768 in project #37; rechecked locally. */\n#define VOICE_PHASE 0x94\n#define VOICE_PHASE_END 0xC\n#define VOICE_RATE 0xD4\n#define VOICE_FRACTION 0xD9\n#define VOICE_LFO_RUNNING 0xDA\n#define VOICE_LFO_LEVEL 0xBD\n\n/* Advances a voice's triangle LFO by one step per rate tick: the phase accumulates, and the level ramps up or down by the carry, flipping direction at 0x7F and 0. */\nvoid stepVoiceLfo(void *voice)\n{\n    u32 sum;\n    u32 fraction;\n    u32 carry;\n    u32 underflow;\n    u32 atZero;\n    u8 rate;\n\n    rate = *((u8 *) (((s8 *) voice) + VOICE_RATE));\n    do\n    {\n        sum = *((u8 *) (((s8 *) voice) + VOICE_FRACTION)) + rate;\n        *((s32 *) (((s8 *) voice) + VOICE_PHASE)) = *((s32 *) (((s8 *) voice) + VOICE_PHASE)) + 0x100;\n        if (sum < 0x40)\n        {\n            *((u8 *) (((s8 *) voice) + VOICE_FRACTION)) = sum;\n        }\n        else\n        {\n            fraction = sum & 0x3F;\n            sum = sum >> 6;\n            *((u8 *) (((s8 *) voice) + VOICE_FRACTION)) = fraction;\n            if (*((u8 *) (((s8 *) voice) + VOICE_LFO_RUNNING)) == 0)\n            {\n                u32 level = *((u8 *) (((s8 *) voice) + VOICE_LFO_LEVEL)) + sum;\n                *((u8 *) (((s8 *) voice) + VOICE_LFO_LEVEL)) = level;\n                level = level & 0xFF;\n                if (level >= 0x80)\n                {\n                    *((u8 *) (((s8 *) voice) + VOICE_LFO_LEVEL)) = 0x7F;\n                    *((u8 *) (((s8 *) voice) + VOICE_LFO_RUNNING)) = 1;\n                }\n            }\n            else\n            {\n                u32 level = *((u8 *) (((s8 *) voice) + VOICE_LFO_LEVEL)) - sum;\n                *((u8 *) (((s8 *) voice) + VOICE_LFO_LEVEL)) = level;\n                level = level & 0xFF;\n                underflow = level >= 0x80;\n                atZero = level == 0;\n                if (underflow | atZero)\n                {\n                    *((u8 *) (((s8 *) voice) + VOICE_LFO_LEVEL)) = 0;\n                    *((u8 *) (((s8 *) voice) + VOICE_LFO_RUNNING)) = 0;\n                }\n            }\n        }\n    }\n    while (*((s32 *) (((s8 *) voice) + VOICE_PHASE)) - *((s32 *) (((s8 *) voice) + VOICE_PHASE_END)) < 0);\n}",
