@@ -16,7 +16,7 @@ M2C_UNK initEmitterBurst();                            /* extern */
 M2C_UNK func_800384EC();                            /* extern */
 M2C_UNK updatePulseTimer();                            /* extern */
 M2C_UNK rampSoundEmitterLevel();                            /* extern */
-M2C_UNK func_80038658();                            /* extern */
+M2C_UNK updateBouncePosition();                            /* extern */
 
 /* Runs the update step for the emitter's current state (byte at 0x78): burst init, level ramp, pulse timer, or fade-out at state 2. */ void dispatchEmitterState(void *emitter) {
     u8 state;
@@ -36,7 +36,7 @@ M2C_UNK func_80038658();                            /* extern */
         rampSoundEmitterLevel();
         return;
     case 2:
-        func_80038658();
+        updateBouncePosition();
         /* fallthrough */
     default:
         return;

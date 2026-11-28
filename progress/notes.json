@@ -3291,6 +3291,14 @@
   "score_after": 3150
  },
  {
+  "function": "drawCreditsScroll",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 5342 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (another optimisation level of its compiler), the saved C scores 6374 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-103079215401",
+  "created_at": 1795820853.5739992,
+  "score_before": 6374,
+  "score_after": 5342
+ },
+ {
   "function": "loadAudioBanks",
   "text": "Matched. The only non-obvious step: size = ((entry.size + 0xF) >> 4) << 4 (40 -> 0; /16*16 and >>4 *0x10 compute in the saved register). The two address tables are struct copies from data; func_80065A54 is passed a second argument (a ROM address) although its matched C declares one.",
   "by": "manual-df5d4cfe4b2541f4",
@@ -3365,11 +3373,11 @@
   "score_after": 4357
  },
  {
-  "function": "drawCreditsScroll",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 5342 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (another optimisation level of its compiler), the saved C scores 6374 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-103079215401",
-  "created_at": 1795820853.5739992,
-  "score_before": 6374,
-  "score_after": 5342
+  "function": "func_8000B6A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary/odd entry: the first words read 0x38($s7) and branch before the prologue ($s7 is never set up here), and the preceding matched function ends exactly at this address. The m2c draft turns $s7 into an argument. Not worked on; check the boundary or whether this is hand-written or part of a larger routine.",
+  "by": "manual-4719e8fea84344b6",
+  "created_at": 1795827763.7219698,
+  "score_before": 280,
+  "score_after": 280
  }
 ]

@@ -9,6 +9,7 @@ u16 func_80031E90(void *obj, VtxXY *verts, Tri2D *out, void **handles, ClipBox *
     u8 *group;
     u8 *list;
     s32 *table;
+    s32 *table2;
     Corner *corner;
     u16 count;
     u16 nGroups;
@@ -26,6 +27,7 @@ u16 func_80031E90(void *obj, VtxXY *verts, Tri2D *out, void **handles, ClipBox *
     VtxXY *c;
     s32 i0, i1, i2;
     s32 va, vb, vc;
+    Tri2D *tri;
     s32 *p0, *p1, *p2;
     u16 raw;
     u32 *hdr;
@@ -61,12 +63,12 @@ u16 func_80031E90(void *obj, VtxXY *verts, Tri2D *out, void **handles, ClipBox *
                     i0 = (corner++)->index;
                     i1 = (corner++)->index;
                     i2 = (corner++)->index;
-                    p0 = &table[i0];
-                    p1 = &table[i1];
-                    p2 = &table[i2];
-                    a = &verts[*p0];
-                    b = &verts[*p1];
-                    c = &verts[*p2];
+                    p0 = (s32 *) (i0 * 4 + (u32) table);
+                    p1 = (s32 *) (i1 * 4 + (u32) table);
+                    p2 = (s32 *) (i2 * 4 + (u32) table);
+                    a = (VtxXY *) (*p0 * 4 + (u32) verts);
+                    b = (VtxXY *) (*p1 * 4 + (u32) verts);
+                    c = (VtxXY *) (*p2 * 4 + (u32) verts);
                     x0 = a->x;
                     y0 = a->y;
                     x1 = b->x;
@@ -77,13 +79,13 @@ u16 func_80031E90(void *obj, VtxXY *verts, Tri2D *out, void **handles, ClipBox *
                         if ((s16) x0 < clip->minX && (s16) x1 < clip->minX && (s16) x2 < clip->minX) {
                             goto next_tri;
                         }
-                        if (clip->maxX < (s16) x0 && clip->maxX < (s16) x1 && clip->maxX < (s16) x2) {
+                        if ((s16) x0 > clip->maxX && (s16) x1 > clip->maxX && (s16) x2 > clip->maxX) {
                             goto next_tri;
                         }
                         if ((s16) y0 < clip->minY && (s16) y1 < clip->minY && (s16) y2 < clip->minY) {
                             goto next_tri;
                         }
-                        if (clip->maxY < (s16) y0 && clip->maxY < (s16) y1 && clip->maxY < (s16) y2) {
+                        if ((s16) y0 > clip->maxY && (s16) y1 > clip->maxY && (s16) y2 > clip->maxY) {
                             goto next_tri;
                         }
                     }
@@ -111,22 +113,23 @@ u16 func_80031E90(void *obj, VtxXY *verts, Tri2D *out, void **handles, ClipBox *
             nTris = ((u32 *) list)[0];
             offset = ((u32 *) list)[1];
             list += 8;
-            table = (s32 *) list;
-            corner = (Corner *) (table + offset);
+            table2 = (s32 *) list;
+            corner = (Corner *) (table2 + offset);
             for (;;) {
                 if (p >= nTris) goto ltris_done;
+                tri = &out[count];
                 i0 = (corner++)->index;
                 i1 = (corner++)->index;
                 i2 = (corner++)->index;
-                va = table[i0];
-                vb = table[i1];
-                vc = table[i2];
-                out[count].x0 = verts[va].x;
-                out[count].y0 = verts[va].y;
-                out[count].x1 = verts[vb].x;
-                out[count].y1 = verts[vb].y;
-                out[count].x2 = verts[vc].x;
-                out[count].y2 = verts[vc].y;
+                va = *(s32 *) (i0 * 4 + (u32) table2);
+                vb = *(s32 *) (i1 * 4 + (u32) table2);
+                vc = *(s32 *) (i2 * 4 + (u32) table2);
+                tri->x0 = ((VtxXY *) (va * 4 + (u32) verts))->x;
+                tri->y0 = ((VtxXY *) (va * 4 + (u32) verts))->y;
+                tri->x1 = ((VtxXY *) (vb * 4 + (u32) verts))->x;
+                tri->y1 = ((VtxXY *) (vb * 4 + (u32) verts))->y;
+                tri->x2 = ((VtxXY *) (vc * 4 + (u32) verts))->x;
+                tri->y2 = ((VtxXY *) (vc * 4 + (u32) verts))->y;
                 count++;
                 p++;
             }

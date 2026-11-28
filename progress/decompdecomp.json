@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795827734.497119,
- "revision": 2705,
+ "saved_at": 1795827891.3347042,
+ "revision": 2709,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -3734,7 +3734,7 @@
   },
   "234072:2147714648": {
    "vram": 2147714648,
-   "function": "func_80038658",
+   "function": "updateBouncePosition",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5782,8 +5782,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "124364:2147604940": {
    "vram": 2147604940,
@@ -5944,22 +5943,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "96240:2147576816": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "decompressAsset",
-   "vram": 2147576816
   }
  },
  "instructions": "",
@@ -6187,9 +6170,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_8000F114": "common_code_8000F114.h",
-  "code_8002D944": "common_code_8002D944.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -6574,7 +6555,7 @@
   },
   "func_800104F4": {
    "vram": 2147550452,
-   "best_score": 16291,
+   "best_score": 15706,
    "best_by": "manual-d2333142a5ad4493"
   },
   "rumbleThreadMain": {
@@ -7709,7 +7690,7 @@
   },
   "func_80031E90": {
    "vram": 2147688080,
-   "best_score": 4725,
+   "best_score": 3530,
    "best_by": "manual-b12f2820ce13471d"
   },
   "testTriangleOverlap": {
@@ -8152,10 +8133,10 @@
    "matched_by": "manual-aa84340dc3a24fe6",
    "readable": true
   },
-  "func_80038658": {
+  "updateBouncePosition": {
    "vram": 2147714648,
    "matched_by": "manual-13ef5e5c05594163",
-   "readable": false
+   "readable": true
   },
   "dispatchEmitterState": {
    "vram": 2147714768,
@@ -9727,10 +9708,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8004AE0C": {
+  "updateWeaponLabel": {
    "vram": 2147790348,
-   "best_score": 8555,
-   "best_by": "autopilot"
+   "matched_by": "manual-a4466937847b479a",
+   "readable": true
   },
   "spawnLinkedPiece": {
    "vram": 2147791216,
@@ -10109,8 +10090,8 @@
   },
   "func_8004FDB8": {
    "vram": 2147810744,
-   "best_score": 510,
-   "best_by": "permuter-103079215897"
+   "matched_by": "manual-4719e8fea84344b6",
+   "readable": false
   },
   "placeEntityClearOfOverlap": {
    "vram": 2147810832,
@@ -11625,7 +11606,7 @@
   "alSynStopVoice": {
    "vram": 2147912016,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alSynStartVoice": {
    "vram": 2147912144,
@@ -12133,7 +12114,7 @@
   "func_80038080": "local_source_103079215492",
   "initSoundEmitter": "local_source_103079215495",
   "rampSoundEmitterLevel": "local_source_103079215503",
-  "func_80038658": "local_source_103079215504",
+  "updateBouncePosition": "local_source_103079215504",
   "dispatchEmitterState": "local_source_103079215505",
   "func_80038AE8": "local_source_103079215508",
   "beginFadeState": "local_source_103079215516",
@@ -14672,7 +14653,7 @@
    "status": "open"
   },
   {
-   "name": "func_80038658",
+   "name": "updateBouncePosition",
    "vram": 2147714648,
    "size": 120,
    "status": "open"
@@ -16562,7 +16543,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004AE0C",
+   "name": "updateWeaponLabel",
    "vram": 2147790348,
    "size": 856,
    "status": "open"
@@ -19792,6 +19773,18 @@
    "kind": "data"
   },
   {
+   "name": "sLabelFormatSingle",
+   "address": 2147518740,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sLabelFormatCount",
+   "address": 2147518744,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "sAutoShieldText",
    "address": 2147518784,
    "size": 0,
@@ -21214,6 +21207,12 @@
    "kind": "func"
   },
   {
+   "name": "updateBouncePosition",
+   "address": 2147714648,
+   "size": 120,
+   "kind": "func"
+  },
+  {
    "name": "dispatchEmitterState",
    "address": 2147714768,
    "size": 132,
@@ -22477,6 +22476,12 @@
    "name": "dispatchLevelIntroState",
    "address": 2147790276,
    "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "updateWeaponLabel",
+   "address": 2147790348,
+   "size": 856,
    "kind": "func"
   },
   {
@@ -25108,6 +25113,12 @@
    "kind": "data"
   },
   {
+   "name": "sWeaponNames",
+   "address": 2148006232,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "sBannerEntity",
    "address": 2148006284,
    "size": 0,
@@ -25153,6 +25164,12 @@
    "name": "sLevelMessage",
    "address": 2148006316,
    "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "sWeaponLabels",
+   "address": 2148006336,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -25835,6 +25852,11 @@
    "source": "match"
   },
   {
+   "address": 2147499552,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
    "address": 2147507508,
    "type": "Anim3430C",
    "source": "match"
@@ -25892,6 +25914,16 @@
   {
    "address": 2147513560,
    "type": "Names47134",
+   "source": "match"
+  },
+  {
+   "address": 2147518740,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147518744,
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -26190,6 +26222,11 @@
    "source": "match"
   },
   {
+   "address": 2147965760,
+   "type": "u8 *[]",
+   "source": "match"
+  },
+  {
    "address": 2147966484,
    "type": "u16[]",
    "source": "match"
@@ -26365,6 +26402,11 @@
    "source": "match"
   },
   {
+   "address": 2148006232,
+   "type": "char *[]",
+   "source": "match"
+  },
+  {
    "address": 2148006284,
    "type": "M2C_UNK",
    "source": "match"
@@ -26387,6 +26429,11 @@
   {
    "address": 2148006316,
    "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2148006336,
+   "type": "char[][0x32]",
    "source": "match"
   },
   {

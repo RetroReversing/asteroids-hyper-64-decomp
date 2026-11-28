@@ -1,5 +1,3 @@
-/* identical to alSynStopVoice in Shadowman (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,39 +13,39 @@ typedef s32 M2C_UNK32;
 
 void *allocParam();
 
-/* Stops a voice by queuing a stop event: if the voice has a handler, allocates a parameter block, fills it with event type 0xF and the synth time plus the handler's offset, then sends it to the handler's owner as message 3. */
+/* Stops a voice by queuing a stop event: if the voice has a handler, allocates an event block, fills in the stop type and the synth time, and sends it to the handler's owner as message 3. */
 void alSynStopVoice(void *synth, void *voice) {
-    s32 (*fn)(void *, s32, void *);
-    s32 time;
-    void *evt;
+    s32 (*handler)(void *, s32, void *);
+    s32 eventTime;
+    void *event;
     void *owner;
 #ifdef PORT
     s32 delta;
 #endif
 
-    fn = M2C_FIELD(voice, s32 (**)(void *, s32, void *), 8);
-    if (fn != NULL) {
-        evt = allocParam();
-        if (evt != NULL) {
-            fn = M2C_FIELD(voice, s32 (**)(void *, s32, void *), 8);
-            time = *(s32 *)((char *)synth + 0x1C);
-            owner = *(void * *)((char *)fn + 0xD8);
+    handler = M2C_FIELD(voice, s32 (**)(void *, s32, void *), 8);
+    if (handler != NULL) {
+        event = allocParam();
+        if (event != NULL) {
+            handler = M2C_FIELD(voice, s32 (**)(void *, s32, void *), 8);
+            eventTime = *(s32 *)((char *)synth + 0x1C);
+            owner = *(void * *)((char *)handler + 0xD8);
 #ifdef PORT
-            delta = *(s32 *)((char *)fn + 0xD8);
+            delta = *(s32 *)((char *)handler + 0xD8);
 #endif
-            fn = (s32 (*)(void *, s32, void *))0xF;
-            *(s16 *)((char *)evt + 8) = 0xF;
-            *(s32 *)((char *)evt + 0) = 0;
+            handler = (s32 (*)(void *, s32, void *))0xF;
+            *(s16 *)((char *)event + 8) = 0xF;
+            *(s32 *)((char *)event + 0) = 0;
 #ifdef PORT
-            time += delta;
+            eventTime += delta;
 #else
-            time += owner;
+            eventTime += owner;
 #endif
-            *(s32 *)((char *)evt + 4) = time;
-            fn = M2C_FIELD(voice, s32 (**)(void *, s32, void *), 8);
-            owner = *(void * *)((char *)fn + 0xC);
-            fn = M2C_FIELD(owner, s32 (**)(void *, s32, void *), 8);
-            fn(owner, 3, evt);
+            *(s32 *)((char *)event + 4) = eventTime;
+            handler = M2C_FIELD(voice, s32 (**)(void *, s32, void *), 8);
+            owner = *(void * *)((char *)handler + 0xC);
+            handler = M2C_FIELD(owner, s32 (**)(void *, s32, void *), 8);
+            handler(owner, 3, event);
         }
     }
 }

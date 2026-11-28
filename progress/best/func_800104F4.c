@@ -42,7 +42,11 @@ Gfx *func_800104F4(Gfx *gfx, u32 index, s32 *loaded) {
         return gfx;
     }
     mask = entry->maskIndex;
-    if (mask < D_8006DFE4) {
+    if (mask >= D_8006DFE4) {
+        *loaded = 0;
+        return gfx;
+    }
+    {
         gSPDisplayList(gfx++, D_10000B8);
         gSPTexture(gfx++, 0x8000, 0x8000, 0, 0, 1);
         gSPSetOtherMode(gfx++, 0xE3, 6, 2, 0x40);
@@ -71,6 +75,4 @@ Gfx *func_800104F4(Gfx *gfx, u32 index, s32 *loaded) {
         *loaded = 1;
         return gfx;
     }
-    *loaded = 0;
-    return gfx;
 }
