@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795830910.172797,
- "revision": 2758,
+ "saved_at": 1795831221.0895731,
+ "revision": 2762,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -1861,7 +1861,7 @@
   },
   "341908:2147822484": {
    "vram": 2147822484,
-   "function": "func_80052B94",
+   "function": "updateAgingEntity",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5888,13 +5888,16 @@
   "76436:2147557012": {
    "vram": 2147557012,
    "function": "func_80011E94",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp32"
    ]
   },
   "307816:2147788392": {
@@ -5953,22 +5956,6 @@
     "-mhard-float",
     "-mfp64"
    ]
-  },
-  "322788:2147803364": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "dispatchFragmentState",
-   "vram": 2147803364
   }
  },
  "instructions": "",
@@ -6000,6 +5987,7 @@
   "local_source_103079215199": "common_local_source_103079215199.h",
   "local_source_103079215206": "common_local_source_103079215206.h",
   "local_source_103079215207": "common_local_source_103079215207.h",
+  "local_source_103079215211": "common_local_source_103079215211.h",
   "local_source_103079215216": "common_local_source_103079215216.h",
   "local_source_103079215235": "common_local_source_103079215235.h",
   "local_source_103079215239": "common_local_source_103079215239.h",
@@ -6201,8 +6189,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80036BD0": "common_code_80036BD0.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -6722,8 +6709,8 @@
   },
   "func_80011E94": {
    "vram": 2147557012,
-   "best_score": 1365,
-   "best_by": "permuter-103079215211"
+   "matched_by": "manual-e250670415e14747",
+   "readable": false
   },
   "heapAlloc": {
    "vram": 2147557084,
@@ -10003,7 +9990,7 @@
   "dispatchTimedEffectState": {
    "vram": 2147804524,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8004E5E0": {
    "vram": 2147804640,
@@ -10145,10 +10132,10 @@
    "matched_by": "manual-42b30d21c6de4314",
    "readable": true
   },
-  "func_8005247C": {
+  "updateDeadPlayerActor": {
    "vram": 2147820668,
    "matched_by": "manual-e20c54cc03bb45bc",
-   "readable": false
+   "readable": true
   },
   "updateActorState": {
    "vram": 2147821720,
@@ -10165,10 +10152,10 @@
    "matched_by": "manual-87b51c0940054421",
    "readable": true
   },
-  "func_80052B94": {
+  "updateAgingEntity": {
    "vram": 2147822484,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80052C10": {
    "vram": 2147822608,
@@ -10557,8 +10544,8 @@
   },
   "func_8005C610": {
    "vram": 2147862032,
-   "best_score": 360,
-   "best_by": "permuter-103079216008"
+   "matched_by": "manual-06af85671b7d492e",
+   "readable": false
   },
   "_Litob": {
    "vram": 2147862096,
@@ -12092,6 +12079,7 @@
   "func_800119E8": "local_source_103079215199",
   "copyDefaultStateBlocks": "local_source_103079215206",
   "setDefaultStateBlocks": "local_source_103079215207",
+  "func_80011E94": "local_source_103079215211",
   "func_80011F4C": "local_source_103079215216",
   "requestSlotLoad": "local_source_103079215235",
   "func_8001373C": "local_source_103079215239",
@@ -17072,7 +17060,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005247C",
+   "name": "updateDeadPlayerActor",
    "vram": 2147820668,
    "size": 1052,
    "status": "open"
@@ -17096,7 +17084,7 @@
    "status": "open"
   },
   {
-   "name": "func_80052B94",
+   "name": "updateAgingEntity",
    "vram": 2147822484,
    "size": 116,
    "status": "open"
@@ -22972,6 +22960,12 @@
    "kind": "func"
   },
   {
+   "name": "updateDeadPlayerActor",
+   "address": 2147820668,
+   "size": 1052,
+   "kind": "func"
+  },
+  {
    "name": "updateActorState",
    "address": 2147821720,
    "size": 236,
@@ -22987,6 +22981,12 @@
    "name": "updateChainFollower",
    "address": 2147822108,
    "size": 376,
+   "kind": "func"
+  },
+  {
+   "name": "updateAgingEntity",
+   "address": 2147822484,
+   "size": 116,
    "kind": "func"
   },
   {

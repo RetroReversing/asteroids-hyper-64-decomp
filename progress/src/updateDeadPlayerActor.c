@@ -33,7 +33,7 @@ extern s32 D_8007FA90;
 extern s16 gPlayerSpawnClear;
 extern u8 sTwoPlayerMode;
 
-void func_8005247C(DeadActor *actor) {
+/* Runs a dead player's fade-out: stops its sounds, counts down its lives, and ends the round when none are left. */ void updateDeadPlayerActor(DeadActor *actor) {
     D_8007FA90 = 0;
     actor->state = 0;
     if (sTwoPlayerMode == 0) {

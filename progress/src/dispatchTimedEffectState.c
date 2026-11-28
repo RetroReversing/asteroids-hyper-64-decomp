@@ -16,11 +16,11 @@ M2C_UNK initEnemyActor();                            /* extern */
 M2C_UNK func_8004E3B0();                            /* extern */
 M2C_UNK updateTimedPhase();                            /* extern */
 
-void dispatchTimedEffectState(void *arg0) {
-    u8 temp_v1;
+/* Runs the handler for the timed effect's current state byte at offset 0x78. */ void dispatchTimedEffectState(void *effect) {
+    u8 state;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    state = M2C_FIELD(effect, u8 *, 0x78);
+    switch (state) {                              /* irregular */
     case 0:
         initEnemyActor();
         return;

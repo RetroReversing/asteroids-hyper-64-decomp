@@ -2,7 +2,7 @@ s32 placeEntityClearOfOverlap();
 s32 func_8004FF70();
 s32 resetPlayerShip();
 s32 updateShooterActor();
-s32 func_8005247C();
+s32 updateDeadPlayerActor();
 typedef struct { u16 x; u16 y; u16 z; } Slot52898;
 extern Slot52898 sSpriteScreenPos[];
 
@@ -15,7 +15,7 @@ extern Slot52898 sSpriteScreenPos[];
         func_8004FF70(actor);
         break;
     case 2:
-        func_8005247C(actor);
+        updateDeadPlayerActor(actor);
         break;
     case 3:
         updateShooterActor(actor);
