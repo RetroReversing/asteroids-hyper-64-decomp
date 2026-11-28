@@ -8,7 +8,7 @@ extern s32 sParticleVtx;
 extern s32 sAssetHeap;
 extern s32 D_80083AB4;
 
-void resetParticleBuffers(void) {
+/* Clears the particle and screen-dot counts, then points the buffers at the heap or the alternate area based on a mode flag. */ void resetParticleBuffers(void) {
     sScreenDotCount = 0;
     sParticleVtxCount = 0;
     if (D_8006DE58 == 0) {

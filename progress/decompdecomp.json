@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795832538.117119,
- "revision": 2774,
+ "saved_at": 1795832579.741795,
+ "revision": 2775,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -4657,7 +4657,8 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ]
+   ],
+   "timeout": 20
   },
   "430564:2147911140": {
    "vram": 2147911140,
@@ -6936,7 +6937,7 @@
   "resetParticleBuffers": {
    "vram": 2147570448,
    "matched_by": "manual-9766213473b44a1b",
-   "readable": false
+   "readable": true
   },
   "addScreenDot": {
    "vram": 2147570560,
