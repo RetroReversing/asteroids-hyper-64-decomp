@@ -13,15 +13,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 D_80071754;
-extern s32 D_80071758;
-extern s32 D_80071760;
+extern s32 sParticleVtxCount;
+extern s32 sRenderStateMask;
 extern s32 sSceneMatrixIndex;
 extern s32 D_80071774;
 
 void func_8001D990(void) {
     sSceneMatrixIndex = 0;
-    D_80071758 = 0;
-    D_80071760 = 0;
+    sParticleVtxCount = 0;
+    sRenderStateMask = 0;
     D_80071754 = 0;
     D_80071774 = 0;
 }

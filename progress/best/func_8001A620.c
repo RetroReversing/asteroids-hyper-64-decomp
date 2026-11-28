@@ -27,7 +27,7 @@ void *func_8000F190();
 void *func_8000FD60();
 void *func_800104F4();
 s32 drawModel();
-s32 func_80021BD0();
+s32 setRenderStateOnce();
 s32 func_80032510();
 s32 guMtxCatL();
 s32 guPosition();
@@ -177,9 +177,9 @@ extern char sModelSlots[];
 extern u8 D_80071750;
 extern u8 D_80071751;
 extern s32 D_80071754;
-extern u32 D_80071758;
-extern s32 D_8007175C;
-extern s32 D_80071760;
+extern u32 sParticleVtxCount;
+extern s32 sParticleVtx;
+extern s32 sRenderStateMask;
 extern s32 D_80071764;
 extern u32 sSceneMatrixIndex;
 extern s16 D_8007176C;
@@ -407,7 +407,7 @@ void func_8001A620(f32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             } else {
                 var_v1 = D_80083AB4;
             }
-            D_8007175C = var_v1;
+            sParticleVtx = var_v1;
         }
         sp128 = NULL;
         if (D_8006DF60 == 0) {
@@ -1284,11 +1284,11 @@ block_550:
                                             }
                                         }
                                     }
-                                    func_80021BD0(var_a0_3);
+                                    setRenderStateOnce(var_a0_3);
                                     var_a1_3 = (void *)0xD9FF0000;
                                     if (sp158 != 0) {
                                         var_a1_3 = (void *)0xD9FFF9FF;
-                                        D_80071760 = 0;
+                                        sRenderStateMask = 0;
                                         temp_v1_26 = gDisplayListPtr;
                                         gDisplayListPtr += 8;
                                         M2C_FIELD(temp_v1_26, s32 *, 0) = 0xD9FFF9FF;
@@ -1313,7 +1313,7 @@ block_550:
                                             M2C_FIELD(gDisplayListPtr, s32 *, 8) = 0xE200001C;
                                             M2C_FIELD(var_a1_3, s32 *, 4) = 0x0F0A4000;
                                         }
-                                        D_80071760 = 0;
+                                        sRenderStateMask = 0;
                                     }
                                     if (M2C_FIELD((s32)arg0, s32 *, 0x80) == 0x3F3) {
                                         var_a2 = &gDisplayListPtr;
@@ -1332,11 +1332,11 @@ block_567:
                                             gDisplayListPtr = var_a1_3 + 8;
                                             M2C_FIELD(gDisplayListPtr, s32 *, 8) = 0xE200001C;
                                             M2C_FIELD(var_a1_3, s32 *, 4) = var_v1_5;
-                                            D_80071760 = 0;
+                                            sRenderStateMask = 0;
                                         }
                                     }
                                     if (M2C_FIELD((s32)arg0, s32 *, 0x80) == 0x3FF) {
-                                        func_80021BD0(0x100, var_a1_3, var_a2);
+                                        setRenderStateOnce(0x100, var_a1_3, var_a2);
                                     }
                                     if (var_s7 != 0) {
                                         var_a1_4 = gDisplayListPtr;
@@ -1384,7 +1384,7 @@ block_584:
                                         M2C_FIELD(gDisplayListPtr, s32 *, 8) = var_a3;
                                         M2C_FIELD(temp_v0_4, s32 *, 4) = 0x552230;
                                     }
-                                    D_80071760 = 0;
+                                    sRenderStateMask = 0;
                                 }
                                 temp_fs1 = D_80001A90;
                                 temp_fs0 = D_80001A94;
@@ -1398,7 +1398,7 @@ loop_587:
                                             sp120 = 0;
                                             gDisplayListPtr = func_800104F4(gDisplayListPtr, sp160, &sp120);
                                             if (sp120 != 0) {
-                                                D_80071760 = 0;
+                                                sRenderStateMask = 0;
                                                 goto block_598;
                                             }
                                         } else {
@@ -1420,7 +1420,7 @@ loop_599:
                                         if (var_s2_2 < sp140) {
                                             temp_t7 = sp130 + 8;
                                             var_t6 = M2C_FIELD(sp130, s32 *, 0);
-                                            var_t5 = D_8007175C + (D_80071758 * 0x10);
+                                            var_t5 = sParticleVtx + (sParticleVtxCount * 0x10);
                                             var_t4 = &temp_t7[M2C_FIELD(sp130, s32 *, 4)];
 loop_601:
                                             if (var_t6 != 0) {
@@ -1485,17 +1485,17 @@ block_617:
                                                     var_a2_2 += 1;
                                                     goto loop_605;
                                                 }
-                                                temp_a2 = D_80071758;
+                                                temp_a2 = sParticleVtxCount;
                                                 var_t0 = 0;
                                                 if (temp_a2 < 0x176BU) {
                                                     var_t3 = 0;
                                                     var_t2 = 4;
                                                     var_t1 = 2;
-                                                    D_80071758 = temp_a2 + var_a3_2;
+                                                    sParticleVtxCount = temp_a2 + var_a3_2;
                                                     temp_a1_3 = gDisplayListPtr;
                                                     gDisplayListPtr += 8;
                                                     M2C_FIELD(temp_a1_3, s32 *, 0) = (s32) (((var_a3_2 & 0xFF) << 0xC) | (((var_a3_2 & 0x7F) * 2) | 0x01000000));
-                                                    M2C_FIELD(temp_a1_3, s32 *, 4) = (s32) (D_8007175C + (temp_a2 * 0x10) + 0x80000000);
+                                                    M2C_FIELD(temp_a1_3, s32 *, 4) = (s32) (sParticleVtx + (temp_a2 * 0x10) + 0x80000000);
                                                     var_a3_2 /= 3;
 loop_621:
                                                     temp_a2_2 = var_t2 & 0xFF;
@@ -1540,7 +1540,7 @@ block_631:
                                                 var_a0_5 = 1;
                                             }
                                         }
-                                        func_80021BD0(var_a0_5);
+                                        setRenderStateOnce(var_a0_5);
                                         if (sp158 != 0) {
                                             temp_v1_33 = gDisplayListPtr;
                                             gDisplayListPtr += 8;
@@ -1548,7 +1548,7 @@ block_631:
                                             M2C_FIELD(temp_v1_33, s32 *, 4) = 0;
                                         }
                                         if (sp15C == 1) {
-                                            D_80071760 = 0;
+                                            sRenderStateMask = 0;
                                             temp_a1_5 = gDisplayListPtr;
                                             temp_v0_5 = gDisplayListPtr + 8;
                                             M2C_FIELD(temp_a1_5, s32 *, 0) = 0xE7000000;
@@ -1560,7 +1560,7 @@ block_631:
                                         }
                                         temp_v1_34 = M2C_FIELD((s32)arg0, s32 *, 0x80);
                                         if ((temp_v1_34 == 0x12D) || (temp_v1_34 == 0x1A2) || (temp_v1_34 == 0x3EF) || (temp_v1_34 == 0x3F7) || (temp_v1_34 == 0x19A) || (temp_v1_34 == 0x3FC) || (temp_v1_34 == 0x3FB) || (temp_v1_34 == 0x3F9) || (temp_v1_34 == 0x3FD) || (temp_v1_34 == 0x411) || (temp_v1_34 == 0x3EC) || (temp_v1_34 == 0x67) || (temp_v1_34 == 0x413) || (temp_v1_34 == 0x414)) {
-                                            D_80071760 = 0;
+                                            sRenderStateMask = 0;
                                             temp_a1_6 = gDisplayListPtr;
                                             temp_v0_6 = gDisplayListPtr + 8;
                                             M2C_FIELD(temp_a1_6, s32 *, 0) = 0xE7000000;
@@ -1571,7 +1571,7 @@ block_631:
                                             M2C_FIELD(temp_v0_6, s32 *, 4) = 0x504240;
                                         }
                                         if ((M2C_FIELD((s32)arg0, u16 *, 0x6A) == 9) && (sSoundPage == 2)) {
-                                            D_80071760 = 0;
+                                            sRenderStateMask = 0;
                                             temp_a1_7 = gDisplayListPtr;
                                             temp_v0_7 = gDisplayListPtr + 8;
                                             M2C_FIELD(temp_a1_7, s32 *, 0) = 0xE7000000;
@@ -1599,7 +1599,7 @@ block_631:
                                         M2C_FIELD(var_a1_7, s32 *, 4) = 0;
                                         M2C_FIELD(var_v0_4, s32 *, 0) = 0xE3001801;
                                         M2C_FIELD(var_v0_4, s32 *, 4) = var_v1_7;
-                                        D_80071760 = 0;
+                                        sRenderStateMask = 0;
                                         var_s2_3 = 0;
                                     }
                                     sp170 = var_s5 & 0xFF;
@@ -1609,7 +1609,7 @@ loop_659:
                                         temp_a0_8 = M2C_FIELD(sp134, s32 *, 4);
                                         temp_t9 = sp134 + 8;
                                         sp134 = temp_t9;
-                                        var_t5_2 = D_8007175C + (D_80071758 * 0x10);
+                                        var_t5_2 = sParticleVtx + (sParticleVtxCount * 0x10);
                                         var_t4_2 = &temp_t9[temp_a0_8];
 loop_661:
                                         if (var_t6_2 != 0) {
@@ -1665,17 +1665,17 @@ block_675:
                                                 var_a2_3 += 1;
                                                 goto loop_665;
                                             }
-                                            temp_a2_3 = D_80071758;
+                                            temp_a2_3 = sParticleVtxCount;
                                             var_t0_2 = 0;
                                             if (temp_a2_3 < 0x176BU) {
                                                 var_t3_2 = 0;
                                                 var_t2_2 = 4;
                                                 var_t1_2 = 2;
-                                                D_80071758 = temp_a2_3 + var_a3_3;
+                                                sParticleVtxCount = temp_a2_3 + var_a3_3;
                                                 temp_a1_8 = gDisplayListPtr;
                                                 gDisplayListPtr += 8;
                                                 M2C_FIELD(temp_a1_8, s32 *, 0) = (s32) (((var_a3_3 & 0xFF) << 0xC) | (((var_a3_3 & 0x7F) * 2) | 0x01000000));
-                                                M2C_FIELD(temp_a1_8, s32 *, 4) = (s32) (D_8007175C + (temp_a2_3 * 0x10) + 0x80000000);
+                                                M2C_FIELD(temp_a1_8, s32 *, 4) = (s32) (sParticleVtx + (temp_a2_3 * 0x10) + 0x80000000);
                                                 var_a3_3 /= 3;
 loop_679:
                                                 temp_a2_4 = var_t2_2 & 0xFF;
@@ -1756,7 +1756,7 @@ loop_679:
                                             gDisplayListPtr = temp_a1_11 + 0x18;
                                             M2C_FIELD(temp_a1_11, s32 *, 0x10) = (s32) (((gScreenWidth - 1) & 0xFFF) | 0xFF100000);
                                             M2C_FIELD(temp_s0_3, s32 *, 4) = osVirtualToPhysical(D_8006DEA0);
-                                            D_80071760 = 0;
+                                            sRenderStateMask = 0;
                                         }
                                     }
                                     D_80071764 += 1;

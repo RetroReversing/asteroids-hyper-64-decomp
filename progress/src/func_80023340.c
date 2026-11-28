@@ -5,10 +5,10 @@ typedef struct { s16 s; s16 t; } Glyph;
 
 SheetFD00 *func_8000FD00(u32);
 PalFD34 *func_8000FD34(u32);
-void func_80021BD0(s32);
+void setRenderStateOnce(s32);
 s32 func_80058D60(u8 *);
 extern Gfx *gDisplayListPtr;
-extern s32 D_80071760;
+extern s32 sRenderStateMask;
 extern Glyph *D_80071FE0[];
 extern u32 D_80072178;
 
@@ -63,7 +63,7 @@ void func_80023340(u8 *str, s32 x, s32 y, s32 a3, s32 a4, s32 center) {
     }
     sheet = func_8000FD00(D_80072178);
     if (sheet != NULL) {
-        func_80021BD0(0x200);
+        setRenderStateOnce(0x200);
         gDPSetTexturePersp(gDisplayListPtr++, 0);
         pal = func_8000FD34(sheet->pal);
         gDPSetTextureLUT(gDisplayListPtr++, 0x8000);
@@ -84,5 +84,5 @@ void func_80023340(u8 *str, s32 x, s32 y, s32 a3, s32 a4, s32 center) {
         gDPPipeSync(gDisplayListPtr++);
         gDPSetTexturePersp(gDisplayListPtr++, 0x80000);
     }
-    D_80071760 = 0;
+    sRenderStateMask = 0;
 }

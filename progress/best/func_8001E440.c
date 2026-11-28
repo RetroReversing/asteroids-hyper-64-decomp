@@ -16,7 +16,7 @@ extern M2C_UNK D_10000B8;
 extern M2C_UNK *D_8006DE88;
 extern void *D_8006DF10;
 extern s32 D_8006DF60;
-extern s32 D_80071760;
+extern s32 sRenderStateMask;
 extern s32 D_80071F88;
 extern s32 D_800728E4;
 extern s32 D_80078DC0;
@@ -196,7 +196,7 @@ loop_12:
             var_s5 += 1;
             goto loop_10;
         }
-        D_80071760 = 0;
+        sRenderStateMask = 0;
         temp_a1_9 = D_8006DF10;
         temp_v1_5 = D_8006DF10 + 8;
         ((__repair_field_0 *)temp_a1_9)->value = 0xE7000000;

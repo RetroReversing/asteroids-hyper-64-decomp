@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795826155.371028,
- "revision": 2665,
+ "saved_at": 1795826231.661501,
+ "revision": 2669,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5543,8 +5543,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "242724:2147723300": {
    "vram": 2147723300,
@@ -5586,8 +5585,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "330608:2147811184": {
    "vram": 2147811184,
@@ -5617,8 +5615,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "89984:2147570560": {
    "vram": 2147570560,
@@ -5840,7 +5837,7 @@
   },
   "203856:2147684432": {
    "vram": 2147684432,
-   "function": "func_80031050",
+   "function": "drawParticles",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5851,8 +5848,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "204688:2147685264": {
    "vram": 2147685264,
@@ -5941,86 +5937,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "263184:2147743760": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "spawnDeathEffectAndRelease",
-   "vram": 2147743760
-  },
-  "325392:2147805968": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_8004EB10",
-   "vram": 2147805968
-  },
-  "327204:2147807780": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_8004F224",
-   "vram": 2147807780
-  },
-  "51056:2147531632": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_8000BB70",
-   "vram": 2147531632
-  },
-  "212716:2147693292": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_800332EC",
-   "vram": 2147693292
   }
  },
  "instructions": "",
@@ -6099,6 +6015,7 @@
   "local_source_103079215470": "common_local_source_103079215470.h",
   "local_source_103079215473": "common_local_source_103079215473.h",
   "local_source_103079215475": "common_local_source_103079215475.h",
+  "local_source_103079215477": "common_local_source_103079215477.h",
   "local_source_103079215483": "common_local_source_103079215483.h",
   "local_source_103079215490": "common_local_source_103079215490.h",
   "local_source_103079215492": "common_local_source_103079215492.h",
@@ -6245,12 +6162,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80036BD0": "common_code_80036BD0.h",
-  "code_8000F114": "common_code_8000F114.h",
-  "code_80009510": "common_code_80009510.h",
-  "code_8002D944": "common_code_8002D944.h",
-  "local_source_103079215477": "common_local_source_103079215477.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -7493,7 +7405,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80021BD0": {
+  "setRenderStateOnce": {
    "vram": 2147621840,
    "best_score": 47035,
    "best_by": "autopilot"
@@ -7725,8 +7637,8 @@
   },
   "func_80030140": {
    "vram": 2147680576,
-   "best_score": 17714,
-   "best_by": "permuter-103079215406"
+   "best_score": 17599,
+   "best_by": "autopilot"
   },
   "startNewGame": {
    "vram": 2147682420,
@@ -7758,10 +7670,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80031050": {
+  "drawParticles": {
    "vram": 2147684432,
    "matched_by": "manual-609568d41473488d",
-   "readable": false
+   "readable": true
   },
   "func_80031390": {
    "vram": 2147685264,
@@ -9245,8 +9157,8 @@
   },
   "func_800453E8": {
    "vram": 2147767272,
-   "best_score": 28287,
-   "best_by": "permuter-103079215711"
+   "best_score": 27948,
+   "best_by": "autopilot"
   },
   "queueSound": {
    "vram": 2147769616,
@@ -12187,6 +12099,7 @@
   "initPulseEntity": "local_source_103079215470",
   "initRandomDriftEntity": "local_source_103079215473",
   "updateEntityLifetime": "local_source_103079215475",
+  "func_80037440": "local_source_103079215477",
   "updateFadeOutEntity": "local_source_103079215483",
   "dispatchEntityEffect": "local_source_103079215490",
   "func_80038080": "local_source_103079215492",
@@ -13866,7 +13779,7 @@
    "status": "open"
   },
   {
-   "name": "func_80021BD0",
+   "name": "setRenderStateOnce",
    "vram": 2147621840,
    "size": 1844,
    "status": "open"
@@ -14184,7 +14097,7 @@
    "status": "open"
   },
   {
-   "name": "func_80031050",
+   "name": "drawParticles",
    "vram": 2147684432,
    "size": 820,
    "status": "open"
@@ -20642,6 +20555,12 @@
    "kind": "func"
   },
   {
+   "name": "setRenderStateOnce",
+   "address": 2147621840,
+   "size": 1844,
+   "kind": "func"
+  },
+  {
    "name": "drawFontString",
    "address": 2147624900,
    "size": 1040,
@@ -20759,6 +20678,12 @@
    "name": "updateMainMenuInput",
    "address": 2147683028,
    "size": 1384,
+   "kind": "func"
+  },
+  {
+   "name": "drawParticles",
+   "address": 2147684432,
+   "size": 820,
    "kind": "func"
   },
   {
@@ -24650,6 +24575,24 @@
    "kind": "data"
   },
   {
+   "name": "sParticleVtxCount",
+   "address": 2147948376,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "sParticleVtx",
+   "address": 2147948380,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "sRenderStateMask",
+   "address": 2147948384,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "sSceneMatrixIndex",
    "address": 2147948392,
    "size": 4,
@@ -25928,7 +25871,7 @@
   },
   {
    "address": 2147936520,
-   "type": "Mtx_156C4",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -25982,8 +25925,23 @@
    "source": "match"
   },
   {
-   "address": 2147948392,
+   "address": 2147948376,
+   "type": "u32",
+   "source": "match"
+  },
+  {
+   "address": 2147948380,
+   "type": "Vtx *",
+   "source": "match"
+  },
+  {
+   "address": 2147948384,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2147948392,
+   "type": "u32",
    "source": "match"
   },
   {
@@ -26103,7 +26061,7 @@
   },
   {
    "address": 2147966912,
-   "type": "u16 *",
+   "type": "Entity *",
    "source": "match"
   },
   {
@@ -26153,7 +26111,7 @@
   },
   {
    "address": 2147978716,
-   "type": "s32",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -26183,7 +26141,7 @@
   },
   {
    "address": 2147978924,
-   "type": "s32",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -26193,7 +26151,7 @@
   },
   {
    "address": 2147984480,
-   "type": "Particle49704[]",
+   "type": "Particle[]",
    "source": "match"
   },
   {
@@ -26408,7 +26366,7 @@
   },
   {
    "address": 2148022960,
-   "type": "u32",
+   "type": "Vtx *",
    "source": "match"
   },
   {

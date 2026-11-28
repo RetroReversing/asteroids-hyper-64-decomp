@@ -21,7 +21,7 @@ u8 func_80027E24(void); /* matched callee */
 u8 func_80027E34(void); /* matched callee */
 u8 func_80027E44(void); /* matched callee */
 void * memSet(void *, s32, u32); /* matched callee */
-M2C_UNK func_80021BD0(M2C_UNK);                     /* extern */
+M2C_UNK setRenderStateOnce(M2C_UNK);                     /* extern */
 M2C_UNK guPosition(s32, s32, s32, s32, M2C_UNK32, f32, f32, f32); /* extern */
 extern M2C_UNK D_80001AB4;
 extern f32 D_80001AC0;
@@ -37,9 +37,9 @@ extern void *gDisplayListPtr;
 extern s32 D_8006DF60;
 extern s32 D_8006DFA0;
 extern u8 D_8006DFA8;
-extern u32 D_80071758;
-extern s32 D_8007175C;
-extern s32 D_80071760;
+extern u32 sParticleVtxCount;
+extern s32 sParticleVtx;
+extern s32 sRenderStateMask;
 extern u32 sSceneMatrixIndex;
 extern s32 sSoundOverrideMode;
 extern M2C_UNK D_8007F99C;
@@ -83,13 +83,13 @@ void func_8001D9CC(void *arg0) {
     void *temp_v1_4;
     void *temp_v1_5;
 
-    if (((u32) D_80071758 < 0x176CU) && (D_8006DF60 == 0) && ((D_8006DFA0 == 0) || (D_8006DFA8 != 6)) && ((u32) sSceneMatrixIndex < 0x80U)) {
+    if (((u32) sParticleVtxCount < 0x176CU) && (D_8006DF60 == 0) && ((D_8006DFA0 == 0) || (D_8006DFA8 != 6)) && ((u32) sSceneMatrixIndex < 0x80U)) {
         if (D_8006DE58 == 0) {
             var_v1 = sAssetHeap;
         } else {
             var_v1 = D_80083AB4;
         }
-        D_8007175C = var_v1;
+        sParticleVtx = var_v1;
         temp_a0 = M2C_FIELD(arg0, u8 *, 0x6E);
         var_s6 = 0;
         if (*(s32 *)((temp_a0 * 4) + &D_8007F99C) != 0) {
@@ -189,8 +189,8 @@ block_23:
 block_24:
                 var_fs1 = D_80001ADC;
             }
-            func_80021BD0(4);
-            D_80071760 = 0;
+            setRenderStateOnce(4);
+            sRenderStateMask = 0;
             temp_v1 = gDisplayListPtr;
             gDisplayListPtr += 8;
             M2C_FIELD(temp_v1, s32 *, 0) = 0xE200001C;
@@ -204,7 +204,7 @@ block_24:
             sp40[2] = var_fs1;
             guPosition(sSceneLights + ((sSceneMatrixIndex << 6) + 0xB8), sp30[0], sp30[1], sp30[2], sp20[0], var_fs2, var_fs0, var_fs1);
             temp_a2 = gDisplayListPtr;
-            temp_v1_2 = D_8007175C + (D_80071758 * 0x10);
+            temp_v1_2 = sParticleVtx + (sParticleVtxCount * 0x10);
             temp_v0 = (sSceneMatrixIndex << 6) + 0xB8;
             gDisplayListPtr += 8;
             M2C_FIELD(temp_a2, s32 *, 0) = 0xDA380003;
@@ -260,8 +260,8 @@ block_24:
             M2C_FIELD(temp_a2_3, s32 *, 0) = 0x01004008;
             temp_a1_3 = gDisplayListPtr + 8;
             gDisplayListPtr = temp_a1_3;
-            M2C_FIELD(temp_a2_3, s32 *, 4) = (s32) (D_8007175C + (D_80071758 * 0x10) + 0x80000000);
-            D_80071758 += 4;
+            M2C_FIELD(temp_a2_3, s32 *, 4) = (s32) (sParticleVtx + (sParticleVtxCount * 0x10) + 0x80000000);
+            sParticleVtxCount += 4;
             gDisplayListPtr = temp_a1_3 + 8;
             M2C_FIELD(gDisplayListPtr, s32 *, 8) = 0x06000402;
             M2C_FIELD(temp_a1_3, s32 *, 4) = 0x40006;

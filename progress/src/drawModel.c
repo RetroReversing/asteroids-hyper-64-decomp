@@ -14,8 +14,8 @@ typedef struct { s16 ob[3]; u16 flag; s16 tc[2]; u8 cn[4]; } Vtx;
 extern GfxCmd *gDisplayListPtr;
 extern u8 *sSceneLights;
 extern s32 sSceneMatrixIndex;
-extern s32 D_80071758;
-extern Vtx *D_8007175C;
+extern s32 sParticleVtxCount;
+extern Vtx *sParticleVtx;
 extern Model D_8006E114;
 extern Model D_8006E6B4;
 extern Mtx D_8006E8C8;
@@ -77,16 +77,16 @@ GfxCmd *drawModel(GfxCmd *gdl, Model *model, f32 *rotation, f32 *position, f32 *
     verts = model->verts;
     numLines = model->numLines;
     {
-        s32 base = D_80071758;
+        s32 base = sParticleVtxCount;
 
-        vtx = &D_8007175C[base];
+        vtx = &sParticleVtx[base];
     }
     out = vtx;
     for (i = 0; i < numVerts; i++) {
         out->ob[0] = verts->x;
         out->ob[1] = verts->y;
         out->ob[2] = 0;
-        D_80071758++;
+        sParticleVtxCount++;
         verts++;
         out++;
     }

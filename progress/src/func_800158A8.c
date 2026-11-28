@@ -13,8 +13,8 @@ typedef struct { s16 ob[3]; u16 flag; s16 tc[2]; u8 cn[4]; } Vtx;
 extern void *gDisplayListPtr;
 extern char D_8006E8C8[];
 extern char sModelViewMatrix[];
-extern s32 D_80071758;
-extern s32 D_8007175C;
+extern s32 sParticleVtxCount;
+extern s32 sParticleVtx;
 
 s32 transformPointToScreen();
 s32 guMtxCatL();
@@ -55,13 +55,13 @@ GfxCmd *func_800158A8(GfxCmd *gdl, Model *model, f32 *position) {
 
     verts = model->verts;
     numLines = model->numLines;
-    vtx = (Vtx *) D_8007175C + D_80071758;
+    vtx = (Vtx *) sParticleVtx + sParticleVtxCount;
     out = vtx;
     for (i = 0; i < numVerts; i++) {
         out->ob[0] = verts->x + position[0];
         out->ob[1] = -verts->y + position[1];
         out->ob[2] = 0;
-        D_80071758++;
+        sParticleVtxCount++;
         verts++;
         out++;
     }

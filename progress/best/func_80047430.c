@@ -23,7 +23,7 @@ M2C_UNK func_80023740(s8 *);                        /* extern */
 M2C_UNK drawWeaponLabel(s8 *);                        /* extern */
 M2C_UNK func_80023D88();                            /* extern */
 M2C_UNK func_80024724();                            /* extern */
-M2C_UNK func_80031050();                            /* extern */
+M2C_UNK drawParticles();                            /* extern */
 M2C_UNK func_80037708();                            /* extern */
 M2C_UNK func_800485C8(s32);                         /* extern */
 M2C_UNK func_80048A6C(s32);                         /* extern */
@@ -254,7 +254,7 @@ block_71:
         func_8001D9BC();
         func_80037708();
         func_800485C8((*__repair_home0));
-        func_80031050();
+        drawParticles();
         func_80024724();
         sp10 = M2C_FIELD(&D_80007704, s8 *, 0);
         sp11 = M2C_FIELD(&D_80007704, s8 *, 1);

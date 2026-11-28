@@ -28,9 +28,9 @@ extern f32 D_80001AB0;
 extern s32 D_8006DE58;
 extern s32 *gDisplayListPtr;
 extern s32 D_8006DF60;
-extern s32 D_80071758;
-extern s32 D_8007175C;
-extern s32 D_80071760;
+extern s32 sParticleVtxCount;
+extern s32 sParticleVtx;
+extern s32 sRenderStateMask;
 extern u32 sSceneMatrixIndex;
 extern u32 D_80071774;
 extern M2C_UNK sModelHandles;
@@ -162,7 +162,7 @@ void func_8001D5BC(M2C_UNK *arg0) {
             } else {
                 var_v1 = D_80083AB4;
             }
-            D_8007175C = var_v1;
+            sParticleVtx = var_v1;
             temp_v1_2 = (((Rec_func_8001D5BC_arg0 *) arg0)->m80);
             if ((temp_v1_2 == 0x64) || (temp_v1_2 == 0x25A) || (temp_v1_2 == 0x25B) || (temp_v1_2 == 0x25C)) {
                 temp_a0 = (((Rec_func_8001D5BC_arg0 *) arg0)->m77);
@@ -200,8 +200,8 @@ void func_8001D5BC(M2C_UNK *arg0) {
                 (((Rec_func_8001D5BC_temp_t0 *) temp_t0)->m4) = (s32) (sSceneLights + temp_v0 + 0x80000000);
                 gDisplayListPtr = func_800104F4(temp_a0_2, var_s2 - 1, &sp50, temp_a3);
                 if (sp50 != 0) {
-                    D_80071760 = 0;
-                    temp_v0_2 = D_8007175C + (D_80071758 * 0x10);
+                    sRenderStateMask = 0;
+                    temp_v0_2 = sParticleVtx + (sParticleVtxCount * 0x10);
                     (((Rec_func_8001D5BC_temp_v0_2 *) temp_v0_2)->m0) = -0xA;
                     (((Rec_func_8001D5BC_temp_v0_2 *) temp_v0_2)->m2) = 0xA;
                     (((Rec_func_8001D5BC_temp_v0_2 *) temp_v0_2)->m4) = 0;
@@ -243,10 +243,10 @@ void func_8001D5BC(M2C_UNK *arg0) {
                     (((Rec_func_8001D5BC_temp_v0_5 *) temp_v0_5)->mA) = 0x800;
                     temp_a2 = gDisplayListPtr;
                     temp_a1 = gDisplayListPtr + 8;
-                    (((Rec_func_8001D5BC_temp_a2 *) temp_a2)->m4) = (s32) (D_8007175C + (D_80071758 * 0x10) + 0x80000000);
+                    (((Rec_func_8001D5BC_temp_a2 *) temp_a2)->m4) = (s32) (sParticleVtx + (sParticleVtxCount * 0x10) + 0x80000000);
                     gDisplayListPtr = temp_a1;
                     (((Rec_func_8001D5BC_temp_a2 *) temp_a2)->m0) = 0x01004008;
-                    D_80071758 += 4;
+                    sParticleVtxCount += 4;
                     gDisplayListPtr = temp_a1 + 8;
                     (((Rec_func_8001D5BC_D_8006DF10 *) gDisplayListPtr)->m8) = 0x06000402;
                     (((Rec_func_8001D5BC_temp_a1 *) temp_a1)->m4) = 0x40006;

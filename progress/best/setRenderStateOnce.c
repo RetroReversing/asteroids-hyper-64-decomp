@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 extern u8 D_10000B8[];
 extern M2C_UNK D_10000E0;
 extern void *gDisplayListPtr;
-extern s32 D_80071760;
+extern s32 sRenderStateMask;
 
-void func_80021BD0(s32 arg0) {
+void setRenderStateOnce(s32 arg0) {
     M2C_UNK *var_v0;
     M2C_UNK *var_v0_2;
     M2C_UNK *var_v0_3;
@@ -58,16 +58,16 @@ void func_80021BD0(s32 arg0) {
     void *var_v1_3;
 
     if (arg0 == 1) {
-        if (!(D_80071760 & 1)) {
+        if (!(sRenderStateMask & 1)) {
             var_t0 = 0x552230;
             goto block_3;
         }
     } else if (arg0 == 2) {
-        if (!(D_80071760 & 2)) {
+        if (!(sRenderStateMask & 2)) {
             var_t2 = 0xFCFFFFFF;
             var_t0_2 = 0xFFFCF87C;
             var_t1 = 0x552078;
-            D_80071760 = arg0;
+            sRenderStateMask = arg0;
             var_v1 = gDisplayListPtr + 8;
             M2C_FIELD(gDisplayListPtr, s32 *, 0) = 0xE7000000;
             M2C_FIELD(gDisplayListPtr, s32 *, 4) = 0;
@@ -79,10 +79,10 @@ void func_80021BD0(s32 arg0) {
             goto block_40;
         }
     } else if (arg0 == 4) {
-        if (!(D_80071760 & 4)) {
+        if (!(sRenderStateMask & 4)) {
             var_t0 = 0x5041C8;
 block_3:
-            D_80071760 = arg0;
+            sRenderStateMask = arg0;
             var_v1_2 = gDisplayListPtr + 8;
             M2C_FIELD(gDisplayListPtr, s32 *, 0) = 0xE7000000;
             M2C_FIELD(gDisplayListPtr, s32 *, 4) = 0;
@@ -106,15 +106,15 @@ block_3:
             M2C_FIELD((var_v1_2 + 0x18), s32 *, 4) = var_t0;
         }
     } else if (arg0 == 8) {
-        if (!(D_80071760 & 8)) {
+        if (!(sRenderStateMask & 8)) {
             var_t1_2 = 0xFCFFFFFF;
             var_t0_3 = 0xFFFCF87C;
             goto block_14;
         }
     } else if (arg0 == 0x10) {
-        if (!(D_80071760 & 0x10)) {
+        if (!(sRenderStateMask & 0x10)) {
             var_t0 = 0x552230;
-            D_80071760 = arg0;
+            sRenderStateMask = arg0;
             var_v1_2 = gDisplayListPtr + 8;
             M2C_FIELD(gDisplayListPtr, s32 *, 0) = 0xE7000000;
             M2C_FIELD(gDisplayListPtr, s32 *, 4) = 0;
@@ -138,8 +138,8 @@ block_3:
             M2C_FIELD(temp_a0, s32 *, 4) = var_t0;
         }
     } else if (arg0 == 0x20) {
-        if (!(D_80071760 & 0x20)) {
-            D_80071760 = arg0;
+        if (!(sRenderStateMask & 0x20)) {
+            sRenderStateMask = arg0;
             temp_v1 = gDisplayListPtr + 8;
             M2C_FIELD(gDisplayListPtr, s32 *, 0) = 0xE7000000;
             M2C_FIELD(gDisplayListPtr, s32 *, 4) = 0;
@@ -165,9 +165,9 @@ block_3:
             M2C_FIELD(temp_a2_2, s32 *, 4) = 0x80000;
         }
     } else if (arg0 == 0x40) {
-        if (!(D_80071760 & 4)) {
+        if (!(sRenderStateMask & 4)) {
             var_t0 = 0x504240;
-            D_80071760 = arg0;
+            sRenderStateMask = arg0;
             var_v1_2 = gDisplayListPtr + 8;
             M2C_FIELD(gDisplayListPtr, s32 *, 0) = 0xE7000000;
             M2C_FIELD(gDisplayListPtr, s32 *, 4) = 0;
@@ -190,8 +190,8 @@ block_3:
             M2C_FIELD(temp_a0, s32 *, 4) = var_t0;
         }
     } else if (arg0 == 0x80) {
-        if (!(D_80071760 & 0x80)) {
-            D_80071760 = arg0;
+        if (!(sRenderStateMask & 0x80)) {
+            sRenderStateMask = arg0;
             temp_v1_2 = gDisplayListPtr + 8;
             M2C_FIELD(gDisplayListPtr, s32 *, 0) = 0xE7000000;
             M2C_FIELD(gDisplayListPtr, s32 *, 4) = 0;
@@ -217,11 +217,11 @@ block_3:
             M2C_FIELD(temp_a1_4, s32 *, 4) = 0x5041C8;
         }
     } else if (arg0 == 0x100) {
-        if (!(D_80071760 & 0x100)) {
+        if (!(sRenderStateMask & 0x100)) {
             var_t2 = 0xFCFFFFFF;
             var_t0_2 = 0xFFFCF279;
             var_t1 = 0x553078;
-            D_80071760 = arg0;
+            sRenderStateMask = arg0;
             var_v1 = gDisplayListPtr + 8;
             M2C_FIELD(gDisplayListPtr, s32 *, 0) = 0xE7000000;
             M2C_FIELD(gDisplayListPtr, s32 *, 4) = 0;
@@ -233,12 +233,12 @@ block_3:
             goto block_40;
         }
     } else if (arg0 == 0x200) {
-        if (!(D_80071760 & 0x200)) {
+        if (!(sRenderStateMask & 0x200)) {
             var_t1_2 = 0xFCFFFFFF;
             var_t0_3 = 0xFFFCF279;
 block_14:
             var_t3 = 0x504240;
-            D_80071760 = arg0;
+            sRenderStateMask = arg0;
             var_v1_3 = gDisplayListPtr + 8;
             M2C_FIELD(gDisplayListPtr, s32 *, 0) = 0xE7000000;
             M2C_FIELD(gDisplayListPtr, s32 *, 4) = 0;
@@ -266,11 +266,11 @@ block_14:
             M2C_FIELD(temp_a2_4, s32 *, 4) = var_t3;
         }
     } else if (arg0 == 0x400) {
-        if (!(D_80071760 & 0x100)) {
+        if (!(sRenderStateMask & 0x100)) {
             var_t1_2 = 0xFC121824;
             var_t0_3 = 0xFF33FFFF;
             var_t3 = 0x443078;
-            D_80071760 = arg0;
+            sRenderStateMask = arg0;
             var_v1_3 = gDisplayListPtr + 8;
             M2C_FIELD(gDisplayListPtr, s32 *, 0) = 0xE7000000;
             M2C_FIELD(gDisplayListPtr, s32 *, 4) = 0;
@@ -296,11 +296,11 @@ block_14:
             M2C_FIELD(var_v1_3, s32 *, 0x20) = 0xE200001C;
             M2C_FIELD(temp_a2_4, s32 *, 4) = var_t3;
         }
-    } else if ((arg0 == 0x800) && !(D_80071760 & 0x800)) {
+    } else if ((arg0 == 0x800) && !(sRenderStateMask & 0x800)) {
         var_t2 = 0xFC121824;
         var_t0_2 = 0xFF33FFFF;
         var_t1 = 0x504340;
-        D_80071760 = arg0;
+        sRenderStateMask = arg0;
         var_v1 = gDisplayListPtr + 8;
         M2C_FIELD(gDisplayListPtr, s32 *, 0) = 0xE7000000;
         M2C_FIELD(gDisplayListPtr, s32 *, 4) = 0;

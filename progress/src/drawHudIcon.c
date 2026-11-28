@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void * func_8000FD00(u32); /* matched callee */
 void * func_8000FD34(u32); /* matched callee */
-M2C_UNK func_80021BD0(M2C_UNK);                     /* extern */
+M2C_UNK setRenderStateOnce(M2C_UNK);                     /* extern */
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #ifndef _SHIFTL
 #define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -66,7 +66,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #define gSPTextureRectangle(pkt, xl, yl, xh, yh, tile, s, t, dsdx, dtdy) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL(0xE4, 24, 8) | _SHIFTL(xh, 12, 12) | _SHIFTL(yh, 0, 12)); _g->words.w1 = (_SHIFTL(tile, 24, 3) | _SHIFTL(xl, 12, 12) | _SHIFTL(yl, 0, 12)); gImmp1(pkt, 0xE1, (_SHIFTL(s, 16, 16) | _SHIFTL(t, 0, 16))); gImmp1(pkt, 0xF1, (_SHIFTL(dsdx, 16, 16) | _SHIFTL(dtdy, 0, 16))); }
 #endif
 extern Gfx *gDisplayListPtr;
-extern s32 D_80071760;
+extern s32 sRenderStateMask;
 extern u32 D_80072184;
 extern u32 D_80072188;
 extern u32 D_8007218C;
@@ -134,7 +134,7 @@ block_10:
         iconAsset = func_8000FD00(assetId);
     }
     if (iconAsset != NULL) {
-        func_80021BD0(0x200);
+        setRenderStateOnce(0x200);
         gSPSetOtherMode(gDisplayListPtr++, 0xe3, 19, 1, 0);
         temp_v0 = func_8000FD34((u32) (((Rec_func_80023000_var_fp *) iconAsset)->mF));
         gSPSetOtherMode(gDisplayListPtr++, 0xe3, 14, 2, 0x8000);
@@ -155,6 +155,6 @@ block_10:
         gDPPipeSync(gDisplayListPtr++);
         gSPSetOtherMode(gDisplayListPtr++, 0xe3, 19, 1, 0x80000);
     }
-    D_80071760 = 0;
+    sRenderStateMask = 0;
 }
 

@@ -3,19 +3,19 @@ extern s32 D_8006DE58;
 extern s32 sScreenDots;
 extern s32 sScreenDotCount;
 extern s32 D_8006E9C8;
-extern s32 D_80071758;
-extern s32 D_8007175C;
+extern s32 sParticleVtxCount;
+extern s32 sParticleVtx;
 extern s32 sAssetHeap;
 extern s32 D_80083AB4;
 
 void func_80015310(void) {
     sScreenDotCount = 0;
-    D_80071758 = 0;
+    sParticleVtxCount = 0;
     if (D_8006DE58 == 0) {
-        D_8007175C = sAssetHeap;
+        sParticleVtx = sAssetHeap;
         sScreenDots = D_8006E9C8;
         return;
     }
-    D_8007175C = D_80083AB4;
+    sParticleVtx = D_80083AB4;
     sScreenDots = D_8006E9C8 + 0x17700;
 }
