@@ -6,7 +6,7 @@ extern s32 sAltEntryCooldownActive;
 extern u32 sAltEntryCooldownTicks;
 extern u32 sCooldownLimit;
 
-s32 isAltEntryReady(void) {
+/* Returns 1 when the alternate entry is ready to fire; while its cooldown runs, it counts ticks and returns 0. */ s32 isAltEntryReady(void) {
     if (sStateCounter < 2) {
         return 0;
     }
