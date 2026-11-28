@@ -16,19 +16,19 @@ M2C_UNK applyScaledVelocity(void *);                      /* extern */
 M2C_UNK initRandomVelocityActor(void *);                      /* extern */
 M2C_UNK func_80035DDC(void *);                      /* extern */
 
-void func_80036BD0(void *arg0) {
-    u8 temp_v1;
+void applyActorMotionType(void *actor) {
+    u8 moveType;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    moveType = M2C_FIELD(actor, u8 *, 0x78);
+    switch (moveType) {                              /* irregular */
     case 0:
-        initRandomVelocityActor(arg0);
+        initRandomVelocityActor(actor);
         break;
     case 1:
-        func_80035DDC(arg0);
+        func_80035DDC(actor);
         break;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x80) != 0) {
-        applyScaledVelocity(arg0);
+    if (M2C_FIELD(actor, s32 *, 0x80) != 0) {
+        applyScaledVelocity(actor);
     }
 }

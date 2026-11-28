@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795837690.020643,
- "revision": 2824,
+ "saved_at": 1795837890.759189,
+ "revision": 2826,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5744,8 +5744,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "50684:2147531260": {
    "vram": 2147531260,
@@ -6194,8 +6193,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_8002D944": "common_code_8002D944.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -7973,10 +7971,10 @@
    "best_score": 19711,
    "best_by": "autopilot"
   },
-  "func_80036BD0": {
+  "applyActorMotionType": {
    "vram": 2147707856,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "updateFadeEntity": {
    "vram": 2147707960,
@@ -14463,7 +14461,7 @@
    "status": "open"
   },
   {
-   "name": "func_80036BD0",
+   "name": "applyActorMotionType",
    "vram": 2147707856,
    "size": 104,
    "status": "open"
@@ -21182,6 +21180,12 @@
    "name": "updateActorBehaviour",
    "address": 2147704052,
    "size": 232,
+   "kind": "func"
+  },
+  {
+   "name": "applyActorMotionType",
+   "address": 2147707856,
+   "size": 104,
    "kind": "func"
   },
   {
