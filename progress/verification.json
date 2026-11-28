@@ -86192,6 +86192,106 @@
    "vram": 2147693292,
    "unit": "code_8002D944",
    "mode": "rom"
+  },
+  "func_80037440": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
+   },
+   "symbols_sha256": "9ffe7ee32dec1a21fc4ecf6a226026f7c15acbbf88ca09ede90f9bfc17b5e8c7",
+   "recorded_at": 1795826062.879471,
+   "attempt_id": 103079240281,
+   "source_sha256": "855910226a1e1de94a3a05530126b368fc35c725184ccda22f5e0221dafaa601",
+   "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
+   "context_version": 216,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe",
+     "game_code": "NAHE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
+     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "local_source_103079215477",
+    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
+    "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
+   },
+   "target_sha256": "f8f0981e7545152b145c48ac762f868cfcfd37e913223cd0002d798b5a39d956",
+   "relocations_sha256": "7b46df6bd6d3d76d842d4394fb6eca60a76b49c3efe1ab1d0b7fe09189a403fc",
+   "vram": 2147710016,
+   "unit": "local_source_103079215477",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -87243,7 +87343,8 @@
   "78af2944d50e140ee2998a2999d77d43d7114f9e025d90d6883394c5f783064e": "typedef struct Entity {\n    s16 x;\n    s16 y;\n    u8 pad4[8];\n    s16 scale;\n    u8 padE[0xE];\n    s32 unk1C;\n    s32 velX;\n    s32 velY;\n    u8 pad28[0x20];\n    struct Entity *next;\n    struct Entity *prev;\n    u8 pad50[0x1A];\n    u16 type;\n    u8 pad6C[5];\n    u8 unk71;\n    u8 unk72;\n    u8 unk73;\n    u8 unk74;\n    u8 pad75;\n    u8 unk76;\n    u8 pad77;\n    u8 unk78;\n    u8 unk79;\n    u8 unk7A;\n    u8 unk7B;\n    u8 pad7C[4];\n    s32 kind;\n    u8 pad84[4];\n} Entity;\ns32 playSoundEffect(s16 arg0);\ns16 angleSin(s16 arg0);\ns16 angleCos(s16 arg0);\nu32 fixedSqrt(u32 value);\ns16 vectorToAngle(s32 x, s32 y);\ns32 applyVelocity();\nEntity *allocEntity();\nextern Entity *sEntityPool;\nextern s32 sSoundPage;\nextern u8 sActorUpdateTag[];\nextern s32 sTypeSizeTable[];\nextern u32 D_8007FAE0;\n\ns32 func_8004EB10(Entity *self, s32 minKind, s32 maxKind) {\n    u16 i;\n    Entity *other;\n    Entity *node;\n    Entity *link;\n    s16 angle = 0;\n    u32 radius;\n    u32 size;\n    u32 dx;\n    u32 dy;\n\n    other = sEntityPool;\n    radius = (u32) (sTypeSizeTable[0x12] * self->scale) >> 12;\n    for (i = 0; i < 100; i++, other++) {\n        if (other->kind >= minKind && other->kind <= maxKind && other != self && other->type != 0xFFFF && other->kind != 0xC8) {\n            dx = self->x - other->x;\n            dx *= dx;\n            dx >>= 12;\n            dy = self->y - other->y;\n            dy *= dy;\n            dy >>= 12;\n            size = (u32) (sTypeSizeTable[other->type] * other->scale) >> 12;\n            if (other->kind == 0x1C2 && other->unk78 == 5) {\n                size = 0x1068;\n            }\n            if (fixedSqrt(dx + dy) < radius + size) {\n                if (other->kind != 0x1F4) {\n                    self->unk76 = 1;\n                }\n                if (D_8007FAE0 < 5) {\n                    playSoundEffect(9);\n                    node = allocEntity();\n                    if (node != NULL) {\n                        node->kind = 3;\n                        D_8007FAE0++;\n                        node->unk7A = 2;\n                        node->unk73 = 0x20;\n                        node->unk72 = 0x20;\n                        node->unk71 = 0x20;\n                        node->unk74 = 2;\n                        node->unk78 = 2;\n                        angle = node->unk1C = vectorToAngle(other->x - self->x, other->y - self->y) + 0x800;\n                        for (link = self; link->next != NULL; link = link->next) {\n                        }\n                        link->next = node;\n                        node->prev = link;\n                    }\n                }\n                if (self->unk78 == 1) {\n                    for (node = self; node->prev != NULL; node = node->prev) {\n                    }\n                    self->unk7B++;\n                    node->velX = angleSin(angle) * 2;\n                    node->velY = angleCos(angle) * 2;\n                } else if (other->kind != 0x130 && sSoundPage != 5) {\n                    if (other->next != NULL) {\n                        if (other->next->kind == 0x258) {\n                            other->next->unk1C += 0x800;\n                        }\n                    }\n                    if (other->kind != 0x12D) {\n                        u8 tag;\n                        other->velX = -other->velX;\n                        tag = sActorUpdateTag[3];\n                        other->velY = -other->velY;\n                        other->unk79 = tag;\n                        applyVelocity(other);\n                    }\n                }\n            }\n        }\n    }\n    return 0;\n}\n",
   "169bced86a2b7483453313436cff8d9c01644895f26dc0a559a163e55a3dd990": "extern s32 D_8007FAE0;\ntypedef struct Spark {\n    char pad0[0x34];\n    s32 fading;\n    char pad38[0x10];\n    struct Spark *next;\n    struct Spark *prev;\n    char pad50[0x1A];\n    s16 kind;\n    char pad6C[5];\n    u8 red;\n    u8 green;\n    u8 blue;\n    char pad74[0xC];\n    s32 active;\n} Spark;\n\nvoid func_8004F224(Spark *spark) {\n    spark->kind = 0x11;\n    if (spark->fading != 0) {\n        spark->red = spark->green = spark->blue -= 4;\n        if (spark->red < 0xA) {\n            if (spark->next != NULL) {\n                spark->next->prev = spark->prev;\n            }\n            spark->prev->next = spark->next;\n            spark->active = 0;\n            D_8007FAE0--;\n        }\n    } else {\n        spark->red = spark->green = spark->blue += 8;\n        if (spark->red >= 0x39) {\n            spark->fading = 1;\n        }\n    }\n}\n",
   "24a22cd95b8fdcbb0b167ed5e798f2d5c66c8f98f06562485cfa46353f9d119f": "extern s16 D_8006DE78[];\nextern s16 D_800DFE80;\nextern s16 D_800DFE82;\nextern s16 D_800DFE84;\nextern s16 D_800DFE86;\nextern s16 D_800DFE88;\nextern s16 D_800DFE90;\nvoid func_8000BB70(s16 arg0, s16 arg1) {\n    D_8006DE78[0] = arg0 * 2;\n    D_8006DE78[4] = arg0 * 2;\n    D_8006DE78[1] = arg1 * 2;\n    D_8006DE78[5] = arg1 * 2;\n    D_800DFE86 = D_800DFE80 = D_8006DE78[0] >> 2;\n    D_800DFE88 = D_800DFE82 = D_8006DE78[1] >> 2;\n    D_800DFE84 = D_8006DE78[2] >> 2;\n    D_800DFE90 = D_8006DE78[6] >> 2;\n}\n",
-  "4f552cbee2fcb2e1b748138663f73f87e50910d7c1a2839ea69dc84161b823eb": "typedef struct {\n    char pad0[0x18];\n    s32 unk18;\n    char pad1C[0x4];\n    s32 type;\n    char pad24[0x2C];\n} Spawn332EC;\ntypedef struct {\n    char pad0[0x40];\n    s32 unk40;\n    char pad44[0x18];\n    Spawn332EC *spawn;\n    char pad60[0x20];\n    s32 type;\n    char pad84[0x2];\n    u8 owner;\n} Obj332EC;\ntypedef struct {\n    char pad0[0x14];\n    u32 count;\n} Level332EC;\n\nvoid *allocEntity(void);\nvoid setRandomEntityVelocity(void *);\nvoid placeOnRandomOpenEdge(void *);\nextern s32 D_80072800;\nextern s32 D_80072804;\nextern s32 D_80072808;\nextern s32 D_8007280C;\nextern s32 D_80075E00;\nextern s32 D_80075E04;\nextern s32 D_80075E08;\nextern s32 D_80075E0C;\nextern s32 D_80075E20;\nextern u8 sEnemyCounts[];\nextern Level332EC *D_80078D40;\nextern Spawn332EC *D_80078D50;\nextern u8 sTwoPlayerMode;\nextern s32 sSoundPage;\n\nvoid func_800332EC(void) {\n    u16 i;\n    u8 player;\n    s32 type;\n    Obj332EC *obj;\n\n    player = 0;\n    D_80075E00 = 0;\n    D_80075E04 = 0;\n    D_80075E08 = 0;\n    D_80075E0C = 0;\n    i = 0;\n    while (1) {\n        if (i >= D_80078D40->count) {\n            break;\n        }\n        type = D_80078D50[i].type;\n        obj = allocEntity();\n        if (obj != NULL) {\n            obj->type = type;\n            obj->spawn = &D_80078D50[i];\n            if (sSoundPage == 5) {\n                obj->unk40 = obj->spawn->unk18;\n            } else if (sTwoPlayerMode != 0) {\n                obj->unk40 = obj->spawn->unk18;\n            }\n            setRandomEntityVelocity(obj);\n            placeOnRandomOpenEdge(obj);\n            if (D_80072800 != 0) {\n                if (D_80072804 != 0) {\n                    obj->owner = player;\n                    if (player == 0) {\n                        D_80075E00++;\n                    } else if (player == 1) {\n                        D_80075E04++;\n                    }\n                    player++;\n                    if (player >= 2) {\n                        player = 0;\n                    }\n                    D_80075E08 = 1;\n                    D_80075E0C = 1;\n                } else if (D_80072808 != 0) {\n                    obj->owner = player;\n                    if (player == 0) {\n                        D_80075E00++;\n                    } else if (player == 1) {\n                        D_80075E04++;\n                    } else if (player == 2) {\n                        D_80075E08++;\n                    }\n                    player++;\n                    if (player >= 3) {\n                        player = 0;\n                    }\n                    D_80075E0C = 1;\n                } else if (D_8007280C != 0) {\n                    obj->owner = player;\n                    if (player == 0) {\n                        D_80075E00++;\n                    } else if (player == 1) {\n                        D_80075E04++;\n                    } else if (player == 2) {\n                        D_80075E08++;\n                    } else if (player == 3) {\n                        D_80075E0C++;\n                    }\n                    player++;\n                    if (player >= 4) {\n                        player = 0;\n                    }\n                }\n            }\n            switch (obj->type) {\n            case 0x130:\n            case 0x138:\n                if (sSoundPage == 5) {\n                    obj->type = 0x138;\n                } else {\n                    sEnemyCounts[0]++;\n                }\n                break;\n            case 0x12E:\n                D_80075E20++;\n                break;\n            case 0x135:\n                D_80075E20++;\n                break;\n            case 0x12C:\n                sEnemyCounts[0]++;\n                break;\n            case 0x136:\n                sEnemyCounts[0]++;\n                break;\n            case 0x137:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13A:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13B:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13C:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13D:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13E:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13F:\n                sEnemyCounts[0]++;\n                break;\n            case 0x140:\n                sEnemyCounts[0]++;\n                break;\n            }\n        }\n        i++;\n    }\n}\n"
+  "4f552cbee2fcb2e1b748138663f73f87e50910d7c1a2839ea69dc84161b823eb": "typedef struct {\n    char pad0[0x18];\n    s32 unk18;\n    char pad1C[0x4];\n    s32 type;\n    char pad24[0x2C];\n} Spawn332EC;\ntypedef struct {\n    char pad0[0x40];\n    s32 unk40;\n    char pad44[0x18];\n    Spawn332EC *spawn;\n    char pad60[0x20];\n    s32 type;\n    char pad84[0x2];\n    u8 owner;\n} Obj332EC;\ntypedef struct {\n    char pad0[0x14];\n    u32 count;\n} Level332EC;\n\nvoid *allocEntity(void);\nvoid setRandomEntityVelocity(void *);\nvoid placeOnRandomOpenEdge(void *);\nextern s32 D_80072800;\nextern s32 D_80072804;\nextern s32 D_80072808;\nextern s32 D_8007280C;\nextern s32 D_80075E00;\nextern s32 D_80075E04;\nextern s32 D_80075E08;\nextern s32 D_80075E0C;\nextern s32 D_80075E20;\nextern u8 sEnemyCounts[];\nextern Level332EC *D_80078D40;\nextern Spawn332EC *D_80078D50;\nextern u8 sTwoPlayerMode;\nextern s32 sSoundPage;\n\nvoid func_800332EC(void) {\n    u16 i;\n    u8 player;\n    s32 type;\n    Obj332EC *obj;\n\n    player = 0;\n    D_80075E00 = 0;\n    D_80075E04 = 0;\n    D_80075E08 = 0;\n    D_80075E0C = 0;\n    i = 0;\n    while (1) {\n        if (i >= D_80078D40->count) {\n            break;\n        }\n        type = D_80078D50[i].type;\n        obj = allocEntity();\n        if (obj != NULL) {\n            obj->type = type;\n            obj->spawn = &D_80078D50[i];\n            if (sSoundPage == 5) {\n                obj->unk40 = obj->spawn->unk18;\n            } else if (sTwoPlayerMode != 0) {\n                obj->unk40 = obj->spawn->unk18;\n            }\n            setRandomEntityVelocity(obj);\n            placeOnRandomOpenEdge(obj);\n            if (D_80072800 != 0) {\n                if (D_80072804 != 0) {\n                    obj->owner = player;\n                    if (player == 0) {\n                        D_80075E00++;\n                    } else if (player == 1) {\n                        D_80075E04++;\n                    }\n                    player++;\n                    if (player >= 2) {\n                        player = 0;\n                    }\n                    D_80075E08 = 1;\n                    D_80075E0C = 1;\n                } else if (D_80072808 != 0) {\n                    obj->owner = player;\n                    if (player == 0) {\n                        D_80075E00++;\n                    } else if (player == 1) {\n                        D_80075E04++;\n                    } else if (player == 2) {\n                        D_80075E08++;\n                    }\n                    player++;\n                    if (player >= 3) {\n                        player = 0;\n                    }\n                    D_80075E0C = 1;\n                } else if (D_8007280C != 0) {\n                    obj->owner = player;\n                    if (player == 0) {\n                        D_80075E00++;\n                    } else if (player == 1) {\n                        D_80075E04++;\n                    } else if (player == 2) {\n                        D_80075E08++;\n                    } else if (player == 3) {\n                        D_80075E0C++;\n                    }\n                    player++;\n                    if (player >= 4) {\n                        player = 0;\n                    }\n                }\n            }\n            switch (obj->type) {\n            case 0x130:\n            case 0x138:\n                if (sSoundPage == 5) {\n                    obj->type = 0x138;\n                } else {\n                    sEnemyCounts[0]++;\n                }\n                break;\n            case 0x12E:\n                D_80075E20++;\n                break;\n            case 0x135:\n                D_80075E20++;\n                break;\n            case 0x12C:\n                sEnemyCounts[0]++;\n                break;\n            case 0x136:\n                sEnemyCounts[0]++;\n                break;\n            case 0x137:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13A:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13B:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13C:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13D:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13E:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13F:\n                sEnemyCounts[0]++;\n                break;\n            case 0x140:\n                sEnemyCounts[0]++;\n                break;\n            }\n        }\n        i++;\n    }\n}\n",
+  "855910226a1e1de94a3a05530126b368fc35c725184ccda22f5e0221dafaa601": "extern char D_80005E10[];\ns32 sprintf();\ns32 loadNamedAsset();\n\nvoid func_80037440(s32 arg0, u8 count) {\n    char name[0x38];\n    s32 size;\n    s32 i;\n\n    i = 0;\n    while (1) {\n        if ((u16) i >= count) break;\n        sprintf(name, D_80005E10, arg0, (u16) i);\n        size = 0;\n        loadNamedAsset(name, &size, 0);\n        i++;\n    }\n}\n"
  },
  "headers": {
   "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643": "/* context.h for Asteroids Hyper 64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
