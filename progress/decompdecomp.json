@@ -5991,6 +5991,22 @@
    "timeout": 20,
    "function": "func_80017ED8",
    "vram": 2147581656
+  },
+  "311672:2147792248": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "updateGrowingPiece",
+   "vram": 2147792248
   }
  },
  "instructions": "",
@@ -9803,7 +9819,7 @@
   "updateGrowingPiece": {
    "vram": 2147792248,
    "matched_by": "manual-939a8ca565b1497b",
-   "readable": false
+   "readable": true
   },
   "dispatchPieceState": {
    "vram": 2147792352,
