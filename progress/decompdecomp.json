@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795838128.307363,
- "revision": 2828,
+ "saved_at": 1795838785.0528262,
+ "revision": 2831,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5935,14 +5935,18 @@
   },
   "300652:2147781228": {
    "vram": 2147781228,
-   "function": "func_80048A6C",
-   "toolchain": "gcc-2.7.2-kmc",
+   "function": "updateEntityPool",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O1"
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64",
+    "-fno-strength-reduce"
    ]
   },
   "69876:2147550452": {
@@ -5959,54 +5963,6 @@
     "-mhard-float",
     "-mfp64"
    ]
-  },
-  "227280:2147707856": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "applyActorMotionType",
-   "vram": 2147707856
-  },
-  "101080:2147581656": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_80017ED8",
-   "vram": 2147581656
-  },
-  "311672:2147792248": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "updateGrowingPiece",
-   "vram": 2147792248
   }
  },
  "instructions": "",
@@ -6170,6 +6126,7 @@
   "local_source_103079215773": "common_local_source_103079215773.h",
   "local_source_103079215777": "common_local_source_103079215777.h",
   "local_source_103079215782": "common_local_source_103079215782.h",
+  "local_source_103079215784": "common_local_source_103079215784.h",
   "local_source_103079215785": "common_local_source_103079215785.h",
   "local_source_103079215789": "common_local_source_103079215789.h",
   "local_source_103079215791": "common_local_source_103079215791.h",
@@ -6241,9 +6198,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80036BD0": "common_code_80036BD0.h",
-  "code_8000F114": "common_code_8000F114.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -7393,8 +7348,8 @@
   },
   "func_8001D9CC": {
    "vram": 2147604940,
-   "best_score": 16901,
-   "best_by": "permuter-103079215338"
+   "best_score": 430,
+   "best_by": "manual-6ed12770cab84822"
   },
   "multiplyFixedMatrices": {
    "vram": 2147606472,
@@ -9601,10 +9556,10 @@
    "matched_by": "manual-2e427899fa244daa",
    "readable": true
   },
-  "func_80048A6C": {
+  "updateEntityPool": {
    "vram": 2147781228,
-   "best_score": 32583,
-   "best_by": "permuter-103079215784"
+   "matched_by": "manual-34b1cebe7cc04dc7",
+   "readable": true
   },
   "allocEntity": {
    "vram": 2147782576,
@@ -9909,7 +9864,7 @@
   "updateFadingBeam": {
    "vram": 2147797572,
    "matched_by": "manual-b1418eb023f74990",
-   "readable": false
+   "readable": true
   },
   "dispatchBeamState": {
    "vram": 2147797676,
@@ -12265,6 +12220,7 @@
   "func_800481A0": "local_source_103079215773",
   "applyVelocity": "local_source_103079215777",
   "updateAttachedPartPositions": "local_source_103079215782",
+  "updateEntityPool": "local_source_103079215784",
   "allocEntity": "local_source_103079215785",
   "clearEntitiesByType": "local_source_103079215789",
   "func_8004952C": "local_source_103079215791",
@@ -16407,7 +16363,7 @@
    "status": "open"
   },
   {
-   "name": "func_80048A6C",
+   "name": "updateEntityPool",
    "vram": 2147781228,
    "size": 1348,
    "status": "open"
@@ -22610,6 +22566,12 @@
    "name": "updateSoundEntities",
    "address": 2147780040,
    "size": 1188,
+   "kind": "func"
+  },
+  {
+   "name": "updateEntityPool",
+   "address": 2147781228,
+   "size": 1348,
    "kind": "func"
   },
   {

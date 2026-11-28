@@ -26,7 +26,7 @@ M2C_UNK func_80024724();                            /* extern */
 M2C_UNK drawParticles();                            /* extern */
 M2C_UNK func_80037708();                            /* extern */
 M2C_UNK updateSoundEntities(s32);                         /* extern */
-M2C_UNK func_80048A6C(s32);                         /* extern */
+M2C_UNK updateEntityPool(s32);                         /* extern */
 typedef struct {
     u8 pad0[0x3C];
     s32 unk3C;
@@ -206,9 +206,9 @@ extern s32 D_8007FC8C;
             D_80078EA4++;
         }
         if (D_80078DD0 == 0) {
-            func_80048A6C(arg0);
+            updateEntityPool(arg0);
             if (D_8006DF60 != 0) {
-                func_80048A6C(arg0);
+                updateEntityPool(arg0);
             }
         }
         if (sParticleState == 6) {

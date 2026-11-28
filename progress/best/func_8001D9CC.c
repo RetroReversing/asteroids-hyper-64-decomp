@@ -1,270 +1,226 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { u32 w0; u32 w1; } GfxCmd;
+typedef struct { s16 ob[3]; u16 flag; s16 tc[2]; u8 cn[4]; } Vtx;
+typedef struct { s32 m[4][4]; } Mtx;
+typedef struct { u8 pad0[0xB8]; Mtx mtx[1]; } SceneBuf;
+typedef struct { u8 pad0[0x6E]; u8 type; u8 pad6F[0xC]; u8 hp; } Obj;
 
-u8 func_80027DE8(void); /* matched callee */
-u8 func_80027E24(void); /* matched callee */
-u8 func_80027E34(void); /* matched callee */
-u8 func_80027E44(void); /* matched callee */
-void * memSet(void *, s32, u32); /* matched callee */
-M2C_UNK setRenderStateOnce(M2C_UNK);                     /* extern */
-M2C_UNK guPosition(s32, s32, s32, s32, M2C_UNK32, f32, f32, f32); /* extern */
-extern M2C_UNK D_80001AB4;
-extern f32 D_80001AC0;
-extern f32 D_80001AC4;
-extern f32 D_80001AC8;
-extern f32 D_80001ACC;
-extern f32 D_80001AD0;
-extern f32 D_80001AD4;
-extern f32 D_80001AD8;
-extern f32 D_80001ADC;
-extern s32 D_8006DE58;
-extern void *gDisplayListPtr;
+extern GfxCmd *gDisplayListPtr;
 extern s32 D_8006DF60;
+extern s32 D_8006DE58;
 extern s32 D_8006DFA0;
 extern u8 D_8006DFA8;
 extern u32 sParticleVtxCount;
-extern s32 sParticleVtx;
+extern Vtx *sParticleVtx;
 extern s32 sRenderStateMask;
 extern u32 sSceneMatrixIndex;
+extern SceneBuf *sSceneLights;
+extern Vtx *sAssetHeap;
+extern Vtx *D_80083AB4;
 extern s32 sSoundOverrideMode;
-extern M2C_UNK D_8007F99C;
-extern M2C_UNK D_8007FAE4;
-extern s32 sAssetHeap;
-extern s32 D_80083AB4;
-extern s32 sSceneLights;
+extern s32 D_8007F99C[];
+extern u32 D_8007FAE4[];
 
-void func_8001D9CC(void *arg0) {
-    M2C_UNK32 sp20[3];
-    s32 sp30[3];
-    f32 sp40[3];
-    s32 sp50 ;
-    u16 sp52;
-    u16 sp54;
-    u16 sp56;
-    u16 sp58;
-    u16 sp5A;
-    f32 var_fs0;
-    f32 var_fs1;
-    f32 var_fs2;
-    s32 temp_v0;
-    s32 var_fp;
-    s32 var_s1;
-    s32 var_v1;
-    s8 var_s3;
-    s8 var_s4;
-    s8 var_s5;
-    s8 var_s7;
-    u32 *temp_a2_2;
-    u32 temp_a1;
-    u32 temp_a1_2;
-    u8 temp_a0;
-    u8 var_s6;
-    void *temp_a1_3;
-    void *temp_a2;
-    void *temp_a2_3;
-    void *temp_v1;
-    void *temp_v1_2;
-    void *temp_v1_3;
-    void *temp_v1_4;
-    void *temp_v1_5;
+u8 func_80027DE8(void);
+u8 func_80027E24(void);
+u8 func_80027E34(void);
+u8 func_80027E44(void);
+void setRenderStateOnce(s32);
+void *memSet(void *, s32, u32);
+void guPosition(Mtx *, f32, f32, f32, f32, f32, f32, f32);
 
-    if (((u32) sParticleVtxCount < 0x176CU) && (D_8006DF60 == 0) && ((D_8006DFA0 == 0) || (D_8006DFA8 != 6)) && ((u32) sSceneMatrixIndex < 0x80U)) {
+void func_8001D9CC(Obj *obj, s32 unused) {
+    u8 tex;
+    s32 off1;
+    s32 off2;
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 a;
+    f32 x;
+    f32 y;
+    f32 z;
+    s16 x0;
+    s16 y0;
+    s16 y1;
+    s16 y2;
+    s16 x3;
+    s16 y3;
+    Vtx *vtx;
+
+    if (sParticleVtxCount < 0x176C && D_8006DF60 == 0 && (D_8006DFA0 == 0 || D_8006DFA8 != 6) && sSceneMatrixIndex < 0x80) {
         if (D_8006DE58 == 0) {
-            var_v1 = sAssetHeap;
+            sParticleVtx = sAssetHeap;
         } else {
-            var_v1 = D_80083AB4;
+            sParticleVtx = D_80083AB4;
         }
-        sParticleVtx = var_v1;
-        temp_a0 = M2C_FIELD(arg0, u8 *, 0x6E);
-        var_s6 = 0;
-        if (*(s32 *)((temp_a0 * 4) + &D_8007F99C) != 0) {
-            var_fp = 0;
-            var_s1 = 0;
-            var_s4 = 0;
-            var_s5 = 0;
-            var_s3 = 0;
-            var_s7 = 0;
-            var_fs0 = 0.0f;
-            sp50 = 0;
-            sp52 = 0;
-            sp54 = 0;
-            sp56 = 0;
-            sp58 = 0;
-            sp5A = 0;
-            var_fs2 = 0.0f;
-            var_fs1 = 0.0f;
-            if (temp_a0 == 0) {
-                sp50 = -5U;
-                sp52 = 3;
-                var_s4 = 0xFF;
-                var_s5 = 0;
-                var_s7 = 0xFF;
-                sp54 = 3;
-                sp56 = -3U;
-                sp58 = -0xFU;
-                sp5A = -3U;
-                var_s6 = func_80027DE8();
-                var_fp = 0xA;
-                var_fs2 = D_80001AC0;
-                var_fs0 = D_80001AC4;
-                var_s1 = 0x14;
-                goto block_24;
-            }
-            if (temp_a0 == 1) {
-                sp50 = -0xFU;
-                sp52 = 3;
-                var_s4 = 0xFF;
-                var_s5 = 0;
-                var_s7 = 0xFF;
-                sp54 = 3;
-                sp56 = -3U;
-                sp58 = -5U;
-                sp5A = -3U;
-                if (sSoundOverrideMode != 0) {
-                    var_s4 = 0;
-                    var_s5 = 0;
-                    var_s3 = 0xFF;
-                }
-                var_fp = 0x14;
-                var_s6 = func_80027E24();
-                var_fs2 = D_80001AC8;
-                var_fs0 = D_80001ACC;
-                var_s1 = 0xA;
-                goto block_24;
-            }
-            if (temp_a0 == 2) {
-                sp50 = -5U;
-                sp52 = 3;
-                var_s4 = 0xFF;
-                var_s5 = 0;
-                var_s7 = 0xFF;
-                sp54 = 3;
-                sp56 = -3U;
-                sp58 = -0xFU;
-                sp5A = -3U;
-                if (sSoundOverrideMode != 0) {
-                    var_s4 = 0;
-                    var_s5 = 0xFF;
-                }
-                var_fp = 0xA;
-                var_s6 = func_80027E34();
-                var_fs2 = D_80001AD0;
-                var_s1 = 0x14;
-                goto block_23;
-            }
-            if (temp_a0 == 3) {
-                sp50 = -0xFU;
-                sp52 = 3;
-                var_s4 = 0xFF;
-                var_s5 = 0;
-                var_s7 = 0xFF;
-                sp54 = 3;
-                sp56 = -3U;
-                sp58 = -5U;
-                sp5A = -3U;
-                if (sSoundOverrideMode != 0) {
-                    var_s5 = 0xFF;
-                }
-                var_fp = 0x14;
-                var_s6 = func_80027E44();
-                var_s1 = 0xA;
-                var_fs2 = D_80001AD4;
-block_23:
-                var_fs0 = D_80001AD8;
-block_24:
-                var_fs1 = D_80001ADC;
-            }
+        if (D_8007F99C[obj->type] != 0) {
+            tex = 0;
+            off1 = 0;
+            off2 = 0;
+            r = 0;
+            g = 0;
+            b = 0;
+            a = 0;
+            x = 0.0f;
+            y = 0.0f;
+            z = 0.0f;
+            x0 = 0;
+            y0 = 0;
+            y1 = 0;
+            y2 = 0;
+            x3 = 0;
+            y3 = 0;
+if (obj->type == 0) {
+ x0 = -5;
+ y0 = 3;
+ y1 = 3;
+ y2 = -3;
+ x3 = -15;
+ y3 = -3;
+ r = 0xFF;
+ g = 0;
+ b = 0;
+ a = 0xFF;
+ 
+ tex = func_80027DE8();
+ off1 = 10;
+ off2 = 20;
+ x = -240.0f;
+ y = 175.0f;
+ z = -480.0f;
+} else if (obj->type == 1) {
+ x0 = -15;
+ y0 = 3;
+ y1 = 3;
+ y2 = -3;
+ x3 = -5;
+ y3 = -3;
+ r = 0xFF;
+ g = 0;
+ a = 0xFF;
+ if (sSoundOverrideMode != 0) { r = 0; g = 0; do { do { do { do { do { do { do { b = 0xFF; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); }
+ off1 = 20;
+ tex = func_80027E24();
+ off2 = 10;
+ x = 170.0f;
+ y = 175.0f;
+ z = -480.0f;
+} else if (obj->type == 2) {
+ x0 = -5;
+ y0 = 3;
+ y1 = 3;
+ y2 = -3;
+ x3 = -15;
+ y3 = -3;
+ r = 0xFF;
+ g = 0;
+ a = 0xFF;
+ off1 = 10;
+ if (sSoundOverrideMode != 0) { do { r = 0; } while (0); g = 0xFF; }
+ tex = func_80027E34();
+ off2 = 20;
+ x = -240.0f;
+ y = -185.0f;
+ z = -480.0f;
+} else if (obj->type == 3) {
+ x0 = -15;
+ y0 = 3;
+ y1 = 3;
+ y2 = -3;
+ x3 = -5;
+ y3 = -3;
+ r = 0xFF;
+ g = 0;
+ a = 0xFF;
+ if (sSoundOverrideMode != 0) { g = 0xFF; }
+ off1 = 20;
+ tex = func_80027E44();
+ off2 = 10;
+ x = 170.0f;
+ y = -185.0f;
+ z = -480.0f;
+}
             setRenderStateOnce(4);
             sRenderStateMask = 0;
-            temp_v1 = gDisplayListPtr;
-            gDisplayListPtr += 8;
-            M2C_FIELD(temp_v1, s32 *, 0) = 0xE200001C;
-            M2C_FIELD(temp_v1, s32 *, 4) = 0x504240;
-            sp20[0] = M2C_FIELD(&D_80001AB4, M2C_UNK32 *, 0);
-            sp20[1] = M2C_FIELD(&D_80001AB4, s32 *, 4);
-            sp20[2] = M2C_FIELD(&D_80001AB4, s32 *, 8);
-            memSet(sp30, 0, 0xCU);
-            sp40[0] = var_fs2;
-            sp40[1] = var_fs0;
-            sp40[2] = var_fs1;
-            guPosition(sSceneLights + ((sSceneMatrixIndex << 6) + 0xB8), sp30[0], sp30[1], sp30[2], sp20[0], var_fs2, var_fs0, var_fs1);
-            temp_a2 = gDisplayListPtr;
-            temp_v1_2 = sParticleVtx + (sParticleVtxCount * 0x10);
-            temp_v0 = (sSceneMatrixIndex << 6) + 0xB8;
-            gDisplayListPtr += 8;
-            M2C_FIELD(temp_a2, s32 *, 0) = 0xDA380003;
-            sSceneMatrixIndex += 1;
-            M2C_FIELD(temp_a2, s32 *, 4) = (s32) (sSceneLights + temp_v0 + 0x80000000);
-            M2C_FIELD(temp_v1_2, u16 *, 0) = sp50;
-            temp_a2_2 = ((var_s6 & 0xFF) * 4) + &D_8007FAE4;
-            M2C_FIELD(temp_v1_2, u16 *, 2) = sp52;
-            M2C_FIELD(temp_v1_2, s16 *, 4) = 0;
-            M2C_FIELD(temp_v1_2, s16 *, 6) = 0;
-            M2C_FIELD(temp_v1_2, s16 *, 8) = 0;
-            M2C_FIELD(temp_v1_2, s16 *, 0xA) = 0;
-            M2C_FIELD(temp_v1_2, s8 *, 0xC) = var_s4;
-            M2C_FIELD(temp_v1_2, s8 *, 0xD) = var_s5;
-            M2C_FIELD(temp_v1_2, s8 *, 0xE) = var_s3;
-            M2C_FIELD(temp_v1_2, s8 *, 0xF) = var_s7;
-            temp_a1 = *temp_a2_2;
-            temp_v1_3 = temp_v1_2 + 0x10;
-            M2C_FIELD(temp_v1_3, u16 *, 2) = sp54;
-            M2C_FIELD(temp_v1_3, s16 *, 4) = 0;
-            M2C_FIELD(temp_v1_3, s16 *, 6) = 0;
-            M2C_FIELD(temp_v1_3, s16 *, 8) = 0;
-            M2C_FIELD(temp_v1_3, s16 *, 0xA) = 0;
-            M2C_FIELD(temp_v1_3, s8 *, 0xC) = var_s4;
-            M2C_FIELD(temp_v1_3, s8 *, 0xD) = var_s5;
-            M2C_FIELD(temp_v1_3, s8 *, 0xE) = var_s3;
-            M2C_FIELD(temp_v1_3, s8 *, 0xF) = var_s7;
-            M2C_FIELD(temp_v1_2, s16 *, 0x10) = (s16) (((u32) ((temp_a1 - M2C_FIELD(arg0, u8 *, 0x7B)) * 0x64) / temp_a1) - var_fp);
-            temp_a1_2 = *temp_a2_2;
-            temp_v1_4 = temp_v1_3 + 0x10;
-            M2C_FIELD(temp_v1_3, s16 *, 0x10) = (s16) (((u32) ((temp_a1_2 - M2C_FIELD(arg0, u8 *, 0x7B)) * 0x64) / temp_a1_2) - var_s1);
-            M2C_FIELD(temp_v1_4, u16 *, 2) = sp56;
-            M2C_FIELD(temp_v1_4, s16 *, 4) = 0;
-            M2C_FIELD(temp_v1_4, s16 *, 6) = 0;
-            M2C_FIELD(temp_v1_4, s16 *, 8) = 0;
-            M2C_FIELD(temp_v1_4, s16 *, 0xA) = 0;
-            M2C_FIELD(temp_v1_4, s8 *, 0xC) = var_s4;
-            M2C_FIELD(temp_v1_4, s8 *, 0xD) = var_s5;
-            M2C_FIELD(temp_v1_4, s8 *, 0xE) = var_s3;
-            M2C_FIELD(temp_v1_4, s8 *, 0xF) = 5;
-            temp_v1_5 = temp_v1_4 + 0x10;
-            M2C_FIELD(temp_v1_5, s8 *, 0xC) = var_s4;
-            M2C_FIELD(temp_v1_5, s8 *, 0xD) = var_s5;
-            M2C_FIELD(temp_v1_5, s8 *, 0xE) = var_s3;
-            M2C_FIELD(temp_v1_5, s8 *, 0xF) = 5;
-            M2C_FIELD(temp_v1_4, u16 *, 0x10) = sp58;
-            temp_a2_3 = gDisplayListPtr;
-            M2C_FIELD(temp_v1_5, u16 *, 2) = sp5A;
-            M2C_FIELD(temp_v1_5, s16 *, 4) = 0;
-            M2C_FIELD(temp_v1_5, s16 *, 6) = 0;
-            M2C_FIELD(temp_v1_5, s16 *, 8) = 0;
-            M2C_FIELD(temp_v1_5, s16 *, 0xA) = 0;
-            M2C_FIELD(temp_a2_3, s32 *, 0) = 0x01004008;
-            temp_a1_3 = gDisplayListPtr + 8;
-            gDisplayListPtr = temp_a1_3;
-            M2C_FIELD(temp_a2_3, s32 *, 4) = (s32) (sParticleVtx + (sParticleVtxCount * 0x10) + 0x80000000);
+            {
+                GfxCmd *cmd = gDisplayListPtr++;
+                cmd->w0 = 0xE200001C;
+                cmd->w1 = 0x504240;
+            }
+            {
+                f32 scale[3] = { 1.2f, 0.0f, 0.0f };
+                f32 rotation[3];
+                f32 position[3];
+
+                memSet(rotation, 0, 12);
+                position[0] = x;
+                position[1] = y;
+                position[2] = z;
+                guPosition(&sSceneLights->mtx[sSceneMatrixIndex], rotation[0], rotation[1], rotation[2], scale[0],
+                           position[0], position[1], position[2]);
+            }
+            {
+                GfxCmd *cmd = gDisplayListPtr++;
+                cmd->w0 = 0xDA380003;
+                cmd->w1 = (u32) &sSceneLights->mtx[sSceneMatrixIndex] + 0x80000000;
+                sSceneMatrixIndex++;
+            }
+            vtx = &sParticleVtx[sParticleVtxCount];
+ vtx->ob[0] = x0;
+ vtx->ob[1] = y0;
+ vtx->ob[2] = 0;
+ vtx->flag = 0;
+ vtx->tc[0] = 0;
+ vtx->tc[1] = 0;
+ vtx->cn[0] = r;
+ vtx->cn[1] = g;
+ vtx->cn[2] = b;
+ vtx->cn[3] = a;
+ vtx++;
+ vtx->ob[0] = (D_8007FAE4[tex] - obj->hp) * 100 / D_8007FAE4[tex] - off1;
+ vtx->ob[1] = y1;
+ vtx->ob[2] = 0;
+ vtx->flag = 0;
+ vtx->tc[0] = 0;
+ vtx->tc[1] = 0;
+ vtx->cn[0] = r;
+ vtx->cn[1] = g;
+ vtx->cn[2] = b;
+ vtx->cn[3] = a;
+ vtx++;
+ vtx->ob[0] = (D_8007FAE4[tex] - obj->hp) * 100 / D_8007FAE4[tex] - off2;
+ vtx->ob[1] = y2;
+ vtx->ob[2] = 0;
+ vtx->flag = 0;
+ vtx->tc[0] = 0;
+ vtx->tc[1] = 0;
+ vtx->cn[0] = r;
+ vtx->cn[1] = g;
+ vtx->cn[2] = b;
+ vtx->cn[3] = 5;
+ vtx++;
+ vtx->ob[0] = x3;
+ vtx->ob[1] = y3;
+ vtx->ob[2] = 0;
+ vtx->flag = 0;
+ vtx->tc[0] = 0;
+ vtx->tc[1] = 0;
+ vtx->cn[0] = r;
+ vtx->cn[1] = g;
+ vtx->cn[2] = b;
+ vtx->cn[3] = 5;
+
+            {
+                GfxCmd *cmd = gDisplayListPtr++;
+                cmd->w0 = 0x01004008;
+                cmd->w1 = (u32) &sParticleVtx[sParticleVtxCount] + 0x80000000;
+            }
             sParticleVtxCount += 4;
-            gDisplayListPtr = temp_a1_3 + 8;
-            M2C_FIELD(gDisplayListPtr, s32 *, 8) = 0x06000402;
-            M2C_FIELD(temp_a1_3, s32 *, 4) = 0x40006;
+            {
+                GfxCmd *cmd = gDisplayListPtr++;
+                cmd->w0 = 0x06000402;
+                cmd->w1 = 0x00040006;
+            }
         }
     }
 }
