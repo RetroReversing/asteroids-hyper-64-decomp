@@ -2441,7 +2441,7 @@
 <g><title>dispatchActorMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80053DD0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateActorLifecycle: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initRandomDriftActor: {&#x27;matched&#x27;: 1}</title>

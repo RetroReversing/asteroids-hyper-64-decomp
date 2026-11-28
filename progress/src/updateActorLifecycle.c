@@ -16,19 +16,19 @@ M2C_UNK initRandomDriftActor(void *);                      /* extern */
 M2C_UNK handleActorDestroyed(void *);                      /* extern */
 M2C_UNK func_80054530(void *);                      /* extern */
 
-void func_80053DD0(void *arg0) {
-    u8 temp_v1;
+/* Runs the actor's lifecycle step: mode 0 starts random drift, mode 1 handles destruction, and the flag at 0x80 triggers the follow-up update. */ void updateActorLifecycle(void *actor) {
+    u8 mode;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    mode = M2C_FIELD(actor, u8 *, 0x78);
+    switch (mode) {                              /* irregular */
     case 0:
-        initRandomDriftActor(arg0);
+        initRandomDriftActor(actor);
         break;
     case 1:
-        handleActorDestroyed(arg0);
+        handleActorDestroyed(actor);
         break;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x80) != 0) {
-        func_80054530(arg0);
+    if (M2C_FIELD(actor, s32 *, 0x80) != 0) {
+        func_80054530(actor);
     }
 }

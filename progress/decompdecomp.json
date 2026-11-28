@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795838785.0528262,
- "revision": 2831,
+ "saved_at": 1795839254.686933,
+ "revision": 2833,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -3432,8 +3432,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "348616:2147829192": {
    "vram": 2147829192,
@@ -6464,8 +6463,8 @@
   },
   "func_8000CBA0": {
    "vram": 2147535776,
-   "best_score": 16753,
-   "best_by": "permuter-103079215159"
+   "best_score": 25,
+   "best_by": "manual-c4d5bfde7ae6472c"
   },
   "updateLevelTransition": {
    "vram": 2147538960,
@@ -6519,8 +6518,8 @@
   },
   "func_8000F190": {
    "vram": 2147545488,
-   "best_score": 28740,
-   "best_by": "permuter-103079215170"
+   "best_score": 560,
+   "best_by": "manual-8869cbfe2211498f"
   },
   "func_8000F848": {
    "vram": 2147547208,
@@ -7349,7 +7348,7 @@
   },
   "func_8001D9CC": {
    "vram": 2147604940,
-   "best_score": 430,
+   "best_score": 105,
    "best_by": "manual-6ed12770cab84822"
   },
   "multiplyFixedMatrices": {
@@ -10227,10 +10226,10 @@
    "matched_by": "manual-9766213473b44a1b",
    "readable": true
   },
-  "func_80053DD0": {
+  "updateActorLifecycle": {
    "vram": 2147827152,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "initRandomDriftActor": {
    "vram": 2147827256,
@@ -17174,7 +17173,7 @@
    "status": "open"
   },
   {
-   "name": "func_80053DD0",
+   "name": "updateActorLifecycle",
    "vram": 2147827152,
    "size": 104,
    "status": "open"
@@ -23203,6 +23202,12 @@
    "name": "dispatchActorMode",
    "address": 2147826952,
    "size": 196,
+   "kind": "func"
+  },
+  {
+   "name": "updateActorLifecycle",
+   "address": 2147827152,
+   "size": 104,
    "kind": "func"
   },
   {

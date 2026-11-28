@@ -98,7 +98,7 @@ if (obj->type == 0) {
  r = 0xFF;
  g = 0;
  a = 0xFF;
- if (sSoundOverrideMode != 0) { r = 0; g = 0; do { do { do { do { do { do { do { b = 0xFF; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); }
+ if (sSoundOverrideMode != 0) { r = g; g = b; do { do { do { do { do { do { do { b = 0xFF; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); }
  off1 = 20;
  tex = func_80027E24();
  off2 = 10;
@@ -115,8 +115,8 @@ if (obj->type == 0) {
  r = 0xFF;
  g = 0;
  a = 0xFF;
- off1 = 10;
  if (sSoundOverrideMode != 0) { do { r = 0; } while (0); g = 0xFF; }
+ off1 = 10;
  tex = func_80027E34();
  off2 = 20;
  x = -240.0f;

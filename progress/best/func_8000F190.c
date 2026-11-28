@@ -1,335 +1,148 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+typedef struct {
+    unsigned int w0;
+    unsigned int w1;
+} Gwords;
+
+typedef union {
+    Gwords words;
+    long long int force_structure_alignment;
+} Gfx;
+
+typedef struct {
+    /* 0x00 */ u8 pad0[0xC];
+    /* 0x0C */ u8 width;
+    /* 0x0D */ u8 height;
+    /* 0x0E */ u8 depth;
+    /* 0x0F */ u8 palette;
+    /* 0x10 */ void *image;
+    /* 0x14 */ s32 pad14;
+} TexInfo;
+
+typedef struct {
+    s32 pad0;
+    void *colors;
+} TexPalette;
 
 extern u32 sTextureEntryCount;
 extern s32 D_8006E034;
 extern u32 D_8006E038;
-extern char sTextureEntries[];
-extern char D_800FF8E0[];
+extern TexInfo sTextureEntries[];
+extern TexPalette D_800FF8E0[];
 
-void *func_8000F190(void *arg0, u32 arg1) {
-    char *__base_D_800FF8E0;
-    s32 *temp_t7_12;
-    s32 *temp_t7_25;
-    s32 *temp_t7_32;
-    s32 *var_a1;
-    s32 temp_a0_2;
-    s32 temp_a0_4;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_a0;
-    s32 var_a0_3;
-    s32 var_a1_2;
-    s32 var_s0;
-    s32 var_t9;
-    s32 var_v0_2;
-    s32 var_v0_3;
-    s32 var_v0_5;
-    s32 var_v0_7;
-    s32 var_v1;
-    s32 var_v1_2;
-    s32 var_v1_3;
-    s32 var_v1_4;
-    u32 temp_a1;
-    u32 temp_a1_2;
-    u32 var_v0_4;
-    u8 temp_a0;
-    u8 temp_a0_3;
-    u8 temp_a0_5;
-    u8 temp_a0_6;
-    u8 temp_t0;
-    u8 temp_v1;
-    u8 temp_v1_2;
-    u8 temp_v1_3;
-    u8 var_a2;
-    u8 var_v0_6;
-    void *temp_t7;
-    void *temp_t7_10;
-    void *temp_t7_11;
-    void *temp_t7_13;
-    void *temp_t7_14;
-    void *temp_t7_15;
-    void *temp_t7_16;
-    void *temp_t7_17;
-    void *temp_t7_18;
-    void *temp_t7_19;
-    void *temp_t7_20;
-    void *temp_t7_21;
-    void *temp_t7_22;
-    void *temp_t7_23;
-    void *temp_t7_24;
-    void *temp_t7_26;
-    void *temp_t7_27;
-    void *temp_t7_28;
-    void *temp_t7_29;
-    void *temp_t7_2;
-    void *temp_t7_30;
-    void *temp_t7_31;
-    void *temp_t7_33;
-    void *temp_t7_3;
-    void *temp_t7_4;
-    void *temp_t7_5;
-    void *temp_t7_6;
-    void *temp_t7_7;
-    void *temp_t7_8;
-    void *temp_t7_9;
-    void *temp_t8;
-    void *var_a0_2;
-    void *var_t7;
-    void *var_v0;
+#define _SHIFTL(v, s, w) ((unsigned int) (((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define gDPWord(pkt, a, b) \
+    { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (unsigned int)(b); }
+#define gSPSetOtherModeH(pkt, sft, len, data) \
+    gDPWord(pkt, _SHIFTL(0xE3, 24, 8) | _SHIFTL(32 - (sft) - (len), 8, 8) | _SHIFTL((len) - 1, 0, 8), data)
+#define gDPSetTextureLUT(pkt, type) gSPSetOtherModeH(pkt, 14, 2, type)
+#define gDPSetTextureImage(pkt, f, s, w, i) \
+    gDPWord(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w) - 1, 0, 12), i)
+#define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \
+    gDPWord(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), \
+            _SHIFTL(tile, 24, 3) | _SHIFTL(palette, 20, 4) | _SHIFTL(cmt, 18, 2) | _SHIFTL(maskt, 14, 4) | \
+            _SHIFTL(shiftt, 10, 4) | _SHIFTL(cms, 8, 2) | _SHIFTL(masks, 4, 4) | _SHIFTL(shifts, 0, 4))
+#define gDPNoParam(pkt, cmd) gDPWord(pkt, _SHIFTL(cmd, 24, 8), 0)
+#define gDPLoadSync(pkt) gDPNoParam(pkt, 0xE6)
+#define gDPPipeSync(pkt) gDPNoParam(pkt, 0xE7)
+#define gDPTileSync(pkt) gDPNoParam(pkt, 0xE8)
+#define gDPLoadTLUTCmd(pkt, tile, count) \
+    gDPWord(pkt, _SHIFTL(0xF0, 24, 8), _SHIFTL(tile, 24, 3) | _SHIFTL(count, 14, 10))
+#define gDPLoadBlock(pkt, tile, uls, ult, lrs, dxt) \
+    gDPWord(pkt, _SHIFTL(0xF3, 24, 8) | _SHIFTL(uls, 12, 12) | _SHIFTL(ult, 0, 12), \
+            _SHIFTL(tile, 24, 3) | _SHIFTL(MIN(lrs, 2047), 12, 12) | _SHIFTL(dxt, 0, 12))
+#define gDPSetTileSize(pkt, t, uls, ult, lrs, lrt) \
+    gDPWord(pkt, _SHIFTL(0xF2, 24, 8) | _SHIFTL(uls, 12, 12) | _SHIFTL(ult, 0, 12), \
+            _SHIFTL(t, 24, 3) | _SHIFTL(lrs, 12, 12) | _SHIFTL(lrt, 0, 12))
 
-    var_s0 = 0;
-    var_t9 = 0;
-    if (arg1 < (u32) sTextureEntryCount) {
-        if (D_8006E034 != 0) {
-            var_v0_2 = arg1 * 2;
-            if (D_8006E038 == arg1) {
-                goto block_3;
-            }
-            goto block_5;
-        }
-        var_v0_2 = arg1 * 2;
-block_5:
-        temp_t8 = ((var_v0_2 + arg1) * 8) + sTextureEntries;
-        temp_v1 = (*(u8 *)((char *)(temp_t8) + 0xC));
-        temp_t0 = (*(u8 *)((char *)(temp_t8) + 0xF));
-        switch (temp_v1) {                          /* switch 1 */
-        case 0x0:                                   /* switch 1 */
-            var_s0 = 0;
-            break;
-        case 0x2:                                   /* switch 1 */
-            var_s0 = 1;
-            break;
-        case 0x4:                                   /* switch 1 */
-            var_s0 = 2;
-            break;
-        case 0x8:                                   /* switch 1 */
-            var_s0 = 3;
-            break;
-        case 0x10:                                  /* switch 1 */
-            var_s0 = 4;
-            break;
-        case 0x20:                                  /* switch 1 */
-            var_s0 = 5;
-            break;
-        case 0x40:                                  /* switch 1 */
-            var_s0 = 6;
-            break;
-        }
-        temp_v1_2 = (*(u8 *)((char *)(temp_t8) + 0xD));
-        switch (temp_v1_2) {                        /* switch 2 */
-        case 0x0:                                   /* switch 2 */
-            var_t9 = 0;
-            break;
-        case 0x2:                                   /* switch 2 */
-            var_t9 = 1;
-            break;
-        case 0x4:                                   /* switch 2 */
-            var_t9 = 2;
-            break;
-        case 0x8:                                   /* switch 2 */
-            var_t9 = 3;
-            break;
-        case 0x10:                                  /* switch 2 */
-            var_t9 = 4;
-            break;
-        case 0x20:                                  /* switch 2 */
-            var_t9 = 5;
-            break;
-        case 0x40:                                  /* switch 2 */
-            var_t9 = 6;
-            break;
-        }
-        temp_v1_3 = (*(u8 *)((char *)(temp_t8) + 0xE));
-        switch (temp_v1_3) {                        /* switch 3; irregular */
-        case 4:                                     /* switch 3 */
-            temp_t7 = arg0 + 8;
-            temp_t7_2 = temp_t7 + 8;
-            temp_t7_3 = temp_t7_2 + 8;
-            temp_t7_4 = temp_t7_3 + 8;
-            temp_t7_5 = temp_t7_4 + 8;
-            temp_t7_6 = temp_t7_5 + 8;
-            temp_t7_7 = temp_t7_6 + 8;
-            temp_t7_8 = temp_t7_7 + 8;
-            temp_t7_9 = temp_t7_8 + 8;
-            (*(s32 *)((char *)(arg0) + 4)) = 0x8000;
-            (*(s32 *)((char *)(arg0) + 0)) = 0xE3001001;
-            (*(s32 *)((char *)(arg0) + 8)) = 0xFD100000;
-            temp_t7_10 = temp_t7_9 + 8;
-            __base_D_800FF8E0 = D_800FF8E0;
-            (*(s32 *)((char *)(temp_t7) + 4)) = (s32) (*(s32 *)((char *)(((temp_t0 * 8) + __base_D_800FF8E0)) + 4));
-            (*(s32 *)((char *)(temp_t7) + 8)) = 0xE8000000;
-            (*(s32 *)((char *)(temp_t7_2) + 4)) = 0;
-            (*(s32 *)((char *)(temp_t7_2) + 8)) = 0xF5000100;
-            (*(s32 *)((char *)(temp_t7_3) + 4)) = 0x07000000;
-            (*(s32 *)((char *)(temp_t7_3) + 8)) = 0xE6000000;
-            (*(s32 *)((char *)(temp_t7_4) + 4)) = 0;
-            (*(s32 *)((char *)(temp_t7_4) + 8)) = 0xF0000000;
-            (*(s32 *)((char *)(temp_t7_5) + 4)) = 0x0703C000;
-            (*(s32 *)((char *)(temp_t7_5) + 8)) = 0xE7000000;
-            (*(s32 *)((char *)(temp_t7_6) + 4)) = 0;
-            (*(s32 *)((char *)(temp_t7_6) + 8)) = 0xFD500000;
-            temp_t7_11 = temp_t7_10 + 8;
-            (*(s32 *)((char *)(temp_t7_7) + 4)) = (s32) (*(s32 *)((char *)(temp_t8) + 0x10));
-            (*(s32 *)((char *)(temp_t7_7) + 8)) = 0xF5500000;
-            (*(s32 *)((char *)(temp_t7_8) + 4)) = (s32) ((var_t9 << 0xE) | ((var_s0 * 0x10) | 0x07000000));
-            (*(s32 *)((char *)(temp_t7_8) + 8)) = 0xE6000000;
-            (*(s32 *)((char *)(temp_t7_9) + 4)) = 0;
-            (*(s32 *)((char *)(temp_t7_9) + 8)) = 0xF3000000;
-            temp_a0 = (*(u8 *)((char *)(temp_t8) + 0xC));
-            temp_a1 = temp_a0 >> 4;
-            var_v1 = 0x800;
-            if (temp_a1 != 0) {
-                var_v1 = temp_a1 + 0x7FF;
-            }
-            var_a0 = ((s32) ((temp_a0 * (*(u8 *)((char *)(temp_t8) + 0xD))) + 3) >> 2) - 1;
-            if (var_a0 >= 0x800) {
-                var_a0 = 0x7FF;
-            }
-            temp_a0_2 = ((var_a0 & 0xFFF) << 0xC) | 0x07000000;
-            if (temp_a1 != 0) {
-                var_v0_3 = temp_a0_2 | (var_v1 / (s32) temp_a1);
-            } else {
-                var_v0_3 = temp_a0_2 | var_v1;
-            }
-            temp_t7_12 = temp_t7_11 + 8;
-            var_a1 = temp_t7_12;
-            temp_t7_13 = temp_t7_12 + 8;
-            (*(s32 *)((char *)(temp_t7_10) + 4)) = var_v0_3;
-            (*(s32 *)((char *)(temp_t7_10) + 8)) = 0xE7000000;
-            (*(s32 *)((char *)(temp_t7_11) + 4)) = 0;
-            (*(s32 *)((char *)(var_a1) + 4)) = (s32) ((var_t9 << 0xE) | (var_s0 * 0x10));
-            var_v1_2 = 0xF5400000;
-            var_a0_2 = temp_t7_13;
-            var_t7 = temp_t7_13 + 8;
-            var_v0_4 = (u8) (*(u8 *)((char *)(temp_t8) + 0xC)) >> 1;
-block_57:
-            *var_a1 = (((u32) (var_v0_4 + 7) >> 3) << 9) | var_v1_2;
-            (*(s32 *)((char *)(var_a0_2) + 0)) = 0xF2000000;
-            (*(s32 *)((char *)(var_a0_2) + 4)) = (s32) ((((((*(u8 *)((char *)(temp_t8) + 0xC)) - 1) * 4) & 0xFFF) << 0xC) | ((((*(u8 *)((char *)(temp_t8) + 0xD)) - 1) * 4) & 0xFFF));
-            var_v0 = var_t7;
-            break;
-        case 8:                                     /* switch 3 */
-            temp_t7_14 = arg0 + 8;
-            temp_t7_15 = temp_t7_14 + 8;
-            temp_t7_16 = temp_t7_15 + 8;
-            temp_t7_17 = temp_t7_16 + 8;
-            temp_t7_18 = temp_t7_17 + 8;
-            temp_t7_19 = temp_t7_18 + 8;
-            temp_t7_20 = temp_t7_19 + 8;
-            temp_t7_21 = temp_t7_20 + 8;
-            temp_t7_22 = temp_t7_21 + 8;
-            (*(s32 *)((char *)(arg0) + 0)) = 0xE3001001;
-            (*(s32 *)((char *)(arg0) + 4)) = 0x8000;
-            (*(s32 *)((char *)(arg0) + 8)) = 0xFD100000;
-            temp_t7_23 = temp_t7_22 + 8;
-            (*(s32 *)((char *)(temp_t7_14) + 4)) = (s32) (*(s32 *)((char *)(((temp_t0 * 8) + __base_D_800FF8E0)) + 4));
-            (*(s32 *)((char *)(temp_t7_14) + 8)) = 0xE8000000;
-            (*(s32 *)((char *)(temp_t7_15) + 4)) = 0;
-            (*(s32 *)((char *)(temp_t7_15) + 8)) = 0xF5000100;
-            (*(s32 *)((char *)(temp_t7_16) + 4)) = 0x07000000;
-            (*(s32 *)((char *)(temp_t7_16) + 8)) = 0xE6000000;
-            (*(s32 *)((char *)(temp_t7_17) + 4)) = 0;
-            (*(s32 *)((char *)(temp_t7_17) + 8)) = 0xF0000000;
-            (*(s32 *)((char *)(temp_t7_18) + 4)) = 0x073FC000;
-            (*(s32 *)((char *)(temp_t7_18) + 8)) = 0xE7000000;
-            (*(s32 *)((char *)(temp_t7_19) + 4)) = 0;
-            (*(s32 *)((char *)(temp_t7_19) + 8)) = 0xFD500000;
-            temp_t7_24 = temp_t7_23 + 8;
-            (*(s32 *)((char *)(temp_t7_20) + 4)) = (s32) (*(s32 *)((char *)(temp_t8) + 0x10));
-            (*(s32 *)((char *)(temp_t7_20) + 8)) = 0xF5500000;
-            (*(s32 *)((char *)(temp_t7_21) + 4)) = (s32) ((var_t9 << 0xE) | ((var_s0 * 0x10) | 0x07000000));
-            (*(s32 *)((char *)(temp_t7_21) + 8)) = 0xE6000000;
-            (*(s32 *)((char *)(temp_t7_22) + 4)) = 0;
-            (*(s32 *)((char *)(temp_t7_22) + 8)) = 0xF3000000;
-            temp_a0_3 = (*(u8 *)((char *)(temp_t8) + 0xC));
-            temp_a1_2 = temp_a0_3 >> 3;
-            var_v1_3 = 0x800;
-            if (temp_a1_2 != 0) {
-                var_v1_3 = temp_a1_2 + 0x7FF;
-            }
-            var_a0_3 = ((s32) ((temp_a0_3 * (*(u8 *)((char *)(temp_t8) + 0xD))) + 1) >> 1) - 1;
-            if (var_a0_3 >= 0x800) {
-                var_a0_3 = 0x7FF;
-            }
-            temp_a0_4 = ((var_a0_3 & 0xFFF) << 0xC) | 0x07000000;
-            if (temp_a1_2 != 0) {
-                var_v0_5 = temp_a0_4 | (var_v1_3 / (s32) temp_a1_2);
-            } else {
-                var_v0_5 = temp_a0_4 | var_v1_3;
-            }
-            temp_t7_25 = temp_t7_24 + 8;
-            var_a1 = temp_t7_25;
-            temp_t7_26 = temp_t7_25 + 8;
-            (*(s32 *)((char *)(temp_t7_23) + 4)) = var_v0_5;
-            (*(s32 *)((char *)(temp_t7_23) + 8)) = 0xE7000000;
-            (*(s32 *)((char *)(temp_t7_24) + 4)) = 0;
-            var_v0_4 = (u32) (*(u8 *)((char *)(temp_t8) + 0xC));
-            (*(s32 *)((char *)(var_a1) + 4)) = (s32) ((var_t9 << 0xE) | (var_s0 * 0x10));
-            var_v1_2 = 0xF5480000;
-            var_a0_2 = temp_t7_26;
-            var_t7 = temp_t7_26 + 8;
-            goto block_57;
-        default:                                    /* switch 3 */
-            var_v0 = arg0;
-            if (temp_v1_3 == 0x10) {
-                temp_t7_27 = arg0 + 8;
-                temp_t7_28 = temp_t7_27 + 8;
-                temp_t7_29 = temp_t7_28 + 8;
-                (*(s32 *)((char *)(var_v0) + 0)) = 0xE3001001;
-                (*(s32 *)((char *)(var_v0) + 4)) = 0;
-                temp_t7_30 = temp_t7_29 + 8;
-                (*(s32 *)((char *)(arg0) + 8)) = 0xFD100000;
-                (*(s32 *)((char *)(temp_t7_27) + 4)) = (s32) (*(s32 *)((char *)(temp_t8) + 0x10));
-                (*(s32 *)((char *)(temp_t7_27) + 8)) = 0xF5100000;
-                (*(s32 *)((char *)(temp_t7_28) + 4)) = 0x07080200;
-                (*(s32 *)((char *)(temp_t7_28) + 8)) = 0xE6000000;
-                (*(s32 *)((char *)(temp_t7_29) + 4)) = 0;
-                (*(s32 *)((char *)(temp_t7_29) + 8)) = 0xF3000000;
-                temp_a0_5 = (*(u8 *)((char *)(temp_t8) + 0xC));
-                temp_t7_31 = temp_t7_30 + 8;
-                var_v0_6 = temp_a0_5;
-                if ((s32) temp_a0_5 < 0) {
-                    var_v0_6 = temp_a0_5 + 3;
-                }
-                temp_v0 = (s32) var_v0_6 >> 2;
-                var_a1_2 = 0x800;
-                if (temp_v0 > 0) {
-                    var_a1_2 = temp_v0 + 0x7FF;
-                }
-                temp_a0_6 = (*(u8 *)((char *)(temp_t8) + 0xC));
-                var_v1_4 = (temp_a0_6 * (*(u8 *)((char *)(temp_t8) + 0xD))) - 1;
-                if (var_v1_4 >= 0x800) {
-                    var_v1_4 = 0x7FF;
-                }
-                var_a2 = temp_a0_6;
-                if ((s32) temp_a0_6 < 0) {
-                    var_a2 = temp_a0_6 + 3;
-                }
-                temp_v0_2 = (s32) var_a2 >> 2;
-                if (temp_v0_2 <= 0) {
-                    var_v0_7 = var_a1_2 & 0xFFF;
-                } else {
-                    var_v0_7 = (var_a1_2 / temp_v0_2) & 0xFFF;
-                }
-                temp_t7_32 = temp_t7_31 + 8;
-                var_a1 = temp_t7_32;
-                temp_t7_33 = temp_t7_32 + 8;
-                (*(s32 *)((char *)(temp_t7_30) + 4)) = (s32) (((var_v1_4 & 0xFFF) << 0xC) | 0x07000000 | var_v0_7);
-                (*(s32 *)((char *)(temp_t7_30) + 8)) = 0xE7000000;
-                (*(s32 *)((char *)(temp_t7_31) + 4)) = 0;
-                var_v1_2 = 0xF5100000;
-                (*(s32 *)((char *)(var_a1) + 4)) = 0x80200;
-                var_a0_2 = temp_t7_33;
-                var_t7 = temp_t7_33 + 8;
-                var_v0_4 = (*(u8 *)((char *)(temp_t8) + 0xC)) * 2;
-                goto block_57;
-            }
-            break;
-        }
-        D_8006E034 = 1;
-        D_8006E038 = arg1;
-        return var_v0;
+#define gDPLoadTLUT_pal16(pkt, pal, dram) \
+{ \
+    gDPSetTextureImage(pkt, 0, 2, 1, dram); \
+    gDPTileSync(pkt); \
+    gDPSetTile(pkt, 0, 0, 0, (256 + (((pal) & 0xf) * 16)), 7, 0, 0, 0, 0, 0, 0, 0); \
+    gDPLoadSync(pkt); \
+    gDPLoadTLUTCmd(pkt, 7, 15); \
+    gDPPipeSync(pkt); \
+}
+#define gDPLoadTLUT_pal256(pkt, dram) \
+{ \
+    gDPSetTextureImage(pkt, 0, 2, 1, dram); \
+    gDPTileSync(pkt); \
+    gDPSetTile(pkt, 0, 0, 0, 256, 7, 0, 0, 0, 0, 0, 0, 0); \
+    gDPLoadSync(pkt); \
+    gDPLoadTLUTCmd(pkt, 7, 255); \
+    gDPPipeSync(pkt); \
+}
+
+#define TXL2WORDS(txls, b_txl) MAX(1, ((txls) * (b_txl) / 8))
+#define CALC_DXT(width, b_txl) (((1 << 11) + TXL2WORDS(width, b_txl) - 1) / TXL2WORDS(width, b_txl))
+#define TXL2WORDS_4b(txls) MAX(1, ((txls) / 16))
+#define CALC_DXT_4b(width) (((1 << 11) + TXL2WORDS_4b(width) - 1) / TXL2WORDS_4b(width))
+
+#define gDPLoadTextureBlock_4b(pkt, timg, fmt, width, height, pal, cms, cmt, masks, maskt, shifts, shiftt) \
+{ \
+    gDPSetTextureImage(pkt, fmt, 2, 1, timg); \
+    gDPSetTile(pkt, fmt, 2, 0, 0, 7, 0, cmt, maskt, shiftt, cms, masks, shifts); \
+    gDPLoadSync(pkt); \
+    gDPLoadBlock(pkt, 7, 0, 0, ((((width) * (height)) + 3) >> 2) - 1, CALC_DXT_4b(width)); \
+    gDPPipeSync(pkt); \
+    gDPSetTile(pkt, fmt, 0, ((((width) >> 1) + 7) >> 3), 0, 0, pal, cmt, maskt, shiftt, cms, masks, shifts); \
+    gDPSetTileSize(pkt, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); \
+}
+#define gDPLoadTextureBlock(pkt, timg, fmt, siz, ldsiz, incr, shift, bytes, width, height, pal, cms, cmt, masks, maskt, shifts, shiftt) \
+{ \
+    gDPSetTextureImage(pkt, fmt, ldsiz, 1, timg); \
+    gDPSetTile(pkt, fmt, ldsiz, 0, 0, 7, 0, cmt, maskt, shiftt, cms, masks, shifts); \
+    gDPLoadSync(pkt); \
+    gDPLoadBlock(pkt, 7, 0, 0, ((((width) * (height)) + incr) >> shift) - 1, CALC_DXT(width, bytes)); \
+    gDPPipeSync(pkt); \
+    gDPSetTile(pkt, fmt, siz, ((((width) * bytes) + 7) >> 3), 0, 0, pal, cmt, maskt, shiftt, cms, masks, shifts); \
+    gDPSetTileSize(pkt, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); \
+}
+
+Gfx *func_8000F190(Gfx *gfx, u32 index) {
+    TexInfo *tex;
+    s32 palette;
+    s32 masks = 0;
+    s32 maskt = 0;
+
+    if (index >= sTextureEntryCount || (D_8006E034 != 0 && D_8006E038 == index)) {
+        return gfx;
     }
-block_3:
-    return arg0;
+    tex = &sTextureEntries[index];
+    palette = tex->palette;
+    switch (tex->width) {
+        case 0: masks = 0; break;
+        case 2: masks = 1; break;
+        case 4: masks = 2; break;
+        case 8: masks = 3; break;
+        case 16: masks = 4; break;
+        case 32: masks = 5; break;
+        case 64: masks = 6; break;
+    }
+    switch (tex->height) {
+        case 0: maskt = 0; break;
+        case 2: maskt = 1; break;
+        case 4: maskt = 2; break;
+        case 8: maskt = 3; break;
+        case 16: maskt = 4; break;
+        case 32: maskt = 5; break;
+        case 64: maskt = 6; break;
+    }
+    if (tex->depth == 4) {
+        gDPSetTextureLUT(gfx++, 2 << 14);
+        gDPLoadTLUT_pal16(gfx++, 0, D_800FF8E0[palette].colors);
+        gDPLoadTextureBlock_4b(gfx++, tex->image, 2, tex->width, tex->height, 0, 0, 0, masks, maskt, 0, 0);
+    } else if (tex->depth == 8) {
+        gDPSetTextureLUT(gfx++, 2 << 14);
+        gDPLoadTLUT_pal256(gfx++, D_800FF8E0[palette].colors);
+        gDPLoadTextureBlock(gfx++, tex->image, 2, 1, 2, 1, 1, 1, tex->width, tex->height, 0, 0, 0, masks, maskt, 0, 0);
+    } else if (tex->depth == 16) {
+        gDPSetTextureLUT(gfx++, 0);
+        gDPLoadTextureBlock(gfx++, tex->image, 0, 2, 2, 0, 0, 2, tex->width, tex->height, 0, 2, 2, 0, 0, 0, 0);
+    }
+    D_8006E034 = 1;
+    D_8006E038 = index;
+    return gfx;
 }

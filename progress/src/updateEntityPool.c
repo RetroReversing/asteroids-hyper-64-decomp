@@ -48,7 +48,7 @@ void func_8004E5F8(void *);
 void func_8004E768(void *);
 void func_8004E97C(void *);
 void func_8004EAC0(void *);
-void func_80053DD0(void *);
+void updateActorLifecycle(void *);
 void func_80054560(void *);
 void updateActorBehaviour(void *);
 void updateActorEntity(void *);
@@ -306,7 +306,7 @@ void updateAttachedPartPositions(void);
         case 316:
         case 317:
         case 319:
-            func_80053DD0(entity);
+            updateActorLifecycle(entity);
             break;
         case 1042:
             func_8004E768(entity);
