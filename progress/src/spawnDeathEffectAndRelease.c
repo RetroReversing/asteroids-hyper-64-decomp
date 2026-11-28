@@ -17,7 +17,7 @@ void *allocEntity();                              /* extern */
 M2C_UNK releaseEntity(void *);                      /* extern */
 M2C_UNK func_80052C20(M2C_UNK);                     /* extern */
 
-void func_8003F810(void *arg0) {
+void spawnDeathEffectAndRelease(void *arg0) {
     void *temp_v0;
 
     stopSoundEffect(0x1E);

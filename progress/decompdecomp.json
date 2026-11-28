@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795825199.469302,
- "revision": 2648,
+ "saved_at": 1795825289.3908212,
+ "revision": 2652,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5559,12 +5559,17 @@
   },
   "242576:2147723152": {
    "vram": 2147723152,
-   "function": "func_8003A790",
-   "toolchain": "sn-n64-272-0006",
+   "function": "updateFadingDebris",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-O2"
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
    ]
   },
   "229440:2147710016": {
@@ -5929,38 +5934,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "97920:2147578496": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "isActionHeld",
-   "vram": 2147578496
-  },
-  "89136:2147569712": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "drawModel",
-   "vram": 2147569712
   }
  },
  "instructions": "",
@@ -6052,6 +6025,7 @@
   "local_source_103079215525": "common_local_source_103079215525.h",
   "local_source_103079215526": "common_local_source_103079215526.h",
   "local_source_103079215528": "common_local_source_103079215528.h",
+  "local_source_103079215539": "common_local_source_103079215539.h",
   "local_source_103079215554": "common_local_source_103079215554.h",
   "local_source_103079215555": "common_local_source_103079215555.h",
   "local_source_103079215557": "common_local_source_103079215557.h",
@@ -6184,8 +6158,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_8000F114": "common_code_8000F114.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -7088,10 +7061,10 @@
    "matched_by": "manual-31446ec9be854e85",
    "readable": true
   },
-  "func_80017570": {
+  "isAltActionHeld": {
    "vram": 2147579248,
    "matched_by": "manual-31446ec9be854e85",
-   "readable": false
+   "readable": true
   },
   "func_800175EC": {
    "vram": 2147579372,
@@ -8323,10 +8296,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8003A790": {
+  "updateFadingDebris": {
    "vram": 2147723152,
-   "best_score": 160,
-   "best_by": "manual-d6175c837cfa450b"
+   "matched_by": "manual-d6175c837cfa450b",
+   "readable": true
   },
   "func_8003A824": {
    "vram": 2147723300,
@@ -8623,7 +8596,7 @@
    "matched_by": "manual-2d44970158cd4154",
    "readable": true
   },
-  "func_8003F810": {
+  "spawnDeathEffectAndRelease": {
    "vram": 2147743760,
    "matched_by": "autopilot",
    "readable": false
@@ -12135,6 +12108,7 @@
   "reflectActorAtBounds": "local_source_103079215525",
   "func_80039404": "local_source_103079215526",
   "func_800395C0": "local_source_103079215528",
+  "updateFadingDebris": "local_source_103079215539",
   "spawnEffectFromEntity": "local_source_103079215554",
   "spawnSpark": "local_source_103079215555",
   "initLinkedChildEntity": "local_source_103079215557",
@@ -13374,7 +13348,7 @@
    "status": "open"
   },
   {
-   "name": "func_80017570",
+   "name": "isAltActionHeld",
    "vram": 2147579248,
    "size": 124,
    "status": "open"
@@ -14874,7 +14848,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003A790",
+   "name": "updateFadingDebris",
    "vram": 2147723152,
    "size": 148,
    "status": "open"
@@ -15234,7 +15208,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003F810",
+   "name": "spawnDeathEffectAndRelease",
    "vram": 2147743760,
    "size": 124,
    "status": "open"
@@ -20456,6 +20430,12 @@
    "kind": "func"
   },
   {
+   "name": "isAltActionHeld",
+   "address": 2147579248,
+   "size": 124,
+   "kind": "func"
+  },
+  {
    "name": "checkActionPressed",
    "address": 2147579592,
    "size": 156,
@@ -21248,6 +21228,12 @@
    "kind": "func"
   },
   {
+   "name": "updateFadingDebris",
+   "address": 2147723152,
+   "size": 148,
+   "kind": "func"
+  },
+  {
    "name": "updateEnemyByState",
    "address": 2147723416,
    "size": 308,
@@ -21461,6 +21447,12 @@
    "name": "updateVoiceFollow",
    "address": 2147743284,
    "size": 476,
+   "kind": "func"
+  },
+  {
+   "name": "spawnDeathEffectAndRelease",
+   "address": 2147743760,
+   "size": 124,
    "kind": "func"
   },
   {

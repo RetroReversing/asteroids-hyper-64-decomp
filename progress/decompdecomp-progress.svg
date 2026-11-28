@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title desc">
-<title id="title">1,042 / 1,139 functions matched (91.5%)</title>
+<title id="title">1,043 / 1,139 functions matched (91.6%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="340" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">n64</text>
-<text x="20" y="59" font-size="16">1,042 / 1,139 functions matched (91.5%)</text>
+<text x="20" y="59" font-size="16">1,043 / 1,139 functions matched (91.6%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="731.870" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="732.572" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 1,042</text>
+<text x="36" y="118" font-size="13">Matched: 1,043</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 97</text>
+<text x="236" y="118" font-size="13">Attempt: 96</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 0</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -563,7 +563,7 @@
 <g><title>readFireInput: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80017570: {&#x27;matched&#x27;: 1}</title>
+<g><title>isAltActionHeld: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800175EC: {&#x27;matched&#x27;: 1}</title>
@@ -1307,8 +1307,8 @@
 <g><title>updateShipUnlockEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003A790: {&#x27;attempt&#x27;: 1}</title>
-<rect x="320.000" y="210" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateFadingDebris: {&#x27;matched&#x27;: 1}</title>
+<rect x="320.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003A824: {&#x27;attempt&#x27;: 1}</title>
 <rect x="330.000" y="210" width="8.000" height="8" fill="#bf8700"/>
@@ -1487,7 +1487,7 @@
 <g><title>updateVoiceFollow: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003F810: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnDeathEffectAndRelease: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>stepChainSegment: {&#x27;matched&#x27;: 1}</title>

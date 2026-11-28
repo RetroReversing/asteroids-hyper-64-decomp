@@ -9,7 +9,7 @@ extern u32 sPadButtons[];
 static inline s32 held(s32 mask) {
     return (sPadButtons[sPadIndex] & mask) != 0;
 }
-s32 func_80017570(void) {
+/* Returns nonzero while the alternate action button (R) is held for the current player, using pad input or the per-player flag array as isActionHeld does; returns 0 when D_80072800 is set. */ s32 isAltActionHeld(void) {
     if (D_80072800 != 0) {
         return 0;
     }

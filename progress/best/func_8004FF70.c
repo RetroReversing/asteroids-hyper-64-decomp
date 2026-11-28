@@ -24,7 +24,7 @@ void applyVelocity(void *); /* matched callee */
 s32 checkFireInput(void); /* matched callee */
 s32 isActionHeld();
 s32 isConfirmPressed();
-s32 func_80017570();
+s32 isAltActionHeld();
 s32 func_800175EC();
 s32 func_80017660();
 s32 checkActionPressed();
@@ -875,7 +875,7 @@ block_267:
         temp_v1_18 = M2C_FIELD(arg0, u8 *, 0x6E);
         var_s0_4 = 0;
         if (temp_v1_18 == 0) {
-            if (func_80017570() != 0) {
+            if (isAltActionHeld() != 0) {
                 if (D_8007FB24 == 0) {
                     D_8007FB24 = 1;
                     var_s0_4 = 1;

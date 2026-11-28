@@ -2038,7 +2038,7 @@
   "score_after": 300
  },
  {
-  "function": "func_8003A790",
+  "function": "updateFadingDebris",
   "text": "Small-model attempt at func_8003A790: 12 tries.\n  best 365 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 385 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 515 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 525 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 950 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nMatched nothing in 12 tries. Best stays the saved C at 365 (own profile). Tried: copying the decremented value into s0 (regalloc swaps arg0 and the temp, scores 495); signed temp (regalloc right, but gcc folds the compare into s0, 570); comparing the copied value; chained assignment. Not yet tried: the store before the compare in the delay slot of bnez, and a reordered lbu after the call.",
   "by": "manual-d3bcf9adfbf64d86",
   "created_at": 1795777079.2213042,
@@ -2046,7 +2046,7 @@
   "score_after": 365
  },
  {
-  "function": "func_8003A790",
+  "function": "updateFadingDebris",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8003A790: 12 tries.\n  best 365 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 385 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 515 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 525 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 950 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nMatched nothing in 12 tries. Best stays the saved C at 365 (own profile). Tried: copying the decremented value into s0 (regalloc swaps arg0 and the temp, scores 495); signed temp (regalloc right, but gcc folds the compare into s0, 570); comparing the copied value; chained assignment. Not yet tried: the store before the compare in the delay slot of bnez, and a reordered lbu after the call.",
   "by": "manual-d3bcf9adfbf64d86",
   "created_at": 1795777080.7021089,

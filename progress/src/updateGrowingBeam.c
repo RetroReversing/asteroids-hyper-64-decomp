@@ -61,7 +61,7 @@ s32 playSoundEffect();
 s32 nextRandom();
 s16 angleCos();
 s16 angleSin();
-s32 func_80017570();
+s32 isAltActionHeld();
 s32 func_800178CC();
 s32 func_80017B40();
 s32 func_80017DC4();
