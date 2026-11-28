@@ -24,7 +24,9 @@ void func_8004E3B0(Obj *o) {
     o->fC = o->fE = o->f10 = 0x733;
     o->f2 = 0;
     o->f0 = 0;
-    o->b71 = o->b73 = o->b72; n = o->b72; n--; o->b73 = n; o->b72 = n; o->b71 = n; if (n < 8) {
+    o->b71 = o->b73 = o->b72;
+    n = o->b73 - 1;
+    o->b73 = n; o->b72 = n; o->b71 = n; if (n < 8) {
         releaseEntity(o);
         D_8007FA34 = 0;
     }

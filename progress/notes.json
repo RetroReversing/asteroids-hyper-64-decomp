@@ -2193,22 +2193,6 @@
   "score_after": 615
  },
  {
-  "function": "func_8004E3B0",
-  "text": "Small-model attempt at func_8004E3B0: 12 tries.\n  best 685 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1215 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1230 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 1301 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1361 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 685 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 2acf4b2ef6c60a421060 (not applied).\n12 tries. Best under profile 1 (sn-n64-281): 685, the m2c draft unchanged. Remaining diff is structural: target copies arg0 into a1 first (move a1,a0), uses a1 as base and a0 for the loaded byte, and passes a1 to the call in the delay slot. Local copies (void*/s8*/register/u8*) were dropped by the compiler, so the copy never appeared; a plain temp split and unsigned compare were worse (800).",
-  "by": "manual-4ba7d5f22594494f",
-  "created_at": 1795777862.3169122,
-  "score_before": 525,
-  "score_after": 525
- },
- {
-  "function": "func_8004E3B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8004E3B0: 12 tries.\n  best 685 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1215 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1230 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 1301 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1361 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 685 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 2acf4b2ef6c60a421060 (not applied).\n12 tries. Best under profile 1 (sn-n64-281): 685, the m2c draft unchanged. Remaining diff is structural: target copies arg0 into a1 first (move a1,a0), uses a1 as base and a0 for the loaded byte, and passes a1 to the call in the delay slot. Local copies (void*/s8*/register/u8*) were dropped by the compiler, so the copy never appeared; a plain temp split and unsigned compare were worse (800).",
-  "by": "manual-4ba7d5f22594494f",
-  "created_at": 1795777862.543207,
-  "score_before": 525,
-  "score_after": 525
- },
- {
   "function": "setRandomHeadingVelocity",
   "text": "Small-model attempt at func_8003E278: 11 tries.\n  best 445 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1105 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 2215 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 2266 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 3255 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 445 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 0324945dca96768f1fb4 (not applied).\n11 tries, not matched. Best 445 under the twin profile (sn-n64-281), 2020 under own. Raw and shifted values swap registers (target s0=raw, s1=shifted; ours reversed), and the else branch reads field 8 before the call where the target reads it after. Shift-inlined and s16 variants were worse.",
   "by": "manual-fee3f127ab1e4912",
@@ -2956,24 +2940,6 @@
   "score_after": 0
  },
  {
-  "function": "func_8004E3B0",
-  "text": "func_8004E3B0: 685 -> 60 (sn-n64-281 profile 1, saved in the app). Typed struct (s16 f0,f2; s16 fC,fE,f10; u8 b71,b72,b73), scale lines as chains `o->fC = o->fE = o->f10 = K;`, then `o->b71 = o->b73 = o->b72; n = o->b72; n--; o->b73 = n; o->b72 = n; o->b71 = n;` (the THIRD read of b72 is what keeps arg0 in a1 and the byte in a0; a local copy `n = a` merges). Only left: `sb a0,0x73` must come before `move v1,a0`. sched2 always picks the store over the addiu at equal priority, so a do-while fence between them is needed, but then n is born after the fence and gets v0 instead of v1. Tried: 40+ fence ranges, inline helpers, types, -O1/-O3/-mcpu, SN 2.7.2 builds (220 at best).",
-  "by": "manual-529489fc266e40ea",
-  "created_at": 1795798310.027586,
-  "score_before": 685,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:81a55c33e72493ec0589b203b042fe1f409fe1e12942a19634265c8a0dd92e59"
- },
- {
-  "function": "func_8004E3B0",
-  "text": "Best 60: only sb 0x73 and the byte copy move are swapped; see the earlier note for the source shape and the dead ends.",
-  "by": "manual-529489fc266e40ea",
-  "created_at": 1795798318.67432,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:81a55c33e72493ec0589b203b042fe1f409fe1e12942a19634265c8a0dd92e59"
- },
- {
   "function": "updateLevelSpawnTimer",
   "text": "func_80038F80: score 0 in the isolated judge (sn-n64-281, function's own flags), NOT yet submitted: the app answered \"toolchain 'psyq-obj-parser' is not installed\". Once it is installed, submit this source as it is:\n\ntypedef struct {\n    s16 x;\n    s16 y;\n    u8 pad4[0x18];\n    s32 f1C;\n    u8 pad20[0x14];\n    s32 timer;\n    u8 pad38[8];\n    s32 f40;\n    u8 pad44[0x26];\n    u16 f6A;\n    u8 pad6C[9];\n    u8 f75;\n    u8 pad76[0xA];\n    s32 type;\n} Ent;\nextern s32 sLevelIndex;\nextern s32 D_80075EDC;\nextern Ent *sActorUpdateParam;\nextern u8 sTwoPlayerMode;\nextern s32 D_80075F60;\nextern s32 D_80075EE0[];\nEnt *allocEntity(void);\nvoid func_80038F80(Ent *o) {\n    s32 level = sLevelIndex;\n    Ent *p;\n    Ent *e;\n\n    if ((u32) level < 6 || D_80075EDC != 0 || (p = sActorUpdateParam) == 0 || p->f6A == 0xFFFF || p->type != 0xC8) {\n        o->timer = 0;\n        return;\n    }\n        o->timer++;\n        if (sTwoPlayerMode == 0 && D_80075F60 == 0) {\n            if (D_80075EE0[level] * 60 < o->timer) {\n                o->timer = 0;\n                e = allocEntity();\n                if (e != 0) {\n                    D_80075EDC = 1;\n                    e->f1C = 0x200; e->f40 = 0x200;\n                    e->x = -0x4268;\n                    e->y = 0x2EE0;\n                    e->type = 0x19C;\n                    e->f75 = 0;\n                }\n            }\n        }\n}",
   "by": "manual-529489fc266e40ea",
@@ -3069,14 +3035,6 @@
   "score_before": 1525,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:5a90118c4265554e371dbd3372a652bd19125cb9a66592fd0c6a829a2f014859"
- },
- {
-  "function": "func_8004E3B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Stayed at 60 (sn-n64-281). Further dead ends: sched2 scheduler priorities of `sb a0,0x73` and `move v1,a0` are equal (both depend on the lbu) and the store hazard always wins, so only a fence reorders them; do{n=o->b72; n--; o->b71=o->b72;}while(0) gives the exact ORDER but n then takes v0 (byte v1, no a1 copy). Identical-arm if (o) fences likewise. Also tried: --b72 / b72-- chains, other -mcpu/-mips/-O1, 272 profiles, gcc kmc: none better.",
-  "by": "manual-41dd06dd8268421c",
-  "created_at": 1795804771.984155,
-  "score_before": 60,
-  "score_after": 60
  },
  {
   "function": "startShipRegen",
@@ -3473,5 +3431,47 @@
   "created_at": 1795865940.808865,
   "score_before": 12835,
   "score_after": 12835
+ },
+ {
+  "function": "func_8004E3B0",
+  "text": "Small-model attempt at func_8004E3B0: 12 tries.\n  best 685 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1215 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1230 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 1301 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1361 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 685 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 2acf4b2ef6c60a421060 (not applied).\n12 tries. Best under profile 1 (sn-n64-281): 685, the m2c draft unchanged. Remaining diff is structural: target copies arg0 into a1 first (move a1,a0), uses a1 as base and a0 for the loaded byte, and passes a1 to the call in the delay slot. Local copies (void*/s8*/register/u8*) were dropped by the compiler, so the copy never appeared; a plain temp split and unsigned compare were worse (800).",
+  "by": "manual-4ba7d5f22594494f",
+  "created_at": 1795777862.3169122,
+  "score_before": 525,
+  "score_after": 525
+ },
+ {
+  "function": "func_8004E3B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8004E3B0: 12 tries.\n  best 685 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1215 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1230 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 1301 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1361 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 685 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 2acf4b2ef6c60a421060 (not applied).\n12 tries. Best under profile 1 (sn-n64-281): 685, the m2c draft unchanged. Remaining diff is structural: target copies arg0 into a1 first (move a1,a0), uses a1 as base and a0 for the loaded byte, and passes a1 to the call in the delay slot. Local copies (void*/s8*/register/u8*) were dropped by the compiler, so the copy never appeared; a plain temp split and unsigned compare were worse (800).",
+  "by": "manual-4ba7d5f22594494f",
+  "created_at": 1795777862.543207,
+  "score_before": 525,
+  "score_after": 525
+ },
+ {
+  "function": "func_8004E3B0",
+  "text": "func_8004E3B0: 685 -> 60 (sn-n64-281 profile 1, saved in the app). Typed struct (s16 f0,f2; s16 fC,fE,f10; u8 b71,b72,b73), scale lines as chains `o->fC = o->fE = o->f10 = K;`, then `o->b71 = o->b73 = o->b72; n = o->b72; n--; o->b73 = n; o->b72 = n; o->b71 = n;` (the THIRD read of b72 is what keeps arg0 in a1 and the byte in a0; a local copy `n = a` merges). Only left: `sb a0,0x73` must come before `move v1,a0`. sched2 always picks the store over the addiu at equal priority, so a do-while fence between them is needed, but then n is born after the fence and gets v0 instead of v1. Tried: 40+ fence ranges, inline helpers, types, -O1/-O3/-mcpu, SN 2.7.2 builds (220 at best).",
+  "by": "manual-529489fc266e40ea",
+  "created_at": 1795798310.027586,
+  "score_before": 685,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:81a55c33e72493ec0589b203b042fe1f409fe1e12942a19634265c8a0dd92e59"
+ },
+ {
+  "function": "func_8004E3B0",
+  "text": "Best 60: only sb 0x73 and the byte copy move are swapped; see the earlier note for the source shape and the dead ends.",
+  "by": "manual-529489fc266e40ea",
+  "created_at": 1795798318.67432,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:81a55c33e72493ec0589b203b042fe1f409fe1e12942a19634265c8a0dd92e59"
+ },
+ {
+  "function": "func_8004E3B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stayed at 60 (sn-n64-281). Further dead ends: sched2 scheduler priorities of `sb a0,0x73` and `move v1,a0` are equal (both depend on the lbu) and the store hazard always wins, so only a fence reorders them; do{n=o->b72; n--; o->b71=o->b72;}while(0) gives the exact ORDER but n then takes v0 (byte v1, no a1 copy). Identical-arm if (o) fences likewise. Also tried: --b72 / b72-- chains, other -mcpu/-mips/-O1, 272 profiles, gcc kmc: none better.",
+  "by": "manual-41dd06dd8268421c",
+  "created_at": 1795804771.984155,
+  "score_before": 60,
+  "score_after": 60
  }
 ]
