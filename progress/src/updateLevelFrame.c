@@ -83,11 +83,11 @@ extern u8 sTwoPlayerMode;
 extern s32 D_8007FC88;
 extern s32 D_8007FC8C;
 
-void func_80047430(s32 arg0) {
+/* Per-frame level update: runs the level tick loop, advances to the next wave when enemies are cleared (spawning the boss or bonus entities), then draws the particle, sound, weapon and banner overlays. */ void updateLevelFrame(s32 arg0) {
     HudColor color;
-    SpawnedEntity *e;
-    s32 i;
-    s32 busy;
+    SpawnedEntity *spawned;
+    s32 tick;
+    s32 wasBusy;
 
     if (D_80078EB2 < 2) {
         D_80078EA2 = 0xFA;
@@ -95,7 +95,7 @@ void func_80047430(s32 arg0) {
         D_80078EB2++;
     }
     D_80078DC8 = func_800214D0();
-    for (i = 0; i < D_80078DC8; i++) {
+    for (tick = 0; tick < D_80078DC8; tick++) {
         sActorUpdateTag++;
         if (sActorUpdateTag == 0) {
             sActorUpdateTag = 1;
@@ -115,27 +115,27 @@ void func_80047430(s32 arg0) {
             D_8007FC88 = 0;
             D_8007FC8C = 0;
             if (sSoundPage == 1 && sLevelIndex == 0xF && sTwoPlayerMode == 0) {
-                e = allocEntity();
-                if (e != NULL) {
+                spawned = allocEntity();
+                if (spawned != NULL) {
                     func_80013168();
                     requestSlotLoad(0xE);
-                    e->type = 0x1C2;
+                    spawned->type = 0x1C2;
                     D_80075F60 = 1;
                 }
             } else if (sSoundPage == 6 && sLevelIndex == 0xF && sTwoPlayerMode == 0) {
-                e = allocEntity();
-                if (e != NULL) {
+                spawned = allocEntity();
+                if (spawned != NULL) {
                     func_80013168();
                     requestSlotLoad(0xF);
-                    e->type = 0x1A2;
+                    spawned->type = 0x1A2;
                     D_80075F60 = 1;
                 }
             } else if (sSoundPage == 4 && sLevelIndex == 0xF && sTwoPlayerMode == 0) {
-                e = allocEntity();
-                if (e != NULL) {
+                spawned = allocEntity();
+                if (spawned != NULL) {
                     func_80013168();
                     requestSlotLoad(0xE);
-                    e->type = 0x1A2;
+                    spawned->type = 0x1A2;
                     D_80075F60 = 1;
                 }
             } else {
@@ -143,22 +143,22 @@ void func_80047430(s32 arg0) {
                     func_80058E20(0);
                 }
                 if (D_8007280C == 0) {
-                    e = allocEntity();
-                    if (e != NULL) {
+                    spawned = allocEntity();
+                    if (spawned != NULL) {
                         if (D_8006DFA0 == 0) {
                             D_80078EA8 = 1;
-                            e->type = 0x259;
-                            e->unk3C = 1;
+                            spawned->type = 0x259;
+                            spawned->unk3C = 1;
                         }
                     } else {
                         sLevelIndex--;
                     }
                 } else if (D_8007F99C[0] != 0) {
-                    e = allocEntity();
-                    if (e != NULL) {
+                    spawned = allocEntity();
+                    if (spawned != NULL) {
                         D_80078EA8 = 1;
-                        e->type = 0x259;
-                        e->unk3C = 1;
+                        spawned->type = 0x259;
+                        spawned->unk3C = 1;
                     } else {
                         sLevelIndex--;
                     }
@@ -167,35 +167,35 @@ void func_80047430(s32 arg0) {
                 }
                 if (sTwoPlayerMode != 0) {
                     if (D_80072804 != 0) {
-                        e = allocEntity();
-                        if (e != NULL) {
-                            e->type = 0x259;
-                            e->unk6E = 1;
-                            e->unk3C = 1;
+                        spawned = allocEntity();
+                        if (spawned != NULL) {
+                            spawned->type = 0x259;
+                            spawned->unk6E = 1;
+                            spawned->unk3C = 1;
                         }
                     } else if (D_8007280C != 0) {
                         if (D_8007F99C[1] != 0) {
-                            e = allocEntity();
-                            if (e != NULL) {
-                                e->type = 0x259;
-                                e->unk6E = 1;
-                                e->unk3C = 1;
+                            spawned = allocEntity();
+                            if (spawned != NULL) {
+                                spawned->type = 0x259;
+                                spawned->unk6E = 1;
+                                spawned->unk3C = 1;
                             }
                         }
                         if (D_8007F99C[2] != 0) {
-                            e = allocEntity();
-                            if (e != NULL) {
-                                e->type = 0x259;
-                                e->unk6E = 2;
-                                e->unk3C = 1;
+                            spawned = allocEntity();
+                            if (spawned != NULL) {
+                                spawned->type = 0x259;
+                                spawned->unk6E = 2;
+                                spawned->unk3C = 1;
                             }
                         }
                         if (D_80072808 == 0 && D_8007F99C[3] != 0) {
-                            e = allocEntity();
-                            if (e != NULL) {
-                                e->type = 0x259;
-                                e->unk6E = 3;
-                                e->unk3C = 1;
+                            spawned = allocEntity();
+                            if (spawned != NULL) {
+                                spawned->type = 0x259;
+                                spawned->unk6E = 3;
+                                spawned->unk3C = 1;
                             }
                         }
                     }
@@ -212,10 +212,10 @@ void func_80047430(s32 arg0) {
             }
         }
         if (sParticleState == 6) {
-            busy = D_80078DC4;
+            wasBusy = D_80078DC4;
             sParticleState = 1;
             D_8006DF38 = 1;
-            if (busy == 0) {
+            if (wasBusy == 0) {
                 func_80013168();
             }
             return;

@@ -83,6 +83,7 @@ void func_8003C458(Entity *self) {
     s16 x;
     s16 y;
     s32 angle;
+    s32 heading;
     u32 need;
     Particle *p;
     u16 i;
@@ -228,8 +229,9 @@ void func_8003C458(Entity *self) {
             }
         }
     } else if (hit->kind == 0x13D && hit->unk34 == 0 && sSoundPage == 6) {
-        need = getDifficultyLevel() != 0;
-        if (hit->unk85 >= need) {
+        {
+        u32 hard = getDifficultyLevel() != 0;
+        if (hit->unk85 >= hard) {
             effect = allocEntity();
             if (effect != 0) {
                 effect->kind = 0x3EE;
@@ -237,15 +239,18 @@ void func_8003C458(Entity *self) {
                 effect->y = hit->y;
             }
         }
+        }
     } else if (hit->kind == 0x13F && hit->unk34 == 0 && sSoundPage == 6) {
-        need = getDifficultyLevel() != 0;
-        if (hit->unk85 >= need) {
+        {
+        u32 hard = getDifficultyLevel() != 0;
+        if (hit->unk85 >= hard) {
             effect = allocEntity();
             if (effect != 0) {
                 effect->kind = 0x3EE;
                 effect->x = hit->x;
                 effect->y = hit->y;
             }
+        }
         }
     }
     if (hit->kind != 0x12D) {
@@ -266,7 +271,7 @@ void func_8003C458(Entity *self) {
                 effect->unk77 = 0x12;
                 effect->unk3C = 1;
                 effect->unk86 = 1;
-                effect->scaleX = effect->scaleY = effect->scaleZ = 0x333;
+                effect->scaleZ = effect->scaleY = effect->scaleX = 0x333;
             }
         } else if (hit->kind != 0x19D) {
             if ((u32)(hit->kind - 0x13A) < 3 || hit->kind == 0x13E || hit->kind == 0x13F || self->kind == 0x140) {
@@ -340,15 +345,17 @@ void func_8003C458(Entity *self) {
             }
         }
     }
-    angle = vectorToAngle(self->vx, self->vy) + 0x800;
+    heading = vectorToAngle(self->vx, self->vy);
+    p = sParticlePool;
+    angle = heading + 0x800;
     x = self->x;
     y = self->y;
     i = 0;
-    p = sParticlePool;
-    for (j = 0; j < 10; j++) {
+    for (j = 0;; j++) {
+        if (j < 10) {
         while (p->life != 0) {
-            i++;
             p++;
+            i++;
             if (i >= 0x1F5) {
                 j = 0x1F5;
                 break;
@@ -368,6 +375,9 @@ void func_8003C458(Entity *self) {
             p->x = x;
             p->y = y;
             p->r = p->g = p->b = shade;
+        }
+        } else {
+            break;
         }
     }
     D_800F9CB0[slot]++;

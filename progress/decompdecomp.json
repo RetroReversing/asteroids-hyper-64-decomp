@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795837481.0924,
- "revision": 2821,
+ "saved_at": 1795837690.020643,
+ "revision": 2824,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5763,7 +5763,7 @@
   },
   "51716:2147532292": {
    "vram": 2147532292,
-   "function": "func_8000BE04",
+   "function": "buildAndSendGfxTask",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5959,38 +5959,6 @@
     "-mhard-float",
     "-mfp64"
    ]
-  },
-  "98912:2147579488": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "isStateInputHeld",
-   "vram": 2147579488
-  },
-  "243980:2147724556": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "findHitInKindRange",
-   "vram": 2147724556
   }
  },
  "instructions": "",
@@ -6225,9 +6193,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_8000F114": "common_code_8000F114.h",
-  "code_80036BD0": "common_code_80036BD0.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -6455,10 +6421,10 @@
    "matched_by": "manual-63faff1b80f049de",
    "readable": true
   },
-  "func_8000BE04": {
+  "buildAndSendGfxTask": {
    "vram": 2147532292,
-   "best_score": 16720,
-   "best_by": "autopilot"
+   "matched_by": "manual-37c9c5a90a8f4d27",
+   "readable": true
   },
   "setScreenMode": {
    "vram": 2147533836,
@@ -7402,8 +7368,8 @@
   },
   "func_8001E8E0": {
    "vram": 2147608800,
-   "best_score": 14500,
-   "best_by": "autopilot"
+   "matched_by": "manual-3582e7b1bcdf446a",
+   "readable": false
   },
   "func_8001F040": {
    "vram": 2147610688,
@@ -7702,8 +7668,8 @@
   },
   "func_80030140": {
    "vram": 2147680576,
-   "best_score": 17599,
-   "best_by": "autopilot"
+   "matched_by": "manual-29de69c4158640f1",
+   "readable": false
   },
   "startNewGame": {
    "vram": 2147682420,
@@ -8452,8 +8418,8 @@
   },
   "func_8003C458": {
    "vram": 2147730520,
-   "best_score": 2370,
-   "best_by": "manual-3aae38aacd644e48"
+   "matched_by": "manual-3aae38aacd644e48",
+   "readable": false
   },
   "initLinkedChildEntity": {
    "vram": 2147733232,
@@ -9440,10 +9406,10 @@
    "matched_by": "permuter-103079215754",
    "readable": true
   },
-  "func_80047430": {
+  "updateLevelFrame": {
    "vram": 2147775536,
    "matched_by": "manual-fe6e4863aef54de8",
-   "readable": false
+   "readable": true
   },
   "func_80047A14": {
    "vram": 2147777044,
@@ -12599,7 +12565,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000BE04",
+   "name": "buildAndSendGfxTask",
    "vram": 2147532292,
    "size": 1544,
    "status": "open"
@@ -16217,7 +16183,7 @@
    "status": "open"
   },
   {
-   "name": "func_80047430",
+   "name": "updateLevelFrame",
    "vram": 2147775536,
    "size": 1508,
    "status": "open"
@@ -20095,6 +20061,12 @@
    "kind": "func"
   },
   {
+   "name": "buildAndSendGfxTask",
+   "address": 2147532292,
+   "size": 1544,
+   "kind": "func"
+  },
+  {
    "name": "setScreenMode",
    "address": 2147533836,
    "size": 292,
@@ -22516,6 +22488,12 @@
    "name": "resetLevelObjects",
    "address": 2147775268,
    "size": 268,
+   "kind": "func"
+  },
+  {
+   "name": "updateLevelFrame",
+   "address": 2147775536,
+   "size": 1508,
    "kind": "func"
   },
   {
@@ -26535,7 +26513,7 @@
   },
   {
    "address": 2147933968,
-   "type": "Gfx *",
+   "type": "Cmd *",
    "source": "match"
   },
   {
@@ -26875,7 +26853,7 @@
   },
   {
    "address": 2147966912,
-   "type": "Entity *",
+   "type": "Ent *",
    "source": "match"
   },
   {
@@ -26885,7 +26863,7 @@
   },
   {
    "address": 2147976568,
-   "type": "u8[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -26930,7 +26908,7 @@
   },
   {
    "address": 2147978712,
-   "type": "M2C_UNK",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -27065,7 +27043,7 @@
   },
   {
    "address": 2148006608,
-   "type": "u16[]",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -27265,7 +27243,7 @@
   },
   {
    "address": 2148080536,
-   "type": "SceneBuf *",
+   "type": "Dynamic *",
    "source": "match"
   },
   {

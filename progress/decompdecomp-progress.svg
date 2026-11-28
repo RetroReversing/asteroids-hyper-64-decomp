@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title desc">
-<title id="title">1,098 / 1,139 functions matched (96.4%)</title>
+<title id="title">1,103 / 1,139 functions matched (96.8%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="340" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">n64</text>
-<text x="20" y="59" font-size="16">1,098 / 1,139 functions matched (96.4%)</text>
+<text x="20" y="59" font-size="16">1,103 / 1,139 functions matched (96.8%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="771.203" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="774.715" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 1,098</text>
+<text x="36" y="118" font-size="13">Matched: 1,103</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 41</text>
+<text x="236" y="118" font-size="13">Attempt: 36</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 0</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -155,8 +155,8 @@
 <g><title>appendFillScreenDlist: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000BE04: {&#x27;attempt&#x27;: 1}</title>
-<rect x="480.000" y="160" width="8.000" height="8" fill="#bf8700"/>
+<g><title>buildAndSendGfxTask: {&#x27;matched&#x27;: 1}</title>
+<rect x="480.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setScreenMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="160" width="8.000" height="8" fill="#238636"/>
@@ -725,8 +725,8 @@
 <g><title>func_8001E8A0: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001E8E0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="780.000" y="180" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8001E8E0: {&#x27;matched&#x27;: 1}</title>
+<rect x="780.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8001F040: {&#x27;attempt&#x27;: 1}</title>
 <rect x="790.000" y="180" width="8.000" height="8" fill="#bf8700"/>
@@ -908,8 +908,8 @@
 <g><title>func_800300D8: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80030140: {&#x27;attempt&#x27;: 1}</title>
-<rect x="590.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80030140: {&#x27;matched&#x27;: 1}</title>
+<rect x="590.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>startNewGame: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="190" width="8.000" height="8" fill="#238636"/>
@@ -1322,8 +1322,8 @@
 <g><title>checkPlayerHit: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>findHitInKindRange: {&#x27;attempt&#x27;: 1}</title>
-<rect x="370.000" y="210" width="8.000" height="8" fill="#bf8700"/>
+<g><title>findHitInKindRange: {&#x27;matched&#x27;: 1}</title>
+<rect x="370.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>findTouchingEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="210" width="8.000" height="8" fill="#238636"/>
@@ -1358,8 +1358,8 @@
 <g><title>spawnSpark: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C458: {&#x27;attempt&#x27;: 1}</title>
-<rect x="490.000" y="210" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8003C458: {&#x27;matched&#x27;: 1}</title>
+<rect x="490.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initLinkedChildEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="210" width="8.000" height="8" fill="#238636"/>
@@ -1952,7 +1952,7 @@
 <g><title>resetLevelObjects: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80047430: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateLevelFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80047A14: {&#x27;matched&#x27;: 1}</title>
