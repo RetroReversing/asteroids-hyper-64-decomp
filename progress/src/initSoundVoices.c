@@ -20,7 +20,7 @@ typedef struct Voice {
 } Voice;
 
 void initEdgeParticlePosition(Voice *);
-void func_800332EC(void);
+void spawnLevelObjects(void);
 Voice *allocEntity(void);
 void func_80058E20(s32);
 extern s32 D_8006DF60;
@@ -72,6 +72,6 @@ extern s32 sLevelIndex;
             }
         }
     } else {
-        func_800332EC();
+        spawnLevelObjects();
     }
 }

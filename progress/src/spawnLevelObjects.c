@@ -33,12 +33,12 @@ extern s32 D_80075E08;
 extern s32 D_80075E0C;
 extern s32 D_80075E20;
 extern u8 sEnemyCounts[];
-extern Level332EC *D_80078D40;
-extern Spawn332EC *D_80078D50;
+extern Level332EC *sSpawnHeader;
+extern Spawn332EC *sSpawnEntries;
 extern u8 sTwoPlayerMode;
 extern s32 sSoundPage;
 
-void func_800332EC(void) {
+void spawnLevelObjects(void) {
     u16 i;
     u8 player;
     s32 type;
@@ -51,14 +51,14 @@ void func_800332EC(void) {
     D_80075E0C = 0;
     i = 0;
     while (1) {
-        if (i >= D_80078D40->count) {
+        if (i >= sSpawnHeader->count) {
             break;
         }
-        type = D_80078D50[i].type;
+        type = sSpawnEntries[i].type;
         obj = allocEntity();
         if (obj != NULL) {
             obj->type = type;
-            obj->spawn = &D_80078D50[i];
+            obj->spawn = &sSpawnEntries[i];
             if (sSoundPage == 5) {
                 obj->unk40 = obj->spawn->unk18;
             } else if (sTwoPlayerMode != 0) {

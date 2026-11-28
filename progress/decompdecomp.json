@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795826231.661501,
- "revision": 2669,
+ "saved_at": 1795826285.955724,
+ "revision": 2672,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5848,8 +5848,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "204688:2147685264": {
    "vram": 2147685264,
@@ -6163,8 +6162,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_8002D944": "common_code_8002D944.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -7777,7 +7775,7 @@
    "matched_by": "manual-98f646f5e86d49cd",
    "readable": true
   },
-  "func_800332EC": {
+  "spawnLevelObjects": {
    "vram": 2147693292,
    "matched_by": "manual-d12d27248dee4d21",
    "readable": false
@@ -8009,8 +8007,8 @@
   },
   "func_80037648": {
    "vram": 2147710536,
-   "best_score": 3840,
-   "best_by": "autopilot"
+   "matched_by": "manual-cbc89d0ccb524965",
+   "readable": false
   },
   "func_80037708": {
    "vram": 2147710728,
@@ -8514,8 +8512,8 @@
   },
   "func_8003DDF0": {
    "vram": 2147737072,
-   "best_score": 60,
-   "best_by": "permuter-103079215581"
+   "matched_by": "manual-81b3716542fa4432",
+   "readable": false
   },
   "turnActorTowardTarget": {
    "vram": 2147737188,
@@ -10032,10 +10030,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8004EB10": {
+  "handleEntityCollisions": {
    "vram": 2147805968,
    "matched_by": "manual-250d9c0db8f24b98",
-   "readable": false
+   "readable": true
   },
   "spawnLinkedEntity": {
    "vram": 2147806784,
@@ -14225,7 +14223,7 @@
    "status": "open"
   },
   {
-   "name": "func_800332EC",
+   "name": "spawnLevelObjects",
    "vram": 2147693292,
    "size": 772,
    "status": "open"
@@ -16931,7 +16929,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004EB10",
+   "name": "handleEntityCollisions",
    "vram": 2147805968,
    "size": 816,
    "status": "open"
@@ -20779,6 +20777,12 @@
    "kind": "func"
   },
   {
+   "name": "spawnLevelObjects",
+   "address": 2147693292,
+   "size": 772,
+   "kind": "func"
+  },
+  {
    "name": "updateBonusSpark",
    "address": 2147694064,
    "size": 408,
@@ -22612,6 +22616,12 @@
    "name": "initSoundOverrideEntity",
    "address": 2147805636,
    "size": 140,
+   "kind": "func"
+  },
+  {
+   "name": "handleEntityCollisions",
+   "address": 2147805968,
+   "size": 816,
    "kind": "func"
   },
   {
@@ -24847,6 +24857,18 @@
    "kind": "data"
   },
   {
+   "name": "sSpawnHeader",
+   "address": 2147978560,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sSpawnEntries",
+   "address": 2147978576,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "sSoundPage",
    "address": 2147978688,
    "size": 4,
@@ -25030,6 +25052,12 @@
    "name": "sSpawnLockTable",
    "address": 2148006616,
    "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sSparkCount",
+   "address": 2148006624,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -26234,6 +26262,11 @@
   {
    "address": 2148006616,
    "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2148006624,
+   "type": "u32",
    "source": "match"
   },
   {

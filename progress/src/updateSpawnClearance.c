@@ -6,7 +6,7 @@ u8 func_80027E24();
 u8 func_80027E34();
 u8 func_80027E44();
 void initAutoShieldLabel();
-s32 func_8004EB10();
+s32 handleEntityCollisions();
 extern s32 D_8006DF60;
 extern s32 D_80072804;
 extern s32 D_80072808;
@@ -113,7 +113,7 @@ typedef struct {
                 { initAutoShieldLabel(obj);
         if (sParticleState != 2) {
             gPlayerSpawnClear[obj->player] = 1;
-            func_8004EB10(obj, 300, 499);
+            handleEntityCollisions(obj, 300, 499);
         }
         return; }
             }
@@ -125,7 +125,7 @@ success:
         initAutoShieldLabel(obj);
         if (sParticleState != 2) {
             gPlayerSpawnClear[obj->player] = 1;
-            func_8004EB10(obj, 300, 499);
+            handleEntityCollisions(obj, 300, 499);
         }
         return;
     }

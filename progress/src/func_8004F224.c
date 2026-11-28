@@ -1,4 +1,4 @@
-extern s32 D_8007FAE0;
+extern s32 sSparkCount;
 typedef struct Spark {
     char pad0[0x34];
     s32 fading;
@@ -25,7 +25,7 @@ void func_8004F224(Spark *spark) {
             }
             spark->prev->next = spark->next;
             spark->active = 0;
-            D_8007FAE0--;
+            sSparkCount--;
         }
     } else {
         spark->red = spark->green = spark->blue += 8;

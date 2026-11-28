@@ -39,12 +39,13 @@ extern Entity *sEntityPool;
 extern s32 sSoundPage;
 extern u8 sActorUpdateTag[];
 extern s32 sTypeSizeTable[];
-extern u32 D_8007FAE0;
+extern u32 sSparkCount;
 
-s32 func_8004EB10(Entity *self, s32 minKind, s32 maxKind) {
-    u16 i;
+/* Checks the entity against each live entity in the kind range: on overlap it marks the entity hit, spawns a spark (up to 5 at a time), and either deflects the hit target or steers the entity's chain. */
+s32 handleEntityCollisions(Entity *self, s32 minKind, s32 maxKind) {
+    u16 index;
     Entity *other;
-    Entity *node;
+    Entity *spark;
     Entity *link;
     s16 angle = 0;
     u32 radius;
@@ -54,7 +55,7 @@ s32 func_8004EB10(Entity *self, s32 minKind, s32 maxKind) {
 
     other = sEntityPool;
     radius = (u32) (sTypeSizeTable[0x12] * self->scale) >> 12;
-    for (i = 0; i < 100; i++, other++) {
+    for (index = 0; index < 100; index++, other++) {
         if (other->kind >= minKind && other->kind <= maxKind && other != self && other->type != 0xFFFF && other->kind != 0xC8) {
             dx = self->x - other->x;
             dx *= dx;
@@ -70,31 +71,31 @@ s32 func_8004EB10(Entity *self, s32 minKind, s32 maxKind) {
                 if (other->kind != 0x1F4) {
                     self->unk76 = 1;
                 }
-                if (D_8007FAE0 < 5) {
+                if (sSparkCount < 5) {
                     playSoundEffect(9);
-                    node = allocEntity();
-                    if (node != NULL) {
-                        node->kind = 3;
-                        D_8007FAE0++;
-                        node->unk7A = 2;
-                        node->unk73 = 0x20;
-                        node->unk72 = 0x20;
-                        node->unk71 = 0x20;
-                        node->unk74 = 2;
-                        node->unk78 = 2;
-                        angle = node->unk1C = vectorToAngle(other->x - self->x, other->y - self->y) + 0x800;
+                    spark = allocEntity();
+                    if (spark != NULL) {
+                        spark->kind = 3;
+                        sSparkCount++;
+                        spark->unk7A = 2;
+                        spark->unk73 = 0x20;
+                        spark->unk72 = 0x20;
+                        spark->unk71 = 0x20;
+                        spark->unk74 = 2;
+                        spark->unk78 = 2;
+                        angle = spark->unk1C = vectorToAngle(other->x - self->x, other->y - self->y) + 0x800;
                         for (link = self; link->next != NULL; link = link->next) {
                         }
-                        link->next = node;
-                        node->prev = link;
+                        link->next = spark;
+                        spark->prev = link;
                     }
                 }
                 if (self->unk78 == 1) {
-                    for (node = self; node->prev != NULL; node = node->prev) {
+                    for (spark = self; spark->prev != NULL; spark = spark->prev) {
                     }
                     self->unk7B++;
-                    node->velX = angleSin(angle) * 2;
-                    node->velY = angleCos(angle) * 2;
+                    spark->velX = angleSin(angle) * 2;
+                    spark->velY = angleCos(angle) * 2;
                 } else if (other->kind != 0x130 && sSoundPage != 5) {
                     if (other->next != NULL) {
                         if (other->next->kind == 0x258) {

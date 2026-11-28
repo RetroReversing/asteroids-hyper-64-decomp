@@ -44,11 +44,11 @@ extern s32 D_8007280C;
 extern u32 D_80078B30;
 extern char D_80078B34[];
 extern char D_80078C28[];
-extern s32 D_80078D40;
+extern s32 sSpawnHeader;
 extern s32 D_80078D44;
 extern s32 D_80078D48;
 extern s32 D_80078D4C;
-extern s32 D_80078D50;
+extern s32 sSpawnEntries;
 extern s32 D_80078D54;
 extern s32 D_80078D58;
 extern u32 sLevelIndex;
@@ -282,11 +282,11 @@ block_50:
     M2C_FIELD((temp_v1 + 1), s8 *, 1) = 0;
     var_s6 = 0;
     D_80078B30 = loadAssetFromRom((s32) &sp10);
-    D_80078D40 = func_80019FCC();
+    sSpawnHeader = func_80019FCC();
     D_80078D44 = func_80019FDC();
     D_80078D48 = func_80019FEC();
     D_80078D4C = func_80019FFC();
-    D_80078D50 = func_8001A00C();
+    sSpawnEntries = func_8001A00C();
     D_80078D54 = func_8001A01C();
     D_80078D58 = func_8001A02C();
     var_v0_3 = 0 & 0xFFFF;
@@ -296,7 +296,7 @@ block_50:
         var_v0_3 = var_s6 & 0xFFFF;
     } while ((u32) (var_s6 & 0xFFFF) < 7U);
     var_s6_2 = 0;
-    if (M2C_FIELD(D_80078D40, u32 *, 0x14) != 0) {
+    if (M2C_FIELD(sSpawnHeader, u32 *, 0x14) != 0) {
         var_s3 = 0;
         do {
             temp_s5 = (var_s6_2 & 0xFFFF) * 0x50;
@@ -304,7 +304,7 @@ loop_56:
             temp_v0 = var_s3 & 0xFFFF;
             temp_s1 = (temp_v0 * 4) + D_80078B34;
             if (strCompare(*temp_s1, &D_8000622C) != 0) {
-                temp_s0 = func_800453A0(D_80078D44 + (*(s32 *)(temp_s5 + D_80078D50) * 0x58));
+                temp_s0 = func_800453A0(D_80078D44 + (*(s32 *)(temp_s5 + sSpawnEntries) * 0x58));
                 if (func_80058D80(*temp_s1, temp_s0, func_80058D60(*temp_s1)) != 0) {
                     var_s3 += 1;
                     goto loop_56;
@@ -337,18 +337,18 @@ block_68:
                     temp_v1_3 = (var_v0_4 * 8) + &sSoundQueue;
                     if (M2C_FIELD(temp_v1_3, s32 *, 0) != 0x2710) {
                         M2C_FIELD(temp_v1_3, u8 *, 6) += 1;
-                        M2C_FIELD((temp_s5 + D_80078D50), s32 *, 0x20) = (s32) M2C_FIELD(temp_v1_3, s32 *, 0);
+                        M2C_FIELD((temp_s5 + sSpawnEntries), s32 *, 0x20) = (s32) M2C_FIELD(temp_v1_3, s32 *, 0);
                     }
                 }
             }
             var_s6_2 += 1;
             var_s3 = 0;
-        } while ((u32) (var_s6_2 & 0xFFFF) < (u32) M2C_FIELD(D_80078D40, u32 *, 0x14));
+        } while ((u32) (var_s6_2 & 0xFFFF) < (u32) M2C_FIELD(sSpawnHeader, u32 *, 0x14));
     }
     var_s6_3 = 0;
 loop_72:
     temp_s0_2 = var_s6_3 & 0xFFFF;
-    if (temp_s0_2 < (u32) M2C_FIELD(D_80078D40, u32 *, 0x1C)) {
+    if (temp_s0_2 < (u32) M2C_FIELD(sSpawnHeader, u32 *, 0x1C)) {
         if (D_8006DFA0 != 0) {
             var_s6_3 += 1;
         } else if (sSoundPage == 5) {
@@ -387,7 +387,7 @@ loop_72:
     }
     var_fp = D_80078D54;
     var_s6_4 = 0;
-    if (M2C_FIELD(D_80078D40, u32 *, 0x18) != 0) {
+    if (M2C_FIELD(sSpawnHeader, u32 *, 0x18) != 0) {
         var_s5 = var_fp + 0x17;
         do {
             if (D_8006DFA0 == 0) {
@@ -442,7 +442,7 @@ loop_99:
             var_s6_4 += 1;
             var_s5 += 0x50;
             var_fp += 0x50;
-        } while ((u32) (var_s6_4 & 0xFFFF) < (u32) M2C_FIELD(D_80078D40, u32 *, 0x18));
+        } while ((u32) (var_s6_4 & 0xFFFF) < (u32) M2C_FIELD(sSpawnHeader, u32 *, 0x18));
     }
     return 1;
 }

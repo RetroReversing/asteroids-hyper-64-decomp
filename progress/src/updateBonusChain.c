@@ -30,7 +30,7 @@ u8 func_80027DE8();
 u8 func_80027E24();
 u8 func_80027E34();
 u8 func_80027E44();
-s32 func_8004EB10();
+s32 handleEntityCollisions();
 extern s32 D_8007FAA0;
 extern s32 D_8007FAA4;
 extern s32 D_8007FAA8;
@@ -102,7 +102,7 @@ void updateBonusChain(Obj *head) {
         head->unk18 += 0x14;
         head->unk14 += 0xC;
         head->unk1C += 0xC;
-        func_8004EB10(head, 0x12C, 0x1F3);
+        handleEntityCollisions(head, 0x12C, 0x1F3);
         if (D_8007FAE4[levelIndex] < head->unk7B) {
             playSoundEffect(8);
         }
