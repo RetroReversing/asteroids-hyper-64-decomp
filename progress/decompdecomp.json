@@ -5959,6 +5959,19 @@
     "-mhard-float",
     "-mfp64"
    ]
+  },
+  "406836:2147887412": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "waitForPiAccessQueue",
+   "vram": 2147887412
   }
  },
  "instructions": "",
@@ -6193,7 +6206,8 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h"
+  "local_source_103079216336": "common_local_source_103079216336.h",
+  "code_80051EDC_063534": "common_code_80051EDC_063534.h"
  },
  "functions": {
   "disableInterrupts": {

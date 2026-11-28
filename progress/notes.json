@@ -1009,15 +1009,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:b2bddde6246606dcdfabc333bb7ff8c3934d6bf481ce2d4b52bdbb319ed0d4ad"
  },
  {
-  "function": "waitForPiAccessQueue",
-  "text": "Autopilot matched from saved near miss",
-  "by": "autopilot",
-  "created_at": 1795257623.61208,
-  "score_before": 120,
-  "score_after": 0,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:35ec7a1af95f4ff583064fd2e4b3e344c596acb5f92e8fd9904cc2cef8e7e8ab"
- },
- {
   "function": "osDestroyThread",
   "text": "Autopilot matched from saved near miss",
   "by": "autopilot",
@@ -3422,5 +3413,14 @@
   "score_before": 28245,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:d0cd54b97379e0f1e4abc82a524d8b721006fcfa9ed68768e0ba2f7417461b63"
+ },
+ {
+  "function": "waitForPiAccessQueue",
+  "text": "Autopilot matched from saved near miss",
+  "by": "autopilot",
+  "created_at": 1795257623.61208,
+  "score_before": 120,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:35ec7a1af95f4ff583064fd2e4b3e344c596acb5f92e8fd9904cc2cef8e7e8ab"
  }
 ]
