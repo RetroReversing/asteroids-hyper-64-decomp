@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795841306.447723,
- "revision": 2844,
+ "saved_at": 1795841623.4760058,
+ "revision": 2845,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5984,6 +5984,22 @@
     "-mhard-float",
     "-mfp32"
    ]
+  },
+  "318032:2147798608": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "updateFragmentFade",
+   "vram": 2147798608
   }
  },
  "instructions": "",
@@ -6221,7 +6237,8 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h"
+  "local_source_103079216336": "common_local_source_103079216336.h",
+  "code_80036BD0": "common_code_80036BD0.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -9912,7 +9929,7 @@
   "updateFragmentFade": {
    "vram": 2147798608,
    "matched_by": "permuter-103079215851",
-   "readable": false
+   "readable": true
   },
   "updateGrowingEffect": {
    "vram": 2147798708,
