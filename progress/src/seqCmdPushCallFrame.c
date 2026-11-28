@@ -23,7 +23,7 @@ typedef struct Unk8008C864 {
     f32 u128[4];
 } Unk8008C864;
 
-u8 *func_80068120(Unk8008C864 *arg0, u8 *arg1) {
+u8 *seqCmdPushCallFrame(Unk8008C864 *arg0, u8 *arg1) {
     u8 i = arg0->uDB;
     arg0->u120[i] = *arg1++;
     (&arg0->uE0[0])[i] = arg1;

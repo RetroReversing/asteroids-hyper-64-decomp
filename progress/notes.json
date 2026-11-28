@@ -553,6 +553,14 @@
   "score_after": null
  },
  {
+  "function": "__osContAddressCrc",
+  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 108-byte function fingerprint f956afbbff1ef026d5319e258ff21e30e0be90d6; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1795257077.562575,
+  "score_before": null,
+  "score_after": null
+ },
+ {
   "function": "__osContDataCrc",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 124-byte function fingerprint 02be8481f51ed0690b7cd6cae040465f68f61c1b; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
@@ -1001,7 +1009,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:b2bddde6246606dcdfabc333bb7ff8c3934d6bf481ce2d4b52bdbb319ed0d4ad"
  },
  {
-  "function": "func_80062934",
+  "function": "waitForPiAccessQueue",
   "text": "Autopilot matched from saved near miss",
   "by": "autopilot",
   "created_at": 1795257623.61208,
@@ -3414,13 +3422,5 @@
   "score_before": 28245,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:d0cd54b97379e0f1e4abc82a524d8b721006fcfa9ed68768e0ba2f7417461b63"
- },
- {
-  "function": "__osContAddressCrc",
-  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 108-byte function fingerprint f956afbbff1ef026d5319e258ff21e30e0be90d6; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
-  "by": "autopilot",
-  "created_at": 1795257077.562575,
-  "score_before": null,
-  "score_after": null
  }
 ]

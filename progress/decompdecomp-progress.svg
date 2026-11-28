@@ -2954,7 +2954,7 @@
 <g><title>func_800628E0: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80062934: {&#x27;matched&#x27;: 1}</title>
+<g><title>waitForPiAccessQueue: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800629A0: {&#x27;matched&#x27;: 1}</title>
@@ -3317,7 +3317,7 @@
 <g><title>func_80068114: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80068120: {&#x27;matched&#x27;: 1}</title>
+<g><title>seqCmdPushCallFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>stepActorKeyframe: {&#x27;matched&#x27;: 1}</title>

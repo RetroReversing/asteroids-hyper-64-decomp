@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795835875.475851,
- "revision": 2811,
+ "saved_at": 1795836071.2882922,
+ "revision": 2814,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5959,38 +5959,6 @@
     "-mhard-float",
     "-mfp64"
    ]
-  },
-  "324528:2147805104": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "initSoundPageObject",
-   "vram": 2147805104
-  },
-  "395232:2147875808": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "__osContAddressCrc",
-   "vram": 2147875808
   }
  },
  "instructions": "",
@@ -6225,9 +6193,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80036BD0": "common_code_80036BD0.h",
-  "code_80051EDC_0607E0": "common_code_80051EDC_0607E0.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -10960,10 +10926,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80062934": {
+  "waitForPiAccessQueue": {
    "vram": 2147887412,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800629A0": {
    "vram": 2147887520,
@@ -11500,7 +11466,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80068120": {
+  "seqCmdPushCallFrame": {
    "vram": 2147909920,
    "matched_by": "autopilot",
    "readable": false
@@ -18227,7 +18193,7 @@
    "status": "open"
   },
   {
-   "name": "func_80062934",
+   "name": "waitForPiAccessQueue",
    "vram": 2147887412,
    "size": 108,
    "status": "open"
@@ -18953,7 +18919,7 @@
    "status": "open"
   },
   {
-   "name": "func_80068120",
+   "name": "seqCmdPushCallFrame",
    "vram": 2147909920,
    "size": 108,
    "status": "open"
@@ -23977,6 +23943,12 @@
    "kind": "func"
   },
   {
+   "name": "waitForPiAccessQueue",
+   "address": 2147887412,
+   "size": 108,
+   "kind": "func"
+  },
+  {
    "name": "__osDevMgrMain",
    "address": 2147887568,
    "size": 952,
@@ -24400,6 +24372,12 @@
    "name": "readEffectSpinParams",
    "address": 2147909548,
    "size": 116,
+   "kind": "func"
+  },
+  {
+   "name": "seqCmdPushCallFrame",
+   "address": 2147909920,
+   "size": 108,
    "kind": "func"
   },
   {
@@ -25813,6 +25791,12 @@
    "kind": "data"
   },
   {
+   "name": "sPiAccessQueueReady",
+   "address": 2148016848,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "sViClock",
    "address": 2148021432,
    "size": 4,
@@ -27165,6 +27149,11 @@
   {
    "address": 2148016832,
    "type": "s32[]",
+   "source": "match"
+  },
+  {
+   "address": 2148016848,
+   "type": "s32",
    "source": "match"
   },
   {
