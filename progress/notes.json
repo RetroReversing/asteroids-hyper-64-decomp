@@ -1491,7 +1491,7 @@
   "score_after": 60
  },
  {
-  "function": "func_800300D8",
+  "function": "checkControllerPakSpace",
   "text": "Compiler detection: func_800300D8's saved C scores 179 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 209 under its own settings. Evidence: 9 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "permuter-103079215405",
   "created_at": 1795568369.646676,
@@ -3437,7 +3437,16 @@
   "by": "claude-haiku-34",
   "created_at": 1795838496.3321369,
   "score_before": 960,
-  "score_after": 740,
+  "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:0e7a9b7c764224730fbe06cd5e894274dbfd184ed1008f7314f8ab694fa4b53a"
+ },
+ {
+  "function": "func_8001D9CC",
+  "text": "Hand-off of func_8001D9CC: best 105 (2 differing rows) in /tmp/dd-s55-791df961f3de7521/work/w3.c.\n\nRemaining rows (marker | target | candidate):\n  < | move $s4, $s5 | \n  r | move $s5, $s3 | move $s4, $s5\n\nRegister pairs (explain_regs.py):\n  $s4 where the target has $s5 (1 row):\n  why not $s5: $s5 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s5 where the target has $s3 (1 row):\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - m2c draft saved best: 16901\n  - typed rewrite (init f32 scale[3] block, s16 corner locals the compiler spills, float literals, GfxCmd/Vtx structs): 3870\n  - one-shot weight ladder on the blue assignment of the type-1 override: 3015; offset before the getter call and a red wrapper: 1925\n  - colour group below the corner values in every arm: 740; one more ladder level, offset after the call in arm 0: 430\n  - offset after the override in arm 2, override as r = g; g = b: 105\n  - s8/u16/s32 colour types, chained zeros, swap temporaries, xor, r &= 0, switch or while-break override: no gain\n  - empty fence before/after an arm colour block: 435-1935 (stops sched2 moving corner stores)\n  - fence after the zero initialisers plus g = b in arm 0: 460; wider s32 tex local: 1015\n  - -fno-cse-follow-jumps: 1520; -fno-rerun-cse-after-loop: 105, with the fence 350 (diagnostic only)\n  - prove_chain from the 105 best, capped (15 of 2516 children all families; 24 of 187 in four families): no gain, rest unjudged\n\nFindings:\nOne move missing: the type-1 override needs both 'r = g' and 'g = b' (s4=s5; s5=s3) then b = 0xFF. cse1 deletes g = b because g and b are both known 0. A do { } while (0) after the zero initialisers keeps it through cse1 but cse2 (ignores loop notes) turns it into a self-copy. Hypothesis: b's zero is not visible to cse in the original (a surviving label between init and that arm). Arm 0 s5=s3 and arm 1 move s5,zero already match. The weight ladders are scaffolding for allocation order b > r > g. Source is the app's saved best. Learning: docs/learnings/function/arm-colour-group-below-corner-constants.md; family arm_constant_run_shift (decomp-repair v0.6.525, app pin was v0.6.477).",
+  "by": "manual-6ed12770cab84822",
+  "created_at": 1795840030.6105669,
+  "score_before": 17134,
+  "score_after": 105,
+  "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:f6c91c47acd123f85623dfc9e0cdc66e79587050107f31ca1c34d9eb09e7eb99"
  }
 ]

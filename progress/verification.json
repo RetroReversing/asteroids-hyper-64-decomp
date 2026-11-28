@@ -4209,6 +4209,106 @@
    "unit": "local_source_103079215157",
    "mode": "rom"
   },
+  "func_8000CBA0": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
+   },
+   "symbols_sha256": "b803c6a1df3d13e202a30c89115ca8aed620fd6682037e04e6eb8e0f1989b672",
+   "recorded_at": 1795839644.818023,
+   "attempt_id": 103079241310,
+   "source_sha256": "0ebded361d7ecc106b5b9af8fb81a6b31ff559780a46c34d93e593fac1b9613c",
+   "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
+   "context_version": 227,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp32"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe",
+     "game_code": "NAHE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
+     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "language": "c",
+    "context_unit": "local_source_103079215159",
+    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
+    "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
+   },
+   "target_sha256": "ec6924898af4349b365b92aa8c014043c3bb2bff6373c161590629d2761bc7d4",
+   "relocations_sha256": "25f8c457a773e2aff534a57993934b47c407ce93f39420e25c8196d47f75c8fe",
+   "vram": 2147535776,
+   "unit": "local_source_103079215159",
+   "mode": "rom"
+  },
   "updateLevelTransition": {
    "format": 1,
    "verdict": "exact",
@@ -4753,7 +4853,7 @@
    "unit": "local_source_103079215166",
    "mode": "rom"
   },
-  "func_8000E0F8": {
+  "swapNibblesInBuffer": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -4763,10 +4863,10 @@
     "platform": "n64",
     "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
    },
-   "symbols_sha256": "989cc5b3421480ea1a6dc44b7a61b6446161559ac923a9a8891246c861541740",
-   "recorded_at": 1795830369.1313589,
-   "attempt_id": 103079240992,
-   "source_sha256": "4890d5bab44764ebaa60f682628e9325ac179cc9ad4105ed0f80e8881f949ca0",
+   "symbols_sha256": "3970205317330e17a077e25682149591a7d3aeec06409870fe1db4a49c40d631",
+   "recorded_at": 1795840033.67755,
+   "attempt_id": 103079241311,
+   "source_sha256": "08dc4d1655af34d7083f62fdb67167a46d2203752d05ba5d0a084cb514af84f9",
    "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
    "context_version": 170,
    "compiler": {
@@ -4808,7 +4908,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -4817,32 +4917,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
-     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64"
-    ],
-    "language": "c",
     "context_unit": "local_source_103079215167",
     "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
     "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
@@ -4951,6 +5025,106 @@
    "relocations_sha256": "ca409478496061c18b28204616205c042e9bd14e86f09d1de2b80219773e4a76",
    "vram": 2147545364,
    "unit": "local_source_103079215169",
+   "mode": "rom"
+  },
+  "func_8000F190": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
+   },
+   "symbols_sha256": "3970205317330e17a077e25682149591a7d3aeec06409870fe1db4a49c40d631",
+   "recorded_at": 1795840020.799995,
+   "attempt_id": 103079241312,
+   "source_sha256": "e5f8ed711ff1e9bd2f31dbfa8d72b068ed0ee984b9e48c325d883d7f9c04c7f2",
+   "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
+   "context_version": 228,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp32"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe",
+     "game_code": "NAHE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
+     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "language": "c",
+    "context_unit": "local_source_103079215170",
+    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
+    "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
+   },
+   "target_sha256": "ccc99a21a3bd5589f041c7f7d640cb158ce8206362730994111c4eff51d45af2",
+   "relocations_sha256": "209bfcacc3b8b6fa01b39174770f8aa166ef12d7d35d2e7337c8d8ef1a75cba0",
+   "vram": 2147545488,
+   "unit": "local_source_103079215170",
    "mode": "rom"
   },
   "func_8000F848": {
@@ -5931,6 +6105,106 @@
    "target_sha256": "69853a88bc47ff6194975204cc36c4834ebc3fb771b536cc4d3106518e51adb9",
    "relocations_sha256": "c376b1d6f218c70d436bafb5d32914e49f212a3837a3ce0851054c6c2ed36f51",
    "vram": 2147548468,
+   "unit": "code_8000F114",
+   "mode": "rom"
+  },
+  "func_8000FD60": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
+   },
+   "symbols_sha256": "b803c6a1df3d13e202a30c89115ca8aed620fd6682037e04e6eb8e0f1989b672",
+   "recorded_at": 1795839530.469205,
+   "attempt_id": 103079241309,
+   "source_sha256": "ea2ae6ade6e7d8b2ba9e1a2a85b7bbc76021539a6403c267895528453ea49d48",
+   "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe",
+     "game_code": "NAHE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
+     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
+    "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
+   },
+   "target_sha256": "8bfd0db435bb7c96c9f314a44f0a45fc73a9519dea87b6cae6f7dead61342b5e",
+   "relocations_sha256": "4e7007d00c515dd48dff91cbfa0299d7b2fe9f98f020ea30714ca2f0fd15b4a5",
+   "vram": 2147548512,
    "unit": "code_8000F114",
    "mode": "rom"
   },
@@ -9461,6 +9735,106 @@
    "target_sha256": "7fc5e193f8adc950733f43fcb6b7afb611f2471d0c8bc4d143dc9a0c31722753",
    "relocations_sha256": "15d5ed0895479e0c061589da5ec122ab8601191924bd3fc3ebd7238a725528e2",
    "vram": 2147557488,
+   "unit": "code_8000F114",
+   "mode": "rom"
+  },
+  "func_8001212C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
+   },
+   "symbols_sha256": "3970205317330e17a077e25682149591a7d3aeec06409870fe1db4a49c40d631",
+   "recorded_at": 1795840032.178439,
+   "attempt_id": 103079241313,
+   "source_sha256": "f4469214062e767a4539a080e31dc624418a687024c2f46379ce9fe3ef7d0ca2",
+   "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe",
+     "game_code": "NAHE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
+     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
+    "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
+   },
+   "target_sha256": "3d66323c4a32362fc3d71fc8cacd54254623e06387da56df1efe1b93673046b8",
+   "relocations_sha256": "48cdff37cd52671d48d5e61e9d5e3a7d5ce2637ee4b3b9604c99e54c51dac2d0",
+   "vram": 2147557676,
    "unit": "code_8000F114",
    "mode": "rom"
   },
@@ -22893,7 +23267,7 @@
    "unit": "code_8002D944",
    "mode": "rom"
   },
-  "func_800300D8": {
+  "checkControllerPakSpace": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -22903,10 +23277,10 @@
     "platform": "n64",
     "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
    },
-   "symbols_sha256": "989cc5b3421480ea1a6dc44b7a61b6446161559ac923a9a8891246c861541740",
-   "recorded_at": 1795830374.556711,
-   "attempt_id": 103079241031,
-   "source_sha256": "0fd0cdf3771a087ea3286e9ce344b7edb9bb53901b9f52ebecfd4e254dbe11ee",
+   "symbols_sha256": "67549794da7ad27fc52866a399bef82e6b1cc577021c314b5cd0f0c05ad8b765",
+   "recorded_at": 1795840207.235169,
+   "attempt_id": 103079241314,
+   "source_sha256": "570d694c5174f502de0733797acceb563bd78a831ec33c9e5243ae28fea0319b",
    "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
    "context_version": 46,
    "compiler": {
@@ -22948,7 +23322,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -22957,32 +23331,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
-     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64"
-    ],
-    "language": "c",
     "context_unit": "local_source_103079215405",
     "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
     "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
@@ -65253,7 +65601,7 @@
    "unit": "local_source_103079215922",
    "mode": "rom"
   },
-  "func_80054560": {
+  "updateDriftingActorState": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -65263,48 +65611,52 @@
     "platform": "n64",
     "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
    },
-   "symbols_sha256": "4c601dc631265ff7b03c2e2c2e6d3372358529df39f06d1e49c02b8fb36be770",
-   "recorded_at": 1795257640.325821,
-   "attempt_id": 103079215904,
-   "source_sha256": "697eb3d67d95b7a18a442952852904ac2a063874a6cbefe8f5d2653014a676a1",
+   "symbols_sha256": "b803c6a1df3d13e202a30c89115ca8aed620fd6682037e04e6eb8e0f1989b672",
+   "recorded_at": 1795839429.487369,
+   "attempt_id": 103079241308,
+   "source_sha256": "159725c72b4a59d91344e76ab9acdc6bace3870e01c832e9284ece6e3f0cc1fa",
    "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
    "context_version": 1,
    "compiler": {
-    "toolchain": "gcc-2.7.2-kmc",
+    "toolchain": "sn-n64-281",
     "flags": [
      "-G0",
      "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2"
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
     ],
     "timeout": 20
    },
    "compiler_identity": {
-    "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "026375ea53729911b8696bf22d865f456ada3f5f0f046cf526de08e2657cbf40",
-    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
     "executables": {
-     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
-     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
-     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
     }
    },
    "settings": {
     "mode": "rom",
     "platform": "n64",
     "compiler": {
-     "toolchain": "gcc-2.7.2-kmc",
+     "toolchain": "sn-n64-281",
      "flags": [
       "-G0",
       "-mips3",
-      "-mgp32",
-      "-mfp32",
-      "-O2"
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -65313,23 +65665,8 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "15e8fb22810d7914188643b45b306dd8c980e892c87fc3b92ab66645816d394d",
+    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
     "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
    },
    "target_sha256": "c48e8c74742af2e1228dd0ca16677b1396186d9070019cc7e2ea10bdfdcf1a02",
@@ -91336,14 +91673,16 @@
   "fe30d9fd8832973893cf4eb8418ce15489c85e3feaa56367acfe5eb3d4662fd7": "s32 osContGetReadData();\ns32 osContStartReadData();\ns32 osRecvMesg();\nextern u16 D_800F0EB8;\nextern char D_800F0ED0[];\nextern u16 *D_800F0EE8;\nextern s32 sPadConnected;\nextern char sPfsMessageQueue[];\n/* Polls the controller-pak message queue, then for each of the four ports that is present, clears the masked bits in its saved state word. */ u16 **refreshPfsPortState(s32 keepMask)\n{\n  s32 port;\n  u16 *statePtr;\n  u16 stateValue;\n  u16 *maskPtr;\n  u16 **statePtrPtr;\n  s32 *presentPtr;\n  s32 clearMask;\n  osContStartReadData(sPfsMessageQueue);\n  osRecvMesg(sPfsMessageQueue, 0, 1);\n  osContGetReadData(D_800F0ED0);\n  port = 0;\n  clearMask = ~keepMask;\n  maskPtr = &D_800F0EB8;\n  statePtrPtr = &D_800F0EE8;\n  presentPtr = &sPadConnected;\n  do\n  {\n    if (*presentPtr != 0)\n    {\n      statePtr = *statePtrPtr;\n      stateValue = *statePtr;\n      *statePtr = stateValue & ((~(*maskPtr)) | clearMask);\n      *maskPtr = stateValue;\n    }\n    maskPtr += 1;\n    statePtrPtr += 1;\n    presentPtr += 1;\n    port += 1;\n  }\n  while (port < 4);\n  return &D_800F0EE8;\n}\n",
   "e8e86ac61844c5c1f88c7b33cbc43c5b9a0d9c3a1a06dba5c91c2868442ef3e7": "s32 osMotorInit();\ns32 osPfsInitPak();\ns32 osPfsIsPlug();\nextern char sPfsPaks[];\nextern char sPakReady[];\nextern char sPfsMessageQueue[];\nextern u8 sRumbleReady[];\n\n/* Clears pak and rumble ready flags, then probes controller ports for controller paks and rumble paks; nonzero firstPortOnly probes port 0 only. */ /* Clears pak and rumble ready flags, then probes controller ports for controller paks and rumble paks; nonzero firstPortOnly probes port 0 only. */ s32 initPakDevices(s32 firstPortOnly)\n{\n  u8 pluggedMask;\n  s32 port;\n  s8 *rumbleFlag;\n  u8 *pakFlag;\n  s32 result;\n  s32 portResult;\n\n  port = 0;\n  pluggedMask = 0;\n  do\n  {\n    rumbleFlag = port + sRumbleReady;\n    pakFlag = port + sPakReady;\n    port += 1;\n    *rumbleFlag = 0;\n    *pakFlag = 0;\n  }\n  while (port < 4);\n  if (firstPortOnly == 0)\n  {\n    osPfsIsPlug(sPfsMessageQueue, &pluggedMask);\n    port = 0;\n    do\n    {\n      if ((((s32) pluggedMask) >> port) & 1)\n      {\n        portResult = osPfsInitPak(sPfsMessageQueue, ((char *) sPfsPaks) + (port * 0x68), port);\n        if (portResult == 0)\n        {\n          sPakReady[port] = 1;\n        }\n        else if (portResult == 0xB && osMotorInit(sPfsMessageQueue, ((char *) sPfsPaks) + (port * 0x68), port) == 0)\n        {\n          sRumbleReady[port] = 1;\n        }\n      }\n      port += 1;\n    }\n    while (port < 4);\n    return 0;\n  }\n  osPfsIsPlug(sPfsMessageQueue, &pluggedMask);\n  result = osPfsInitPak(sPfsMessageQueue, sPfsPaks, 0);\n  if (result == 0)\n  {\n    sPakReady[0] = 1;\n    result = 3;\n  }\n  else if (result == 0xB)\n  {\n    result = osMotorInit(sPfsMessageQueue, sPfsPaks, 0);\n    if (result == 0)\n    {\n      sRumbleReady[0] = 1;\n    }\n    else\n    {\n      result = 2;\n    }\n  }\n  else if (result == 1)\n  {\n    result = 0;\n  }\n  else if (result == 4 || result == 0xA)\n  {\n    result = 2;\n  }\n  return result;\n}\n",
   "1ecc9ce1b72f9efc237e2702065b1a5a5618a89cfc4f726a02cba705665b40bd": "s32 osMotorInit();\ns32 osPfsInitPak();\ns32 osPfsIsPlug();\nextern char sPfsPaks[];\nextern u8 D_800F10C0[];\nextern char sPakReady[];\nextern char sPfsMessageQueue[];\nextern u8 sRumbleReady[];\n\n/* Clears the pak and rumble flags, initialises the pak on each plugged-in controller port, and returns whether the requested port's flag is set. */ s32 initControllerPaks(s32 arg0)\n{\n  u8 pluggedMask;\n  s32 channel;\n  s8 *flag;\n  u8 *flagAlt;\n  s32 initResult;\n\n  channel = 0;\n  pluggedMask = 0;\n  do\n  {\n    flag = channel + sRumbleReady;\n    flagAlt = channel + sPakReady;\n    channel += 1;\n    *flag = 0;\n    *flagAlt = 0;\n  }\n  while (channel < 4);\n  osPfsIsPlug(sPfsMessageQueue, &pluggedMask);\n  channel = 0;\n  do\n  {\n    if ((((s32) pluggedMask) >> channel) & 1)\n    {\n      initResult = osPfsInitPak(sPfsMessageQueue, ((char *) sPfsPaks) + (channel * 0x68), channel);\n      if (initResult == 0)\n      {\n        flag = channel + sPakReady;\n        *flag = 1;\n      }\n      else if (initResult == 0xB && osMotorInit(sPfsMessageQueue, ((char *) sPfsPaks) + (channel * 0x68), channel) == 0)\n      {\n        flag = channel + sRumbleReady;\n        *flag = 1;\n      }\n    }\n    channel += 1;\n  }\n  while (channel < 4);\n  flagAlt = sRumbleReady;\n  return (*((*(arg0 + D_800F10C0)) + flagAlt)) == 1;\n}\n",
+  "0ebded361d7ecc106b5b9af8fb81a6b31ff559780a46c34d93e593fac1b9613c": "typedef struct { u16 button; s8 stick_x; s8 stick_y; u8 errno_; } Pad;\ntypedef struct { u8 b[0x40]; } Mtx;\ntypedef struct { f32 v[3]; } F3;\ntypedef struct { s8 c[3]; } C3;\ntypedef struct { s32 *p[8]; } AxisTable;\n\nvoid *memSet();\nvoid setSoundPage(), func_800119A0(), func_800119E8(), func_80011A30(), func_80011A78();\nvoid guPosition(Mtx *, f32, f32, f32, f32, f32, f32, f32);\nPad **refreshPfsPortState();\nPad **readControllerPorts();\ns32 initPakDevices();\nvoid updateCheatCodeInput();\nvoid setAllSoundsMutedAlt(), initAllRumblePaks(), loadRequestedSlot(), updateLevelTransition(), endFrameCleanup();\nvoid func_8000DB60(), func_80017238(), resetObjectPools(), func_8002ED44(), func_8002ED98(), func_8002E7FC();\ns32 getDifficultyLevel();\nvoid loadDefaultName(), func_80021680(), func_800216C0();\n\nextern F3 D_800004D0, D_800004DC;\nextern C3 D_800004E8;\nextern AxisTable D_800004EC;\nextern Mtx D_800F2128, D_800F2170;\nextern u8 D_800F0F0C, D_8006DF7C;\nextern Pad **D_800F2120, **D_800F2168, **D_800F21B0;\nextern s32 sStateCounter, gDisplayListPtr;\nextern s32 D_8006DE54, D_8006DE60, D_8006DEE0, D_8006DEE4, D_8006DEE8, D_8006DEEC, D_8006DEF0, D_8006DEF4, D_8006DEF8, D_8006DEFC;\nextern s32 D_8006DF00, D_8006DF04, D_8006DF08, D_8006DF0C, D_8006DF14, D_8006DF18, D_8006DF1C, D_8006DF20, D_8006DF28, D_8006DF2C;\nextern s32 D_8006DF34, D_8006DF38, D_8006DF3C, D_8006DF40, D_8006DF48, D_8006DF4C, D_8006DF50, D_8006DF5C, D_8006DF60, D_8006DF78, D_8006DFA0;\nextern s32 D_80072800, D_80072804, D_80072808, D_8007280C, D_8007281C, D_80072820, D_800728A0, D_800728A4, D_800728A8, D_800728B8;\nextern s32 D_80072980, D_80072994, D_80072998, D_800729A4, D_800729A8, D_80075D5C, D_80075D68, D_80075D70, D_80078DC4, D_8007F8F4, D_8007F8FC;\nextern s32 D_8007F99C[];\n\nstatic __inline__ void applyDeadzone(s32 *out, s32 x) {\n    s32 v;\n\n    if (x > 50) {\n        v = x - 50;\n    } else if (x < -50) {\n        v = x + 50;\n    } else {\n        v = 0;\n    }\n    *out = v;\n}\n\ns32 func_8000CBA0(s32 arg0) {\n    s32 pressed = 0;\n    s32 debugSkip = 0;\n    s32 sp20[3];\n    F3 eye;\n    F3 scale;\n    C3 color;\n    u32 i;\n    u32 j;\n    s32 r;\n\n    memSet(sp20, 0, sizeof(sp20));\n    eye = D_800004D0;\n    scale = D_800004DC;\n    color = D_800004E8;\n    D_8006DE60 = 0;\n    D_8006DF18 = D_8006DF14;\n    if (D_800F0F0C == 0) {\n        D_8006DEEC = 1;\n    } else if (sStateCounter == 1) {\n        D_8006DEF0 = sStateCounter;\n    }\n    if (D_8006DF40 != 0) {\n        setSoundPage(1);\n        D_8006DF40 = 0;\n        func_800119A0();\n        func_800119E8();\n        func_80011A30();\n        func_80011A78();\n        guPosition(&D_800F2128, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -15000.0f);\n        guPosition(&D_800F2170, 0.0f, 0.0f, 0.0f, 100.0f, 0.0f, 0.0f, -15000.0f);\n        D_800F21B0 = refreshPfsPortState(0);\n        if (D_800F21B0[0]->button & 0x1000) {\n            D_8006DEE8 = 1;\n            if (D_8006DE54 == 0 && D_8006DEEC == 0) {\n                r = initPakDevices(1);\n                if (r == 0) {\n                    D_80072980 = 1;\n                    D_800729A8 = 1;\n                    D_800729A4 = 0;\n                } else if (r == 1) {\n                    D_80072980 = 1;\n                    D_80072994 = 1;\n                    D_800729A4 = 0;\n                } else if (r == 2) {\n                    D_80072980 = 1;\n                    D_80072998 = 1;\n                    D_800729A4 = 0;\n                } else if (r == 3) {\n                    D_80072980 = 1;\n                }\n            }\n        } else {\n            D_8006DEE8 = 0;\n            if (D_8006DE54 == 0 && D_8006DEEC == 0) {\n                r = initPakDevices(1);\n                if (r == 0) {\n                    D_80072980 = 1;\n                    D_800729A8 = 1;\n                    D_800729A4 = 0;\n                } else if (r == 1) {\n                    D_80072980 = 1;\n                    D_80072994 = 1;\n                    D_800729A4 = 0;\n                } else if (r == 2) {\n                    D_80072980 = 1;\n                    D_80072998 = 1;\n                    D_800729A4 = 0;\n                }\n            }\n        }\n    }\n    gDisplayListPtr = arg0;\n    if (D_8006DF14 == 2) {\n        if (D_80075D70 != 0) {\n            D_800F2168 = readControllerPorts(0);\n        } else {\n            D_800F2120 = readControllerPorts(0);\n            D_800F21B0 = refreshPfsPortState(0xFF3F);\n        }\n    } else {\n        D_8006DF7C = 0;\n        D_800F2120 = readControllerPorts(0);\n        D_800F21B0 = refreshPfsPortState(0xFF3F);\n        if (sStateCounter != 0) {\n            if (D_800F2120[0]->button & 0x20) {\n                D_8006DEE0 = 1;\n                if (D_80072800 == 0) {\n                    D_8006DF78 = 1;\n                    D_8006DF7C = 1;\n                }\n            } else {\n                D_8006DF78 = 0;\n            }\n            if (D_800F2120[0]->button & 0x10) {\n                D_8006DEE4 = 1;\n                if (D_80072800 == 0) {\n                    D_8006DF78 = 1;\n                    D_8006DF7C = 2;\n                }\n            } else if (D_8006DF7C != 1) {\n                D_8006DF78 = 0;\n            }\n        }\n        {\n            AxisTable axes = D_800004EC;\n\n            for (i = 0; i < sStateCounter; i++) {\n                applyDeadzone(axes.p[i * 2], D_800F21B0[i]->stick_x);\n                applyDeadzone(axes.p[i * 2 + 1], D_800F21B0[i]->stick_y);\n            }\n        }\n    }\n    if (D_8006DF28 == 0 && D_8006DF14 == 2 && D_80075D70 == 0) {\n        for (j = 0; j < sStateCounter; j++) {\n            if (j == 0 || (sStateCounter >= 2 && D_80072800 != 0)) {\n                if (j == 2 && D_80072804 != 0) {\n                    break;\n                }\n                if (j == 3 && D_80072808 != 0) {\n                    break;\n                }\n                if (D_8007F99C[j] != 0 && (D_800F21B0[j]->button & 0x1000)) {\n                    pressed = 1;\n                    D_8006DEFC = j;\n                    break;\n                }\n            }\n        }\n        if (!(D_800F2120[0]->button & 0x20) && !debugSkip) {\n            if (pressed && D_8006DF3C == 0 && (D_8007F8F4 == 0 || D_8006DF60 != 0)) {\n                D_8006DF34 = 1;\n                D_8006DF14 = 3;\n                D_80075D5C = 0;\n                D_80075D68 = 1;\n                setAllSoundsMutedAlt(1);\n                initAllRumblePaks();\n            } else {\n                if (D_800F21B0[0]->button != 0) {\n                    D_8006DF34 = 0;\n                }\n                if (sStateCounter >= 2 && D_80072800 == 1 && D_800F21B0[1]->button != 0) {\n                    D_8006DF34 = 0;\n                }\n                if (sStateCounter >= 3 && D_80072800 == 1 && D_800F21B0[2]->button != 0) {\n                    D_8006DF34 = 0;\n                }\n                if (sStateCounter >= 4 && D_80072800 == 1 && D_800F21B0[3]->button != 0) {\n                    D_8006DF34 = 0;\n                }\n            }\n        }\n    }\n    updateCheatCodeInput(D_8006DF7C);\n    if ((D_8006DF00 != 0 && D_8006DF04 != 0 && D_8006DF08 != 0) || D_8006DFA0 != 0) {\n        D_8006DF1C = D_8006DF14;\n        loadRequestedSlot();\n        if (D_8006DF14 == 2) {\n            updateLevelTransition();\n            if (D_8006DF14 != D_8006DF1C) {\n                D_8006DF20 = 1;\n                initAllRumblePaks();\n            }\n            D_800F2120[0]->stick_x = 0;\n            if (sStateCounter >= 2) {\n                D_800F2120[1]->stick_x = 0;\n            }\n            if (sStateCounter >= 3) {\n                D_800F2120[2]->stick_x = 0;\n            }\n            if (sStateCounter >= 4) {\n                D_800F2120[3]->stick_x = 0;\n            }\n        } else if (D_8006DF14 == 1) {\n            endFrameCleanup();\n            if (D_8006DF14 != D_8006DF1C) {\n                D_8006DF20 = 1;\n                initAllRumblePaks();\n            }\n        } else if (D_8006DF14 == 3) {\n            updateLevelTransition();\n            func_8000DB60();\n            if (D_8006DF14 == 1) {\n                D_8006DF20 = 1;\n            }\n            if (D_8006DF14 != D_8006DF1C) {\n                initAllRumblePaks();\n            }\n        }\n        if (D_8006DF38 != 0) {\n            if (D_8006DF14 != 3) {\n                initAllRumblePaks();\n                func_80017238();\n                if (D_8006DF2C != 0 || D_80078DC4 == 0 || D_80072800 == 1 || D_80072804 == 1 || D_80072808 == 1 || D_8007280C == 1) {\n                    if (getDifficultyLevel() == 0) {\n                        if (D_8006DF2C != 0) {\n                            D_8006DF48 = 1;\n                        }\n                    } else if (getDifficultyLevel() == 1) {\n                        if (D_8006DF2C != 0) {\n                            D_8006DF4C = 1;\n                        }\n                    } else if (getDifficultyLevel() == 2) {\n                        if (D_8006DF2C != 0) {\n                            D_8006DF50 = 1;\n                        }\n                    }\n                    if (D_8006DF2C != 0) {\n                        D_800728A0 = 1;\n                        D_8006DF5C = 1;\n                    }\n                    if (D_8006DF38 != 0 && D_80072800 == 0 && D_8006DF2C == 0) {\n                        D_800728B8 = 1;\n                    }\n                    D_8006DF14 = 1;\n                    D_8007281C = 0;\n                    D_80072820 = 0;\n                    D_8006DF28 = 1;\n                    setSoundPage(1);\n                    D_8006DF34 = 0;\n                    resetObjectPools();\n                    if (D_80072800 == 0) {\n                        if (D_8006DF38 == 0 || D_8006DF2C == 1) {\n                            func_8002ED44();\n                        } else {\n                            D_8006DF2C = 0;\n                            D_8006DF38 = 0;\n                            func_8002E7FC(D_8007F8FC);\n                        }\n                    } else {\n                        func_8002ED98();\n                        D_8006DF2C = 0;\n                        D_8006DF38 = 0;\n                    }\n                    if (D_800728A4 != 0) {\n                        D_800728A4 = 0;\n                        D_800728A8 = 1;\n                    }\n                } else {\n                    D_8006DF34 = 1;\n                    D_80075D5C = 2;\n                    D_8006DF14 = 3;\n                    D_80075D68 = 1;\n                }\n            }\n        }\n    } else if (D_80072980 != 0 || D_8006DEF4 == 1 || D_8006DEF8 == 1) {\n        endFrameCleanup();\n    } else {\n        if (D_800F21B0[0]->button & 0xD000) {\n            D_8006DF20 = 1;\n            D_8006DF0C = 0x190;\n        }\n        if (D_8006DF00 == 0) {\n            loadDefaultName();\n            if (++D_8006DF0C >= 200) {\n                D_8006DF0C = 0;\n                D_8006DF00 = 1;\n            }\n        } else if (D_8006DF04 == 0) {\n            func_80021680();\n            if (++D_8006DF0C >= 200) {\n                D_8006DF0C = 0;\n                D_8006DF04 = 1;\n            }\n        } else if (D_8006DF08 == 0) {\n            D_8006DF20 = 0;\n            D_8006DF0C = 0;\n            if (D_800F21B0[0]->button & 0x1000) {\n                D_8006DF20 = 1;\n                D_8006DF0C = 0x190;\n            }\n            func_800216C0();\n            endFrameCleanup();\n            if (D_8006DF0C >= 200) {\n                D_8006DF0C = 0;\n                D_8006DF08 = 1;\n                D_80072820 = 0;\n            }\n        }\n    }\n    return gDisplayListPtr;\n}\n",
   "344846596b756fcf8a1e25e3b8763719204c3dd3c0199eb2de414c4eeaa5f44e": "/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nu16 ** readControllerPorts();\nvoid resetPoolUsage(void); /* matched callee */\nvoid func_8000FCB4(void); /* matched callee */\nvoid initAllRumblePaks(void); /* matched callee */\nvoid func_80013168(void); /* matched callee */\nvoid func_80015310(void); /* matched callee */\nvoid func_8001A3F8(void); /* matched callee */\nvoid func_8001D990(void); /* matched callee */\nvoid func_80021610();\ns32 func_80027DD8(void); /* matched callee */\nvoid func_80031040(void); /* matched callee */\nvoid func_80048040(s32); /* matched callee */\nvoid * memSet(void *, s32, u32); /* matched callee */\nvoid osCreateMesgQueue(void *, s32, s32); /* matched callee */\ns32 osPiStartDma(u8 *, s32, s32, s32, s32, s32, s32); /* matched callee */\nM2C_UNK func_80017ED8();                            /* extern */\nM2C_UNK loadBackgroundPak();                            /* extern */\nM2C_UNK func_8001E440(M2C_UNK, M2C_UNK);            /* extern */\nM2C_UNK func_8001E8E0();\nM2C_UNK func_800215C4();                            /* extern */\nM2C_UNK setSoundPage(u8);                          /* extern */\nM2C_UNK func_80022310();                            /* extern */\nM2C_UNK initPageState(u8, M2C_UNK, s32);            /* extern */\nM2C_UNK osInvalDCache(s32, M2C_UNK);                /* extern */\nM2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */\nM2C_UNK osViBlack(M2C_UNK);                         /* extern */\nextern s32 D_8006DE5C;\nextern s32 D_8006DF14;\ntypedef union { s32 word; u8 b[4]; } W24;\nextern W24 D_8006DF24;\nextern s32 D_8006DF28;\nextern u8 D_8006DF30;\nextern s32 D_8006DF34;\nextern s32 D_8006DF3C;\nextern s32 D_8006DF60;\nextern s32 D_8006DFA0;\nextern s32 D_8006DFA4;\nextern u8 D_8006DFA8;\nextern s16 sPadIndex;\nextern s32 D_8006DFB4;\nextern s32 D_8006DFB8;\nextern s32 D_8006DFD0;\nextern s32 D_8006F660;\nextern s32 D_80071F88;\nextern s32 D_80072894;\nextern s32 D_80075D70;\nextern s32 D_80078DA0;\nextern M2C_UNK sPadButtons;\nextern u16 **D_800F2120;\nextern M2C_UNK D_800F9CB0;\nextern M2C_UNK D_800F9EC0;\nextern M2C_UNK D_B02D1B08;\nextern M2C_UNK D_B02D2B10;\n\n/* Per-frame game-state update: when a level change is requested it clears state and loads the next level's data; otherwise it runs the normal per-frame updates. */ void updateLevelTransition(void) {\n    u8 sp20[0x18];\n    u8 sp38[0x18];\n    u8 sp50[0x8];\n    M2C_UNK *dmaSource;\n    s32 dmaSize;\n\n    dmaSource = NULL;\n    if (D_8006DF28 == 1) {\n        initAllRumblePaks();\n        D_8006DE5C = 1;\n        if ((u8) D_8006DF30 < 2U) {\n            func_80021610(1);\n            D_8006DF30 += 1;\n            return;\n        }\n        D_80072894 = 0;\n        memSet(&D_800F9EC0, 0, 4U);\n        memSet(&D_800F9CB0, 0, 4U);\n        func_80013168();\n        if ((D_8006DFA4 != 0) || (D_8006DFA0 != 0)) {\n            sPadIndex = 0;\n            memSet(&sPadButtons, 0, 0x1000U);\n            setSoundPage(D_8006DFA8);\n            if (D_8006DFA0 != 0) {\n                dmaSize = 0x1000;\n                if (D_8006DFA8 == 1) {\n                    dmaSource = &D_B02D1B08;\n                } else if (D_8006DFA8 == 6) {\n                    dmaSource = &D_B02D2B10;\n                }\n                osInvalDCache((s32) &sPadButtons, dmaSize);\n                osCreateMesgQueue(sp20, (s32) sp50, 1);\n                osPiStartDma(sp38, 0, 0, (s32) dmaSource, (s32) &sPadButtons, dmaSize, (s32) sp20);\n                osRecvMesg(sp20, 0, 1);\n            }\n        }\n        D_800F2120 = readControllerPorts(0);\n        D_8006F660 = 0;\n        D_8006DFD0 = 0;\n        if (D_8006DF60 == 0) {\n            loadBackgroundPak();\n        } else {\n            D_80071F88 = 0x64;\n            osViBlack(1);\n        }\n        initPageState(D_8006DF24.b[3], 1, func_80027DD8());\n        D_8006DF24.word = 0;\n        func_80022310();\n        if (D_80075D70 != 0) {\n            func_80031040();\n        }\n        func_8000FCB4();\n        func_8001A3F8();\n        D_8006DF28 = 0;\n        D_8006DF30 = 0;\n        func_800215C4();\n        D_8006DE5C = 2;\n        return;\n    }\n    if (D_8006DF60 != 0) {\n        func_80015310();\n    }\n    D_8006DF3C = 0;\n    func_80017ED8();\n    if (D_8006DF14 == 1) {\n        D_8006DFB4 = D_8006DF14;\n        D_80078DA0 = D_8006DFB8;\n        func_80013168();\n        return;\n    }\n    if (D_8006DF60 == 0) {\n        func_8001E8E0();\n    }\n    func_8001E440(1, 0);\n    func_8001D990();\n    func_80048040(D_8006DF34);\n    resetPoolUsage();\n}\n\n",
   "29c5ea30015a33c6a75a18a962a3262bfdb12906d8ba2ca267af13b13b18d8b4": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid resetPoolUsage(void); /* matched callee */\nvoid func_8001A3F8(void); /* matched callee */\nvoid func_8001D990(void); /* matched callee */\nM2C_UNK func_8000FCB4();                            /* extern */\nM2C_UNK resetParticleBuffers();                            /* extern */\nM2C_UNK func_80025454();                            /* extern */\nextern s32 D_8006DF60;\nextern s32 D_8006DFC4;\n\n/* Runs the end-of-frame cleanup: resets particle buffers when flagged, runs the per-frame draw and update hooks, and resets the pool usage. */ void endFrameCleanup(void) {\n    if (D_8006DF60 != 0) {\n        resetParticleBuffers();\n    }\n    func_8001D990();\n    func_80025454();\n    if (D_8006DFC4 == 1) {\n        func_8000FCB4();\n        func_8001A3F8();\n        D_8006DFC4 = 0;\n    }\n    resetPoolUsage();\n}",
   "41457a7bbd2fbeac2e834f6391b41fb0a1033eb94cf221cce07eae6f66e009c0": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8000F8C0();                            /* extern */\nM2C_UNK func_80030140();                            /* extern */\n\nvoid func_8000DB60(void) {\n    func_80030140();\n    func_8000F8C0();\n}\n",
   "93859dbca2d0331dae981b271bfc846445c63a0e7c74b9f5e65fa10b243e0e85": "/* machine-generated by m2c: a starting point, not a match */\nvoid requestSlotLoad(s16); /* matched callee */\ns32 getSoundPageValue(void); /* matched callee */\n/* Maps the current sound page (0-5) to its slot and requests that slot's load; other page values do nothing. */ void requestSoundPageSlot(void) {\n    s16 slotId;\n    s32 soundPage;\n\n    soundPage = getSoundPageValue();\n    if (soundPage == 0) {\n        slotId = 3;\n        goto block_11;\n    }\n    if (soundPage == 1) {\n        slotId = 4;\n        goto block_11;\n    }\n    if (soundPage == 3) {\n        slotId = 7;\n        goto block_11;\n    }\n    if (soundPage == 4) {\n        slotId = 9;\n        goto block_11;\n    }\n    if (soundPage == 2) {\n        slotId = 0xB;\n        goto block_11;\n    }\n    slotId = 0xD;\n    if (soundPage == 5) {\nblock_11:\n        requestSlotLoad(slotId);\n    }\n}",
   "04b6d6d7af5eabfeeafb5619468259a0fe21df1baaad902466bfda2460b5fc8b": "/* machine-generated by m2c: a starting point, not a match */\nextern s32 D_8006DFD8;\nextern s32 sTextureEntryCount;\nextern s32 sSlotCount;\nextern s32 sType4Count;\nextern s32 sType8Count;\nextern s32 sSlotBytes;\nextern s32 D_8006DFFC;\nextern s32 D_8006E000;\nextern s32 D_8006E004;\nextern s32 D_8006E008;\nextern s32 D_8006E00C;\nextern s32 D_8006E010;\nextern s32 D_8006E014;\nextern s32 D_8006E018;\nextern s32 D_8006E01C;\nextern s32 D_8006E020;\nextern s32 D_8006E024;\nextern s32 D_8006E028;\nextern s32 D_8006E02C;\nextern s32 D_8006E030;\n\n/* Copies the model loader's counters and slot sizes into the saved-state block (D_8006E00C..D_8006E030) before a model loads. */ void saveModelLoadState(void) {\n    D_8006E00C = sTextureEntryCount;\n    D_8006E010 = D_8006DFD8;\n    D_8006E014 = sSlotCount;\n    D_8006E018 = sType4Count;\n    D_8006E01C = sType8Count;\n    D_8006E020 = D_8006E004;\n    D_8006E024 = D_8006E008;\n    D_8006E028 = sSlotBytes;\n    D_8006E02C = D_8006DFFC;\n    D_8006E030 = D_8006E000;\n}",
   "7ef79514b171899774f69c8e9726d296b148bd9f85ef56226c3d17b4b7bc6331": "/* machine-generated by m2c: a starting point, not a match */\nextern s32 D_8006DFD8;\nextern s32 sTextureEntryCount;\nextern s32 sSlotCount;\nextern s32 sType4Count;\nextern s32 sType8Count;\nextern s32 sSlotBytes;\nextern s32 D_8006DFFC;\nextern s32 D_8006E000;\nextern s32 D_8006E004;\nextern s32 D_8006E008;\nextern s32 D_8006E00C;\nextern s32 D_8006E010;\nextern s32 D_8006E014;\nextern s32 D_8006E018;\nextern s32 D_8006E01C;\nextern s32 D_8006E020;\nextern s32 D_8006E024;\nextern s32 D_8006E028;\nextern s32 D_8006E02C;\nextern s32 D_8006E030;\n\n/* Copies the saved-state block (D_8006E00C..D_8006E030) back into the model loader's counters and slot sizes. */ void restoreModelLoadState(void) {\n    sTextureEntryCount = D_8006E00C;\n    D_8006DFD8 = D_8006E010;\n    sSlotCount = D_8006E014;\n    sType4Count = D_8006E018;\n    sType8Count = D_8006E01C;\n    D_8006E004 = D_8006E020;\n    D_8006E008 = D_8006E024;\n    sSlotBytes = D_8006E028;\n    D_8006DFFC = D_8006E02C;\n    D_8006E030 = D_8006E000;\n}",
-  "4890d5bab44764ebaa60f682628e9325ac179cc9ad4105ed0f80e8881f949ca0": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_8000E0F8(u8 *arg0, void *arg1) {\n    u32 temp_lo;\n    u32 var_t0;\n    u8 *var_a3;\n    u8 temp_v0;\n\n    temp_lo = ((u8) M2C_FIELD(arg1, u8 *, 0xC) >> 1) * M2C_FIELD(arg1, u8 *, 0xD);\n    var_a3 = arg0;\n    var_t0 = 0;\n    if ((M2C_FIELD(arg1, u8 *, 0xE) == 4) && (var_t0 < temp_lo)) {\n        do {\n            temp_v0 = *var_a3;\n            var_t0 += 1;\n            *var_a3 = (temp_v0 >> 4) + ((temp_v0 * 0x10) & ~0xF);\n            var_a3 += 1;\n        } while (var_t0 < temp_lo);\n    }\n}",
+  "08dc4d1655af34d7083f62fdb67167a46d2203752d05ba5d0a084cb514af84f9": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Swaps the high and low nibble of each byte in the buffer when the asset format is 4 (for example, 4-bit texture data). The byte count is half the width times the height. */ void swapNibblesInBuffer(u8 *buf, void *info) {\n    u32 byteCount;\n    u32 index;\n    u8 *cursor;\n    u8 value;\n\n    byteCount = ((u8) M2C_FIELD(info, u8 *, 0xC) >> 1) * M2C_FIELD(info, u8 *, 0xD);\n    cursor = buf;\n    index = 0;\n    if ((M2C_FIELD(info, u8 *, 0xE) == 4) && (index < byteCount)) {\n        do {\n            value = *cursor;\n            index += 1;\n            *cursor = (value >> 4) + ((value * 0x10) & ~0xF);\n            cursor += 1;\n        } while (index < byteCount);\n    }\n}",
   "9cb696e56865372f4417739334cc4c787a9060c23c6ac3aa7f2ce7a5dfd4c37b": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK resetPoolUsage(s32);                         /* extern */\nextern s32 D_8006DE8C;\nextern s32 D_8006DE98;\nextern s32 D_8006DFD8;\nextern s32 D_8006DFDC;\nextern s32 sTextureEntryCount;\nextern s32 sMaskImageCount;\nextern s32 sSlotCount;\nextern s32 sType4Count;\nextern s32 sType8Count;\nextern s32 D_8006E004;\nextern s32 D_8006E008;\n\n/* Resets the object pool state: clears usage counters and sets the pool start and end addresses from the base buffer, then resets the pool usage. */ void resetObjectPools(void) {\n    sTextureEntryCount = 0;\n    sMaskImageCount = 0;\n    sSlotCount = 0;\n    sType4Count = 0;\n    sType8Count = 0;\n    D_8006DFD8 = D_8006DE8C + 0xF040;\n    D_8006DFDC = D_8006DE98;\n    D_8006E004 = D_8006DE8C;\n    D_8006E008 = D_8006DE8C + 0x1960;\n    resetPoolUsage(D_8006DE98);\n}",
+  "e5f8ed711ff1e9bd2f31dbfa8d72b068ed0ee984b9e48c325d883d7f9c04c7f2": "typedef struct {\n    unsigned int w0;\n    unsigned int w1;\n} Gwords;\n\ntypedef union {\n    Gwords words;\n    long long int force_structure_alignment;\n} Gfx;\n\ntypedef struct {\n    /* 0x00 */ u8 pad0[0xC];\n    /* 0x0C */ u8 width;\n    /* 0x0D */ u8 height;\n    /* 0x0E */ u8 depth;\n    /* 0x0F */ u8 palette;\n    /* 0x10 */ void *image;\n    /* 0x14 */ s32 pad14;\n} TexInfo;\n\ntypedef struct {\n    s32 pad0;\n    void *colors;\n} TexPalette;\n\nextern u32 sTextureEntryCount;\nextern s32 D_8006E034;\nextern u32 D_8006E038;\nextern TexInfo sTextureEntries[];\nextern TexPalette D_800FF8E0[];\n\n#define _SHIFTL(v, s, w) ((unsigned int) (((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\n#define MIN(a, b) ((a) < (b) ? (a) : (b))\n#define gDPWord(pkt, a, b) \\\n    { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (unsigned int)(b); }\n#define gSPSetOtherModeH(pkt, sft, len, data) \\\n    gDPWord(pkt, _SHIFTL(0xE3, 24, 8) | _SHIFTL(32 - (sft) - (len), 8, 8) | _SHIFTL((len) - 1, 0, 8), data)\n#define gDPSetTextureLUT(pkt, type) gSPSetOtherModeH(pkt, 14, 2, type)\n#define gDPSetTextureImage(pkt, f, s, w, i) \\\n    gDPWord(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w) - 1, 0, 12), i)\n#define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) \\\n    gDPWord(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), \\\n            _SHIFTL(tile, 24, 3) | _SHIFTL(palette, 20, 4) | _SHIFTL(cmt, 18, 2) | _SHIFTL(maskt, 14, 4) | \\\n            _SHIFTL(shiftt, 10, 4) | _SHIFTL(cms, 8, 2) | _SHIFTL(masks, 4, 4) | _SHIFTL(shifts, 0, 4))\n#define gDPNoParam(pkt, cmd) gDPWord(pkt, _SHIFTL(cmd, 24, 8), 0)\n#define gDPLoadSync(pkt) gDPNoParam(pkt, 0xE6)\n#define gDPPipeSync(pkt) gDPNoParam(pkt, 0xE7)\n#define gDPTileSync(pkt) gDPNoParam(pkt, 0xE8)\n#define gDPLoadTLUTCmd(pkt, tile, count) \\\n    gDPWord(pkt, _SHIFTL(0xF0, 24, 8), _SHIFTL(tile, 24, 3) | _SHIFTL(count, 14, 10))\n#define gDPLoadBlock(pkt, tile, uls, ult, lrs, dxt) \\\n    gDPWord(pkt, _SHIFTL(0xF3, 24, 8) | _SHIFTL(uls, 12, 12) | _SHIFTL(ult, 0, 12), \\\n            _SHIFTL(tile, 24, 3) | _SHIFTL(MIN(lrs, 2047), 12, 12) | _SHIFTL(dxt, 0, 12))\n#define gDPSetTileSize(pkt, t, uls, ult, lrs, lrt) \\\n    gDPWord(pkt, _SHIFTL(0xF2, 24, 8) | _SHIFTL(uls, 12, 12) | _SHIFTL(ult, 0, 12), \\\n            _SHIFTL(t, 24, 3) | _SHIFTL(lrs, 12, 12) | _SHIFTL(lrt, 0, 12))\n\n#define gDPLoadTLUT_pal16(pkt, pal, dram) \\\n{ \\\n    gDPSetTextureImage(pkt, 0, 2, 1, dram); \\\n    gDPTileSync(pkt); \\\n    gDPSetTile(pkt, 0, 0, 0, (256 + (((pal) & 0xf) * 16)), 7, 0, 0, 0, 0, 0, 0, 0); \\\n    gDPLoadSync(pkt); \\\n    gDPLoadTLUTCmd(pkt, 7, 15); \\\n    gDPPipeSync(pkt); \\\n}\n#define gDPLoadTLUT_pal256(pkt, dram) \\\n{ \\\n    gDPSetTextureImage(pkt, 0, 2, 1, dram); \\\n    gDPTileSync(pkt); \\\n    gDPSetTile(pkt, 0, 0, 0, 256, 7, 0, 0, 0, 0, 0, 0, 0); \\\n    gDPLoadSync(pkt); \\\n    gDPLoadTLUTCmd(pkt, 7, 255); \\\n    gDPPipeSync(pkt); \\\n}\n\n#define TXL2WORDS(txls, b_txl) MAX(1, ((txls) * (b_txl) / 8))\n#define CALC_DXT(width, b_txl) (((1 << 11) + TXL2WORDS(width, b_txl) - 1) / TXL2WORDS(width, b_txl))\n#define TXL2WORDS_4b(txls) MAX(1, ((txls) / 16))\n#define CALC_DXT_4b(width) (((1 << 11) + TXL2WORDS_4b(width) - 1) / TXL2WORDS_4b(width))\n\n#define gDPLoadTextureBlock_4b(pkt, timg, fmt, width, height, pal, cms, cmt, masks, maskt, shifts, shiftt) \\\n{ \\\n    gDPSetTextureImage(pkt, fmt, 2, 1, timg); \\\n    gDPSetTile(pkt, fmt, 2, 0, 0, 7, 0, cmt, maskt, shiftt, cms, masks, shifts); \\\n    gDPLoadSync(pkt); \\\n    gDPLoadBlock(pkt, 7, 0, 0, ((((width) * (height)) + 3) >> 2) - 1, CALC_DXT_4b(width)); \\\n    gDPPipeSync(pkt); \\\n    gDPSetTile(pkt, fmt, 0, ((((width) >> 1) + 7) >> 3), 0, 0, pal, cmt, maskt, shiftt, cms, masks, shifts); \\\n    gDPSetTileSize(pkt, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); \\\n}\n#define gDPLoadTextureBlock(pkt, timg, fmt, siz, ldsiz, incr, shift, bytes, width, height, pal, cms, cmt, masks, maskt, shifts, shiftt) \\\n{ \\\n    gDPSetTextureImage(pkt, fmt, ldsiz, 1, timg); \\\n    gDPSetTile(pkt, fmt, ldsiz, 0, 0, 7, 0, cmt, maskt, shiftt, cms, masks, shifts); \\\n    gDPLoadSync(pkt); \\\n    gDPLoadBlock(pkt, 7, 0, 0, ((((width) * (height)) + incr) >> shift) - 1, CALC_DXT(width, bytes)); \\\n    gDPPipeSync(pkt); \\\n    gDPSetTile(pkt, fmt, siz, ((((width) * bytes) + 7) >> 3), 0, 0, pal, cmt, maskt, shiftt, cms, masks, shifts); \\\n    gDPSetTileSize(pkt, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); \\\n}\n\nGfx *func_8000F190(Gfx *gfx, u32 index) {\n    TexInfo *tex;\n    s32 palette;\n    s32 masks = 0;\n    s32 maskt = 0;\n\n    if (index >= sTextureEntryCount || (D_8006E034 != 0 && D_8006E038 == index)) {\n        return gfx;\n    }\n    tex = &sTextureEntries[index];\n    palette = tex->palette;\n    switch (tex->width) {\n        case 0: masks = 0; break;\n        case 2: masks = 1; break;\n        case 4: masks = 2; break;\n        case 8: masks = 3; break;\n        case 16: masks = 4; break;\n        case 32: masks = 5; break;\n        case 64: masks = 6; break;\n    }\n    switch (tex->height) {\n        case 0: maskt = 0; break;\n        case 2: maskt = 1; break;\n        case 4: maskt = 2; break;\n        case 8: maskt = 3; break;\n        case 16: maskt = 4; break;\n        case 32: maskt = 5; break;\n        case 64: maskt = 6; break;\n    }\n    if (tex->depth == 4) {\n        gDPSetTextureLUT(gfx++, 2 << 14);\n        gDPLoadTLUT_pal16(gfx++, 0, D_800FF8E0[palette].colors);\n        gDPLoadTextureBlock_4b(gfx++, tex->image, 2, tex->width, tex->height, 0, 0, 0, masks, maskt, 0, 0);\n    } else if (tex->depth == 8) {\n        gDPSetTextureLUT(gfx++, 2 << 14);\n        gDPLoadTLUT_pal256(gfx++, D_800FF8E0[palette].colors);\n        gDPLoadTextureBlock(gfx++, tex->image, 2, 1, 2, 1, 1, 1, tex->width, tex->height, 0, 0, 0, masks, maskt, 0, 0);\n    } else if (tex->depth == 16) {\n        gDPSetTextureLUT(gfx++, 0);\n        gDPLoadTextureBlock(gfx++, tex->image, 0, 2, 2, 0, 0, 2, tex->width, tex->height, 0, 2, 2, 0, 0, 0, 0);\n    }\n    D_8006E034 = 1;\n    D_8006E038 = index;\n    return gfx;\n}\n",
   "d0b3189ef06fdd1a49d9825f6f3847a86c865c2787aa175df21748cc860aecc4": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern u32 D_8006DFE0;\nextern char D_800FDD38[];\n\nu8 func_8000F848(u32 arg0) {\n    char *__base_D_800FDD38;\n\n    if (arg0 >= (u32) D_8006DFE0) {\n        return 0U;\n    }\n    __base_D_800FDD38 = D_800FDD38;\n    return M2C_FIELD(((arg0 * 0x18) + __base_D_800FDD38), u8 *, 0xC);\n}\n",
   "ce014eb6b56db9e368df950de8b2676696a8264f6bd729948d4abbcc1a0b138e": "extern u32 D_8006DFE0;\nextern char D_800FDD38[];\nu8 func_8000F884(u32 arg0) {\n    char *base;\n    if (arg0 >= D_8006DFE0) {\n        return 0U;\n    }\n    base = D_800FDD38;\n    return *(u8 *)((arg0 * 0x18) + base + 0xD);\n}\n",
   "d9c3ab3bed5532923badf5a2dc860a68aa211971163356a4a7bc1365293aeaa9": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern s32 D_8006DFF8;\nextern s32 D_8006DFFC;\nextern s32 D_8006E000;\nextern s32 D_8006E034;\nextern s32 D_8006E038;\n\nvoid func_8000F8C0(void) {\n    D_8006E034 = 0;\n    D_8006E038 = 0;\n    D_8006DFF8 = 0;\n    D_8006DFFC = 0;\n    D_8006E000 = 0;\n}\n",
@@ -91355,6 +91694,7 @@
   "cd80e30c0fb46813343d782d473e7682411806c773896fc1cb2caed67867c1d5": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_8000FCC4(u16 *arg0, u32 arg1) {\n    char *var_a0;\n    s32 temp_v0;\n    u16 var_v1;\n    u32 var_a2;\n\n    var_a0 = arg0;\n    var_a2 = 0;\n    if (arg1 != 0) {\n        do {\n            temp_v0 = *(u16 *)var_a0 & ~1;\n            var_v1 = temp_v0;\n            if (temp_v0 != 0) {\n                var_v1 = temp_v0 | 1;\n            }\n            *(u16 *)var_a0 = var_v1;\n            var_a2 += 1;\n            var_a0 += 2;\n        } while (var_a2 < arg1);\n    }\n}\n",
   "4e0497658827bffeeb0d28a02f54cdeb6fdc13eadb3082e1c1412ed30a349a8d": "typedef struct { u8 pad[24]; } RecFD00;\nextern u32 D_8006DFE0;\nextern RecFD00 D_800FDD38[];\n\nRecFD00 *func_8000FD00(u32 index) {\n    return index < D_8006DFE0 ? &D_800FDD38[index] : 0;\n}\n",
   "273223faaac7145a036b453734d4724c4364a89c85891bd82a9013afc3b1c81a": "typedef struct { u8 pad[8]; } RecFD34;\nextern u32 D_8006DFE8;\nextern RecFD34 D_800FF8E0[];\n\nRecFD34 *func_8000FD34(u32 index) {\n    return index < D_8006DFE8 ? &D_800FF8E0[index] : 0;\n}\n",
+  "ea2ae6ade6e7d8b2ba9e1a2a85b7bbc76021539a6403c267895528453ea49d48": "typedef union { struct { u32 w0; u32 w1; } words; long long force_structure_alignment; } Gfx;\n#define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\n#define MIN(a, b) ((a) < (b) ? (a) : (b))\n#define gSPSetOtherMode(pkt, cmd, sft, len, data) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL(cmd, 24, 8) | _SHIFTL(32 - (sft) - (len), 8, 8) | _SHIFTL((len) - 1, 0, 8)); _g->words.w1 = (u32)(data); }\n#define gDPSetTextureLUT(pkt, type) gSPSetOtherMode(pkt, 0xE3, 14, 2, type)\n#define gDPSetTextureImage(pkt, f, s, w, i) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w) - 1, 0, 12); _g->words.w1 = (u32)(i); }\n#define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9); _g->words.w1 = _SHIFTL(tile, 24, 3) | _SHIFTL(palette, 20, 4) | _SHIFTL(cmt, 18, 2) | _SHIFTL(maskt, 14, 4) | _SHIFTL(shiftt, 10, 4) | _SHIFTL(cms, 8, 2) | _SHIFTL(masks, 4, 4) | _SHIFTL(shifts, 0, 4); }\n#define gDPNoParam(pkt, cmd) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(cmd, 24, 8); _g->words.w1 = 0; }\n#define gDPTileSync(pkt) gDPNoParam(pkt, 0xE8)\n#define gDPLoadSync(pkt) gDPNoParam(pkt, 0xE6)\n#define gDPPipeSync(pkt) gDPNoParam(pkt, 0xE7)\n#define gDPLoadTLUTCmd(pkt, tile, count) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(0xF0, 24, 8); _g->words.w1 = _SHIFTL((tile), 24, 3) | _SHIFTL((count), 14, 10); }\n#define gDPLoadBlock(pkt, tile, uls, ult, lrs, dxt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL(0xF3, 24, 8) | _SHIFTL(uls, 12, 12) | _SHIFTL(ult, 0, 12)); _g->words.w1 = (_SHIFTL(tile, 24, 3) | _SHIFTL((MIN(lrs, 2047)), 12, 12) | _SHIFTL(dxt, 0, 12)); }\n#define gDPSetTileSize(pkt, t, uls, ult, lrs, lrt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(0xF2, 24, 8) | _SHIFTL(uls, 12, 12) | _SHIFTL(ult, 0, 12); _g->words.w1 = _SHIFTL(t, 24, 3) | _SHIFTL(lrs, 12, 12) | _SHIFTL(lrt, 0, 12); }\n#define gDPLoadTLUT_pal16(pkt, pal, dram) { gDPSetTextureImage(pkt, 0, 2, 1, dram); gDPTileSync(pkt); gDPSetTile(pkt, 0, 0, 0, (256 + (((pal) & 0xf) * 16)), 7, 0, 0, 0, 0, 0, 0, 0); gDPLoadSync(pkt); gDPLoadTLUTCmd(pkt, 7, 15); gDPPipeSync(pkt); }\n#define gDPLoadTLUT_pal256(pkt, dram) { gDPSetTextureImage(pkt, 0, 2, 1, dram); gDPTileSync(pkt); gDPSetTile(pkt, 0, 0, 0, 256, 7, 0, 0, 0, 0, 0, 0, 0); gDPLoadSync(pkt); gDPLoadTLUTCmd(pkt, 7, 255); gDPPipeSync(pkt); }\n#define TXL2WORDS(txls, b_txl) MAX(1, ((txls) * (b_txl) / 8))\n#define CALC_DXT(width, b_txl) (((1 << 11) + TXL2WORDS(width, b_txl) - 1) / TXL2WORDS(width, b_txl))\n#define TXL2WORDS_4b(txls) MAX(1, ((txls) / 16))\n#define CALC_DXT_4b(width) (((1 << 11) + TXL2WORDS_4b(width) - 1) / TXL2WORDS_4b(width))\n#define G_LB_B_4 0\n#define gDPLoadTextureBlock(pkt, timg, fmt, siz, width, height, pal, cms, cmt, masks, maskt, shifts, shiftt) { gDPSetTextureImage(pkt, fmt, siz##_LOAD_BLOCK, 1, timg); gDPSetTile(pkt, fmt, siz##_LOAD_BLOCK, 0, 0, 7, 0, cmt, maskt, shiftt, cms, masks, shifts); gDPLoadSync(pkt); gDPLoadBlock(pkt, 7, 0, 0, (((width) * (height) + siz##_INCR) >> siz##_SHIFT) - 1, CALC_DXT(width, siz##_BYTES)); gDPPipeSync(pkt); gDPSetTile(pkt, fmt, siz, (((width) * siz##_LINE_BYTES) + 7) >> 3, 0, 0, pal, cmt, maskt, shiftt, cms, masks, shifts); gDPSetTileSize(pkt, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); }\n#define gDPLoadTextureBlock_4b(pkt, timg, fmt, width, height, pal, cms, cmt, masks, maskt, shifts, shiftt) { gDPSetTextureImage(pkt, fmt, 2, 1, timg); gDPSetTile(pkt, fmt, 2, 0, 0, 7, 0, cmt, maskt, shiftt, cms, masks, shifts); gDPLoadSync(pkt); gDPLoadBlock(pkt, 7, 0, 0, (((width) * (height) + 3) >> 2) - 1, CALC_DXT_4b(width)); gDPPipeSync(pkt); gDPSetTile(pkt, fmt, 0, ((((width) >> 1) + 7) >> 3), 0, 0, pal, cmt, maskt, shiftt, cms, masks, shifts); gDPSetTileSize(pkt, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); }\n#define G_IM_SIZ_8b 1\n#define G_IM_SIZ_8b_LOAD_BLOCK 2\n#define G_IM_SIZ_8b_INCR 1\n#define G_IM_SIZ_8b_SHIFT 1\n#define G_IM_SIZ_8b_BYTES 1\n#define G_IM_SIZ_8b_LINE_BYTES 1\n#define G_IM_SIZ_16b 2\n#define G_IM_SIZ_16b_LOAD_BLOCK 2\n#define G_IM_SIZ_16b_INCR 0\n#define G_IM_SIZ_16b_SHIFT 0\n#define G_IM_SIZ_16b_BYTES 2\n#define G_IM_SIZ_16b_LINE_BYTES 2\ntypedef struct {\n    char name[0xC];\n    u8 width;\n    u8 height;\n    u8 size;\n    u8 palette;\n    void *image;\n    s32 unk14;\n} TexRecord;\ntypedef struct {\n    s32 unk0;\n    void *data;\n} PalRecord;\n\nextern char sTextureEntries[];\n#define D_800FDD38 ((TexRecord *)sTextureEntries)\nextern char D_800FF8E0[];\n#define PALETTES ((PalRecord *)D_800FF8E0)\nextern u32 sTextureEntryCount;\nextern s32 D_8006E034;\nextern u32 D_8006E038;\nextern char D_8000084C[];\nextern char D_80000854[];\nextern char D_80000860[];\nextern char D_80000870[];\nextern char D_80000880[];\n\nGfx *func_8000FD60(Gfx *gfx, u32 index, u8 variant) {\n    TexRecord *tex;\n    s32 masks = 0;\n    s32 maskt = 0;\n    s32 palette;\n\n    if (index >= sTextureEntryCount) {\n        return gfx;\n    }\n    tex = &D_800FDD38[index];\n    if (strCompare(tex->name, D_8000084C) == 0) {\n        index = variant + 0x76;\n    } else if (strCompare(tex->name, D_80000854) == 0) {\n        index = variant + 0x7A;\n    } else if (strCompare(tex->name, D_80000860) == 0) {\n        index = variant + 0x7E;\n    } else if (strCompare(tex->name, D_80000870) == 0) {\n        index = variant + 0x82;\n    } else if (strCompare(tex->name, D_80000880) == 0) {\n        index = variant + 0x86;\n    }\n    if (D_8006E034 != 0 && D_8006E038 == index) {\n        return gfx;\n    }\n    tex = &D_800FDD38[index];\n    palette = tex->palette;\n    switch (tex->width) {\n    case 0: masks = 0; break;\n    case 2: masks = 1; break;\n    case 4: masks = 2; break;\n    case 8: masks = 3; break;\n    case 16: masks = 4; break;\n    case 32: masks = 5; break;\n    case 64: masks = 6; break;\n    }\n    switch (tex->height) {\n    case 0: maskt = 0; break;\n    case 2: maskt = 1; break;\n    case 4: maskt = 2; break;\n    case 8: maskt = 3; break;\n    case 16: maskt = 4; break;\n    case 32: maskt = 5; break;\n    case 64: maskt = 6; break;\n    }\n    if (tex->size == 4) {\n        gDPSetTextureLUT(gfx++, 0x8000);\n        gDPLoadTLUT_pal16(gfx++, 0, PALETTES[palette].data);\n        gDPLoadTextureBlock_4b(gfx++, tex->image, 2, tex->width, tex->height, 0, 0, 0, masks, maskt, 0, 0);\n    } else if (tex->size == 8) {\n        gDPSetTextureLUT(gfx++, 0x8000);\n        gDPLoadTLUT_pal256(gfx++, PALETTES[palette].data);\n        gDPLoadTextureBlock(gfx++, tex->image, 2, G_IM_SIZ_8b, tex->width, tex->height, 0, 0, 0, masks, maskt, 0, 0);\n    } else if (tex->size == 16) {\n        gDPSetTextureLUT(gfx++, 0);\n        gDPLoadTextureBlock(gfx++, tex->image, 0, G_IM_SIZ_16b, tex->width, tex->height, 0, 2, 2, 0, 0, 0, 0);\n    }\n    D_8006E034 = 1;\n    D_8006E038 = index;\n    return gfx;\n}\n",
   "333fc9e462410e8acd03ec4480d5706d9e86426215bcb702c1a26b830a9460a3": "typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;\n#define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))\n#define gWords(pkt, hi, lo) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (hi); _g->words.w1 = (unsigned int)(lo); }\n#define gSPDisplayList(pkt, dl) gWords(pkt, _SHIFTL(0xDE, 24, 8), dl)\n#define gSPTexture(pkt, s, t, level, tile, on) gWords(pkt, _SHIFTL(0xD7, 24, 8) | _SHIFTL(level, 11, 3) | _SHIFTL(tile, 8, 3) | _SHIFTL(on, 1, 7), _SHIFTL(s, 16, 16) | _SHIFTL(t, 0, 16))\n#define gSPSetOtherMode(pkt, cmd, sft, len, data) gWords(pkt, _SHIFTL(cmd, 24, 8) | _SHIFTL(32 - (sft) - (len), 8, 8) | _SHIFTL((len) - 1, 0, 8), data)\n#define gDPSetCombine(pkt, a, b) gWords(pkt, _SHIFTL(0xFC, 24, 8) | _SHIFTL(a, 0, 24), b)\n#define gDPSetTextureImage(pkt, f, s, w, i) gWords(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w) - 1, 0, 12), i)\n#define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) gWords(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), _SHIFTL(tile, 24, 3) | _SHIFTL(palette, 20, 4) | _SHIFTL(cmt, 18, 2) | _SHIFTL(maskt, 14, 4) | _SHIFTL(shiftt, 10, 4) | _SHIFTL(cms, 8, 2) | _SHIFTL(masks, 4, 4) | _SHIFTL(shifts, 0, 4))\n#define gDPNoParam(pkt, cmd) gWords(pkt, _SHIFTL(cmd, 24, 8), 0)\n#define gDPLoadSync(pkt) gDPNoParam(pkt, 0xE6)\n#define gDPPipeSync(pkt) gDPNoParam(pkt, 0xE7)\n#define gDPLoadBlock(pkt, tile, uls, ult, lrs, dxt) gWords(pkt, _SHIFTL(0xF3, 24, 8) | _SHIFTL(uls, 12, 12) | _SHIFTL(ult, 0, 12), _SHIFTL(tile, 24, 3) | _SHIFTL(lrs, 12, 12) | _SHIFTL(dxt, 0, 12))\n#define gDPSetTileSize(pkt, t, uls, ult, lrs, lrt) gWords(pkt, _SHIFTL(0xF2, 24, 8) | _SHIFTL(uls, 12, 12) | _SHIFTL(ult, 0, 12), _SHIFTL(t, 24, 3) | _SHIFTL(lrs, 12, 12) | _SHIFTL(lrt, 0, 12))\n\ntypedef struct {\n    char pad0[0x10];\n    unsigned int image;\n    unsigned char used;\n    unsigned char maskIndex;\n    char pad16[2];\n} TextureEntry;\n\nextern char D_10000B8[];\nextern u32 sMaskImageCount;\nextern u32 sTextureEntryCount;\nextern s32 D_8006E034;\nextern s32 D_8006E038;\nextern unsigned int sMaskImages[];\nextern TextureEntry sTextureEntries[];\n\n/* Appends the RDP commands that load texture entry 'index' (its image plus a mask image) to the display list at gfx. Sets *loaded to 1 on success, 0 if the entry is unused or out of range; returns the advanced display list pointer. */\nGfx *appendTextureLoadCommands(Gfx *gfx, u32 index, s32 *loaded) {\n    TextureEntry *entry;\n    u8 mask;\n\n    if (index >= sTextureEntryCount) {\n        return gfx;\n    }\n    entry = &sTextureEntries[index];\n    if (entry->used == 0) {\n        *loaded = 0;\n        return gfx;\n    }\n    mask = entry->maskIndex;\n    if (mask >= sMaskImageCount) {\n        *loaded = 0;\n        return gfx;\n    }\n    {\n        gSPDisplayList(gfx++, D_10000B8);\n        gSPTexture(gfx++, 0x8000, 0x8000, 0, 0, 1);\n        gSPSetOtherMode(gfx++, 0xE3, 6, 2, 0x40);\n        gSPSetOtherMode(gfx++, 0xE3, 4, 2, 0x30);\n        gSPSetOtherMode(gfx++, 0xE3, 14, 2, 0);\n        gSPSetOtherMode(gfx++, 0xE2, 3, 29, 0x504340);\n        gDPSetCombine(gfx++, 0xFFFFFF, 0xFFFCF438);\n        gDPSetTextureImage(gfx++, 0, 2, 1, entry->image);\n        gDPSetTile(gfx++, 0, 2, 0, 0, 7, 0, 2, 0, 0, 2, 0, 0);\n        gDPLoadSync(gfx++);\n        gDPLoadBlock(gfx++, 7, 0, 0, 1023, 256);\n        gDPPipeSync(gfx++);\n        gDPSetTile(gfx++, 0, 2, 8, 0, 0, 0, 2, 0, 0, 2, 0, 0);\n        gDPSetTileSize(gfx++, 0, 0, 0, 124, 124);\n        gDPSetTextureImage(gfx++, 4, 2, 1, *(unsigned int *)((mask << 2) + (int)&sMaskImages[0]));\n        gDPSetTile(gfx++, 4, 2, 0, 0x100, 7, 0, 2, 0, 0, 2, 0, 0);\n        gDPLoadSync(gfx++);\n        gDPLoadBlock(gfx++, 7, 0, 0, 511, 512);\n        gDPPipeSync(gfx++);\n        gDPSetTile(gfx++, 4, 1, 4, 0x100, 1, 0, 2, 0, 0, 2, 0, 0);\n        gDPSetTileSize(gfx++, 1, 0, 0, 124, 124);\n        gSPSetOtherMode(gfx++, 0xE3, 20, 2, 0x100000);\n        gDPPipeSync(gfx++);\n        D_8006E034 = 0;\n        D_8006E038 = 0;\n        *loaded = 1;\n        return gfx;\n    }\n}\n",
   "afb2513709853a3d1f9b18ab27cf5409d6c28fd8e9d60f97db79b522f5f2e404": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */\nM2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, void *, M2C_UNK, M2C_UNK *, s32); /* extern */\nM2C_UNK osStartThread(M2C_UNK *);                   /* extern */\nextern M2C_UNK sRumbleMsgQueue;\nextern M2C_UNK sRumbleMsgBuf;\nextern M2C_UNK sRumbleThread;\nextern M2C_UNK sRumbleThreadStack;\nvoid rumbleThreadMain(void);\n\n/* Creates the rumble message queue and thread, then starts the thread. */\nvoid startRumbleThread(void) {\n    osCreateMesgQueue(&sRumbleMsgQueue, &sRumbleMsgBuf, 1);\n    osCreateThread(&sRumbleThread, 8, rumbleThreadMain, 0, &sRumbleThreadStack, 0xF);\n    osStartThread(&sRumbleThread);\n}",
   "886be16be36e73e5663eebdfa98f9bd883362a6a53085cd3bfd2f4a1eefa321d": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_800109E0();\nextern s32 D_800F9040;\nextern s32 D_800F9050;\n\nvoid func_80010A50(void) {\n    char *var_a0;\n    char *var_v1;\n    u32 var_s0;\n\n    var_s0 = 0;\n    func_800109E0();\n    var_a0 = &D_800F9040;\n    var_v1 = &D_800F9050;\n    do {\n        *(s32 *)var_v1 = 0;\n        *(s32 *)var_a0 = 0;\n        var_a0 += 4;\n        var_s0 += 1;\n        var_v1 += 4;\n    } while (var_s0 < 4U);\n}\n",
@@ -91395,6 +91735,7 @@
   "1ebf938b75fc6fdb9e7c283947b80693cee637e7c0b3e1a6f1210eb748a123a0": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_80011F98(void) {\n\n}\n",
   "a1a2fb7e040731e55ff3ed52bed1849d6187e24deea3713e89dbbb77f51de8f4": "typedef struct {\n    s32 control_flag;\n    s32 channels;\n    void *sched;\n    s32 thread_priority;\n    u8 *heap;\n    s32 heap_length;\n    void *ptr;\n    void *wbk;\n    void *default_fxbank;\n    s32 fifo_length;\n    s32 syn_updates;\n    s32 syn_output_rate;\n    s32 syn_rsp_cmds;\n    s32 syn_retraceCount;\n    s32 syn_num_dma_bufs;\n    s32 syn_dma_buf_size;\n    s32 diagnostic;\n} musConfig;\n\nvoid func_8001212C(void);\nvoid func_80012A0C(void);\nvoid func_80012C58(void);\nvoid initAudioDriver(void *);\nextern u32 D_8006DE94;\nextern u32 sAudioHeapStart;\nextern u32 sAudioHeapEnd;\nextern s32 sAudioSched;\n\n/* Fills in the audio driver config, reserves the audio heap after the end of loaded data, then initialises the driver and its subsystems. */ void initAudioSystem(void) {\n    musConfig config;\n\n    config.control_flag = 0;\n    config.channels = 0x12;\n    config.sched = &sAudioSched;\n    config.thread_priority = 0xC;\n    sAudioHeapStart = ((D_8006DE94 + 0xF) >> 4) << 4;\n    sAudioHeapEnd = sAudioHeapStart + 0x493E0;\n    config.heap = (u8 *)sAudioHeapStart;\n    config.heap_length = 0x493E0;\n    config.ptr = 0;\n    config.wbk = 0;\n    config.default_fxbank = 0;\n    config.fifo_length = 0x40;\n    config.syn_output_rate = 0x5622;\n    config.syn_updates = 0x100;\n    config.syn_rsp_cmds = 0x1000;\n    config.syn_retraceCount = 2;\n    config.syn_num_dma_bufs = 0x18;\n    config.syn_dma_buf_size = 0x700;\n    initAudioDriver(&config);\n    func_8001212C();\n    func_80012A0C();\n    func_80012C58();\n}\n",
   "cf89db26fe5b813836431eec89e0b76ae6bc04687eb46fab646f081f971064b1": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */\nM2C_UNK osInvalDCache(s32, s32);                    /* extern */\nM2C_UNK osPiStartDma(M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, M2C_UNK *); /* extern */\nM2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */\n\n/* DMAs byteCount bytes from ROM romStart to RAM ramStart in chunks of at most 16 KB, waiting for each transfer to finish. */ void dmaRomToRam(s32 romStart, s32 ramStart, s32 byteCount) {\n    u8 queue[0x18];\n    u8 ioMsg[0x18];\n    u8 msgBuf[0x8];\n    s32 chunkSize;\n    s32 remaining;\n    s32 ramPos;\n    s32 romPos;\n\n    remaining = byteCount;\n    romPos = romStart;\n    ramPos = ramStart;\n    osCreateMesgQueue(queue, msgBuf, 8);\n    if (remaining != 0) {\n        do {\n            chunkSize = remaining;\n            if (remaining >= 0x4001) {\n                chunkSize = 0x4000;\n            }\n            osInvalDCache(ramPos, chunkSize);\n            osPiStartDma(ioMsg, 0, 0, romPos, ramPos, chunkSize, queue);\n            osRecvMesg(queue, 0, 1);\n            romPos += chunkSize;\n            remaining -= chunkSize;\n            ramPos += chunkSize;\n        } while (remaining != 0);\n    }\n}\n",
+  "f4469214062e767a4539a080e31dc624418a687024c2f46379ce9fe3ef7d0ca2": "typedef struct { u32 romStart; u32 size; } AssetEntry;\ntypedef struct { AssetEntry e[163]; } AssetTable;\ntypedef struct { u32 unk0; u32 unk4; u32 unk8; u8 unkC; u8 unkD; } AssetSlot;\nextern void dmaRomToRam(s32, s32, s32);\nextern void func_80065A54();\nextern void relocateSoundBank(s32);\nextern void func_80065CCC(s32, s32);\nextern AssetTable D_80000AB0;\nextern AssetTable D_80000FC8;\nextern u32 sAudioHeapEnd;\nextern u32 gAudioHeapTop;\nextern AssetSlot sSoundSlots[];\nextern u8 D_B02DF7B0[];\nextern u8 D_B02E0A88[];\nextern u8 D_B02E4CB0[];\nextern u8 D_B02E5CB8[];\nextern u8 D_B02EC788[];\nextern u8 D_B02EEC28[];\nextern u8 D_B02F0F40[];\nextern u8 D_B02F22C0[];\nextern u8 D_B02F40A8[];\nextern u8 D_B02F5F48[];\nextern u8 D_B02F9350[];\nextern u8 D_B02FD4E0[];\nextern u8 D_B02FF3D0[];\nextern u8 D_B03035F8[];\nextern u8 D_B0305DF8[];\nextern u8 D_B0308018[];\nextern u8 D_B030A4A0[];\nextern u8 D_B030F4E8[];\nextern u8 D_B0311FE0[];\nextern u8 D_B0314040[];\nextern u8 D_B0315AD8[];\nextern u8 D_B0318EF8[];\nextern u8 D_B031B740[];\nextern u8 D_B031D9A0[];\nextern u8 D_B031F328[];\nextern u8 D_B0320428[];\nextern u8 D_B0321DB0[];\nextern u8 D_B0323660[];\nextern u8 D_B0325EA8[];\nextern u8 D_B0328108[];\nextern u8 D_B03299B8[];\nextern u8 D_B032CB70[];\nextern u8 D_B032DC08[];\nextern u8 D_B032FF88[];\nextern u8 D_B0332A80[];\nextern u8 D_B03340A0[];\nextern u8 D_B0335990[];\nextern u8 D_B0337E30[];\nextern u8 D_B03396E0[];\nextern u8 D_B033C898[];\nextern u8 D_B033E148[];\nextern u8 D_B03407A0[];\nextern u8 D_B03425D8[];\nextern u8 D_B03483C0[];\nextern u8 D_B0349C70[];\nextern u8 D_B034C198[];\nextern u8 D_B034DEF0[];\nextern u8 D_B034F6F0[];\nextern u8 D_B0351AC0[];\nextern u8 D_B0353558[];\nextern u8 D_B0354C10[];\nextern u8 D_B03571E8[];\nextern u8 D_B0359A30[];\nextern u8 D_B035FB08[];\nextern u8 D_B0362350[];\nextern u8 D_B0362A70[];\nextern u8 D_B0362FD8[];\nextern u8 D_B0365478[];\nextern u8 D_B0366810[];\nextern u8 D_B0367EC8[];\nextern u8 D_B0369260[];\nextern u8 D_B036CA28[];\nextern u8 D_B036F338[];\nextern u8 D_B0372628[];\nextern u8 D_B0374920[];\nextern u8 D_B03761D0[];\nextern u8 D_B03795D8[];\nextern u8 D_B037C5C8[];\nextern u8 D_B037EE10[];\nextern u8 D_B0381658[];\nextern u8 D_B03843C0[];\nextern u8 D_B0386450[];\nextern u8 D_B03891B8[];\nextern u8 D_B038A450[];\nextern u8 D_B038CE58[];\nextern u8 D_B038F518[];\nextern u8 D_B03903A8[];\nextern u8 D_B0392530[];\nextern u8 D_B03945C0[];\nextern u8 D_B0395858[];\nextern u8 D_B0398510[];\nextern u8 D_B039B278[];\nextern u8 D_B039DA68[];\nextern u8 D_B039FA78[];\nextern u8 D_B03A22C8[];\nextern u8 D_B03A3B78[];\nextern u8 D_B03A79D0[];\nextern u8 D_B03A93B8[];\nextern u8 D_B03ABBB8[];\nextern u8 D_B03B1728[];\nextern u8 D_B03B6838[];\nextern u8 D_B03BAFB8[];\nextern u8 D_B03BCE58[];\nextern u8 D_B03BDE60[];\nextern u8 D_B03C0178[];\nextern u8 D_B03C2018[];\nextern u8 D_B03C3020[];\nextern u8 D_B03C5338[];\nextern u8 D_B03C71D8[];\nextern u8 D_B03C81E0[];\n\nvoid func_8001212C(void) {\n    AssetTable sp10 = D_80000AB0;\n    AssetTable sp528 = D_80000FC8;\n    u32 var_s4;\n    u32 size;\n    u32 i;\n\n    for (i = 0; i < 163; i++) {\n        sSoundSlots[i].unk0 = 0;\n        sSoundSlots[i].unk4 = 0;\n        sSoundSlots[i].unk8 = 0;\n        sSoundSlots[i].unkC = 0;\n        sSoundSlots[i].unkD = 0;\n    }\n    var_s4 = sAudioHeapEnd;\n    for (i = 0; i < 163; i++) {\n        if (sp10.e[i].romStart != 0) {\n            sSoundSlots[i].unk0 = ((var_s4 + 0xF) >> 4 << 4);\n            size = (sp10.e[i].size + 0xF) >> 4 << 4;\n            dmaRomToRam(sp10.e[i].romStart, sSoundSlots[i].unk0, size);\n            var_s4 += size;\n            sSoundSlots[i].unk4 = ((var_s4 + 0xF) >> 4 << 4);\n            size = (sp528.e[i].size + 0xF) >> 4 << 4;\n            dmaRomToRam(sp528.e[i].romStart, sSoundSlots[i].unk4, size);\n            var_s4 += size;\n        }\n    }\n    sSoundSlots[4].unkC = 1;\n    sSoundSlots[5].unkC = 1;\n    sSoundSlots[7].unkC = 1;\n    sSoundSlots[10].unkC = 1;\n    sSoundSlots[24].unkC = 1;\n    sSoundSlots[30].unkC = 1;\n    sSoundSlots[40].unkC = 1;\n    sSoundSlots[44].unkC = 1;\n    sSoundSlots[56].unkC = 1;\n    sSoundSlots[59].unkC = 1;\n    sSoundSlots[66].unkC = 1;\n    sSoundSlots[72].unkC = 1;\n    sSoundSlots[75].unkC = 1;\n    sSoundSlots[83].unkC = 1;\n    sSoundSlots[85].unkC = 1;\n    sSoundSlots[91].unkC = 1;\n    sSoundSlots[96].unkC = 1;\n    sSoundSlots[114].unkC = 1;\n    sSoundSlots[125].unkC = 1;\n    sSoundSlots[129].unkC = 1;\n    sSoundSlots[138].unkC = 1;\n    sSoundSlots[154].unkC = 1;\n    sSoundSlots[155].unkC = 1;\n    sSoundSlots[156].unkC = 1;\n    sSoundSlots[157].unkC = 1;\n    sSoundSlots[158].unkC = 1;\n    sSoundSlots[159].unkC = 1;\n    sSoundSlots[160].unkC = 1;\n    sSoundSlots[161].unkC = 1;\n    sSoundSlots[162].unkC = 1;\n    gAudioHeapTop = var_s4;\n    func_80065A54(sSoundSlots[1].unk0, D_B02DF7B0);\n    func_80065A54(sSoundSlots[2].unk0, D_B02E0A88);\n    func_80065A54(sSoundSlots[4].unk0, D_B02E4CB0);\n    func_80065A54(sSoundSlots[5].unk0, D_B02E5CB8);\n    func_80065A54(sSoundSlots[6].unk0, D_B02EC788);\n    func_80065A54(sSoundSlots[7].unk0, D_B02EEC28);\n    func_80065A54(sSoundSlots[8].unk0, D_B02F0F40);\n    func_80065A54(sSoundSlots[9].unk0, D_B02F22C0);\n    func_80065A54(sSoundSlots[10].unk0, D_B02F40A8);\n    func_80065A54(sSoundSlots[11].unk0, D_B02F5F48);\n    func_80065A54(sSoundSlots[12].unk0, D_B02F9350);\n    func_80065A54(sSoundSlots[13].unk0, D_B02FD4E0);\n    func_80065A54(sSoundSlots[14].unk0, D_B02FF3D0);\n    func_80065A54(sSoundSlots[15].unk0, D_B03035F8);\n    func_80065A54(sSoundSlots[17].unk0, D_B0305DF8);\n    func_80065A54(sSoundSlots[18].unk0, D_B0308018);\n    func_80065A54(sSoundSlots[19].unk0, D_B030A4A0);\n    func_80065A54(sSoundSlots[21].unk0, D_B030F4E8);\n    func_80065A54(sSoundSlots[23].unk0, D_B0311FE0);\n    func_80065A54(sSoundSlots[24].unk0, D_B0314040);\n    func_80065A54(sSoundSlots[25].unk0, D_B0315AD8);\n    func_80065A54(sSoundSlots[27].unk0, D_B0318EF8);\n    func_80065A54(sSoundSlots[29].unk0, D_B031B740);\n    func_80065A54(sSoundSlots[30].unk0, D_B031D9A0);\n    func_80065A54(sSoundSlots[31].unk0, D_B031F328);\n    func_80065A54(sSoundSlots[32].unk0, D_B0320428);\n    func_80065A54(sSoundSlots[33].unk0, D_B0321DB0);\n    func_80065A54(sSoundSlots[34].unk0, D_B0323660);\n    func_80065A54(sSoundSlots[37].unk0, D_B0325EA8);\n    func_80065A54(sSoundSlots[38].unk0, D_B0328108);\n    func_80065A54(sSoundSlots[39].unk0, D_B03299B8);\n    func_80065A54(sSoundSlots[40].unk0, D_B032CB70);\n    func_80065A54(sSoundSlots[41].unk0, D_B032DC08);\n    func_80065A54(sSoundSlots[43].unk0, D_B032FF88);\n    func_80065A54(sSoundSlots[44].unk0, D_B0332A80);\n    func_80065A54(sSoundSlots[46].unk0, D_B03340A0);\n    func_80065A54(sSoundSlots[49].unk0, D_B0335990);\n    func_80065A54(sSoundSlots[51].unk0, D_B0337E30);\n    func_80065A54(sSoundSlots[53].unk0, D_B03396E0);\n    func_80065A54(sSoundSlots[55].unk0, D_B033C898);\n    func_80065A54(sSoundSlots[56].unk0, D_B033E148);\n    func_80065A54(sSoundSlots[58].unk0, D_B03407A0);\n    func_80065A54(sSoundSlots[59].unk0, D_B03425D8);\n    func_80065A54(sSoundSlots[61].unk0, D_B03483C0);\n    func_80065A54(sSoundSlots[64].unk0, D_B0349C70);\n    func_80065A54(sSoundSlots[65].unk0, D_B034C198);\n    func_80065A54(sSoundSlots[66].unk0, D_B034DEF0);\n    func_80065A54(sSoundSlots[68].unk0, D_B034F6F0);\n    func_80065A54(sSoundSlots[72].unk0, D_B0351AC0);\n    func_80065A54(sSoundSlots[74].unk0, D_B0353558);\n    func_80065A54(sSoundSlots[75].unk0, D_B0354C10);\n    func_80065A54(sSoundSlots[79].unk0, D_B03571E8);\n    func_80065A54(sSoundSlots[80].unk0, D_B0359A30);\n    func_80065A54(sSoundSlots[82].unk0, D_B035FB08);\n    func_80065A54(sSoundSlots[83].unk0, D_B0362350);\n    func_80065A54(sSoundSlots[85].unk0, D_B0362A70);\n    func_80065A54(sSoundSlots[86].unk0, D_B0362FD8);\n    func_80065A54(sSoundSlots[87].unk0, D_B0365478);\n    func_80065A54(sSoundSlots[88].unk0, D_B0366810);\n    func_80065A54(sSoundSlots[89].unk0, D_B0367EC8);\n    func_80065A54(sSoundSlots[90].unk0, D_B0369260);\n    func_80065A54(sSoundSlots[91].unk0, D_B036CA28);\n    func_80065A54(sSoundSlots[93].unk0, D_B036F338);\n    func_80065A54(sSoundSlots[96].unk0, D_B0372628);\n    func_80065A54(sSoundSlots[97].unk0, D_B0374920);\n    func_80065A54(sSoundSlots[107].unk0, D_B03761D0);\n    func_80065A54(sSoundSlots[109].unk0, D_B03795D8);\n    func_80065A54(sSoundSlots[110].unk0, D_B037C5C8);\n    func_80065A54(sSoundSlots[112].unk0, D_B037EE10);\n    func_80065A54(sSoundSlots[113].unk0, D_B0381658);\n    func_80065A54(sSoundSlots[114].unk0, D_B03843C0);\n    func_80065A54(sSoundSlots[115].unk0, D_B0386450);\n    func_80065A54(sSoundSlots[115].unk0, D_B0386450);\n    func_80065A54(sSoundSlots[116].unk0, D_B03891B8);\n    func_80065A54(sSoundSlots[117].unk0, D_B038A450);\n    func_80065A54(sSoundSlots[119].unk0, D_B038CE58);\n    func_80065A54(sSoundSlots[121].unk0, D_B038F518);\n    func_80065A54(sSoundSlots[124].unk0, D_B03903A8);\n    func_80065A54(sSoundSlots[125].unk0, D_B0392530);\n    func_80065A54(sSoundSlots[126].unk0, D_B03945C0);\n    func_80065A54(sSoundSlots[127].unk0, D_B0395858);\n    func_80065A54(sSoundSlots[128].unk0, D_B0398510);\n    func_80065A54(sSoundSlots[129].unk0, D_B039B278);\n    func_80065A54(sSoundSlots[130].unk0, D_B039DA68);\n    func_80065A54(sSoundSlots[131].unk0, D_B039FA78);\n    func_80065A54(sSoundSlots[132].unk0, D_B03A22C8);\n    func_80065A54(sSoundSlots[138].unk0, D_B03A3B78);\n    func_80065A54(sSoundSlots[139].unk0, D_B03A79D0);\n    func_80065A54(sSoundSlots[140].unk0, D_B03A93B8);\n    func_80065A54(sSoundSlots[141].unk0, D_B03ABBB8);\n    func_80065A54(sSoundSlots[143].unk0, D_B03B1728);\n    func_80065A54(sSoundSlots[147].unk0, D_B03B6838);\n    func_80065A54(sSoundSlots[154].unk0, D_B03BAFB8);\n    func_80065A54(sSoundSlots[155].unk0, D_B03BCE58);\n    func_80065A54(sSoundSlots[156].unk0, D_B03BDE60);\n    func_80065A54(sSoundSlots[157].unk0, D_B03C0178);\n    func_80065A54(sSoundSlots[158].unk0, D_B03C2018);\n    func_80065A54(sSoundSlots[159].unk0, D_B03C3020);\n    func_80065A54(sSoundSlots[160].unk0, D_B03C5338);\n    func_80065A54(sSoundSlots[161].unk0, D_B03C71D8);\n    func_80065A54(sSoundSlots[162].unk0, D_B03C81E0);\n    for (i = 0; i < 163; i++) {\n        if (sSoundSlots[i].unk4 != 0) {\n            relocateSoundBank(sSoundSlots[i].unk4);\n        }\n    }\n    for (i = 0; i < 163; i++) {\n        if (sSoundSlots[i].unk0 != 0) {\n            func_80065CCC(sSoundSlots[i].unk4, sSoundSlots[i].unk0);\n        }\n    }\n}\n",
   "c138ec062abf218f8300bafdf828400c2e83be71c52fb526be8337fff5501657": "typedef struct {\n    u32 romStart;\n    u32 size;\n} RomEntry;\n\ntypedef struct {\n    RomEntry entry[4];\n} RomEntryTable;\n\ntypedef struct {\n    u32 bank;\n    u32 waves;\n    u32 unk8;\n    u8 unkC;\n    u8 unkD;\n} SlotLoad;\n\nextern void dmaRomToRam(s32 romStart, s32 ramStart, s32 byteCount);\nextern void func_80065A54();\nextern void func_80065C1C(s32);\nextern void func_80065CCC(s32, s32);\nextern RomEntryTable D_800014E0;\nextern RomEntryTable func_80001500;\nextern u32 gAudioHeapTop;\nextern SlotLoad gAudioBanks[];\nextern u8 D_B02DAE18[];\nextern u8 D_B02DB920[];\nextern u8 D_B02DC868[];\nextern u8 D_B02DE290[];\n\n/* Clears the audio bank slots, DMAs each ROM bank and its wave data into RAM above the\n * heap top (16-byte aligned), registers the banks with the audio driver, then links\n * the waves and banks. */\nvoid loadAudioBanks(void) {\n    RomEntryTable banks = D_800014E0;\n    RomEntryTable waves = func_80001500;\n    u32 heap = gAudioHeapTop;\n    u32 size;\n    u32 i;\n\n    for (i = 0; i < 5; i++) {\n        gAudioBanks[i].bank = 0;\n        gAudioBanks[i].waves = 0;\n        gAudioBanks[i].unk8 = 0;\n        gAudioBanks[i].unkC = 0;\n        gAudioBanks[i].unkD = 0;\n    }\n    for (i = 0; i < 4; i++) {\n        if (banks.entry[i].romStart != 0) {\n            gAudioBanks[i].bank = (heap + 0xF) / 16 * 16;\n            size = ((banks.entry[i].size + 0xF) >> 4) << 4;\n            dmaRomToRam(banks.entry[i].romStart, gAudioBanks[i].bank, size);\n            heap += size;\n            gAudioBanks[i].waves = (heap + 0xF) / 16 * 16;\n            size = ((waves.entry[i].size + 0xF) >> 4) << 4;\n            dmaRomToRam(waves.entry[i].romStart, gAudioBanks[i].waves, size);\n            heap += size;\n        }\n    }\n    gAudioHeapTop = heap;\n    func_80065A54(gAudioBanks[0].bank, D_B02DAE18);\n    func_80065A54(gAudioBanks[1].bank, D_B02DB920);\n    func_80065A54(gAudioBanks[2].bank, D_B02DC868);\n    func_80065A54(gAudioBanks[3].bank, D_B02DE290);\n    for (i = 0; i < 5; i++) {\n        if (gAudioBanks[i].waves != 0) {\n            func_80065C1C(gAudioBanks[i].waves);\n        }\n    }\n    for (i = 0; i < 5; i++) {\n        if (gAudioBanks[i].bank != 0) {\n            func_80065CCC(gAudioBanks[i].waves, gAudioBanks[i].bank);\n        }\n    }\n}",
   "b4a886a865b1782f4e0304d033d320c92135e166a3e9d64675e6e2edd1544194": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern M2C_UNK D_800F90F0;\n\nvoid func_80012C58(void) {\n    M2C_UNK *var_v0;\n    s32 var_v1;\n\n    var_v1 = 0;\n    var_v0 = &D_800F90F0;\n    __repair_rows: {\n        M2C_FIELD(var_v0, s32 *, 0) = 0;\n        M2C_FIELD(var_v0, s32 *, 4) = 0;\n        M2C_FIELD(var_v0, s32 *, 8) = 0;\n        M2C_FIELD(var_v0, s8 *, 0xC) = 0;\n        M2C_FIELD(var_v0, s8 *, 0xD) = 0;\n        var_v1 += 1;\n        var_v0 += 4;\n    }\nif (var_v1 == 0) goto __repair_rows;\n}\n",
   "c654afa109faf359294ac93e46e6b5699701d35060d046d2e90200938db6a7f3": "typedef struct { u8 *addr; s32 size; } Entry;\ntypedef struct { s32 a; s32 b; s32 c; s32 d; } Slot;\ns32 func_80012070();\ns32 memSet();\ns32 func_80065A54();\nextern s32 D_800F90E0;\nextern Slot sSlotLoadAddrs[];\nextern u8 D_B03EA380[];\nextern u8 D_B03FE810[];\nextern u8 D_B03FEFA0[];\n\n/* Copies the primary, secondary and tertiary asset blocks for one slot into 16-byte aligned RAM after the current heap base, and records their load addresses. */ void loadSlotAssets(s16 slotId) {\n    Entry primary[19];\n    Entry secondary[19];\n    Entry tertiary[19];\n    s32 nextAddr = D_800F90E0;\n    s32 size;\n\n    memSet(primary, 0, sizeof(primary));\n    primary[17].addr = D_B03FE810;\n    primary[17].size = 0x788;\n    memSet(secondary, 0, sizeof(secondary));\n    secondary[17].addr = D_B03FEFA0;\n    secondary[17].size = 0x599;\n    memSet(tertiary, 0, sizeof(tertiary));\n    tertiary[17].addr = D_B03EA380;\n    tertiary[17].size = 0x14482;\n\n    if (primary[slotId].addr != 0) {\n        sSlotLoadAddrs[slotId].a = (u32) (nextAddr + 0xF) / 16 * 16;\n        size = (u32) (primary[slotId].size + 0xF) / 16 * 16;\n        func_80012070(primary[slotId].addr, sSlotLoadAddrs[slotId].a, size);\n        nextAddr += size;\n        sSlotLoadAddrs[slotId].b = (u32) (nextAddr + 0xF) / 16 * 16;\n        func_80012070(secondary[slotId].addr, sSlotLoadAddrs[slotId].b, (u32) (secondary[slotId].size + 0xF) / 16 * 16);\n        func_80065A54(sSlotLoadAddrs[slotId].a, tertiary[slotId].addr);\n    }\n}\n",
@@ -91550,7 +91891,7 @@
   "f71a1d84166422b1571f548874e8ae1b994f05fcdf0eb01234b141bd2abb6238": "void func_80022BD4(s32, s32, s32, f32, s32, s32);\ns32 strCompare(u8 *, u8 *);\nvoid drawFontString(u8 *, s32, s32, f32, u8 *, s32, s32);\nvoid func_80023340(u8 *, s32, s32, f32, u8 *, s32);\nvoid loadShellAsset(s32);\nextern u8 sCreditsEndText[];\nextern s32 D_80072828;\nextern s32 D_8007282C;\nextern f32 sTextX;\nextern f32 sScrollOffset;\nextern s32 D_800728AC;\nextern u8 *sCreditLines[];\n\n/* Draws the credits lines from sScrollOffset down to the bottom edge, scrolls them up by half a pixel, and returns to the shell once the last line has passed the top. */ void drawCreditsScroll(void) {\n    u8 color[3] = { 0xFF, 0xFF, 0xFF };\n    s32 lineX;\n    s32 lineY;\n    s32 lineIndex;\n    f32 scrollLimit;\n    u8 **lines;\n\n    lineX = (s32) sTextX;\n    lineY = (s32) sScrollOffset;\n    lineIndex = 0;\n    lines = sCreditLines;\n    while (strCompare(sCreditsEndText, lines[lineIndex]) != 0) {\n        if (lineY >= 0x1F && lineY < 0xD2) {\n                if (lineIndex == 0) {\n                    func_80023340(lines[0], lineX, lineY - 5, 1.0f, color, 1);\n                } else if (lineIndex == 2 || lineIndex == 5 || lineIndex == 8 || lineIndex == 11 || lineIndex == 14 || lineIndex == 17 || lineIndex == 21 || lineIndex == 25 || lineIndex == 28 || lineIndex == 31 || lineIndex == 35 || lineIndex == 38 || lineIndex == 41 || lineIndex == 44 || lineIndex == 47 || lineIndex == 50 || lineIndex == 53 || lineIndex == 63 || lineIndex == 64 || lineIndex == 67) {\n                    drawFontString(lines[lineIndex], lineX, lineY, 1.0f, color, 1, 1);\n                } else {\n                    func_80022BD4((s32) lines[lineIndex], lineX, lineY, 1.0f, (s32) color, 1);\n                }\n        }\n        lineIndex++;\n        lineY += 10;\n    }\n    sScrollOffset -= 0.5;\n    do {\n        do {\n            scrollLimit = 0.0f;\n        } while (0);\n    } while (0);\n    if ((f32) lineY < scrollLimit) {\n        D_800728AC = 0;\n        D_8007282C = 0;\n        D_80072828 = 1;\n        loadShellAsset(0);\n    }\n}\n",
   "87783926c618cad8ba2fc24681b73578493ea234bf547459674e2f297ab778d3": "typedef struct { u32 w0; u32 w1; } Gwords;\ntypedef union { Gwords words; long long force_structure_alignment; } Gfx;\nextern Gfx *gDisplayListPtr;\n\n#define G_CMD(pkt, c0, c1)                                                                                           \\\n    {                                                                                                                \\\n        Gfx *_g = (Gfx *) (pkt);                                                                                     \\\n        _g->words.w0 = (c0);                                                                                         \\\n        _g->words.w1 = (c1);                                                                                         \\\n    }\n\n#define _SHIFTL(v, s, w) ((u32) (((u32) (v) & ((0x01 << (w)) - 1)) << (s)))\n\n#define gDPFillRectangle(pkt, ulx, uly, lrx, lry)                                                                    \\\n    {                                                                                                                \\\n        Gfx *_g = (Gfx *) (pkt);                                                                                     \\\n        _g->words.w0 = (_SHIFTL(0xF6, 24, 8) | _SHIFTL((lrx), 14, 10) | _SHIFTL((lry), 2, 10));                      \\\n        _g->words.w1 = (_SHIFTL((ulx), 14, 10) | _SHIFTL((uly), 2, 10));                                             \\\n    }\n\n/* Draws a meter of 20 small dots starting at (startX, startY), spaced 6 apart, then redraws the first filledDots of them in the second colour. */ void drawDotMeter(s32 startX, s32 startY, u32 filledDots) {\n    s32 dotX;\n    s32 dotY;\n    u32 dotIndex;\n\n    dotIndex = 0;\n    dotX = startX;\n    dotY = startY;\n    G_CMD(gDisplayListPtr++, 0xE3000A01, 0);\n    G_CMD(gDisplayListPtr++, 0xFCFFFFFF, 0xFFFDF6FB);\n    G_CMD(gDisplayListPtr++, 0xE200001C, 0x0F0A4000);\n    G_CMD(gDisplayListPtr++, 0xFA000000, 0xB4B40000);\n    for (; dotIndex < 20; dotIndex++) {\n        gDPFillRectangle(gDisplayListPtr++, dotX, dotY, dotX + 3, dotY + 3);\n        dotX += 6;\n    }\n    G_CMD(gDisplayListPtr++, 0xE7000000, 0);\n    G_CMD(gDisplayListPtr++, 0xFA000000, 0xBE000000);\n    dotX = startX;\n    dotY = startY;\n    for (dotIndex = 0; dotIndex < filledDots; dotIndex++) {\n        gDPFillRectangle(gDisplayListPtr++, dotX, dotY, dotX + 3, dotY + 3);\n        dotX += 6;\n    }\n    G_CMD(gDisplayListPtr++, 0xE7000000, 0);\n}\n",
   "e6d671b080c0fc8735952bab27949996909b4a87c20314594e814bcdb4048f64": "/* Decodes a game-encoded string of count bytes into ASCII. Codes 0x10-0x33 map to letters and digits, 0x34-0x41 to punctuation, and anything else to a space; the final 0 byte is kept as a terminator. */ char *decodeGameText(u8 *encoded, s32 count, char *out) {\n    s32 idx;\n    u8 code;\n\n    for (idx = 0; idx < count; idx++) {\n        code = encoded[idx];\n        if (code >= 0x42) {\n            out[idx] = '*';\n        } else if (code >= 0x10 && code <= 0x19) {\n            out[idx] = code + 0x20;\n        } else if (code >= 0x1A && code <= 0x33) {\n            out[idx] = code + 0x27;\n        } else if (code == 0 && idx < count - 1) {\n            out[idx] = ' ';\n        } else {\n            switch (encoded[idx]) {\n            case 0x0: out[idx] = 0; break;\n            case 0x34: out[idx] = '!'; break;\n            case 0x35: out[idx] = '\"'; break;\n            case 0x36: out[idx] = '#'; break;\n            case 0x37: out[idx] = '\\''; break;\n            case 0x38: out[idx] = '*'; break;\n            case 0x39: out[idx] = '+'; break;\n            case 0x3A: out[idx] = ','; break;\n            case 0x3B: out[idx] = '-'; break;\n            case 0x3C: out[idx] = '.'; break;\n            case 0x3D: out[idx] = '/'; break;\n            case 0x3E: out[idx] = ':'; break;\n            case 0x3F: out[idx] = '='; break;\n            case 0x40: out[idx] = '?'; break;\n            case 0x41: out[idx] = '@'; break;\n            default: out[idx] = ' '; break;\n            }\n        }\n    }\n    return out;\n}\n",
-  "0fd0cdf3771a087ea3286e9ce344b7edb9bb53901b9f52ebecfd4e254dbe11ee": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n\ns32 osPfsFreeBlocks(s32 *, s32 *);          /* extern */\nextern s32 D_80072980;\nextern s32 D_800729A4;\nextern s32 D_800729AC;\nextern s32 sPfsPaks;\n\ns32 func_800300D8(void) {\n    s32 sp210;\n    s32 var_s0;\n    s32 pad[128];\n\n    sp210 = 0;\n    var_s0 = 1;\n    osPfsFreeBlocks(&sPfsPaks, &sp210);\n    if (sp210 < 0x300) {\n        var_s0 = 0;\n        D_80072980 = 1;\n        D_800729AC = 1;\n        D_800729A4 = 0;\n    }\n    return var_s0;\n}\n",
+  "570d694c5174f502de0733797acceb563bd78a831ec33c9e5243ae28fea0319b": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n\ns32 osPfsFreeBlocks(s32 *, s32 *);          /* extern */\nextern s32 D_80072980;\nextern s32 D_800729A4;\nextern s32 D_800729AC;\nextern s32 sPfsPaks;\n\n/* Returns 1 if the controller pak has enough free blocks (at least 0x300 bytes); otherwise clears the pak-ready flags and returns 0. */ s32 checkControllerPakSpace(void) {\n    s32 freeBlocks;\n    s32 hasSpace;\n    s32 pad[128];\n\n    freeBlocks = 0;\n    hasSpace = 1;\n    osPfsFreeBlocks(&sPfsPaks, &freeBlocks);\n    if (freeBlocks < 0x300) {\n        hasSpace = 0;\n        D_80072980 = 1;\n        D_800729AC = 1;\n        D_800729A4 = 0;\n    }\n    return hasSpace;\n}\n",
   "8bc3f170baad887819e4b0df971cdd4b8523566bb4ec79d4806f29654c4e19ec": "typedef struct { u32 w0; u32 w1; } Gfx;\ntypedef struct { f32 x; f32 y; f32 z; } Vec3f;\ntypedef struct { s8 r; s8 g; s8 b; } Rgb;\ntypedef struct { u8 text[0x40]; s32 x; s32 y; } MenuItem;\n\n#define gCmd(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }\n\nvoid drawFontString(u8 *, s32, s32, f32, s8 *, s32, s32);\ns32 drawTextString(s32, u8 *, f32 *);\nvoid func_80023340(u8 *, s32, s32, s32, s8 *, s32);\ns32 func_8002E7FC();\ns32 getSoundPageValue(void);\ns32 loadModelViewMatrix(s32);\nvoid *memSet(void *, s32, u32);\nvoid resetObjectPools(void);\nvoid setSoundPage(s32);\nvoid updateMainMenuInput(void);\nvoid buildPositionMatrix(f32 *, f32 *, f32 *);\ns32 sprintf();\nextern u8 D_80005AAC[];\nextern u8 D_80005ABC[];\nextern u8 D_80005AC0[];\nextern Vec3f D_80005AC4;\nextern Rgb D_80005AD0;\nextern u8 D_80005AD4[];\nextern u8 D_80005AE4[];\nextern u8 D_80005AF4[];\nextern u8 D_80005B04[];\nextern u8 D_80005B18[];\nextern u8 D_80005B2C[];\nextern u8 D_80005B3C[];\nextern s32 D_8006DEFC;\nextern s32 D_8006DF14;\nextern s32 D_8006DF28;\nextern s32 D_8006DF34;\nextern s32 D_8006DF38;\nextern s32 D_8006DF60;\nextern s32 D_8007281C;\nextern s32 D_80072820;\nextern s32 D_8007288C;\nextern u32 D_80075C80;\nextern MenuItem D_80075CAC[];\nextern u8 D_80075D3C[];\nextern u8 **D_80075D40[];\nextern s32 D_80075D4C;\nextern s32 D_80075D50;\nextern s32 D_80075D54;\nextern s32 D_80075D58;\nextern s32 D_80075D5C;\nextern s32 D_80075D60;\nextern s32 D_80078DA0;\nextern s32 D_80078DC4;\nextern s32 playerScores;\nextern Gfx *gDisplayListPtr;\n\nvoid func_80030140(void) {\n    f32 pos[3];\n    f32 rot[3];\n    Vec3f scale;\n    Rgb color;\n    u8 text[0x30];\n    u8 highlight[2];\n    u8 **list;\n    u32 i;\n    s32 selected;\n\n    memSet(pos, 0, 0xC);\n    memSet(rot, 0, 0xC);\n    scale = D_80005AC4;\n    color = D_80005AD0;\n    if (D_80075D5C == 0) {\n        D_80075D50 = 0;\n        D_80075D54 = 0;\n    }\n    if (D_8006DF38 != 0) {\n        D_80075D4C = 2;\n    } else {\n        if (D_80075D5C == 0) {\n            D_80075D5C = 1;\n        }\n        if (D_8006DF60 != 0) {\n            D_80075D4C = 3;\n        } else if (D_8007288C != 0) {\n            list = D_80075D40[0];\n            D_80075D4C = 0;\n            if (D_80078DA0 != 0) {\n                sprintf(list[4], D_80005AD4);\n            } else {\n                sprintf(list[4], D_80005AE4);\n            }\n            sprintf(list[1], D_80005AF4, D_80075D60);\n        } else {\n            D_80075D4C = 1;\n        }\n    }\n    list = D_80075D40[D_80075D4C];\n    if (D_8006DF60 == 0 && D_8006DF38 == 0) {\n        sprintf(text, D_80005B04, D_8006DEFC + 1);\n        func_80023340(text, 0x85, 0x41, 0x3F800000, &color.r, 1);\n    }\n    if (D_80075D58 == 0) {\n        D_80075D60 = getSoundPageValue() + 1;\n        D_80075D58 = 1;\n    }\n    updateMainMenuInput();\n    if (D_8006DF60 != 0) {\n        gCmd(gDisplayListPtr++, 0xFCFFFFFF, 0xFFFDF6FB);\n        gCmd(gDisplayListPtr++, 0xE200001C, 0x507248);\n        gCmd(gDisplayListPtr++, 0xFA000000, 0x505050FF);\n        gCmd(gDisplayListPtr++, 0xE7000000, 0);\n        pos[2] = -200.0f;\n        buildPositionMatrix(rot, pos, &scale.x);\n        loadModelViewMatrix(0);\n        pos[2] = -200.0f;\n    } else {\n        if (D_8006DF38 != 0) {\n            f32 size = 1.0f;\n            sprintf(text, D_80005B18, D_80078DC4);\n            drawFontString(text, 0xE6, 0x32, size, &color.r, 0, 1);\n            drawFontString(D_80005AAC, 0xE6, 0x41, size, &color.r, 0, 1);\n        }\n        for (i = 0; i < D_80075D3C[D_80075D4C]; i++) {\n            selected = 0;\n            if (D_8006DF38 != 0 || i != 0) {\n                if (i == D_80075D5C) {\n                    selected = 1;\n                }\n                drawFontString(list[i], 0xA0, 0x50 + i * 10, 1.0f, &color.r, selected, 1);\n            }\n        }\n    }\n    if (D_80075D50 != 0) {\n        f32 size = 1.0f;\n        highlight[0] = 1;\n        highlight[1] = 0;\n        drawFontString(D_80005B2C, 0xE6, 0x8C, size, &color.r, 0, 1);\n        if (D_80075D50 == 2) {\n            highlight[0] = 0;\n            highlight[1] = 1;\n        }\n        drawFontString(D_80005ABC, 0xE6, 0x96, size, &color.r, highlight[0], 1);\n        drawFontString(D_80005AC0, 0xE6, 0xA0, size, &color.r, highlight[1], 1);\n    }\n    if (D_80075D54 != 0) {\n        f32 size = 1.0f;\n        highlight[0] = 1;\n        highlight[1] = 0;\n        drawFontString(D_80005B2C, 0xE6, 0x8C, size, &color.r, 0, 1);\n        if (D_80075D54 == 2) {\n            highlight[0] = 0;\n            highlight[1] = 1;\n        }\n        drawFontString(D_80005ABC, 0xE6, 0x96, size, &color.r, highlight[0], 1);\n        drawFontString(D_80005AC0, 0xE6, 0xA0, size, &color.r, highlight[1], 1);\n    }\n    if (D_8006DF60 != 0) {\n        if (D_8006DF38 != 0) {\n            if (D_80075C80 < 0x28) {\n                D_80075C80++;\n                pos[0] = -55.0f;\n                pos[1] = 90.0f;\n                drawTextString(0, D_80005B3C, pos);\n            } else {\n                D_8006DF14 = 1;\n                D_8007281C = 0;\n                D_80072820 = 0;\n                D_80075C80 = 0;\n                D_8006DF38 = 0;\n                D_8006DF28 = 1;\n                setSoundPage(1);\n                D_8006DF34 = 0;\n                D_80075D60 = 1;\n                resetObjectPools();\n                func_8002E7FC(playerScores);\n            }\n        } else {\n            for (i = 0; i < D_80075D3C[D_80075D4C]; i++) {\n                if (D_8006DF38 != 0 || i != 0) {\n                    if (i == D_80075D5C) {\n                        gCmd(gDisplayListPtr++, 0xFA000000, -1);\n                    } else {\n                        gCmd(gDisplayListPtr++, 0xFA000000, 0x505050FF);\n                    }\n                    gCmd(gDisplayListPtr++, 0xE7000000, 0);\n                    pos[0] = D_80075CAC[i].x;\n                    pos[1] = D_80075CAC[i].y;\n                    drawTextString(0, D_80075CAC[i].text, pos);\n                }\n            }\n        }\n    }\n}\n",
   "f45fef5214b38c9d93ef5348b155563b2862ed0d9e941888b8a695e3c8e8f3ec": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK resetObjectPools();                            /* extern */\nM2C_UNK func_80013168();                            /* extern */\nM2C_UNK func_80017238();                            /* extern */\nM2C_UNK setSoundPage(M2C_UNK);                     /* extern */\nM2C_UNK func_8002E7FC(s32);                         /* extern */\nextern s32 D_8006DF14;\nextern s32 D_8006DF28;\nextern s32 D_8006DF34;\nextern s32 D_8006DF38;\nextern s32 D_8007281C;\nextern s32 D_80072820;\nextern s32 D_800728A4;\nextern s32 D_80075D50;\nextern s32 D_80075D60;\nextern s32 playerScores;\n\n/* Starts a new game from the main menu. D_80075D50 acts as a toggle that is flipped and returns early on alternate calls; otherwise it resets the game state, and clears player scores if they were set. */ void startNewGame(void) {\n    s32 hadScores;\n\n    hadScores = D_8006DF38;\n    if (D_80075D50 == 1) {\n        D_80075D50 = 0;\n        return;\n    }\n    if (D_80075D50 == 0) {\n        D_80075D50 = 1;\n        return;\n    }\n    if (hadScores != 0) {\n        D_8006DF38 = 0;\n    }\n    D_8006DF14 = 1;\n    D_8007281C = 0;\n    D_80072820 = 0;\n    D_8006DF28 = 1;\n    setSoundPage(1);\n    D_8006DF34 = 0;\n    D_80075D60 = 1;\n    resetObjectPools();\n    if (hadScores != 0) {\n        func_8002E7FC(playerScores);\n    }\n    func_80017238();\n    func_80013168();\n    D_800728A4 = 0;\n}",
   "285ea8540e5b2740a8ad844994aa159ab1b4372d34d2ae7060d6cf822170d669": "void func_80013168(void);\nvoid func_80017238(void);\nextern s32 D_8006DF14;\nextern s32 D_8006DF24;\nextern s32 D_8006DF28;\nextern s32 D_8006DF34;\nextern s32 D_80075D54;\n\n/* Toggles the menu flag between 0 and 1; any other value resets the menu state and redraws. */ void handleMainMenuToggle(void) {\n    if (D_80075D54 == 1) {\n        D_80075D54 = 0;\n    } else if (D_80075D54 == 0) {\n        D_80075D54 = 1;\n    } else {\n        D_8006DF14 = 2;\n        D_8006DF28 = 1;\n        D_8006DF34 = 0;\n        D_8006DF24 = 1;\n        func_80017238();\n        func_80013168();\n    }\n}\n",
@@ -92059,7 +92400,7 @@
   "d54d1ce5724ec53e4bacb06d78e23a003d23e8377934a7bbe8f434e17925860f": "s16 lookupActorValue();\ns16 angleSin();\ns16 angleCos();\ns32 nextRandom();\n/* Initializes a new actor with a random heading and speed, gray tint and state 1; unless its velocity was preset, it sets dx/dy from that heading, and model 0x13F is made bright white. */ /* Initializes a new actor with a random heading and speed, gray tint and state 1; unless its velocity was preset, it sets dx/dy from that heading, and model 0x13F is made bright white. */ void initRandomDriftActor(void *actor)\n{\n  s32 scaledSpeed;\n  s32 roll;\n  s32 speed;\n  s32 angle;\n { roll = nextRandom(); angle = nextRandom() >> 3; *((u8 *) (((char *) actor) + 0x73)) = 0x80; *((u8 *) (((char *) actor) + 0x72)) = 0x80; *((u8 *) (((char *) actor) + 0x71)) = 0x80; *((s8 *) (((char *) actor) + 0x74)) = 0; *((s16 *) (((char *) actor) + 0x6A)) = lookupActorValue(actor); }\n  {\n    s32 velocityPreset = *((s32 *) (((char *) actor) + 0x5C));\n    *((s8 *) (((char *) actor) + 0x78)) = 1;\n    if (velocityPreset == 0)\n  {\n    { scaledSpeed = angleSin((s16) angle) * (speed = (((u32) (roll & 0xFFFF)) >> 6) + 0x266); }\n    loop_goto_1:\n    {\n      *((s32 *) (((char *) actor) + 0x20)) = (s32) (scaledSpeed >> 8);\n    }\n    if (0)\n    {\n        goto loop_goto_1;\n    }\n    *((s32 *) (((char *) actor) + 0x24)) = (s32) (((s32) (angleCos((s16) angle) * speed)) >> 8);\n  }\n  }\n  if ((*((s32 *) (((char *) actor) + 0x80))) == 0x13F)\n  {\n    *((u8 *) (((char *) actor) + 0x73)) = 0xFF;\n    *((u8 *) (((char *) actor) + 0x72)) = 0xFF;\n    *((u8 *) (((char *) actor) + 0x71)) = 0xFF;\n    *((s8 *) (((char *) actor) + 0x74)) = 1;\n    *((s8 *) (((char *) actor) + 0x7F)) = 1;\n  }\n}\n",
   "fbde3118728bce4e5f3e0b3616eab4cbc229caa7ef66845a5386c7464c386cb6": "typedef struct Ent {\n    s16 x; s16 y; u8 pad04[8]; u16 scaleX; u16 scaleY; u16 scaleZ; u8 pad12[0xE];\n    s32 velX; s32 velY; u8 pad28[0xC]; s32 size; u8 pad38[4]; s32 unk3C; s32 unk40; u8 pad44[8];\n    s32 unk4C; u8 pad50[0xC]; s32 unk5C; u8 pad60[0xA]; u16 unk6A; u8 unk6C; u8 unk6D; u8 unk6E; u8 pad6F;\n    u8 unk70; u8 unk71; u8 unk72; u8 unk73; u8 unk74; u8 pad75; u8 unk76; u8 pad77; u8 unk78; u8 unk79;\n    u8 pad7A[5]; u8 unk7F; s32 kind; u8 pad84; u8 unk85; u8 unk86;\n} Ent;\n\nextern u8 sEnemyCounts[];\ns32 absS32(s32);\nvoid * allocEntity(void);\ns16 angleCos(s16);\ns16 angleSin(s16);\nvoid applyVelocity(void *);\ns32 getDifficultyLevel();\nvoid setRandomEntityVelocity();\nvoid releaseEntity();\nvoid func_80052C20();\ns32 nextRandom();\ns32 playSoundEffect(s16);\ns32 placeOnRandomOpenEdge();\ns32 wrapActorAngles();\nextern u16 sScoreTable[];\nextern s32 sActorUpdateTag;\nextern u8 sTwoPlayerMode;\nextern s32 playerScores;\nextern s32 sSoundPage;\n\n/* Handles a hit on an actor: once it has taken enough hits it awards score, spawns smaller pieces, and releases it; otherwise it moves the actor and wraps its angles. */ void handleActorDestroyed(Ent *actor) {\n    Ent *piece;\n    s32 wasHit;\n    s32 flag;\n    s32 hitsSmall;\n    s32 hitsMedium;\n    s32 hitsLarge;\n    s32 hitsToBreak;\n    s32 roll;\n    s32 shouldSplit;\n    s32 offscreen;\n    u16 child;\n    u16 spread;\n    s16 launchAngle;\n    s16 snd;\n    s32 kind;\n    s32 size;\n    s32 baseSpeed;\n\n    if ((actor->unk3C != 0x4D2) && (actor->unk6C == 0)) {\n        actor->scaleZ = 0xB33;\n        actor->scaleY = 0xB33;\n        actor->scaleX = 0xB33;\n    }\n    if (actor->unk4C != 0) {\n        actor->unk76 = 0;\n    }\n    if (actor->kind == 0x13F) {\n        if (actor->unk86 == 0) {\n            if (actor->unk71 >= 0x10) {\n                actor->unk71 -= 4;\n            } else {\n                actor->unk86 = 1;\n            }\n        } else {\n            if (actor->unk71 < 0xFC) {\n                actor->unk71 += 4;\n            } else {\n                actor->unk86 = 0;\n            }\n        }\n    }\n    wasHit = 0;\n    if (actor->unk76 != 0) {\n        if ((actor->kind != 0x13F) || (actor->unk71 >= 0xDD)) {\n            actor->unk85++;\n        }\n        actor->unk76 = 0;\n        wasHit = 1;\n    }\n    hitsSmall = 2;\n    hitsMedium = 1;\n    kind = actor->kind;\n    hitsLarge = 1;\n    if ((kind != 0x13D) && (kind != 0x13F)) {\n        hitsSmall = 3;\n        hitsMedium = 2;\n        hitsLarge = 2;\n    }\n    if (getDifficultyLevel() == 0) {\n        kind = actor->kind;\n        hitsSmall = 1;\n        if ((kind != 0x13D) && (kind != 0x13F)) {\n            hitsSmall = 2;\n            hitsMedium = 1;\n            hitsLarge = 1;\n        }\n    }\n    size = actor->size;\n    hitsToBreak = 0;\n    if (size == 0) {\n        hitsToBreak = hitsSmall;\n    } else if (size == 1) {\n        hitsToBreak = hitsMedium;\n    } else if (size == 2) {\n        hitsToBreak = hitsLarge;\n    }\n    if ((wasHit != 0) && (actor->unk85 < (u8) hitsToBreak)) {\n        playSoundEffect(0x57);\n    }\n    roll = nextRandom();\n    shouldSplit = 0;\n    if ((actor->kind == 0x13D) && ((u16) (roll - 0x1F4) < 0x29)) {\n        shouldSplit = actor->size != 2;\n    }\n    if ((actor->unk85 >= (u8) hitsToBreak) || (shouldSplit != 0)) {\n        if ((shouldSplit != 0) && (actor->unk85 != (u8) hitsToBreak) && (actor->size == 0)) {\n            piece = allocEntity();\n            if (piece != 0) {\n                piece->kind = 0x3EE;\n                piece->x = actor->x;\n                piece->y = actor->y;\n            }\n        }\n        (&playerScores)[actor->unk6E] += sScoreTable[actor->size];\n        if (actor->size < 2) {\n            for (child = 0; child < 2; child++) {\n                piece = allocEntity();\n                if (piece == 0) {\n                    continue;\n                }\n                piece->kind = actor->kind;\n                piece->unk78 = 1;\n                piece->unk5C = actor->unk5C;\n                spread = nextRandom();\n                if ((child == 0) && (sTwoPlayerMode != 0)) {\n                    piece->unk40 = actor->unk40;\n                }\n                if (sSoundPage != 5) {\n                    launchAngle = (u32) nextRandom() >> 3;\n                } else {\n                    launchAngle = -(nextRandom() >> 4);\n                    piece->unk6D = 1;\n                    piece->unk6C = actor->unk6C;\n                    piece->scaleX = piece->scaleY = piece->scaleZ = actor->scaleX;\n                    if (child == 0) {\n                        piece->unk40 = actor->unk40;\n                    }\n                }\n                piece->size = actor->size + 1;\n                baseSpeed = 0x266;\n                piece->velX = (angleSin(launchAngle) * (piece->size * 0x199 + baseSpeed + (spread >> 6))) >> 8;\n                piece->velY = (angleCos(launchAngle) * (piece->size * 0x199 + baseSpeed + (spread >> 6))) >> 8;\n                piece->unk6A = actor->unk6A + 1;\n                piece->x = actor->x;\n                piece->y = actor->y;\n                sEnemyCounts[actor->size + 1]++;\n                piece->unk71 = piece->unk72 = piece->unk73 = (actor->size << 5) - 0x80;\n                if (actor->kind == 0x13F) {\n                    piece->unk71 = piece->unk72 = piece->unk73 = 0xFF;\n                    piece->unk74 = 1;\n                    piece->unk7F = 1;\n                }\n            }\n        } else if (actor->unk40 > 0) {\n            piece = allocEntity();\n            if (piece != 0) {\n                piece->kind = actor->kind;\n                piece->unk5C = actor->unk5C;\n                setRandomEntityVelocity(piece);\n                placeOnRandomOpenEdge(piece);\n                sEnemyCounts[0]++;\n                piece->unk40 = actor->unk40 - 1;\n            }\n        }\n        if (actor->size == 3) {\n            playSoundEffect(0x17);\n        } else if (actor->size < 2) {\n            playSoundEffect(0xD);\n        } else {\n            playSoundEffect(6);\n        }\n        sEnemyCounts[actor->size]--;\n        func_80052C20(3);\n        releaseEntity(actor);\n        return;\n    }\n    if (actor->unk79 != sActorUpdateTag) {\n        applyVelocity(actor);\n    }\n    if (actor->unk70 != 0) {\n        offscreen = 0;\n        if ((absS32(actor->x) >= 0x4E21) || (absS32(actor->y >= 0x3E81) != 0)) {\n            offscreen = 1;\n        }\n        if (offscreen != 0) {\n            sEnemyCounts[1]--;\n            func_80052C20(3);\n            releaseEntity(actor);\n            return;\n        }\n    }\n    if ((actor->unk3C != 0x4D2) && (actor->unk70 == 0)) {\n        wrapActorAngles(actor);\n    }\n}\n",
   "c00df230669bc11a82c45bf1404dee547d78b7859402bc5f8653d8d913cfc17e": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_80054530(void *arg0) {\n    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) - ((s32) M2C_FIELD(arg0, s32 *, 0x20) >> 0xA));\n    M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) + ((s32) M2C_FIELD(arg0, s32 *, 0x24) >> 0xA));\n}\n",
-  "697eb3d67d95b7a18a442952852904ac2a063874a6cbefe8f5d2653014a676a1": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_800545C8(void *);                      /* extern */\nM2C_UNK func_8005468C(void *);                      /* extern */\nM2C_UNK func_800548A0(void *);                      /* extern */\n\nvoid func_80054560(void *arg0) {\n    u8 temp_v1;\n\n    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);\n    switch (temp_v1) {                              /* irregular */\n    case 0:\n        func_800545C8(arg0);\n        break;\n    case 1:\n        func_8005468C(arg0);\n        break;\n    }\n    if (M2C_FIELD(arg0, s32 *, 0x80) != 0) {\n        func_800548A0(arg0);\n    }\n}\n",
+  "159725c72b4a59d91344e76ab9acdc6bace3870e01c832e9284ece6e3f0cc1fa": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK initDriftingActor(void *);                      /* extern */\nM2C_UNK updateScoringTarget(void *);                      /* extern */\nM2C_UNK func_800548A0(void *);                      /* extern */\n\n/* Runs the drifting actor's state step: mode 0 starts drift, mode 1 runs the scoring target update, and the flag at 0x80 triggers the follow-up. */ void updateDriftingActorState(void *actor) {\n    u8 mode;\n\n    mode = M2C_FIELD(actor, u8 *, 0x78);\n    switch (mode) {                              /* irregular */\n    case 0:\n        initDriftingActor(actor);\n        break;\n    case 1:\n        updateScoringTarget(actor);\n        break;\n    }\n    if (M2C_FIELD(actor, s32 *, 0x80) != 0) {\n        func_800548A0(actor);\n    }\n}\n",
   "224f392e4adaf37ad8ba8633a2d7906bdb90c634f12732c7af6adaf108e72d5d": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns16 lookupActorValue();\ns16 angleSin();\ns16 angleCos();\ns32 nextRandom();\n\n/* Sets up a drifting actor with a random heading and speed, resets its colour and mode, and gives it its starting value. */ void initDriftingActor(void *actor) {\n    s32 temp_lo;\n    s32 rnd;\n    s32 temp_s0_2;\n    s32 angle;\n\n    rnd = nextRandom();\n    angle = nextRandom() >> 3;\n    M2C_FIELD(actor, u8 *, 0x73) = 0x80;\n    M2C_FIELD(actor, u8 *, 0x72) = 0x80;\n    M2C_FIELD(actor, u8 *, 0x71) = 0x80;\n    M2C_FIELD(actor, s8 *, 0x74) = 0;\n    M2C_FIELD(actor, s16 *, 0x6A) = lookupActorValue(actor);\n    M2C_FIELD(actor, s8 *, 0x78) = 1;\n    if (M2C_FIELD(actor, s32 *, 0x5C) == 0) {\n        temp_lo = angleSin((s16) angle) * (temp_s0_2 = ((u32) (rnd & 0xFFFF) >> 6) + 0x266);\n        { M2C_FIELD(actor, s32 *, 0x20) = (s32) (temp_lo >> 8); }\n        M2C_FIELD(actor, s32 *, 0x24) = (s32) ((s32) (angleCos((s16) angle) * temp_s0_2) >> 8);\n    }\n}\n",
   "9dc49d230cda87acf7a8a4b01fa9d3544d72be825de6bd27b3096a2026d04121": "void playSoundEffect(s32);\ns32 func_80027DA8(void);\ns32 absS32(s32);\nvoid applyVelocity(void *);\nvoid releaseEntity(void *);\nvoid func_8004FD00(void *);\nvoid func_80052C20(s32);\nextern u16 sScoreTable[];\nextern u8 sEnemyCounts[];\nextern s32 D_80078EAC;\nextern s32 playerScores[];\ntypedef struct {\n    s16 x;\n    s16 y;\n    char pad4[8];\n    s16 unkC;\n    s16 unkE;\n    s16 unk10;\n    char pad12[0x22];\n    s32 unk34;\n    char pad38[4];\n    s32 unk3C;\n    char pad40[0xC];\n    s32 unk4C;\n    char pad50[0x1A];\n    u16 unk6A;\n    u8 unk6C;\n    u8 pad6D;\n    u8 unk6E;\n    u8 pad6F;\n    u8 unk70;\n    char pad71[5];\n    u8 unk76;\n    char pad77[2];\n    u8 unk79;\n    char pad7A[0xB];\n    u8 unk85;\n} Ent5468C;\n\n/* Scoring target: awards points per hit from sScoreTable, releases itself when its hits are used up, and is removed when it leaves the play area. */ void updateScoringTarget(Ent5468C *e)\n{\n    u32 maxHits;\n    s32 i;\n    s32 outOfBounds;\n\n    if (e->unk3C != 0x4D2 && e->unk6C == 0) {\n        e->unkC = e->unkE = e->unk10 = 0xB33;\n    }\n    if (e->unk4C != 0) {\n        e->unk76 = 0;\n    }\n    if (e->unk76 != 0) {\n        e->unk76 = 0;\n        playerScores[e->unk6E] += sScoreTable[e->unk34];\n        if (e->unk34 < 3) {\n            e->unk34++;\n            e->unk6A++;\n            playSoundEffect(0x7E);\n        } else {\n            e->unk85++;\n            maxHits = 3;\n            if (func_80027DA8() == 0) {\n                maxHits = 2;\n            }\n            if (e->unk85 < maxHits) {\n                playSoundEffect(0x7E);\n            }\n            if (e->unk85 == maxHits) {\n                playSoundEffect(6);\n                sEnemyCounts[0]--;\n                func_80052C20(3);\n                releaseEntity(e);\n            }\n        }\n    }\n    if (e->unk79 != D_80078EAC) {\n        for (i = 0; i < (e->unk34 + 1) * 2; i++) {\n            applyVelocity(e);\n        }\n    }\n    if (e->unk70 != 0) {\n        outOfBounds = 0;\n        if (absS32(e->x) >= 0x4E21 || absS32(e->y >= 0x3E81) != 0) {\n            outOfBounds = 1;\n        }\n        if (outOfBounds != 0) {\n            sEnemyCounts[1]--;\n            func_80052C20(3);\n            releaseEntity(e);\n            return;\n        }\n    }\n    if (e->unk3C != 0x4D2 && e->unk70 == 0) {\n        func_8004FD00(e);\n    }\n}\n",
   "dd4b7d9f49851db58da213a1d06b18559f0c3a83ba16627ff74eb351042d33e0": "void func_800548A0(void *arg0)\n{\n  s32 temp_v0;\n  s32 key;\n  s32 var_a1;\n  temp_v0 = ((*((s32 *) (((char *) arg0) + 0x34))) + 1) * 2;\n  var_a1 = 0;\n  if (temp_v0 > 0)\n  {\n key = temp_v0;\n do { do { var_a1 += 1; *((s32 *) (((char *) arg0) + 0x18)) = (s32) ((*((s32 *) (((char *) arg0) + 0x18))) - (((s32) (*((s32 *) (((char *) arg0) + 0x20)))) >> 0xA)); *((s32 *) (((char *) arg0) + 0x14)) = (s32) ((*((s32 *) (((char *) arg0) + 0x14))) + (((s32) (*((s32 *) (((char *) arg0) + 0x24)))) >> 0xA)); } while (var_a1 < key); } while (0);\n  }\n}\n",

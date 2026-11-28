@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795839254.686933,
- "revision": 2833,
+ "saved_at": 1795840219.908673,
+ "revision": 2837,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -3001,7 +3001,7 @@
   },
   "199896:2147680472": {
    "vram": 2147680472,
-   "function": "func_800300D8",
+   "function": "checkControllerPakSpace",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -4946,7 +4946,7 @@
   },
   "60664:2147541240": {
    "vram": 2147541240,
-   "function": "func_8000E0F8",
+   "function": "swapNibblesInBuffer",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5881,11 +5881,16 @@
   "64912:2147545488": {
    "vram": 2147545488,
    "function": "func_8000F190",
-   "toolchain": "sn-n64-272-0006",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-O2"
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp32"
    ]
   },
   "76436:2147557012": {
@@ -5964,7 +5969,9 @@
     "-mfp64"
    ]
   },
-  "346576:2147827152": {
+  "55200:2147535776": {
+   "vram": 2147535776,
+   "function": "func_8000CBA0",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5974,11 +5981,8 @@
     "-meb",
     "-mcpu=VR4300",
     "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "updateActorLifecycle",
-   "vram": 2147827152
+    "-mfp32"
+   ]
   }
  },
  "instructions": "",
@@ -5998,12 +6002,14 @@
   "local_source_103079215153": "common_local_source_103079215153.h",
   "local_source_103079215155": "common_local_source_103079215155.h",
   "local_source_103079215157": "common_local_source_103079215157.h",
+  "local_source_103079215159": "common_local_source_103079215159.h",
   "local_source_103079215161": "common_local_source_103079215161.h",
   "local_source_103079215163": "common_local_source_103079215163.h",
   "local_source_103079215165": "common_local_source_103079215165.h",
   "local_source_103079215166": "common_local_source_103079215166.h",
   "local_source_103079215167": "common_local_source_103079215167.h",
   "local_source_103079215169": "common_local_source_103079215169.h",
+  "local_source_103079215170": "common_local_source_103079215170.h",
   "local_source_103079215183": "common_local_source_103079215183.h",
   "local_source_103079215188": "common_local_source_103079215188.h",
   "local_source_103079215189": "common_local_source_103079215189.h",
@@ -6214,8 +6220,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80051EDC_0549D0": "common_code_80051EDC_0549D0.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -6480,8 +6485,8 @@
   },
   "func_8000CBA0": {
    "vram": 2147535776,
-   "best_score": 25,
-   "best_by": "manual-c4d5bfde7ae6472c"
+   "matched_by": "manual-c4d5bfde7ae6472c",
+   "readable": false
   },
   "updateLevelTransition": {
    "vram": 2147538960,
@@ -6518,10 +6523,10 @@
    "matched_by": "manual-9766213473b44a1b",
    "readable": true
   },
-  "func_8000E0F8": {
+  "swapNibblesInBuffer": {
    "vram": 2147541240,
    "matched_by": "manual-0eccc68854d34f92",
-   "readable": false
+   "readable": true
   },
   "loadNamedAsset": {
    "vram": 2147541340,
@@ -6535,8 +6540,8 @@
   },
   "func_8000F190": {
    "vram": 2147545488,
-   "best_score": 560,
-   "best_by": "manual-8869cbfe2211498f"
+   "matched_by": "manual-8869cbfe2211498f",
+   "readable": false
   },
   "func_8000F848": {
    "vram": 2147547208,
@@ -6595,8 +6600,8 @@
   },
   "func_8000FD60": {
    "vram": 2147548512,
-   "best_score": 27385,
-   "best_by": "autopilot"
+   "matched_by": "manual-e22dbcf1578c404b",
+   "readable": false
   },
   "appendTextureLoadCommands": {
    "vram": 2147550452,
@@ -6810,8 +6815,8 @@
   },
   "func_8001212C": {
    "vram": 2147557676,
-   "best_score": 56774,
-   "best_by": "autopilot"
+   "matched_by": "manual-de4a33b3d9ad428a",
+   "readable": false
   },
   "loadAudioBanks": {
    "vram": 2147559948,
@@ -7683,10 +7688,10 @@
    "matched_by": "manual-3dfcdae96a83414e",
    "readable": true
   },
-  "func_800300D8": {
+  "checkControllerPakSpace": {
    "vram": 2147680472,
    "matched_by": "permuter-103079215405",
-   "readable": false
+   "readable": true
   },
   "func_80030140": {
    "vram": 2147680576,
@@ -10263,10 +10268,10 @@
    "matched_by": "manual-7012a1c109b843ee",
    "readable": false
   },
-  "func_80054560": {
+  "updateDriftingActorState": {
    "vram": 2147829088,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "initDriftingActor": {
    "vram": 2147829192,
@@ -12092,13 +12097,15 @@
   "initControllers": "local_source_103079215153",
   "refreshPfsPortState": "local_source_103079215155",
   "initControllerPaks": "local_source_103079215157",
+  "func_8000CBA0": "local_source_103079215159",
   "endFrameCleanup": "local_source_103079215161",
   "requestSoundPageSlot": "local_source_103079215163",
   "loadModelObject": "local_source_103079216336",
   "saveModelLoadState": "local_source_103079215165",
   "restoreModelLoadState": "local_source_103079215166",
-  "func_8000E0F8": "local_source_103079215167",
+  "swapNibblesInBuffer": "local_source_103079215167",
   "resetObjectPools": "local_source_103079215169",
+  "func_8000F190": "local_source_103079215170",
   "appendTextureLoadCommands": "local_source_103079215183",
   "tickRumbleTimer": "local_source_103079215188",
   "initAllRumblePaks": "local_source_103079215189",
@@ -12138,7 +12145,7 @@
   "func_8002EDF4": "local_source_103079215392",
   "func_8002EFE8": "local_source_103079215397",
   "func_8002F068": "local_source_103079215400",
-  "func_800300D8": "local_source_103079215405",
+  "checkControllerPakSpace": "local_source_103079215405",
   "startNewGame": "local_source_103079215407",
   "buildModelTriangles": "local_source_103079215415",
   "flipTriangleIfNegative": "local_source_103079215418",
@@ -12684,7 +12691,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000E0F8",
+   "name": "swapNibblesInBuffer",
    "vram": 2147541240,
    "size": 100,
    "status": "open"
@@ -14112,7 +14119,7 @@
    "status": "open"
   },
   {
-   "name": "func_800300D8",
+   "name": "checkControllerPakSpace",
    "vram": 2147680472,
    "size": 100,
    "status": "open"
@@ -17214,7 +17221,7 @@
    "status": "open"
   },
   {
-   "name": "func_80054560",
+   "name": "updateDriftingActorState",
    "vram": 2147829088,
    "size": 104,
    "status": "open"
@@ -20162,6 +20169,12 @@
    "kind": "func"
   },
   {
+   "name": "swapNibblesInBuffer",
+   "address": 2147541240,
+   "size": 100,
+   "kind": "func"
+  },
+  {
    "name": "loadNamedAsset",
    "address": 2147541340,
    "size": 4024,
@@ -20897,6 +20910,12 @@
    "name": "decodeGameText",
    "address": 2147680116,
    "size": 356,
+   "kind": "func"
+  },
+  {
+   "name": "checkControllerPakSpace",
+   "address": 2147680472,
+   "size": 100,
    "kind": "func"
   },
   {
@@ -23237,6 +23256,12 @@
    "name": "handleActorDestroyed",
    "address": 2147827496,
    "size": 1544,
+   "kind": "func"
+  },
+  {
+   "name": "updateDriftingActorState",
+   "address": 2147829088,
+   "size": 104,
    "kind": "func"
   },
   {
@@ -25972,7 +25997,7 @@
   {
    "name": "sPfsPaks",
    "address": 2148470560,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -26398,8 +26423,53 @@
    "source": "match"
   },
   {
+   "address": 2147484904,
+   "type": "C3",
+   "source": "match"
+  },
+  {
+   "address": 2147484908,
+   "type": "AxisTable",
+   "source": "match"
+  },
+  {
+   "address": 2147485772,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147485780,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147485792,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147485808,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2147485824,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
    "address": 2147486368,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2147486384,
+   "type": "AssetTable",
+   "source": "match"
+  },
+  {
+   "address": 2147487688,
+   "type": "AssetTable",
    "source": "match"
   },
   {
@@ -27314,7 +27384,7 @@
   },
   {
    "address": 2148470560,
-   "type": "u8[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -27389,7 +27459,7 @@
   },
   {
    "address": 2148504192,
-   "type": "Sound12F1C[]",
+   "type": "AssetSlot[]",
    "source": "match"
   },
   {
@@ -27609,7 +27679,7 @@
   },
   {
    "address": 2148523320,
-   "type": "TextureEntry[]",
+   "type": "TexInfo[]",
    "source": "match"
   },
   {

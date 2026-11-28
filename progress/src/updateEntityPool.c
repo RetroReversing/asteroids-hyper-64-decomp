@@ -49,7 +49,7 @@ void func_8004E768(void *);
 void func_8004E97C(void *);
 void func_8004EAC0(void *);
 void updateActorLifecycle(void *);
-void func_80054560(void *);
+void updateDriftingActorState(void *);
 void updateActorBehaviour(void *);
 void updateActorEntity(void *);
 void updateActorState(void *);
@@ -299,7 +299,7 @@ void updateAttachedPartPositions(void);
             updateTimedSpawnerState(entity);
             break;
         case 318:
-            func_80054560(entity);
+            updateDriftingActorState(entity);
             break;
         case 314:
         case 315:

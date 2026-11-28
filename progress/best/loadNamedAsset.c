@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 sendDriveCommand303(s32, s32); /* matched callee */
 s32 sendCartRequest(s32); /* matched callee */
-void func_8000E0F8(u8 *, void *); /* matched callee */
+void swapNibblesInBuffer(u8 *, void *); /* matched callee */
 s32 convertPaletteToRgba16(u16 *, s32, s32 *); /* matched callee */
 void func_8000FCC4(u16 *, u32); /* matched callee */
 s32 readAssetCount(void *); /* matched callee */
@@ -427,7 +427,7 @@ block_47:
             M2C_FIELD(((sTextureEntryCount * 0x18) + &sTextureEntries), s8 *, 0xF) = 0;
             temp_a1_3 = (sTextureEntryCount * 0x18) + &sTextureEntries;
             M2C_FIELD(temp_a1_3, s32 *, 0x10) = temp_fp_2;
-            func_8000E0F8((u8 *) temp_fp_2, temp_a1_3);
+            swapNibblesInBuffer((u8 *) temp_fp_2, temp_a1_3);
             D_8006DFFC += sp1428;
             if (sp142C == 0) {
                 M2C_FIELD(((sTextureEntryCount * 0x18) + &sTextureEntries), s8 *, 0xF) = addAssetSlot((s32) var_s7, sp141C);

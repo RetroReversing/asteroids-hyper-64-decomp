@@ -16,19 +16,19 @@ M2C_UNK initDriftingActor(void *);                      /* extern */
 M2C_UNK updateScoringTarget(void *);                      /* extern */
 M2C_UNK func_800548A0(void *);                      /* extern */
 
-void func_80054560(void *arg0) {
-    u8 temp_v1;
+/* Runs the drifting actor's state step: mode 0 starts drift, mode 1 runs the scoring target update, and the flag at 0x80 triggers the follow-up. */ void updateDriftingActorState(void *actor) {
+    u8 mode;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    mode = M2C_FIELD(actor, u8 *, 0x78);
+    switch (mode) {                              /* irregular */
     case 0:
-        initDriftingActor(arg0);
+        initDriftingActor(actor);
         break;
     case 1:
-        updateScoringTarget(arg0);
+        updateScoringTarget(actor);
         break;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x80) != 0) {
-        func_800548A0(arg0);
+    if (M2C_FIELD(actor, s32 *, 0x80) != 0) {
+        func_800548A0(actor);
     }
 }
