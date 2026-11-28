@@ -18,8 +18,7 @@ extern f32 m2c_fbits;
 void updateStepRemainder(void *); /* matched callee */
 M2C_UNK setEntityFrameRange(void *, M2C_UNK);             /* extern */
 
-/* Advances an entity's animation tick and step remainder; when a step completes it steps the position, resets to the start of the current frame range and recomputes the current frame index. */
-void advanceEntityAnimation(void *entity) {
+/* Advances an entity's animation tick, refreshes its step remainder, and on a completed step moves to the next frame range and updates the display char. */ void advanceEntityAnimation(void *entity) {
     s32 tick;
 
     tick = M2C_FIELD(entity, s32 *, 0x34) + 1;
