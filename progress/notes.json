@@ -737,14 +737,6 @@
   "score_after": null
  },
  {
-  "function": "__osPfsSelectBank",
-  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 100-byte function fingerprint ef1770ef513c9f129d4117ae79122e2d1fc41a0f; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
-  "by": "autopilot",
-  "created_at": 1795257154.850386,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "osCreatePiManager",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 400-byte function fingerprint 3340d3223889dc0874523122d70907f3232d6e59; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
@@ -3448,5 +3440,13 @@
   "created_at": 1795777665.971072,
   "score_before": 330,
   "score_after": 330
+ },
+ {
+  "function": "__osPfsSelectBank",
+  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 100-byte function fingerprint ef1770ef513c9f129d4117ae79122e2d1fc41a0f; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1795257154.850386,
+  "score_before": null,
+  "score_after": null
  }
 ]
