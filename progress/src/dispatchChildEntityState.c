@@ -16,11 +16,11 @@ M2C_UNK initLinkedChildEntity();                            /* extern */
 M2C_UNK updateBurstCloud();                            /* extern */
 M2C_UNK func_8003D2C4();                            /* extern */
 
-void func_8003D310(void *arg0) {
-    u8 temp_v1;
+/* Dispatches an entity to its update for its current state: 0 initialises the linked child, 1 updates the burst cloud, 2 runs the third state handler. */ void dispatchChildEntityState(void *entity) {
+    u8 state;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    state = M2C_FIELD(entity, u8 *, 0x78);
+    switch (state) {                              /* irregular */
     case 0:
         initLinkedChildEntity();
         return;

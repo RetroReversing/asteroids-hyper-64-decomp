@@ -27,7 +27,7 @@ M2C_UNK func_80039FAC();                            /* extern */
 M2C_UNK updateFadeTimerEntity();                            /* extern */
 M2C_UNK updateShipUnlockEntity();                            /* extern */
 M2C_UNK updateFadingDebris();                            /* extern */
-M2C_UNK func_8003A824();                            /* extern */
+M2C_UNK updateFadeMoveEntity();                            /* extern */
 
 /* Runs one update step for the object's current state (byte at 0x78) and does nothing for unknown states. */ void updateEnemyByState(void *obj) {
     u8 state;
@@ -80,7 +80,7 @@ M2C_UNK func_8003A824();                            /* extern */
         updateFadeTimerEntity();
         return;
     case 11:
-        func_8003A824();
+        updateFadeMoveEntity();
         /* fallthrough */
     default:
         return;

@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 M2C_UNK updateSparkState(void *);                      /* extern */
 M2C_UNK func_8003C458(void *);                      /* extern */
-M2C_UNK func_8003D310(void *);                      /* extern */
-M2C_UNK func_8003D7FC(void *);                      /* extern */
+M2C_UNK dispatchChildEntityState(void *);                      /* extern */
+M2C_UNK dispatchTrackerState(void *);                      /* extern */
 M2C_UNK func_800447FC(void *);                      /* extern */
 M2C_UNK func_80048504(void *);                      /* extern */
 M2C_UNK func_80048520(void *);                      /* extern */
@@ -54,7 +54,7 @@ void func_80048A6C(void) {
                 var_s1 += 1;
                 break;
             case 0x66:
-                func_8003D7FC(var_s0);
+                dispatchTrackerState(var_s0);
                 var_s1 += 1;
                 break;
             case 0xC9:
@@ -66,7 +66,7 @@ void func_80048A6C(void) {
                 var_s1 += 1;
                 break;
             case 0x67:
-                func_8003D310(var_s0);
+                dispatchChildEntityState(var_s0);
                 var_s1 += 1;
                 break;
             case 0x3:

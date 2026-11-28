@@ -16,11 +16,11 @@ M2C_UNK spawnSegmentChain();                            /* extern */
 M2C_UNK updateWaypointSpawner();                            /* extern */
 M2C_UNK updateChainSegment();                            /* extern */
 
-void func_800440E4(void *arg0) {
-    u8 temp_v1;
+/* Dispatches a chain segment to its update for its current state: 0 spawns the chain, 1 updates the waypoint spawner, 2 updates the chain segment. */ void dispatchChainState(void *entity) {
+    u8 state;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    state = M2C_FIELD(entity, u8 *, 0x78);
+    switch (state) {                              /* irregular */
     case 0:
         spawnSegmentChain();
         return;

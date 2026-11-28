@@ -16,14 +16,14 @@ s32 playSoundEffect();
 s32 findNearestEntity();
 extern s32 D_80075FA4;
 
-void func_8003D568(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x54) = findNearestEntity(arg0, 0xC9, 0x1F3, 0x8000);
-    M2C_FIELD(arg0, s8 *, 0x78) = 1;
-    M2C_FIELD(arg0, s8 *, 0x74) = 2;
-    M2C_FIELD(arg0, s16 *, 0x6A) = 0x2A;
-    M2C_FIELD(arg0, s16 *, 0x10) = 0xC00;
-    M2C_FIELD(arg0, s16 *, 0xE) = 0xC00;
-    M2C_FIELD(arg0, s16 *, 0xC) = 0xC00;
+/* Sets up an entity to track its nearest matching entity: stores the target, sets its state and size, plays the spawn sound and bumps a counter. */ void initTrackingEntity(void *entity) {
+    M2C_FIELD(entity, s32 *, 0x54) = findNearestEntity(entity, 0xC9, 0x1F3, 0x8000);
+    M2C_FIELD(entity, s8 *, 0x78) = 1;
+    M2C_FIELD(entity, s8 *, 0x74) = 2;
+    M2C_FIELD(entity, s16 *, 0x6A) = 0x2A;
+    M2C_FIELD(entity, s16 *, 0x10) = 0xC00;
+    M2C_FIELD(entity, s16 *, 0xE) = 0xC00;
+    M2C_FIELD(entity, s16 *, 0xC) = 0xC00;
     playSoundEffect(0x38);
     D_80075FA4 += 1;
 }

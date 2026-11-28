@@ -1726,7 +1726,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:a31563d1805c62178df980915a536401060e87af82c2d4e07727f5f6a37bfb7c"
  },
  {
-  "function": "func_8003A824",
+  "function": "updateFadeMoveEntity",
   "text": "Small-model attempt at func_8003A824: 12 tries.\n  best 135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 155 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 305 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 405 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n12 tries, no match. Best stays the saved near-miss at 135 (own, with the do/while fence). Tried: s8/s32 decrement temp, u8 loaded byte with s32 temp_v0 (decrement now matches: addiu v0,s0,-1 then move s0,v0), chained assignment (collapses to addiu s0,s0,-1), no fence, call before byte load (much worse). Remaining diff under -fno-schedule-insns (160): jal func_80048450 emitted before the lbu of 0x71; the target loads first. Next idea: find what makes gcc keep the load ahead of the call (struct type of arg0, or a typed pointer).",
   "by": "manual-c17f1da1dfbf49b0",
   "created_at": 1795775193.7728078,
@@ -1734,7 +1734,7 @@
   "score_after": 135
  },
  {
-  "function": "func_8003A824",
+  "function": "updateFadeMoveEntity",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8003A824: 12 tries.\n  best 135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 155 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 305 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 405 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n12 tries, no match. Best stays the saved near-miss at 135 (own, with the do/while fence). Tried: s8/s32 decrement temp, u8 loaded byte with s32 temp_v0 (decrement now matches: addiu v0,s0,-1 then move s0,v0), chained assignment (collapses to addiu s0,s0,-1), no fence, call before byte load (much worse). Remaining diff under -fno-schedule-insns (160): jal func_80048450 emitted before the lbu of 0x71; the target loads first. Next idea: find what makes gcc keep the load ahead of the call (struct type of arg0, or a typed pointer).",
   "by": "manual-c17f1da1dfbf49b0",
   "created_at": 1795775193.954114,
@@ -3235,7 +3235,7 @@
   "score_after": 710
  },
  {
-  "function": "func_8003A824",
+  "function": "updateFadeMoveEntity",
   "text": "Profile probe: this saved C scores 135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (21 functions of this project were built with it), 430 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-103079215540",
   "created_at": 1795820106.480294,

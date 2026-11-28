@@ -12,17 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003D568();                            /* extern */
+M2C_UNK initTrackingEntity();                            /* extern */
 M2C_UNK func_8003D5DC();                            /* extern */
 M2C_UNK updateTimedFlare();                            /* extern */
 
-void func_8003D7FC(void *arg0) {
-    u8 temp_v1;
+/* Dispatches a tracking entity to its update for its current state: 0 initialises tracking, 1 updates the timed flare, 2 runs the third state handler. */ void dispatchTrackerState(void *entity) {
+    u8 state;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    state = M2C_FIELD(entity, u8 *, 0x78);
+    switch (state) {                              /* irregular */
     case 0:
-        func_8003D568();
+        initTrackingEntity();
         return;
     case 1:
         updateTimedFlare();

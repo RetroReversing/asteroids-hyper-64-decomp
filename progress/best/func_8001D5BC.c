@@ -1,4 +1,4 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+void * appendTextureLoadCommands(void *, u32, s32 *); /* matched callee */
 void * memSet(void *, s32, u32); /* matched callee */
-s32 *appendTextureLoadCommands(s32 *, s32, s32 *, u32);         /* extern */
 M2C_UNK func_8001A620(); /* extern */
 M2C_UNK guPosition(s32, s32, s32, s32, f32, f32, f32, f32); /* extern */
 extern f32 D_80001AA0;
@@ -26,17 +26,17 @@ extern f32 D_80001AA8;
 extern f32 D_80001AAC;
 extern f32 D_80001AB0;
 extern s32 D_8006DE58;
-extern s32 *gDisplayListPtr;
 extern s32 D_8006DF60;
-extern s32 sParticleVtxCount;
-extern s32 sParticleVtx;
-extern s32 sRenderStateMask;
-extern u32 sSceneMatrixIndex;
 extern u32 D_80071774;
-extern M2C_UNK sModelHandles;
-extern s32 sAssetHeap;
 extern s32 D_80083AB4;
+extern s32 *gDisplayListPtr;
+extern s32 sAssetHeap;
+extern M2C_UNK sModelHandles;
+extern s32 sParticleVtx;
+extern s32 sParticleVtxCount;
+extern s32 sRenderStateMask;
 extern s32 sSceneLights;
+extern u32 sSceneMatrixIndex;
 
 typedef struct {
     s16 m0;
@@ -110,7 +110,7 @@ typedef struct {
 typedef struct {
     char pad0[0x8];
     s32 m8;
-} Rec_func_8001D5BC_D_8006DF10;
+} Rec_func_8001D5BC_gDisplayListPtr;
 typedef struct {
     char pad0[0x4];
     s32 m4;
@@ -136,7 +136,6 @@ void func_8001D5BC(M2C_UNK *arg0) {
     s32 temp_v1_2;
     s32 temp_v1_3;
     s32 var_v1;
-    u32 temp_a3;
     u32 var_s2;
     u8 temp_a0;
     void *temp_v0_2;
@@ -194,11 +193,10 @@ void func_8001D5BC(M2C_UNK *arg0) {
                 temp_a0_2 = gDisplayListPtr + 8;
                 temp_v0 = (sSceneMatrixIndex << 6) + 0xB8;
                 (((Rec_func_8001D5BC_temp_t0 *) temp_t0)->m0) = 0xDA380003;
-                temp_a3 = sSceneMatrixIndex + 1;
                 gDisplayListPtr = temp_a0_2;
-                sSceneMatrixIndex = temp_a3;
+                sSceneMatrixIndex += 1;
                 (((Rec_func_8001D5BC_temp_t0 *) temp_t0)->m4) = (s32) (sSceneLights + temp_v0 + 0x80000000);
-                gDisplayListPtr = appendTextureLoadCommands(temp_a0_2, var_s2 - 1, &sp50, temp_a3);
+                gDisplayListPtr = appendTextureLoadCommands(temp_a0_2, var_s2 - 1, &sp50);
                 if (sp50 != 0) {
                     sRenderStateMask = 0;
                     temp_v0_2 = sParticleVtx + (sParticleVtxCount * 0x10);
@@ -248,7 +246,7 @@ void func_8001D5BC(M2C_UNK *arg0) {
                     (((Rec_func_8001D5BC_temp_a2 *) temp_a2)->m0) = 0x01004008;
                     sParticleVtxCount += 4;
                     gDisplayListPtr = temp_a1 + 8;
-                    (((Rec_func_8001D5BC_D_8006DF10 *) gDisplayListPtr)->m8) = 0x06000402;
+                    (((Rec_func_8001D5BC_gDisplayListPtr *) gDisplayListPtr)->m8) = 0x06000402;
                     (((Rec_func_8001D5BC_temp_a1 *) temp_a1)->m4) = 0x40006;
                 }
             }

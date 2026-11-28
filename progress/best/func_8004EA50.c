@@ -1,30 +1,12 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-void releaseEntity(void *); /* matched callee */
-void func_8004EA50(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x34) = (s32) (M2C_FIELD(arg0, s32 *, 0x34) + 1);
-    M2C_FIELD(arg0, u16 *, 0xC) = (u16) (M2C_FIELD(arg0, u16 *, 0xC) + 0x7A);
-    M2C_FIELD(arg0, s32 *, 0x3C) = (s32) (M2C_FIELD(arg0, s32 *, 0x3C) + 0x4A2E);
-    M2C_FIELD(arg0, u8 *, 0x72) = (u8) (M2C_FIELD(arg0, u8 *, 0x72) - 6);
-    M2C_FIELD(arg0, u8 *, 0x71) = (u8) (M2C_FIELD(arg0, u8 *, 0x71) - 6);
-    M2C_FIELD(arg0, u8 *, 0x73) = (u8) (M2C_FIELD(arg0, u8 *, 0x73) - 6);
-    if ((u8) M2C_FIELD(arg0, u8 *, 0x71) < 8U) {
-        releaseEntity(arg0);
-    }
+void releaseEntity(void *);
+typedef struct { u8 pad0[0xC]; u16 spin; u8 padE[0x26]; s32 frame; u8 pad38[4]; s32 angle; u8 pad40[0x31]; u8 r, g, b; } P;
+void func_8004EA50(P *p) {
+    s32 x, y;
+    x = p->frame; x += 1; p->frame = x;
+    y = p->spin; y += 0x7A; p->spin = y;
+    x = p->angle; x += 0x4A2E; p->angle = x;
+    y = p->g; y -= 6; p->g = y;
+    x = p->r; x -= 6; p->r = x;
+    x = p->b; x -= 6; p->b = x;
+    if (p->r < 8) releaseEntity(p);
 }
