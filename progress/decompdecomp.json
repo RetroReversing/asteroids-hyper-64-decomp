@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795833135.368455,
- "revision": 2784,
+ "saved_at": 1795833280.51368,
+ "revision": 2785,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5975,6 +5975,19 @@
    "timeout": 20,
    "function": "updateDimmingEntity",
    "vram": 2147805776
+  },
+  "418912:2147899488": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "setAudioVoicesByOwner",
+   "vram": 2147899488
   }
  },
  "instructions": "",
@@ -6210,7 +6223,8 @@
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
   "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80036BD0": "common_code_80036BD0.h"
+  "code_80036BD0": "common_code_80036BD0.h",
+  "code_80051EDC_066400": "common_code_80051EDC_066400.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -11136,7 +11150,7 @@
   "setAudioVoicesByOwner": {
    "vram": 2147899488,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800658D0": {
    "vram": 2147899600,
