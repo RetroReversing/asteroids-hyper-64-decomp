@@ -80160,7 +80160,7 @@
    "unit": "code_80051EDC_068828",
    "mode": "rom"
   },
-  "func_80067F3C": {
+  "readEffectSegmentParams": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -80170,10 +80170,10 @@
     "platform": "n64",
     "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
    },
-   "symbols_sha256": "f6eee8bf899d0cbaf8b1c61ef1512ae32d4ce39013ce6ff5257138dc8c904fe5",
-   "recorded_at": 1795736703.0622778,
-   "attempt_id": 103079227945,
-   "source_sha256": "22ffb2abe7621b578fe6850bb32ff5b2c1d55d80a4d976c6f33dcf44c25e3a1f",
+   "symbols_sha256": "c98f58a38b79ceeb33b0e8165529a1e4d651dfdd2e59fa9fb42f0cabc7c211ba",
+   "recorded_at": 1795833597.526387,
+   "attempt_id": 103079241169,
+   "source_sha256": "a690649741a3448e3b26c374c404b10108634311640fd2b094987d7a4d706116",
    "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
    "context_version": 1,
    "compiler": {
@@ -80189,7 +80189,7 @@
    },
    "compiler_identity": {
     "toolchain": "gcc-2.7.2-kmc",
-    "registry_sha256": "0b33460719cba79ef43fc54ddb41943042257ddd0f85fa9b2ef1f01671dfdf47",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
     "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
     "executables": {
      "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
@@ -80211,7 +80211,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -80220,23 +80220,8 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "e250b80008d134095dc17b20c7d1fde4eb9016459e1e533deea433ae1f8dcb14",
+    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
     "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
    },
    "target_sha256": "e0cb6b6b5be023480b90d7ccfedd9be71aefc08829a94f227c1f7c0bec270b3f",
@@ -82170,7 +82155,7 @@
    "unit": "code_80051EDC_068828",
    "mode": "rom"
   },
-  "func_80068304": {
+  "readEffectPosition": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -91586,7 +91571,7 @@
   "3f233b638268f114dc947b17a42e9e9a342b4343eae7e141cca69213d998d6d8": "/* identical to func_8007FB34 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_80098594 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in seqCmdChannelVolume in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */\ntypedef struct Voice {\n    u8 pad0[0x74];\n    s32 channel;   /* 0x74 */\n    u8 pad78[0x9C - 0x78];\n    s16 vol;       /* 0x9C */\n    u8 pad9E[0xA8 - 0x9E];\n    s16 base;      /* 0xA8 */\n    u8 padAA[0x13C - 0xAA];\n} Voice;\nextern s32 D_800FD894;\nextern Voice *gAudioVoices;\nextern s32 gAudioVoiceCount;\n\n/* Sequence command that sets a track's volume from the next sequence byte and applies it to the track itself or to every voice on its channel; returns the advanced sequence pointer. */ /* Sequence command: scales the volume byte at seq and applies it to the track when its direct flag is set, otherwise to every voice on the track's channel. Returns the advanced sequence pointer. */ u8 *seqCmdTrackVolume(u8 *track, u8 *seqPtr) {\n    s32 trackVolume;\n    s32 voiceVolume;\n    s32 i;\n    Voice *voice;\n\n    trackVolume = (*seqPtr * 0x6000 / 120) / D_800FD894;\n    voiceVolume = (trackVolume * *(s16 *) (track + 0x98)) >> 7;\n    seqPtr++;\n    if (*(s32 *) (track + 0x78) != 0) {\n        *(s16 *) (track + 0x9C) = trackVolume;\n    } else {\n        voice = gAudioVoices;\n        for (i = 0; i < gAudioVoiceCount; i++, voice++) {\n            if (voice->channel == *(s32 *) (track + 0x74)) {\n                voice->base = trackVolume;\n                voice->vol = voiceVolume;\n            }\n        }\n    }\n    return seqPtr;\n}\n",
   "65ed5855eb0b6dd5d77fc4472712a1cede1b24c156942e035be6b2dcb4e0a0b4": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid *func_80067F04(void *arg0, const u8 *arg1) {\n    M2C_FIELD(arg0, s16 *, 0xB2) = 0;\n    M2C_FIELD(arg0, s16 *, 0xB4) = (s16) *arg1;\n    return arg1 + 1;\n}\n",
   "1535b7e0f60f9c8e9c9e356903e0cd403661e708ea3f26665a378d714c4bd5cf": "/* adapted from similar verified C in read_be16_field_aa in V-RALLY-PAL (matched), with its names changed by decompdecomp */\n/* Reads a big-endian u16 from the stream into obj+0xAA, clears obj+0xAC, and returns the stream past the two bytes. */ /* identical to func_8008D4DC in V-RALLY (matched), with its names changed by decompdecomp */\n/* identical to func_80067F18 in V-RALLY (matched), with its names changed by decompdecomp */\n\nunsigned char *func_80067F18(char *obj, unsigned char *src) { unsigned int b0 = *src++; unsigned int b1 = *src; *(short *)(obj + 180) = 0; *(short *)(obj + 178) = b1 | (b0 << 8); return src + 1; }\n",
-  "22ffb2abe7621b578fe6850bb32ff5b2c1d55d80a4d976c6f33dcf44c25e3a1f": "/* identical to func_8007FC50 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800986B0 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in readSpinEffectParams in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */\ntypedef struct {\n    u8 pad_0[0x20];\n    f32 f20;\n    u8 pad_24[0x92];\n    u8 fB6;\n    u8 pad_B7[0x1E];\n    u8 fD5;\n    u8 pad_D6[6];\n    f32 fDC;\n} Obj8C630;\n\n/* Reads the start step (+0xB6) and step count (+0xD5) from the script stream, sets the rate at +0x20 and the angle step 2*PI/count at +0xDC, and returns the cursor past the data. */ /* Reads two bytes from the script stream: a flag at +0xB6 and a segment count at +0xD5. Sets the rate at +0x20 and the angle step (2*PI / count) at +0xDC, then returns the cursor past the data. */ u8 *func_80067F3C(Obj8C630 *effect, u8 *cursor) {\n    effect->fB6 = *cursor++;\n    effect->fD5 = *cursor++;\n    effect->f20 = (f32)*cursor / 50.0;\n    effect->fDC = 6.2831852 / (f32)effect->fD5;\n    return cursor + 1;\n}\n",
+  "a690649741a3448e3b26c374c404b10108634311640fd2b094987d7a4d706116": "/* identical to func_8007FC50 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_800986B0 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */\n/* adapted from similar verified C in readSpinEffectParams in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */\ntypedef struct {\n    u8 pad_0[0x20];\n    f32 rate;\n    u8 pad_24[0x92];\n    u8 startStep;\n    u8 pad_B7[0x1E];\n    u8 segmentCount;\n    u8 pad_D6[6];\n    f32 angleStep;\n} EffectObj;\n\n/* Reads the start step and segment count from the script stream, sets the rate and the angle step (2*PI / segment count), and returns the cursor past the data. */\nu8 *readEffectSegmentParams(EffectObj *effect, u8 *cursor) {\n    effect->startStep = *cursor++;\n    effect->segmentCount = *cursor++;\n    effect->rate = (f32)*cursor / 50.0;\n    effect->angleStep = 6.2831852 / (f32)effect->segmentCount;\n    return cursor + 1;\n}\n",
   "15840f12f94c8050aea17cbbcac307459df1be21f6d6acab6f64b172ac498ace": "extern f64 kTwoPi;\nextern f64 kSpinRateScale;\n\ntypedef struct {\n    u8 pad_0[0x20];\n    f32 f20;\n    u8 pad_24[0x92];\n    volatile u8 fB6;\n    u8 pad_B7[0x1E];\n    volatile u8 fD5;\n    u8 pad_D6[6];\n    f32 fDC;\n} Obj8C630;\n\n/* Reads an effect's spin parameters from a byte script and returns the position after them. */ u8 *readEffectSpinParams(Obj8C630 *effect, u8 *script) {\n    f64 angleStep;\n    f64 spinRate;\n\n    effect->fB6 = *script++;\n    effect->fD5 = *script;\n    angleStep = kTwoPi / (f64)(f32)effect->fD5;\n    script++;\n    spinRate = (f64)-(f32)*script / kSpinRateScale;\n    effect->fDC = (f32)angleStep;\n    effect->f20 = (f32)spinRate;\n    return script + 1;\n}\n",
   "3f9d979577739e84982583fb602d8ee23ce67821e53308ecceb7ffdc514b41b2": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80068020(void *arg0, s32 arg1) {\n    M2C_FIELD(arg0, s8 *, 0xD5) = 0;\n    M2C_FIELD(arg0, s32 *, 0x68) = 0;\n    return arg1;\n}\n",
   "ae4eacd172bc6aca2f4a8b60ba373517caf4956078013dd04f01298c8bfbe7e0": "/* identical to func_8008C714 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */\ntypedef struct { u8 pad[0xAC]; s16 fAC; } ObjW;\n\nu8 *func_80068030(ObjW *arg0, u8 *p) {\n    s32 v;\n\n    v = *p++;\n    if (v >= 0x80) {\n        v &= 0x7F; v <<= 8; v |= *p++;\n    }\n    arg0->fAC = v;\n    return p;\n}\n",

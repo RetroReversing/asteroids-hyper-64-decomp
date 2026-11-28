@@ -15,7 +15,7 @@ typedef struct S8CA48 {
     s16 dirty_z;
 } S8CA48;
 
-s32 func_80068304(S8CA48 *obj, u8 *data)
+s32 readEffectPosition(S8CA48 *obj, u8 *data)
 {
     s32 x, y, hi_x, lo_x, hi_y, lo_y, hi_z, lo_z;
 

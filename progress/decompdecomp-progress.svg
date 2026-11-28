@@ -3281,7 +3281,7 @@
 <g><title>func_80067F18: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80067F3C: {&#x27;matched&#x27;: 1}</title>
+<g><title>readEffectSegmentParams: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>readEffectSpinParams: {&#x27;matched&#x27;: 1}</title>
@@ -3353,7 +3353,7 @@
 <g><title>func_800682FC: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80068304: {&#x27;matched&#x27;: 1}</title>
+<g><title>readEffectPosition: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80068374: {&#x27;matched&#x27;: 1}</title>

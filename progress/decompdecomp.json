@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795833490.21792,
- "revision": 2788,
+ "saved_at": 1795833655.14561,
+ "revision": 2790,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5959,22 +5959,6 @@
     "-mhard-float",
     "-mfp64"
    ]
-  },
-  "423604:2147904180": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "initNoteReleaseTiming",
-   "vram": 2147904180
   }
  },
  "instructions": "",
@@ -6209,8 +6193,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80051EDC_0676B4": "common_code_80051EDC_0676B4.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -11423,10 +11406,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80067F3C": {
+  "readEffectSegmentParams": {
    "vram": 2147909436,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "readEffectSpinParams": {
    "vram": 2147909548,
@@ -11543,7 +11526,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80068304": {
+  "readEffectPosition": {
    "vram": 2147910404,
    "matched_by": "autopilot",
    "readable": false
@@ -18864,7 +18847,7 @@
    "status": "open"
   },
   {
-   "name": "func_80067F3C",
+   "name": "readEffectSegmentParams",
    "vram": 2147909436,
    "size": 112,
    "status": "open"
@@ -19008,7 +18991,7 @@
    "status": "open"
   },
   {
-   "name": "func_80068304",
+   "name": "readEffectPosition",
    "vram": 2147910404,
    "size": 112,
    "status": "open"
@@ -24314,6 +24297,12 @@
    "kind": "func"
   },
   {
+   "name": "readEffectSegmentParams",
+   "address": 2147909436,
+   "size": 112,
+   "kind": "func"
+  },
+  {
    "name": "readEffectSpinParams",
    "address": 2147909548,
    "size": 116,
@@ -24323,6 +24312,12 @@
    "name": "stepActorKeyframe",
    "address": 2147910028,
    "size": 156,
+   "kind": "func"
+  },
+  {
+   "name": "readEffectPosition",
+   "address": 2147910404,
+   "size": 112,
    "kind": "func"
   },
   {
