@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795835024.264159,
- "revision": 2801,
+ "saved_at": 1795835169.188681,
+ "revision": 2802,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -2281,7 +2281,7 @@
   },
   "268768:2147749344": {
    "vram": 2147749344,
-   "function": "func_80040DE0",
+   "function": "updateHeadingVelocity",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -3402,8 +3402,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "282724:2147763300": {
    "vram": 2147763300,
@@ -3626,8 +3625,7 @@
     "-mfp32",
     "-O2",
     "-fno-schedule-insns"
-   ],
-   "timeout": 20
+   ]
   },
   "266104:2147746680": {
    "vram": 2147746680,
@@ -8763,10 +8761,10 @@
    "matched_by": "permuter-103079215625",
    "readable": true
   },
-  "func_80040DE0": {
+  "updateHeadingVelocity": {
    "vram": 2147749344,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "updateTimedSpawner": {
    "vram": 2147749452,
@@ -15411,7 +15409,7 @@
    "status": "open"
   },
   {
-   "name": "func_80040DE0",
+   "name": "updateHeadingVelocity",
    "vram": 2147749344,
    "size": 108,
    "status": "open"
@@ -21896,6 +21894,12 @@
    "name": "triggerSmallBurst",
    "address": 2147749112,
    "size": 232,
+   "kind": "func"
+  },
+  {
+   "name": "updateHeadingVelocity",
+   "address": 2147749344,
+   "size": 108,
    "kind": "func"
   },
   {

@@ -1565,7 +1565,7 @@
 <g><title>triggerSmallBurst: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80040DE0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateHeadingVelocity: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateTimedSpawner: {&#x27;matched&#x27;: 1}</title>

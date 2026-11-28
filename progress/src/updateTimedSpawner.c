@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 playSoundEffect(s16);
-void func_80040DE0(void *);
+void updateHeadingVelocity(void *);
 void spawnEffectFromEntity(void *);
 void turnActorTowardTarget(void *, s32, s32, s32);
 s32 angleSin(s16);
@@ -28,7 +28,7 @@ extern u8 sEnemyCounts[4];
     void *shot;
 
     turnActorTowardTarget(obj, 8, 0, gActorTarget);
-    func_80040DE0(obj);
+    updateHeadingVelocity(obj);
     effectTimer = M2C_FIELD(obj, s32 *, 0x3C) + 1;
     M2C_FIELD(obj, s32 *, 0x3C) = effectTimer;
     if (effectTimer >= 0x18) {

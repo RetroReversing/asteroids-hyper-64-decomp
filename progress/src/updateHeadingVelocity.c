@@ -18,10 +18,10 @@ s32 angleCos(s16);                             /* extern */
 M2C_UNK applyVelocity(void *);                      /* extern */
 M2C_UNK wrapActorAngles(void *);                      /* extern */
 
-void func_80040DE0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) ((s32) (angleCos(M2C_FIELD(arg0, s16 *, 0x1E)) << 0x10) >> 0xF);
-    M2C_FIELD(arg0, s32 *, 0x24) = (s32) ((s32) -((s32) (angleSin(M2C_FIELD(arg0, s16 *, 0x1E)) << 0x10) >> 3) >> 0xC);
-    applyVelocity(arg0);
-    wrapActorAngles(arg0);
-    triggerSmallBurst(arg0);
+/* Sets the object's x and y velocity from its angle at 0x1E, then moves it, wraps its angles and fires a small burst. */ void updateHeadingVelocity(void *obj) {
+    M2C_FIELD(obj, s32 *, 0x20) = (s32) ((s32) (angleCos(M2C_FIELD(obj, s16 *, 0x1E)) << 0x10) >> 0xF);
+    M2C_FIELD(obj, s32 *, 0x24) = (s32) ((s32) -((s32) (angleSin(M2C_FIELD(obj, s16 *, 0x1E)) << 0x10) >> 3) >> 0xC);
+    applyVelocity(obj);
+    wrapActorAngles(obj);
+    triggerSmallBurst(obj);
 }
