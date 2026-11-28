@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795840219.908673,
- "revision": 2837,
+ "saved_at": 1795840569.635725,
+ "revision": 2840,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5520,7 +5520,7 @@
   },
   "221848:2147702424": {
    "vram": 2147702424,
-   "function": "func_80035698",
+   "function": "updateEffectRise",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5983,22 +5983,6 @@
     "-mhard-float",
     "-mfp32"
    ]
-  },
-  "348512:2147829088": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "updateDriftingActorState",
-   "vram": 2147829088
   }
  },
  "instructions": "",
@@ -6236,8 +6220,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80051EDC_055160": "common_code_80051EDC_055160.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -7592,8 +7575,8 @@
   },
   "func_8002D944": {
    "vram": 2147670340,
-   "best_score": 22062,
-   "best_by": "permuter-103079215382"
+   "matched_by": "manual-c2fdaeb4ad594bb6",
+   "readable": false
   },
   "drawMenuIconColumn": {
    "vram": 2147672088,
@@ -7990,10 +7973,10 @@
    "matched_by": "manual-dbd08f1b5b4d40a0",
    "readable": true
   },
-  "func_80035698": {
+  "updateEffectRise": {
    "vram": 2147702424,
    "matched_by": "manual-87e639d089c44a56",
-   "readable": false
+   "readable": true
   },
   "updateExplosion": {
    "vram": 2147702524,
@@ -8145,10 +8128,10 @@
    "matched_by": "manual-7f58c473429f4201",
    "readable": false
   },
-  "func_800380C4": {
+  "updateBobbingEffect": {
    "vram": 2147713220,
    "matched_by": "manual-85a02bcda8ec430d",
-   "readable": false
+   "readable": true
   },
   "func_80038128": {
    "vram": 2147713320,
@@ -12178,7 +12161,7 @@
   "updateEntityByState": "local_source_103079215452",
   "updateSweepingFlash": "local_source_103079215460",
   "updateTimedEntity": "local_source_103079215461",
-  "func_80035698": "local_source_103079215462",
+  "updateEffectRise": "local_source_103079215462",
   "updateExhaustParticle": "local_source_103079215469",
   "initPulseEntity": "local_source_103079215470",
   "initRandomDriftEntity": "local_source_103079215473",
@@ -14478,7 +14461,7 @@
    "status": "open"
   },
   {
-   "name": "func_80035698",
+   "name": "updateEffectRise",
    "vram": 2147702424,
    "size": 100,
    "status": "open"
@@ -14664,7 +14647,7 @@
    "status": "open"
   },
   {
-   "name": "func_800380C4",
+   "name": "updateBobbingEffect",
    "vram": 2147713220,
    "size": 100,
    "status": "open"
@@ -21224,6 +21207,12 @@
    "kind": "func"
   },
   {
+   "name": "updateEffectRise",
+   "address": 2147702424,
+   "size": 100,
+   "kind": "func"
+  },
+  {
    "name": "updateExplosion",
    "address": 2147702524,
    "size": 880,
@@ -21371,6 +21360,12 @@
    "name": "updateSoundEntityPlayback",
    "address": 2147712980,
    "size": 172,
+   "kind": "func"
+  },
+  {
+   "name": "updateBobbingEffect",
+   "address": 2147713220,
+   "size": 100,
    "kind": "func"
   },
   {
@@ -26641,7 +26636,7 @@
   },
   {
    "address": 2147933968,
-   "type": "Cmd *",
+   "type": "Gfx *",
    "source": "match"
   },
   {

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80038080();                            /* extern */
-M2C_UNK func_800380C4();                            /* extern */
+M2C_UNK updateBobbingEffect();                            /* extern */
 
 void func_80038128(void *arg0) {
     u8 temp_v1;
@@ -24,7 +24,7 @@ void func_80038128(void *arg0) {
         func_80038080();
         return;
     case 1:
-        func_800380C4();
+        updateBobbingEffect();
         return;
     }
 }

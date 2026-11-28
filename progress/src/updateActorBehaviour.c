@@ -19,7 +19,7 @@ M2C_UNK updateBouncingBall(void *);                      /* extern */
 M2C_UNK updateBurstEffect(void *);                      /* extern */
 M2C_UNK updateSweepingFlash(void *);                      /* extern */
 M2C_UNK updateTimedEntity(void *);                      /* extern */
-M2C_UNK func_80035698(void *);                      /* extern */
+M2C_UNK updateEffectRise(void *);                      /* extern */
 M2C_UNK updateExplosion(void *);                      /* extern */
 M2C_UNK updateSpawnerEntity(void *);                      /* extern */
 
@@ -50,7 +50,7 @@ M2C_UNK updateSpawnerEntity(void *);                      /* extern */
         updateSweepingFlash(actor);
         break;
     case 7:
-        func_80035698(actor);
+        updateEffectRise(actor);
         break;
     case 8:
         moveAndCullActor(actor);

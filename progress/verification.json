@@ -21399,6 +21399,106 @@
    "unit": "code_80027A58",
    "mode": "rom"
   },
+  "func_8002D944": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
+   },
+   "symbols_sha256": "3d52bac029eef7d4f756a579e79dacbe714ec1e8e0116c361a3a838e823802f9",
+   "recorded_at": 1795840413.099416,
+   "attempt_id": 103079241316,
+   "source_sha256": "0fd9228d340d3b62754832d73a11a92b342830e1f6d72ad051548f68a0aa603b",
+   "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe",
+     "game_code": "NAHE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
+     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
+    "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
+   },
+   "target_sha256": "e8ccbc81633187bae05fbb5e7339dc00da3df1ffacdd0676a54c1a2b2cde7564",
+   "relocations_sha256": "2a7ba7934cfa3e04f2521deda9599f2b05ced8ba253e229ec146ffe2a270ef80",
+   "vram": 2147670340,
+   "unit": "code_8002D944",
+   "mode": "rom"
+  },
   "drawMenuIconColumn": {
    "format": 1,
    "verdict": "exact",
@@ -28287,7 +28387,7 @@
    "unit": "local_source_103079215461",
    "mode": "rom"
   },
-  "func_80035698": {
+  "updateEffectRise": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -28297,10 +28397,10 @@
     "platform": "n64",
     "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
    },
-   "symbols_sha256": "8e93f35053c7e746840b3de039d3deb1c62fab52f9adbb0e46a5bcafb0fc8c1c",
-   "recorded_at": 1795829827.017677,
-   "attempt_id": 103079240927,
-   "source_sha256": "99cf816ad046c3c5d7ead4d83c43fe171cd3dc1dd9006476026572788746c431",
+   "symbols_sha256": "246e5772fa77f15a7951f5236c642f587b1506bdc23bdf30d18cf86a459538c4",
+   "recorded_at": 1795840461.636682,
+   "attempt_id": 103079241319,
+   "source_sha256": "694a7af4a9ab3ccf85148d0d40e47800a73ff9d90f13fc2f0a024a69ae0afa99",
    "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
    "context_version": 221,
    "compiler": {
@@ -28342,7 +28442,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -28351,32 +28451,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
-     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64"
-    ],
-    "language": "c",
     "context_unit": "local_source_103079215462",
     "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
     "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
@@ -30959,7 +31033,7 @@
    "unit": "local_source_103079215492",
    "mode": "rom"
   },
-  "func_800380C4": {
+  "updateBobbingEffect": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -30969,10 +31043,10 @@
     "platform": "n64",
     "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
    },
-   "symbols_sha256": "0b46d125b6184f55aad050f0520f5e3f89acbf1f82e64c0f50fd90e8d0f6db36",
-   "recorded_at": 1795827354.371098,
-   "attempt_id": 103079240450,
-   "source_sha256": "698653a2f6aa28367cf9cd3220cbc412b055b940cc0ab01ded60312b6d101431",
+   "symbols_sha256": "4010e69ead22fbef5b0724a6669b52651b1fb7a458867b1aca42fc98b147f715",
+   "recorded_at": 1795840560.148884,
+   "attempt_id": 103079241331,
+   "source_sha256": "7961327a71cb84a6193ca2b39e99952fe0ce4bc910db754d61ccdf3e4d6126c1",
    "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
    "context_version": 1,
    "compiler": {
@@ -31014,7 +31088,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -31023,32 +31097,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
-     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
     "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
@@ -91870,6 +91918,7 @@
   "4fdd442ed2f5a0027a58bd8fa43a9d47e825cf593d49fb3eea547a688b38a6f9": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern u8 D_80072819;\n\nu8 func_80027E24(void) {\n    return D_80072819;\n}\n",
   "cc34f5786a2b989810ff81a8d2ef8dbea586d4e02e9e68ad6b00d4cef1f58457": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern u8 D_8007281A;\n\nu8 func_80027E34(void) {\n    return D_8007281A;\n}\n",
   "54d0b5b99c80ac0effd42311cb09147c4adbcbef06ca722d1e362aeb89400cbd": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern u8 D_8007281B;\n\nu8 func_80027E44(void) {\n    return D_8007281B;\n}\n",
+  "0fd9228d340d3b62754832d73a11a92b342830e1f6d72ad051548f68a0aa603b": "typedef struct { u32 w0; u32 w1; } Gfx;\n#define CMD(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }\n#define gDPSetPrimColor(pkt, m, l, r, g, b, a) CMD(pkt, 0xFA000000 | ((m) << 8) | (l), ((r) << 24) | ((g) << 16) | ((b) << 8) | (a))\n#define gDPPipeSync(pkt) CMD(pkt, 0xE7000000, 0)\n#define gSPClearGeometryMode(pkt, bits) CMD(pkt, 0xD9000000 | (~(u32)(bits) & 0xFFFFFF), 0)\n#define gDPSetCombine(pkt, a, b) CMD(pkt, a, b)\n#define gDPSetRenderMode(pkt, c) CMD(pkt, 0xE200001C, c)\nextern Gfx *gDisplayListPtr;\ntypedef struct { u8 name[0x40]; s32 x; s32 y; } MenuItem;\ntypedef struct { f32 x; f32 y; f32 z; } Vec3f_m;\ntypedef struct { u8 r, g, b; } Rgb3;\nextern Rgb3 D_800038E4;\nextern Vec3f_m D_800038E8;\nextern u8 D_800039A4[], D_800039E8[], sCreditsEndText[], D_80004224[], D_80004230[];\nextern s32 D_8006DED0, D_8006DF58, D_8006DF5C, D_8006DF60, D_80072800, D_80072828, D_80072834, D_800728C8, D_800728D4, D_800728DC;\nextern u32 D_8007282C, D_800728D8;\nextern u8 D_80072818;\nextern u8 *D_80072A80[];\nvoid memSet(void *, s32, s32);\ns32 strCompare(u8 *, u8 *);\nvoid buildPositionMatrix(Vec3f_m *, Vec3f_m *, Vec3f_m *);\ns32 loadModelViewMatrix(s32);\ns32 drawTextString(s32, u8 *, Vec3f_m *);\nvoid drawFontString(u8 *, s32, s32, f32, Rgb3 *, s32, s32);\nvoid func_80022BD4(u8 *, s32, s32, f32, Rgb3 *, s32);\nvoid drawFontStringAlt(u8 *, s32, s32, f32, Rgb3 *, s32);\nvoid func_80023340(u8 *, s32, s32, f32, Rgb3 *, s32);\nvoid drawMenuIconColumn(void);\n\nvoid func_8002D944(MenuItem *items) {\n    s32 flag = 0;\n    s32 skip = 0;\n    s32 i = 0;\n    Rgb3 color = D_800038E4;\n    Vec3f_m pos;\n    Vec3f_m rot;\n    Vec3f_m scale;\n\n    memSet(&pos, 0, sizeof(pos));\n    memSet(&rot, 0, sizeof(rot));\n    scale = D_800038E8;\n\n    if (D_8007282C < 3 || D_8007282C == 4 || D_8007282C == 9 || D_8007282C == 12 ||\n        D_8007282C == 13 || D_8007282C == 18 || D_8007282C == 16) {\n        flag = 1;\n    }\n\n    if (D_8006DF60 != 0) {\n        gSPClearGeometryMode(gDisplayListPtr++, 0x3F0604);\n        gDPSetCombine(gDisplayListPtr++, 0xFCFFFFFF, 0xFFFDF6FB);\n        gDPSetRenderMode(gDisplayListPtr++, 0x00507248);\n        gDPSetPrimColor(gDisplayListPtr++, 0, 0, 0x50, 0x50, 0x50, 0xFF);\n        gDPPipeSync(gDisplayListPtr++);\n        pos.z = -200.0f;\n        buildPositionMatrix(&rot, &pos, &scale);\n        loadModelViewMatrix(0);\n        if (D_80072834 == 0) {\n            while (strCompare(items[i].name, sCreditsEndText) != 0) {\n                if (D_8007282C != 7 || D_80072834 == 0 || i != 1) {\n                    if (i == D_80072828) {\n                        gDPSetPrimColor(gDisplayListPtr++, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);\n                    } else {\n                        gDPSetPrimColor(gDisplayListPtr++, 0, 0, 0x50, 0x50, 0x50, 0xFF);\n                    }\n                    gDPPipeSync(gDisplayListPtr++);\n                    pos.x = items[i].x;\n                    pos.y = items[i].y;\n                    drawTextString(0, items[i].name, &pos);\n                }\n                i++;\n            }\n        }\n    } else {\n        if (D_8007282C == 0x10) {\n            drawFontString(D_800039A4, 0x5A, 0x4B, 1.0f, &color, 0, 1);\n            drawFontString(D_800039E8, 0x5A, 0x55, 1.0f, &color, 0, 1);\n        }\n        while (strCompare(items[i].name, sCreditsEndText) != 0) {\n            if (D_8007282C == 7 && D_80072834 != 0 && i == 1) {\n            } else if (D_8007282C - 12 < 2) {\n                if (i == D_80072828) {\n                    drawFontString(items[i].name, items[i].x, items[i].y, 1.0f, &color, 1, flag);\n                } else if (i - 2 < 2U) {\n                    if (i == 2 && D_8006DED0 >= 3) {\n                        {\n                            MenuItem *item = &items[2];\n                            func_80022BD4(item->name, item->x, item->y, 1.0f, &color, flag);\n                        }\n                    } else if (i == 3 && D_8006DED0 >= 4) {\n                        {\n                            MenuItem *item = &items[3];\n                            func_80022BD4(item->name, item->x, item->y, 1.0f, &color, flag);\n                        }\n                    } else {\n                        drawFontStringAlt(items[i].name, items[i].x, items[i].y, 1.0f, &color, flag);\n                    }\n                } else {\n                    func_80022BD4(items[i].name, items[i].x, items[i].y, 1.0f, &color, flag);\n                }\n            } else if (D_8007282C == 0xE && D_800728DC != 0) {\n                if (i == 0) {\n                    func_80023340(items[0].name, items[0].x, items[0].y, 1.0f, &color, flag);\n                } else if (i != 9) {\n                    func_80022BD4(items[i].name, items[i].x, items[i].y, 1.0f, &color, flag);\n                }\n            } else if (i == 0) {\n                func_80023340(items[0].name, items[0].x, items[0].y, 1.0f, &color, flag);\n            } else if (i == D_80072828) {\n                drawFontString(items[i].name, items[i].x, items[i].y, 1.0f, &color, 1, flag);\n            } else {\n                func_80022BD4(items[i].name, items[i].x, items[i].y, 1.0f, &color, flag);\n            }\n            i++;\n            if (D_8007282C == 0) {\n                if (i == 5 && D_8006DF5C == 0) {\n                    skip = 1;\n                    i = 6;\n                }\n                if (i == 6 && D_8006DF58 == 0) {\n                    skip = 1;\n                    i = 7;\n                }\n                if (skip != 0) {\n                    skip = 0;\n                    continue;\n                }\n            }\n            if (D_8007282C == 0xE && (D_800728C8 != 0 || D_800728D4 != 0) && i == 9) {\n                if (D_800728D4 != 0) {\n                    func_80022BD4(D_80004224, 0x75, 0xB9, 1.0f, &color, 1);\n                    D_800728D8++;\n                    if (D_800728D8 > 0x96) {\n                        D_800728D4 = 0;\n                        D_800728D8 = 0;\n                    } else {\n                        D_800728D8++;\n                    }\n                } else {\n                    func_80022BD4(D_80004230, 0x41, 0xB9, 1.0f, &color, 0);\n                }\n                break;\n            }\n        }\n    if (D_8007282C == 3 && D_80072800 == 0) {\n        func_80022BD4(D_80072A80[D_80072818], 0x50, 0x46, 1.0f, &color, 0);\n    }\n    if (D_8007282C == 5 || D_8007282C == 6 || D_8007282C == 0x13 || D_8007282C == 0x14) {\n        drawMenuIconColumn();\n    }\n    }\n}\n",
   "f507cc2faac6e909d36a54d998e962fa4bc2132d5a924db00aee57a931539410": "typedef struct { s8 r, g, b; } Rgb3;\nextern Rgb3 D_800038E4;\nvoid func_80022BD4(s32, s32, s32, f32, Rgb3 *, s32);\nextern s32 D_8007282C;\nextern s32 D_800728EC[];\nextern u8 D_800F9F58[];\nextern u8 D_800F9F60[];\nextern u8 D_800F9F68[];\nextern u8 D_800F9F70[];\n\n/* Draws eight icons down one column, picking each icon's sprite from the table for the current mode. */ void drawMenuIconColumn(void) {\n    Rgb3 shade;\n    u32 row;\n    u8 spriteIndex;\n\n    row = 0;\n    shade = D_800038E4;\n    for (; row < 8; row++) {\n        spriteIndex = 0;\n        if (D_8007282C == 5) {\n            spriteIndex = D_800F9F58[row];\n        } else if (D_8007282C == 6) {\n            spriteIndex = D_800F9F60[row];\n        } else if (D_8007282C == 0x13) {\n            spriteIndex = D_800F9F68[row];\n        } else if (D_8007282C == 0x14) {\n            spriteIndex = D_800F9F70[row];\n        }\n        func_80022BD4(D_800728EC[spriteIndex], 0xA7, 0x3C + row * 10, 1.0f, &shade, 0);\n    }\n}\n",
   "d8442a41a2609b93309aabdafc2ab5c2212f01cec60ae122cc9225c40e8c9f6c": "typedef struct { s8 r, g, b; } Rgb3;\ntypedef struct { s32 id[4]; } IconSet;\ntypedef struct { u32 w0; u32 w1; } GfxCmd;\n\n#define CMD(pkt, a, b) { GfxCmd *_g = (GfxCmd *)(pkt); _g->w0 = (a); _g->w1 = (b); }\n#define SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))\n#define gDPSetPrimColor(pkt, m, l, r, g, b, a) CMD(pkt, SHIFTL(0xFA, 24, 8) | SHIFTL(m, 8, 8) | SHIFTL(l, 0, 8), SHIFTL(r, 24, 8) | SHIFTL(g, 16, 8) | SHIFTL(b, 8, 8) | SHIFTL(a, 0, 8))\n#define gDPFillRectangle(pkt, ulx, uly, lrx, lry) CMD(pkt, SHIFTL(0xF6, 24, 8) | SHIFTL((lrx), 14, 10) | SHIFTL((lry), 2, 10), SHIFTL((ulx), 14, 10) | SHIFTL((uly), 2, 10))\n\nextern Rgb3 D_800038E4;\nextern IconSet D_80004278;\nextern s32 D_8007282C;\nextern u8 D_80072818;\nextern u8 D_800729B4[][4];\nextern GfxCmd *gDisplayListPtr;\nvoid func_80022BD4(s32, s32, s32, f32, Rgb3 *, s32);\n\n/* Draws the icon-and-meter panel when the panel state is 3: four tinted icons, then four bars filled to the stored values; ends with a pipe sync. */ /* Draws the icon-and-meter panel when the panel state is 3: four tinted icons, then four bars filled to the stored values; ends by returning to cycle mode. */ void drawIconMeterPanel(void) {\n    Rgb3 iconTint = D_800038E4;\n    IconSet iconIds = D_80004278;\n    u16 i;\n\n    if (D_8007282C == 3) {\n        for (i = 0; i < 4; i++) {\n            func_80022BD4(iconIds.id[i], 0x3C, i * 25 + 0x5A, 1.0f, &iconTint, 0);\n        }\n        CMD(gDisplayListPtr++, 0xE3000A01, 0);\n        CMD(gDisplayListPtr++, 0xFCFFFFFF, 0xFFFDF6FB);\n        CMD(gDisplayListPtr++, 0xE200001C, 0x0F0A4000);\n        for (i = 0; i < 4; i++) {\n            u32 filledWidth;\n            u16 emptyWidth;\n\n            gDPSetPrimColor(gDisplayListPtr++, 0, 0, 0xFF, 0, 0, 0xFF);\n            filledWidth = D_800729B4[D_80072818][i] >> 1;\n            gDPFillRectangle(gDisplayListPtr++, 60, i * 25 + 100, filledWidth + 60, i * 25 + 110);\n            emptyWidth = 50 - filledWidth;\n            filledWidth += 60;\n            if (emptyWidth != 0) {\n                gDPSetPrimColor(gDisplayListPtr++, 0x20, 0, 0, 0x20, 0, 0);\n                gDPFillRectangle(gDisplayListPtr++, filledWidth, i * 25 + 100, emptyWidth + filledWidth, i * 25 + 110);\n            }\n        }\n    }\n    CMD(gDisplayListPtr++, 0xE7000000, 0);\n}\n",
   "b203f3131170bcce45d5ed7e08b7dc236dae25732479b9e0c3f9a829d8a929a7": "typedef struct { u32 w0; u32 w1; } HsGfx;\ntypedef struct { s8 r, g, b; } HsColor;\ntypedef struct { f32 x, y, z; } HsVec;\n\n#define HSCMD(pkt, a, b) { HsGfx *_g = (HsGfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }\n\nextern HsGfx *gDisplayListPtr;\nextern HsColor D_800038E4;\nextern u8 D_80004050[];\nextern u8 D_80004288[];\nextern HsVec D_800038E8;\nextern s32 D_8006DF60;\nextern s32 D_80072834;\nextern s32 sNewScoreRank;\nextern u8 sHighScoreNamesMain[][4];\nextern u32 sHighScoresMain[];\nextern u8 sHighScoreNamesAlt[][4];\nextern u32 sHighScoresAlt[];\n\nvoid *memSet(void *, s32, u32);\nvoid sprintf();\nvoid drawTextString();\nvoid buildPositionMatrix();\nvoid loadModelViewMatrix();\nvoid func_80022BD4(u8 *, s32, s32, f32, HsColor *, s32);\nvoid drawFontString(u8 *, s32, s32, f32, HsColor *, s32, s32);\n\n/* Draws the ten high score rows (rank, score, and name), highlighting the new score row when one was just set; the attract-mode version uses the alternate table. */ void drawHighScoreTable(void) {\n    u32 i = 0;\n    s32 x = 0x5C;\n    s32 y = 0x50;\n    u8 text[0x20];\n    HsColor color = D_800038E4;\n    HsVec pos;\n    HsVec rot;\n    HsVec scale;\n\n    memSet(&pos, 0, sizeof(pos));\n    memSet(&rot, 0, sizeof(rot));\n    scale = D_800038E8;\n    if (D_8006DF60 != 0) {\n        HSCMD(gDisplayListPtr++, 0xD9C0F9FB, 0);\n        HSCMD(gDisplayListPtr++, 0xFCFFFFFF, 0xFFFDF6FB);\n        HSCMD(gDisplayListPtr++, 0xE200001C, 0x00507248);\n        HSCMD(gDisplayListPtr++, 0xFA000000, 0x505050FF);\n        HSCMD(gDisplayListPtr++, 0xE7000000, 0);\n        pos.z = -200.0f;\n        buildPositionMatrix(&rot, &pos, &scale);\n        loadModelViewMatrix(0);\n        x = -0x5A;\n        y = 0x32;\n        HSCMD(gDisplayListPtr++, 0xFA000000, 0x505050FF);\n        HSCMD(gDisplayListPtr++, 0xE7000000, 0);\n        for (i = 0; i < 10; i++) {\n            if (D_80072834 != 0 && i == sNewScoreRank) {\n                HSCMD(gDisplayListPtr++, 0xFA000000, -1);\n                HSCMD(gDisplayListPtr++, 0xE7000000, 0);\n            } else {\n                HSCMD(gDisplayListPtr++, 0xFA000000, 0x505050FF);\n                HSCMD(gDisplayListPtr++, 0xE7000000, 0);\n            }\n            sprintf(text, D_80004050, i + 1);\n            pos.x = x;\n            pos.y = y;\n            drawTextString(0, text, &pos);\n            sprintf(text, D_80004288, sHighScoresAlt[i]);\n            pos.x = x + 0x28;\n            pos.y = y;\n            drawTextString(0, text, &pos);\n            pos.x = x + 0x96;\n            pos.y = y;\n            drawTextString(0, sHighScoreNamesAlt[i], &pos);\n            y -= 0x14;\n        }\n    } else {\n        f32 size = 1.0f;\n\n        for (i = 0; i < 10; i++) {\n            sprintf(text, D_80004050, i + 1);\n            func_80022BD4(text, x, y, size, &color, 0);\n            sprintf(text, D_80004288, sHighScoresMain[i]);\n            func_80022BD4(text, x + 0x28, y, size, &color, 0);\n            if (D_80072834 != 0 && i == sNewScoreRank) {\n                drawFontString(sHighScoreNamesMain[i], x + 0x80, y, size, &color, 1, 0);\n            } else {\n                func_80022BD4(sHighScoreNamesMain[i], x + 0x80, y, 1.0f, &color, 0);\n            }\n            y += 0xA;\n        }\n    }\n}\n",
@@ -91947,7 +91996,7 @@
   "9e22a123c648f83c7debf9000eabec59176a7e728942bf646e439b93160e4937": "typedef struct E {\n    s16 x;\n    s16 y;\n    u8 pad04[8];\n    s16 sc0C;\n    s16 sc0E;\n    s16 sc10;\n    u8 pad12[0xE];\n    s32 vx;\n    s32 vy;\n    u8 pad28[0xC];\n    s32 age;\n    s32 life;\n    u16 unk3A_pad;\n    s32 unk3C;\n    u8 pad40[0x14];\n    struct E *parent;\n    u8 pad58[0x12];\n    u16 frame;\n} E;\ntypedef struct F {\n    u16 x;\n    u16 y;\n    u8 pad04[8];\n    s16 sc0C;\n    s16 sc0E;\n    s16 sc10;\n    u8 pad12[0xE];\n    s32 vx;\n    s32 vy;\n    u8 pad28[0xC];\n    s32 timer;      /* 0x34 */\n    s32 base;       /* 0x38 : second u16 at 0x3A */\n    s32 phase;      /* 0x3C */\n    u8 pad40[0x14];\n    struct F *parent; /* 0x54 */\n    u8 pad58[0xC];\n    s16 unk64;\n    u8 pad66[4];\n    u16 frame;      /* 0x6A */\n    u8 pad6C[5];\n    u8 c71;\n    u8 c72;\n    u8 c73;\n    u8 pad74;\n    u8 unk75;\n    u8 pad76[2];\n    u8 type;        /* 0x78 */\n    u8 pad79[7];\n    s32 unk80;\n} F;\n\nextern void playSoundEffect(s32);\nextern s16 angleSin(s16);\nextern s16 angleCos(s16);\nextern F *allocEntity(void);\nextern void releaseEntity(F *);\nextern s32 nextRandom(void);\nextern u16 D_80075E28[];\n\n/* Advances a burst effect: after a delay it plays the burst sound and spawns two spark entities plus a flash, then fades its colour. */ void updateBurstEffect(F *burst) {\n    F *spawned;\n    s32 i;\n    u16 rnd;\n    s16 dir;\n    u16 t;\n    u32 offsetIdx;\n\n    burst->timer++;\n    burst->phase += 0x2AAA;\n    burst->frame = burst->base + (burst->timer >> 2);\n    if (burst->base + 0xE < burst->frame) {\n        releaseEntity(burst);\n        return;\n    }\n    if (burst->timer == 0x24) {\n        playSoundEffect(0x17);\n        i = 0;\n        for (;;) {\n            offsetIdx = (u16) i;\n            if (offsetIdx >= 2U) {\n                goto done;\n            }\n            spawned = allocEntity();\n            if (spawned != 0) {\n                spawned->x = burst->parent->x + ((s16) D_80075E28[offsetIdx * 2] >> 1);\n                spawned->y = burst->parent->y + ((s16) D_80075E28[offsetIdx * 2 + 1] >> 1);\n                rnd = nextRandom();\n                dir = (nextRandom() >> 5) + 0x800;\n                spawned->vx = angleSin(dir) * ((rnd >> 6) + 0x733) >> 8;\n                spawned->vy = angleCos(dir) * ((rnd >> 6) + 0x733) >> 8;\n                if ((s16) spawned->x > 0) {\n                    spawned->vx = -spawned->vx;\n                    spawned->vy = -spawned->vy;\n                }\n                spawned->unk80 = burst->unk80;\n                spawned->type = 8;\n                spawned->frame = burst->parent->frame + i;\n                spawned->sc0C = spawned->sc0E = spawned->sc10 = 0x800;\n                spawned->base = spawned->frame;\n            }\n            burst->parent->unk64 = 1;\n            spawned = allocEntity();\n            do { i++; } while (0);\n            if (spawned != 0) {\n                spawned->x = burst->parent->x;\n                spawned->y = burst->parent->y;\n                spawned->unk80 = burst->unk80;\n                spawned->type = 7;\n                spawned->frame = burst->parent->frame + 0x13;\n                spawned->base = spawned->frame;\n                spawned->unk75 = burst->parent->unk75 + 1;\n            }\n        }\n    done:;\n    }\n    burst->c71 = burst->c72 = burst->c73 = ~(burst->phase >> 12);\n}\n",
   "979bc63bb380a83ad39a2fc2989007b45c0dc8a65744b204593027cb15b04cb5": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid releaseEntity(void *); /* matched callee */\n/* Per-frame update for a timed flash: advances its timer and angle, sweeps its position back and forth, fades its colour bytes, and releases it after 121 frames. */ void updateSweepingFlash(void *flash) {\n    s32 timer;\n    s8 fadeColor;\n    u16 sweepPos;\n\n    M2C_FIELD(flash, s32 *, 0x34) = (s32) (M2C_FIELD(flash, s32 *, 0x34) + 1);\n    M2C_FIELD(flash, s32 *, 0x3C) = (s32) (M2C_FIELD(flash, s32 *, 0x3C) + 0x2200);\n    timer = M2C_FIELD(flash, s32 *, 0x34);\n    M2C_FIELD(flash, s32 *, 0x1C) = (s32) (M2C_FIELD(flash, s32 *, 0x1C) + M2C_FIELD(flash, s32 *, 0x40));\n    if (timer >= 0x79) {\n        releaseEntity(flash);\n        return;\n    }\n    if (timer < 0x3C) {\n        sweepPos = M2C_FIELD(flash, u16 *, 0x10) + 0xCC;\n    } else {\n        sweepPos = M2C_FIELD(flash, u16 *, 0x10) - 0xCC;\n    }\n    M2C_FIELD(flash, u16 *, 0x10) = sweepPos;\n    M2C_FIELD(flash, u16 *, 0xE) = sweepPos;\n    M2C_FIELD(flash, u16 *, 0xC) = sweepPos;\n    do { fadeColor = ~((s32) M2C_FIELD(flash, s32 *, 0x3C) >> 0xC); } while (0);\n    M2C_FIELD(flash, s8 *, 0x73) = fadeColor;\n    M2C_FIELD(flash, s8 *, 0x72) = fadeColor;\n    M2C_FIELD(flash, s8 *, 0x71) = fadeColor;\n}",
   "665e74850060feffabc24d6e1174ca98abe2875bb8c5332a268a2fcd19d87295": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid releaseEntity(void *); /* matched callee */\n/* Per-frame update for a timed entity: advances its counters and fade value, and releases it once its time window has passed. */ void updateTimedEntity(void *ent) {\n    s32 baseTime;\n    s32 timeNow;\n    s32 fadeValue;\n    u16 nextPos;\n    u16 timeScaled;\n\n    M2C_FIELD(ent, s32 *, 0x34) = (s32) (M2C_FIELD(ent, s32 *, 0x34) + 1);\n    M2C_FIELD(ent, s32 *, 0x3C) = (s32) (M2C_FIELD(ent, s32 *, 0x3C) + M2C_FIELD(ent, s32 *, 0x40));\n    nextPos = M2C_FIELD(ent, u16 *, 0x10) + M2C_FIELD(ent, u16 *, 0x46);\n    M2C_FIELD(ent, u16 *, 0x10) = nextPos;\n    M2C_FIELD(ent, u16 *, 0xE) = nextPos;\n    M2C_FIELD(ent, u16 *, 0xC) = nextPos;\n    baseTime = M2C_FIELD(ent, s32 *, 0x38);\n    timeScaled = M2C_FIELD(ent, u16 *, 0x3A) + ((s32) M2C_FIELD(ent, s32 *, 0x34) >> 2);\n    M2C_FIELD(ent, u16 *, 0x6A) = timeScaled;\n    timeNow = timeScaled & 0xFFFF;\n    if (timeNow < (baseTime + 6)) {\n        M2C_FIELD(ent, s32 *, 0x44) = 0x55;\n        fadeValue = 0x8000;\n        goto block_5;\n    }\n    if (timeNow < (baseTime + 8)) {\n        M2C_FIELD(ent, s32 *, 0x40) = 0;\n        M2C_FIELD(ent, s32 *, 0x44) = 0;\n    } else {\n        M2C_FIELD(ent, s32 *, 0x44) = -0x3C;\n        fadeValue = -0x1E1E;\nblock_5:\n        M2C_FIELD(ent, s32 *, 0x40) = fadeValue;\n    }\n    if ((M2C_FIELD(ent, s32 *, 0x38) + 0x18) < (s32) M2C_FIELD(ent, u16 *, 0x6A)) {\n        releaseEntity(ent);\n        return;\n    }\n    M2C_FIELD(ent, u16 *, 0x6A) = (u16) M2C_FIELD(ent, u16 *, 0x3A);\n}",
-  "99cf816ad046c3c5d7ead4d83c43fe171cd3dc1dd9006476026572788746c431": "typedef struct {\n    char pad0[0x34];\n    s32 timer;\n    s32 base;\n    s32 phase;\n    s32 phaseStep;\n    char pad44[0x26];\n    u16 height;\n} Effect;\nvoid releaseEntity(void *);\nvoid func_80035698(void *arg0)\n{\n  Effect *effect = arg0;\n  s32 h;\n  s32 t;\n  do {\n  effect->phase += effect->phaseStep;\n  t = effect->timer;\n  } while (0);\n  h = *(u16 *)((char *)effect + 0x3A);\n  do { do { do {\n  t++;\n  effect->timer = t;\n  t >>= 2;\n  } while (0); } while (0); } while (0);\n  h += t;\n  effect->height = h;\n  if ((h & 0xFFFF) > effect->base + 0xF) {\n    releaseEntity(effect);\n  }\n}\n\n",
+  "694a7af4a9ab3ccf85148d0d40e47800a73ff9d90f13fc2f0a024a69ae0afa99": "typedef struct {\n    char pad0[0x34];\n    s32 timer;\n    s32 base;\n    s32 phase;\n    s32 phaseStep;\n    char pad44[0x26];\n    u16 height;\n} Effect;\nvoid releaseEntity(void *);\n/* Per-frame update for a rising effect: advances its phase and timer, moves its height up by an accelerating step, and releases the entity once it passes base + 15. */ void updateEffectRise(void *arg0)\n{\n  Effect *effect = arg0;\n  s32 h;\n  s32 t;\n  do {\n  effect->phase += effect->phaseStep;\n  t = effect->timer;\n  } while (0);\n  h = *(u16 *)((char *)effect + 0x3A);\n  do { do { do {\n  t++;\n  effect->timer = t;\n  t >>= 2;\n  } while (0); } while (0); } while (0);\n  h += t;\n  effect->height = h;\n  if ((h & 0xFFFF) > effect->base + 0xF) {\n    releaseEntity(effect);\n  }\n}\n\n",
   "8f71bc63f0e94007c68f1b658d849e93f6e80e98c6b2407d50cbaf5883cdd48f": "typedef struct Obj {\n    u16 x;\n    u16 y;\n    u8 pad4[2];\n    u16 unk6;\n    u16 unk8;\n    u8 padA[2];\n    u16 unkC;\n    u16 unkE;\n    u8 pad10[0xC];\n    s32 unk1C;\n    s32 unk20;\n    s32 unk24;\n    u8 pad28[0xC];\n    s32 unk34;\n    s32 unk38;\n    s32 unk3C;\n    s32 unk40;\n    s32 unk44;\n    struct Obj *next;\n    u8 pad4C[8];\n    struct Obj *unk54;\n    u8 pad58[0x12];\n    u16 unk6A;\n    u8 pad6C[5];\n    u8 unk71;\n    u8 unk72;\n    u8 unk73;\n    u8 unk74;\n    u8 pad75[2];\n    u8 unk77;\n    u8 unk78;\n    u8 pad79;\n    u8 unk7A;\n    u8 pad7B[5];\n    s32 unk80;\n    u8 pad84[2];\n    u8 unk86;\n} Obj;\ns32 playSoundEffect();\nObj *allocEntity();\ns32 releaseEntity();\ns32 nextRandom();\n\n/* Advances an explosion one frame: spawns sparks and debris while its counter runs,\n * releases fragments at its final step, and releases itself once its fade reaches zero. */\nvoid updateExplosion(Obj *explosion) {\n    Obj *fx;\n    u16 index;\n        u8 fade;\n\n    explosion->unk34++;\n    explosion->unk3C++;\n    explosion->unk77 = (explosion->unk34 >> 1) % 16;\n    if (explosion->unk44 > 0 && explosion->unk44 < 16 && !(explosion->unk34 & 3)) {\n        if (explosion->unk44 % 2 == 1) {\n            if (nextRandom() >= 0x4001) {\n                playSoundEffect(0xD);\n            } else {\n                playSoundEffect(6);\n            }\n        }\n        fx = allocEntity();\n        if (fx != NULL) {\n            explosion->unk6 += explosion->unk20 >> 4;\n            explosion->unk8 += explosion->unk24 >> 4;\n            fx->x = explosion->unk6;\n            fx->y = explosion->unk8;\n            fx->unk80 = explosion->unk80;\n            fx->unk78 = 3;\n            fx->unk6A = explosion->unk6A;\n            fx->unk74 = 0;\n            fx->unkC = fx->unkE = ((nextRandom() >> 3) + 0x1000) >> 1;\n            fx->unk71 = fx->unk72 = (nextRandom() >> 9) + 0x60;\n            fx->unk34 = nextRandom();\n            explosion->unk44++;\n            fx->unk86 = 4;\n        }\n    } else if (explosion->unk44 == 0x10) {\n        explosion->unk54->unk20 = 0;\n        explosion->unk54->unk24 = 0;\n        fx = allocEntity();\n        if (fx != NULL) {\n            fx->x = explosion->unk54->x;\n            fx->y = explosion->unk54->y;\n            fx->unk80 = explosion->unk80;\n            fx->unk78 = 4;\n            {\n            s32 baseType = explosion->unk54->unk6A;\n            fx->unk71 = fx->unk72 = 0xAF;\n            fx->unk7A = fx->unk74 = 2;\n            fx->unkC = fx->unkE = 0x14CC;\n            fx->unk38 = fx->unk6A = baseType + 3;\n            }\n            explosion->unk44 = 0;\n            fx->unk54 = explosion->unk54;\n        }\n        fx = allocEntity();\n        if (fx != NULL) {\n            fx->x = explosion->unk54->x;\n            fx->y = explosion->unk54->y;\n            fx->unk80 = explosion->unk80;\n            fx->unk78 = 5;\n            {\n            s32 baseType = explosion->unk54->unk6A;\n            fx->unk71 = fx->unk72 = 0x40;\n            fx->unk7A = fx->unk74 = 2;\n            fx->unkC = fx->unkE = 0x1800;\n            fx->unk38 = fx->unk6A = baseType + 0x12;\n            }\n            explosion->unk44 = 0;\n        }\n        for (index = 0; index < 12; index++) {\n            fx = allocEntity();\n            if (fx != NULL) {\n                fx->x = explosion->unk54->x;\n                fx->y = explosion->unk54->y;\n                fx->unk80 = explosion->unk80;\n                fx->unk78 = 6;\n                {\n                s32 baseType = explosion->unk54->unk6A;\n                fx->unk71 = fx->unk72 = 0x10;\n                fx->unk7A = fx->unk74 = 2;\n                fx->unk38 = fx->unk6A = baseType + 0x23;\n                }\n                fx->unkC = fx->unkE = nextRandom() >> 3;\n                fx->unk1C = nextRandom();\n            }\n        }\n    }\n    fade = explosion->unk73;\n    explosion->unk72 = fade;\n    explosion->unk71 = fade;\n    explosion->unk73 = fade + 0xFF;\n    if (fade < 5) {\n        releaseEntity(explosion);\n    }\n}",
   "1ec881f6325910b2bdb6c186bcd9620f08c7c76134bac146433e2fe25744e7f1": "typedef struct Ent {\n    u16 x, y;\n    u8 pad4[2];\n    u16 oldx, oldy;\n    u8 pada[2];\n    u16 sx, sy;\n    u8 pad10[0x10];\n    s32 dx, dy;\n    u8 pad28[0xC];\n    s32 mode;\n    u8 pad38[0xC];\n    s32 state;\n    u8 pad48[0xC];\n    struct Ent *owner;\n    u8 pad58[0xC];\n    s16 flag;\n    u8 pad66[4];\n    u16 type;\n    u8 pad6C[5];\n    u8 r, g, b, layer;\n    u8 pad75[3];\n    u8 f78;\n    u8 pad79[7];\n    s32 life;\n    u8 pad84[2];\n    u8 f86;\n} Ent;\nextern u8 sEnemyCounts[];\ns32 lookupActorValue(Ent *);\ns16 angleSin();\ns16 angleCos();\nvoid applyVelocity();\nEnt *allocEntity();\nvoid releaseEntity();\ns32 nextRandom(void);\n\n/* Spawner state: on its first frame it emits a trailing effect; when flagged\n * it spawns two enemy fragments flying outward, then releases itself. */\nvoid updateSpawnerEntity(Ent *entity)\n{\n    Ent *effect;\n    Ent *enemy;\n    u16 spawnIndex;\n    u16 rnd;\n    s16 angle;\n    s32 baseSpeed;\n\n    applyVelocity(entity);\n    if (entity->state == 0) {\n        effect = allocEntity();\n        if (effect != NULL) {\n            effect->oldx = effect->x = entity->oldx;\n            effect->oldy = effect->y = entity->oldy;\n            effect->dx = (s16) entity->x - (s16) effect->x;\n            effect->dy = (s16) entity->y - (s16) effect->y;\n            effect->life = entity->life;\n            effect->f78 = 3;\n            effect->type = entity->type + 0x24;\n            effect->layer = 2;\n            effect->sx = effect->sy = ((nextRandom() >> 3) + 0x1000) >> 1;\n            effect->r = effect->g = (nextRandom() >> 9) + 0x60;\n            effect->mode = nextRandom();\n            effect->state = 1;\n            effect->owner = entity;\n            effect->f86 = 4;\n        }\n        entity->state = 1;\n    }\n    if (entity->flag == 1) {\n        spawnIndex = 0;\n        while (1) {\n            if (spawnIndex >= 2) {\n                break;\n            }\n            enemy = allocEntity();\n            if (enemy != NULL) {\n                sEnemyCounts[0]++;\n                enemy->life = 0x12C;\n                enemy->f78 = 1;\n                rnd = nextRandom();\n                angle = (nextRandom() << 0xD) >> 0x10;\n                enemy->mode = 0;\n                enemy->dx = (angleSin(angle) * (enemy->mode * 0x199 + (0x266 + (baseSpeed = rnd >> 6)))) >> 8;\n                enemy->dy = (angleCos(angle) * (enemy->mode * 0x199 + (0x266 + baseSpeed))) >> 8;\n                enemy->type = lookupActorValue(enemy) + (rnd % 3) * 3;\n                enemy->x = entity->x;\n                enemy->y = entity->y;\n            }\n            spawnIndex++;\n        }\n        sEnemyCounts[3]--;\n        releaseEntity(entity);\n    }\n}",
   "91b353a7013cf9538f396c0d19c698a54c68d0d46e984fb5414cc906a0fc1066": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK applyScaledVelocity(void *);                      /* extern */\nM2C_UNK func_8003504C(void *);                      /* extern */\nM2C_UNK moveAndCullActor(void *);                      /* extern */\nM2C_UNK updateBouncingBall(void *);                      /* extern */\nM2C_UNK updateBurstEffect(void *);                      /* extern */\nM2C_UNK updateSweepingFlash(void *);                      /* extern */\nM2C_UNK updateTimedEntity(void *);                      /* extern */\nM2C_UNK func_80035698(void *);                      /* extern */\nM2C_UNK updateExplosion(void *);                      /* extern */\nM2C_UNK updateSpawnerEntity(void *);                      /* extern */\n\n/* Runs the behaviour for the actor's current state; states below 3 then also run the common update. */ void updateActorBehaviour(void *actor) {\n    u8 state;\n\n    state = M2C_FIELD(actor, u8 *, 0x78);\n    switch (state) {\n    case 0:\n        func_8003504C(actor);\n        break;\n    case 1:\n        updateBouncingBall(actor);\n        break;\n    case 2:\n        updateSpawnerEntity(actor);\n        break;\n    case 3:\n        updateExplosion(actor);\n        break;\n    case 4:\n        updateBurstEffect(actor);\n        break;\n    case 5:\n        updateTimedEntity(actor);\n        break;\n    case 6:\n        updateSweepingFlash(actor);\n        break;\n    case 7:\n        func_80035698(actor);\n        break;\n    case 8:\n        moveAndCullActor(actor);\n        break;\n    }\n    if ((u8) M2C_FIELD(actor, u8 *, 0x78) < 3U) {\n        applyScaledVelocity(actor);\n    }\n}\n",
@@ -91977,7 +92026,7 @@
   "cc1e016c23ab99d3207517ce980d505404e7e2c5ce4c0cf30bb2adfbc74f8607": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK initEmitterSpark();                            /* extern */\nM2C_UNK updateSparkleEmitter();                            /* extern */\nM2C_UNK updateProximityAlarm();                            /* extern */\nM2C_UNK initLabelPair();                            /* extern */\nM2C_UNK func_80037CA8();                            /* extern */\n\n/* Runs the init or update routine for an entity's effect kind (stored at offset 0x78). */ void dispatchEntityEffect(void *entity) {\n    u8 effectKind;\n\n    effectKind = M2C_FIELD(entity, u8 *, 0x78);\n    switch (effectKind) {\n    case 0:\n        initEmitterSpark();\n        return;\n    case 1:\n        updateSparkleEmitter();\n        return;\n    case 4:\n        updateProximityAlarm();\n        return;\n    case 2:\n        initLabelPair();\n        return;\n    case 3:\n        func_80037CA8();\n        /* fallthrough */\n    default:\n        return;\n    }\n}\n",
   "deb671eb4e76299a26d6c8e6a7f218e52ea224e9b0149bada67e38da10e1ee34": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 lookupSoundPageOverride();                                /* extern */\nM2C_UNK releaseEntity(void *);                      /* extern */\n\n/* Advances a sound entity's playback by one step, recomputes its position and gain, and releases the entity once it has played 32 blocks. */ void updateSoundEntityPlayback(void *entity) {\n    s32 temp_a0;\n    s32 var_v0;\n    s8 temp_v0;\n\n    M2C_FIELD(entity, s32 *, 0x34) = (s32) (M2C_FIELD(entity, s32 *, 0x34) + 1);\n    if (M2C_FIELD(entity, s32 *, 0x38) == 0) {\n        M2C_FIELD(entity, s32 *, 0x38) = (s32) (lookupSoundPageOverride() & 0xFFFF);\n    }\n    temp_a0 = (s32) M2C_FIELD(entity, s32 *, 0x34) >> 2;\n    var_v0 = temp_a0;\n    if (temp_a0 < 0) {\n        var_v0 = temp_a0 + 0x1F;\n    }\n    M2C_FIELD(entity, s16 *, 0x6A) = (s16) (M2C_FIELD(entity, u16 *, 0x3A) + (temp_a0 - ((var_v0 >> 5) << 5)));\n    temp_v0 = -0x80 - ((M2C_FIELD(entity, u8 *, 0x6B) - M2C_FIELD(entity, u8 *, 0x3B)) * 4);\n    M2C_FIELD(entity, s8 *, 0x73) = temp_v0;\n    M2C_FIELD(entity, s8 *, 0x72) = temp_v0;\n    M2C_FIELD(entity, s8 *, 0x71) = temp_v0;\n    if (((s32) M2C_FIELD(entity, s32 *, 0x34) >> 2) >= 0x20) {\n        releaseEntity(entity);\n    }\n}\n",
   "db0fbad562457022e734aa16621ae66ff262eebcc22a01ea4a484200e4d0eb36": "extern volatile unsigned short sEmitterSerial;\nvoid func_80038080(void *arg0)\n{\n  unsigned short held_D_80075E30;\n  held_D_80075E30 = sEmitterSerial;\n  *((s8 *) (((char *) arg0) + 0x78)) = 1;\n  *((s16 *) (((char *) arg0) + 0x10)) = 0x2400;\n  *((s16 *) (((char *) arg0) + 0xE)) = 0x2400;\n  *((s16 *) (((char *) arg0) + 0xC)) = 0x2400;\n  *((s8 *) (((char *) arg0) + 0x73)) = 0x20;\n  *((s8 *) (((char *) arg0) + 0x72)) = 0x20;\n  *((s8 *) (((char *) arg0) + 0x71)) = 0x20;\n  *((s8 *) (((char *) arg0) + 0x75)) = 0;\n  *((u16 *) (((char *) arg0) + 0x6A)) = held_D_80075E30;\n  *((s32 *) (((char *) arg0) + 0x34)) = (s32) (held_D_80075E30 & 0xFFFF);\n}\n",
-  "698653a2f6aa28367cf9cd3220cbc412b055b940cc0ab01ded60312b6d101431": "/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_800380C4(void *arg0) {\n    s32 temp_v0;\n    s32 temp_v0_2;\n\n    M2C_FIELD(arg0, s16 *, 2) = -0x1000;\n    temp_v0 = M2C_FIELD(arg0, s32 *, 0x38);\n    M2C_FIELD(arg0, s32 *, 0x14) = -0x200;\n    temp_v0_2 = temp_v0 + 1;\n    M2C_FIELD(arg0, s32 *, 0x38) = temp_v0_2;\n    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 1);\n    M2C_FIELD(arg0, s16 *, 0x6A) = (s16) (M2C_FIELD(arg0, u16 *, 0x36) + ((temp_v0_2 >> 2) % 0x21));\n}\n",
+  "7961327a71cb84a6193ca2b39e99952fe0ce4bc910db754d61ccdf3e4d6126c1": "/* Per-frame update for a bobbing effect: sets its fixed velocity fields, advances its frame counter, and sets its height to base + a slow triangle-like bob. */\nvoid updateBobbingEffect(void *effect)\n{\n    s32 frame;\n    s32 nextFrame;\n\n    *(s16 *)((char *)effect + 2) = -0x1000;\n    frame = *(s32 *)((char *)effect + 0x38);\n    *(s32 *)((char *)effect + 0x14) = -0x200;\n    nextFrame = frame + 1;\n    *(s32 *)((char *)effect + 0x38) = nextFrame;\n    *(s32 *)((char *)effect + 0x1C) = (s32)(*(s32 *)((char *)effect + 0x1C) + 1);\n    *(s16 *)((char *)effect + 0x6A) = (s16)(*(u16 *)((char *)effect + 0x36) + ((nextFrame >> 2) % 0x21));\n}",
   "69085ec4335ff3d361abcefd25ad9a57efc23bc0568b161245cbd8516492260e": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80038080();                            /* extern */\nM2C_UNK func_800380C4();                            /* extern */\n\nvoid func_80038128(void *arg0) {\n    u8 temp_v1;\n\n    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);\n    switch (temp_v1) {                              /* irregular */\n    case 0:\n        func_80038080();\n        return;\n    case 1:\n        func_800380C4();\n        return;\n    }\n}\n",
   "d8253d631f71266710ccdd14af791427c80f06d118cd5224fb0ec495708fade8": "void *allocEntity();\nextern u16 sEmitterSerial;\nextern void *sFirstEmitter;\nextern void *sSecondEmitter;\nextern s32 sSoundPage;\n\ninline static char *serialField(void *entity)\n{\n  return ((char *) entity) + 0x34;\n}\n\n/* State 0 init: stamps the entity with the next emitter serial, spawns two child emitters (states 1 and 2) and keeps them in sFirstEmitter and sSecondEmitter. */\nvoid initSoundEmitter(void *entity)\n{\n  u16 serial;\n  void *firstChild;\n  void *secondChild;\n  serial = sEmitterSerial + 1;\n  *((s8 *) (((char *) entity) + 0x78)) = 3;\n  *((s8 *) (((char *) entity) + 0x7A)) = 2;\n  *((s8 *) (((char *) entity) + 0x75)) = 0;\n  *((u8 *) (((char *) entity) + 0x73)) = 0xFF;\n  *((u8 *) (((char *) entity) + 0x72)) = 0xFF;\n  *((u8 *) (((char *) entity) + 0x71)) = 0xFF;\n  *((u16 *) (((char *) entity) + 0x6A)) = serial;\n  *((s32 *) serialField(entity)) = (s32) (serial & 0xFFFF);\n  firstChild = allocEntity();\n  if (firstChild != NULL)\n  {\n    *((s32 *) (((char *) firstChild) + 0x80)) = 0x3F3;\n    *((s8 *) (((char *) firstChild) + 0x75)) = 0;\n    *((s8 *) (((char *) firstChild) + 0x78)) = 1;\n    *((s16 *) (((char *) firstChild) + 0x6A)) = (s16) ((*((u16 *) (((char *) entity) + 0x6A))) - 1);\n    *((s32 *) (((char *) firstChild) + 0x14)) = 0;\n    if (sSoundPage == 6) {\n        *((s16 *) (((char *) firstChild) + 0)) = 0x32C8;\n    } else {\n        *((s16 *) (((char *) firstChild) + 0)) = -0x32C8;\n    }\n    do { *((s16 *) (((char *) firstChild) + 2)) = 0x1F40; } while (0);\n    *((s8 *) (((char *) firstChild) + 0x73)) = 0x10;\n    *((s8 *) (((char *) firstChild) + 0x72)) = 0x10;\n    *((s8 *) (((char *) firstChild) + 0x71)) = 0x10;\n    *((s16 *) (((char *) firstChild) + 0x10)) = 0x1CCC;\n    *((s16 *) (((char *) firstChild) + 0xE)) = 0x1CCC;\n    *((s16 *) (((char *) firstChild) + 0xC)) = 0x1CCC;\n  }\n  sFirstEmitter = firstChild;\n  secondChild = allocEntity(firstChild);\n  if (secondChild != NULL)\n  {\n    *((s32 *) (((char *) secondChild) + 0x80)) = 0x3F3;\n    *((s8 *) (((char *) secondChild) + 0x75)) = 0;\n    *((s8 *) (((char *) secondChild) + 0x78)) = 2;\n    *((u16 *) (((char *) secondChild) + 0x6A)) = (u16) (*((u16 *) (((char *) entity) + 0x6A)));\n    if (sSoundPage == 6) {\n        *((s16 *) (((char *) secondChild) + 0)) = 0x32C8;\n    } else {\n        *((s16 *) (((char *) secondChild) + 0)) = -0x32C8;\n    }\n    *((s16 *) (((char *) secondChild) + 2)) = 0x1F40;\n    *((s8 *) (((char *) secondChild) + 0x73)) = 0x40;\n    *((s8 *) (((char *) secondChild) + 0x72)) = 0x40;\n    *((s8 *) (((char *) secondChild) + 0x71)) = 0x40;\n    *((s16 *) (((char *) secondChild) + 0x10)) = 0x1B33;\n    *((s16 *) (((char *) secondChild) + 0xE)) = 0x1B33;\n    *((s16 *) (((char *) secondChild) + 0xC)) = 0x1B33;\n    *((s8 *) (((char *) secondChild) + 0x84)) = 1;\n    sSecondEmitter = secondChild;\n  }\n  *((u16 *) (((char *) entity) + 0x6A)) = 0xFFFFU;\n}\n",
   "379ce598ccafff4a228e63f36d2dcb028419691e000c183be87622256fc35b61": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_800382CC(void) {\n\n}\n",

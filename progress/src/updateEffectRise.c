@@ -8,7 +8,7 @@ typedef struct {
     u16 height;
 } Effect;
 void releaseEntity(void *);
-void func_80035698(void *arg0)
+/* Per-frame update for a rising effect: advances its phase and timer, moves its height up by an accelerating step, and releases the entity once it passes base + 15. */ void updateEffectRise(void *arg0)
 {
   Effect *effect = arg0;
   s32 h;
