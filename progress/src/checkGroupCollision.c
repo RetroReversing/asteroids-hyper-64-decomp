@@ -5,7 +5,7 @@ typedef struct {
 } Elem_8003A9D0;
 
 s32 func_80031390();
-u16 func_80031E90();
+u16 buildModelTriangles();
 s32 testTriangleOverlap();
 extern u16 D_80075FAA;
 extern u16 D_80075FAC;
@@ -20,7 +20,7 @@ extern char sModelHandles[];
     u16 b;
 
     func_80031390(groupId, D_8007648C, sModelHandles, 0);
-    D_80075FAC = func_80031E90(groupId, D_8007648C, D_8007774C, sModelHandles, D_8007855C);
+    D_80075FAC = buildModelTriangles(groupId, D_8007648C, D_8007774C, sModelHandles, D_8007855C);
     for (a = 0;; a++) {
         if (a >= D_80075FAA) {
             return 0;

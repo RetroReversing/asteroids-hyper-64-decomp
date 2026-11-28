@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void * allocEntity(void); /* matched callee */
 M2C_UNK func_80031390(void *, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
-s16 func_80031E90(void *, M2C_UNK *, M2C_UNK *, M2C_UNK *, s32); /* extern */
+s16 buildModelTriangles(void *, M2C_UNK *, M2C_UNK *, M2C_UNK *, s32); /* extern */
 s32 checkGroupCollision(void *, void *);                  /* extern */
 void *checkPlayerHit(void *, M2C_UNK, M2C_UNK);      /* extern */
 u32 fixedSqrt(s32);                             /* extern */
@@ -116,7 +116,7 @@ block_16:
                 }
             }
             func_80031390(arg0, &D_80075FDC, &sModelHandles, &D_8007855C);
-            temp_v0 = func_80031E90(arg0, &D_80075FDC, &D_8007693C, &sModelHandles, 0);
+            temp_v0 = buildModelTriangles(arg0, &D_80075FDC, &D_8007693C, &sModelHandles, 0);
             var_s0 = var_fp + 0x24;
             sp1E = 0;
             D_80075FAA = temp_v0;

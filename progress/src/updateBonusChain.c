@@ -22,7 +22,7 @@ typedef struct Obj {
 } Obj;
 s32 playSoundEffect();
 s32 stopSoundEffect();
-s32 func_800175EC();
+s32 isChainInputP1();
 s32 func_80017918();
 s32 func_80017B8C();
 s32 func_80017E10();
@@ -63,8 +63,8 @@ void updateBonusChain(Obj *head) {
     D_8007FAAC = 0;
     otherCount = count;
     if (head->unk6E == 0) {
-        count = func_800175EC();
-        D_8007FAA0 = func_800175EC();
+        count = isChainInputP1();
+        D_8007FAA0 = isChainInputP1();
     } else if (head->unk6E == 1) {
         count = func_80017918();
         D_8007FAA4 = func_80017918();

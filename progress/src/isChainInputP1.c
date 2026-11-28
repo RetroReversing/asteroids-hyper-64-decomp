@@ -9,7 +9,7 @@ extern u32 sPadButtons[];
 static inline s32 held(s32 mask) {
     return (sPadButtons[sPadIndex] & mask) != 0;
 }
-s32 func_800175EC(void) {
+/* Returns non-zero while player 1 is holding the bonus chain input; always 0 while the game state counter is idle or the chain lock is set. */ s32 isChainInputP1(void) {
     if (sStateCounter <= 0 || D_8006DF60 != 0) {
         return 0;
     }

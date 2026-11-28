@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title desc">
-<title id="title">1,070 / 1,139 functions matched (93.9%)</title>
+<title id="title">1,076 / 1,139 functions matched (94.5%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="340" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">n64</text>
-<text x="20" y="59" font-size="16">1,070 / 1,139 functions matched (93.9%)</text>
+<text x="20" y="59" font-size="16">1,076 / 1,139 functions matched (94.5%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="751.536" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="755.751" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 1,070</text>
+<text x="36" y="118" font-size="13">Matched: 1,076</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 69</text>
+<text x="236" y="118" font-size="13">Attempt: 63</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 0</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -566,7 +566,7 @@
 <g><title>isAltActionHeld: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800175EC: {&#x27;matched&#x27;: 1}</title>
+<g><title>isChainInputP1: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80017660: {&#x27;matched&#x27;: 1}</title>
@@ -914,8 +914,8 @@
 <g><title>startNewGame: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80030938: {&#x27;attempt&#x27;: 1}</title>
-<rect x="610.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80030938: {&#x27;matched&#x27;: 1}</title>
+<rect x="610.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getStickDpadPresses: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="190" width="8.000" height="8" fill="#238636"/>
@@ -935,8 +935,8 @@
 <g><title>func_80031390: {&#x27;attempt&#x27;: 1}</title>
 <rect x="670.000" y="190" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80031E90: {&#x27;attempt&#x27;: 1}</title>
-<rect x="680.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>buildModelTriangles: {&#x27;matched&#x27;: 1}</title>
+<rect x="680.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>testTriangleOverlap: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="190" width="8.000" height="8" fill="#238636"/>
@@ -1076,8 +1076,8 @@
 <g><title>updateTimedEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80035698: {&#x27;attempt&#x27;: 1}</title>
-<rect x="350.000" y="200" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80035698: {&#x27;matched&#x27;: 1}</title>
+<rect x="350.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateExplosion: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="200" width="8.000" height="8" fill="#238636"/>
@@ -2054,8 +2054,8 @@
 <g><title>clearEntitiesByType: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800494E0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="410.000" y="240" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_800494E0: {&#x27;matched&#x27;: 1}</title>
+<rect x="410.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004952C: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="240" width="8.000" height="8" fill="#238636"/>
@@ -2384,8 +2384,8 @@
 <g><title>func_8004FF70: {&#x27;attempt&#x27;: 1}</title>
 <rect x="700.000" y="250" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80051EDC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="710.000" y="250" width="8.000" height="8" fill="#bf8700"/>
+<g><title>resetPlayerShip: {&#x27;matched&#x27;: 1}</title>
+<rect x="710.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateShooterActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="250" width="8.000" height="8" fill="#238636"/>
@@ -2432,8 +2432,8 @@
 <g><title>updateFlashGrowth: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800536B8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="70.000" y="260" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateExitingActor: {&#x27;matched&#x27;: 1}</title>
+<rect x="70.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateLatchActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="260" width="8.000" height="8" fill="#238636"/>

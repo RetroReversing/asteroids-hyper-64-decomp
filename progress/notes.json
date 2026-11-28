@@ -1726,6 +1726,22 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:a31563d1805c62178df980915a536401060e87af82c2d4e07727f5f6a37bfb7c"
  },
  {
+  "function": "func_8003A824",
+  "text": "Small-model attempt at func_8003A824: 12 tries.\n  best 135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 155 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 305 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 405 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n12 tries, no match. Best stays the saved near-miss at 135 (own, with the do/while fence). Tried: s8/s32 decrement temp, u8 loaded byte with s32 temp_v0 (decrement now matches: addiu v0,s0,-1 then move s0,v0), chained assignment (collapses to addiu s0,s0,-1), no fence, call before byte load (much worse). Remaining diff under -fno-schedule-insns (160): jal func_80048450 emitted before the lbu of 0x71; the target loads first. Next idea: find what makes gcc keep the load ahead of the call (struct type of arg0, or a typed pointer).",
+  "by": "manual-c17f1da1dfbf49b0",
+  "created_at": 1795775193.7728078,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
+  "function": "func_8003A824",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8003A824: 12 tries.\n  best 135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 155 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 305 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 405 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n12 tries, no match. Best stays the saved near-miss at 135 (own, with the do/while fence). Tried: s8/s32 decrement temp, u8 loaded byte with s32 temp_v0 (decrement now matches: addiu v0,s0,-1 then move s0,v0), chained assignment (collapses to addiu s0,s0,-1), no fence, call before byte load (much worse). Remaining diff under -fno-schedule-insns (160): jal func_80048450 emitted before the lbu of 0x71; the target loads first. Next idea: find what makes gcc keep the load ahead of the call (struct type of arg0, or a typed pointer).",
+  "by": "manual-c17f1da1dfbf49b0",
+  "created_at": 1795775193.954114,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
   "function": "readControllerPorts",
   "text": "Small-model attempt at func_8000C708: 12 tries.\n  best 40 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 125 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 125 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 185 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 535 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 40 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 46fd3b9fa67e594f407a (not applied).\n12 tries, no match. Best own score 125 (sn profile 40). Loop shape matches: the if/else with dst += 1 in both branches, src and flags += 1 (u16** and s32* strides), and the do/while-like counter. Left: register allocation. The target has the counter in a3 and dst in a2; ours puts dst in v1 and the counter in a2. Declaration order, for-vs-while, increment order and branch order did not move it.",
   "by": "manual-4cfd9c4484e5468a",
@@ -3219,6 +3235,14 @@
   "score_after": 710
  },
  {
+  "function": "func_8003A824",
+  "text": "Profile probe: this saved C scores 135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (21 functions of this project were built with it), 430 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-103079215540",
+  "created_at": 1795820106.480294,
+  "score_before": 430,
+  "score_after": 135
+ },
+ {
   "function": "func_80035698",
   "text": "Profile probe: this saved C scores 270 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (21 functions of this project were built with it), 315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-103079215462",
@@ -3357,7 +3381,7 @@
   "score_after": 280
  },
  {
-  "function": "func_80051EDC",
+  "function": "resetPlayerShip",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: claimed in error, the task asked for a different kind of function. No compiles.",
   "by": "manual-ec76011ca97d456e",
   "created_at": 1795827949.919199,
@@ -3373,7 +3397,7 @@
   "score_after": 4357
  },
  {
-  "function": "func_80031E90",
+  "function": "buildModelTriangles",
   "text": "Built with SN, not KMC: compiler_experiments trial bd398eaee9b70e9b8b2e (sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32) scores 835 (revision 7bfaa33a2f177a9ed610; KMC best 3530). Start from that source (get_compiler_trial), not from the m2c goto form. What it took: every loop written `for (;;) { if (c) goto done; ... } done:` (continue as goto to a label before the step); separate counters for the second loop; `p0 = &table[i]` slot pointers in loop 1; `tri = &out[count]` first in loop 2's body; integer-first address sums; `(s16)x > clip->max`. Left: (1) guard: target `lw a0; lw t6; beqz a0; move v0,zero`, ours loads the model into v0 and gets `bnez; move s3,a2; j; move v0,0` (tried early return, goto fail, nested if, result variable u16/u32, reusing the obj parameter); (2) loop-1 header `move v0,v1; addiu v1,v0,8; move t3,v1; move t5,0`; (3) registers/order in the second loop's body. No point repeating those spellings.",
   "by": "manual-b12f2820ce13471d",
   "created_at": 1795828438.4970381,
@@ -3382,27 +3406,12 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:0671bf94c8bf97d6824aa686664c2a094014657584556a00c301e5802404a41f"
  },
  {
-  "function": "func_8003A824",
-  "text": "Small-model attempt at func_8003A824: 12 tries.\n  best 135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 155 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 305 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 405 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n12 tries, no match. Best stays the saved near-miss at 135 (own, with the do/while fence). Tried: s8/s32 decrement temp, u8 loaded byte with s32 temp_v0 (decrement now matches: addiu v0,s0,-1 then move s0,v0), chained assignment (collapses to addiu s0,s0,-1), no fence, call before byte load (much worse). Remaining diff under -fno-schedule-insns (160): jal func_80048450 emitted before the lbu of 0x71; the target loads first. Next idea: find what makes gcc keep the load ahead of the call (struct type of arg0, or a typed pointer).",
-  "by": "manual-c17f1da1dfbf49b0",
-  "created_at": 1795775193.7728078,
-  "score_before": 135,
-  "score_after": 135
- },
- {
-  "function": "func_8003A824",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8003A824: 12 tries.\n  best 135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 155 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 305 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 405 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n12 tries, no match. Best stays the saved near-miss at 135 (own, with the do/while fence). Tried: s8/s32 decrement temp, u8 loaded byte with s32 temp_v0 (decrement now matches: addiu v0,s0,-1 then move s0,v0), chained assignment (collapses to addiu s0,s0,-1), no fence, call before byte load (much worse). Remaining diff under -fno-schedule-insns (160): jal func_80048450 emitted before the lbu of 0x71; the target loads first. Next idea: find what makes gcc keep the load ahead of the call (struct type of arg0, or a typed pointer).",
-  "by": "manual-c17f1da1dfbf49b0",
-  "created_at": 1795775193.954114,
-  "score_before": 135,
-  "score_after": 135
- },
- {
-  "function": "func_8003A824",
-  "text": "Profile probe: this saved C scores 135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (21 functions of this project were built with it), 430 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-103079215540",
-  "created_at": 1795820106.480294,
-  "score_before": 430,
-  "score_after": 135
+  "function": "func_8005C8A0",
+  "text": "libgcc2.c __umoddi3 with static inline __udivmoddi4 (UDIV_NEEDS_NORMALIZATION, __udiv_qrnnd_c, __clz_tab = D_80008AD0, rp=&w), profile sn-n64-281 (KMC 6915). Saved best 230: umul_ppmm as DIunion `m.ll = (UDItype)q0*d0` used by member. Only rows left: target multu; mfhi a2; sltu; mflo a1 (two separate words, as longlong.h's asm =l/=h gives); pure-C spellings keep a DImode pair (a2,a3) or go via v0/v1 with two extra moves (about 20 tried, also sn272-0006 and egcs). The judge refuses asm. func_8005CF60 is the signed sibling.",
+  "by": "manual-429c5555c0e24d8e",
+  "created_at": 1795829421.741825,
+  "score_before": 11262,
+  "score_after": 230,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:d7279cb5f70b6f2e5528d7fcacb2d70245ca1bfca8922bc42af876926d8a1e67"
  }
 ]

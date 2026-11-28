@@ -16,27 +16,31 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80013168(void); /* matched callee */
-void func_80017238(void); /* matched callee */
-extern s32 D_8006DF14;
-extern s32 D_8006DF24;
-extern s32 D_8006DF28;
-extern s32 D_8006DF34;
-extern M2C_UNK D_80075D54;
+extern char sParticlePool[];
 
-void func_80030938(void) {
-    if (M2C_FIELD(&D_80075D54, s32 *, 0) == 1) {
-        M2C_FIELD(&D_80075D54, s32 *, 0) = 0;
-        return;
+s32 *func_800494E0(void) {
+    u8 *var_a0;
+    s32 var_v1;
+
+    var_a0 = sParticlePool;
+    var_v1 = 0x1F4;
+    if (var_a0 != NULL) {
+loop_1:
+    if (M2C_FIELD(var_a0, s32 *, 0x18) != 0) {
+        var_v1 -= 1;
+        var_a0 += 0x1C;
+        if (var_v1 != 0) {
+            goto loop_1;
+        }
     }
-    if (M2C_FIELD(&D_80075D54, s32 *, 0) != 0) {
-        D_8006DF14 = 2;
-        D_8006DF28 = 1;
-        D_8006DF34 = 0;
-        D_8006DF24 = 1;
-        func_80017238();
-        func_80013168();
-        return;
+        if (var_v1 != 0) {
+            goto set;
+        }
     }
-    M2C_FIELD(&D_80075D54, s32 *, 0x5D54) = 1;
+    return NULL;
+set:
+    M2C_FIELD(var_a0, u8 *, 0x14) = 0x80;
+    M2C_FIELD(var_a0, u8 *, 0x15) = 0x80;
+    M2C_FIELD(var_a0, u8 *, 0x16) = 0x80;
+    return var_a0;
 }

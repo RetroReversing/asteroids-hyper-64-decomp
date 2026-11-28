@@ -1,6 +1,6 @@
 s32 placeEntityClearOfOverlap();
 s32 func_8004FF70();
-s32 func_80051EDC();
+s32 resetPlayerShip();
 s32 updateShooterActor();
 s32 func_8005247C();
 typedef struct { u16 x; u16 y; u16 z; } Slot52898;
@@ -9,7 +9,7 @@ extern Slot52898 sSpriteScreenPos[];
 /* Runs the handler for the actor's current state, then copies its screen position into sSpriteScreenPos. */ void updateActorState(void *actor) {
     switch (*(u8 *)((s8 *)actor + 0x78)) {
     case 0:
-        func_80051EDC(actor);
+        resetPlayerShip(actor);
         break;
     case 1:
         func_8004FF70(actor);

@@ -64,76 +64,78 @@ typedef struct Obj {
     s32 f80;
 } Obj;
 
-void func_800536B8(Obj *obj) {
-    s32 flag;
+/* Fades an actor out each frame; once it is dark it stops its sound and releases it, and on the last player's exit it advances the sound page or level. */ void updateExitingActor(Obj *actor) {
+    s32 advanceFlag;
+    u8 fadeLevel;
     s32 page;
-    s32 count;
-    Obj *e;
+    s32 activePlayers;
+    Obj *effect;
 
-    obj->f1C += 0x28;
-    obj->f34++;
-    obj->xC = obj->xE = obj->x10 -= 0x80;
-    obj->f71 = obj->f72 = obj->f73 -= 2;
-    if (obj->f73 < 0x20 || D_8006DF60 != 0) {
+    actor->f34++;
+    actor->f1C += 0x28;
+    actor->xC = actor->xE = actor->x10 -= 0x80;
+    fadeLevel = actor->f73 - 2;
+    actor->f71 = actor->f72 = actor->f73 = fadeLevel;
+    if (fadeLevel < 0x20 || D_8006DF60 != 0) {
         stopSoundEffect(5);
-        if (obj->f3C == 0) {
-            if ((sLevelIndex != 0 || sSoundPage != 1 || D_8006DFA0 != 0) && obj->f6E == 0) {
+        if (actor->f3C == 0) {
+            if ((sLevelIndex != 0 || sSoundPage != 1 || D_8006DFA0 != 0) && actor->f6E == 0) {
                 if (sTwoPlayerMode == 0) {
                     initSoundVoices();
                 }
                 if (D_80072804 != 0) {
                     initSoundVoices();
                 }
-            } else if (sTwoPlayerMode == 1 && obj->f6E == 0) {
+            } else if (sTwoPlayerMode == 1 && actor->f6E == 0) {
                 if (D_8007FC8C == 0) {
                     initSoundVoices();
                 }
                 D_8007FC8C = 1;
             }
-            if (obj->f48 != 0) {
+            if (actor->f48 != 0) {
                 D_80078B00 = 0;
             }
-            if (D_8007280C != 0 && obj->f6E < 4) {
+            if (D_8007280C != 0 && actor->f6E < 4) {
                 if (D_8007FC8C == 0) {
                     initSoundVoices();
                     D_8007FC8C = 1;
                 }
             }
             if (sTwoPlayerMode == 0 && sSoundPage == 1 && sLevelIndex == 0xE) {
-                e = allocEntity();
-                if (e != NULL) {
-                    e->f80 = 0x139;
+                effect = allocEntity();
+                if (effect != NULL) {
+                    effect->f80 = 0x139;
                 }
             }
-            if (obj->f6E == 0) {
+            if (actor->f6E == 0) {
                 D_80078EA8 = 0;
             }
-            if (D_8007280C != 0 && obj->f6E < 4) {
+            if (D_8007280C != 0 && actor->f6E < 4) {
                 D_80078EA8 = 0;
             }
         } else {
-            flag = 1;
-            D_8007FC84 += flag;
+            advanceFlag = 1;
+            D_8007FC84 += advanceFlag;
             if (sTwoPlayerMode != 0) {
                 if (D_80072804 != 0) {
-                    flag ^= D_8007FC84 < 2;
+                    advanceFlag ^= D_8007FC84 < 2;
                 } else if (D_8007280C != 0) {
-                    count = D_8007F99C[0] != 0;
+                    activePlayers = D_8007F99C[0] != 0;
                     if (D_8007F99C[1] != 0) {
-                        count++;
+                        activePlayers++;
                     }
                     if (D_8007F99C[2] != 0) {
-                        count++;
+                        activePlayers++;
                     }
                     if (D_80072808 == 0 && D_8007F99C[3] != 0) {
-                        count++;
+                        activePlayers++;
                     }
-                    if (D_8007FC84 < count) {
-                        flag = 0;
+                    if (D_8007FC84 < activePlayers) {
+                        advanceFlag = 0;
                     }
                 }
             }
-            if ((obj->f6E < 4 && sTwoPlayerMode == 0) || flag != 0) {
+            if ((actor->f6E < 4 && sTwoPlayerMode == 0) || advanceFlag != 0) {
                 if (sLevelIndex >= 0xF && sTwoPlayerMode == 0) {
                     sParticleState = 3;
                     sLevelIndex = 0;
@@ -145,8 +147,7 @@ void func_800536B8(Obj *obj) {
                         func_80021970(sSoundPage = 3);
                         break;
                     case 5:
-                        page = 6;
-                        sSoundPage = page;
+                        sSoundPage = page = 6;
                         D_80071778 = 1;
                         func_80021970(page);
                         break;
@@ -166,17 +167,17 @@ void func_800536B8(Obj *obj) {
                     if (D_8006DF2C == 0 && sTwoPlayerMode == 0) {
                         func_8002ED44();
                     }
-                    stopControllerRumble(obj->f6E);
+                    stopControllerRumble(actor->f6E);
                     return;
                 }
-                e = allocEntity();
-                if (e != NULL) {
-                    e->f80 = 0x40A;
+                effect = allocEntity();
+                if (effect != NULL) {
+                    effect->f80 = 0x40A;
                 }
                 return;
             }
         }
-        stopControllerRumble(obj->f6E);
-        releaseEntity(obj);
+        stopControllerRumble(actor->f6E);
+        releaseEntity(actor);
     }
 }

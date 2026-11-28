@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795829137.464106,
- "revision": 2730,
+ "saved_at": 1795830031.209079,
+ "revision": 2739,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5521,13 +5521,16 @@
   "221848:2147702424": {
    "vram": 2147702424,
    "function": "func_80035698",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
    ]
   },
   "209168:2147689744": {
@@ -5558,8 +5561,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "242576:2147723152": {
    "vram": 2147723152,
@@ -5693,14 +5695,17 @@
   },
   "207504:2147688080": {
    "vram": 2147688080,
-   "function": "func_80031E90",
-   "toolchain": "gcc-2.7.2-kmc",
+   "function": "buildModelTriangles",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp32"
    ]
   },
   "383840:2147864416": {
@@ -5950,51 +5955,6 @@
     "-mhard-float",
     "-mfp64"
    ]
-  },
-  "452576:2147933152": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "calcAudioBufferSize",
-   "vram": 2147933152
-  },
-  "42868:2147523444": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "storeByteAt",
-   "vram": 2147523444
-  },
-  "42984:2147523560": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "storeByte",
-   "vram": 2147523560
   }
  },
  "instructions": "",
@@ -6058,6 +6018,7 @@
   "local_source_103079215400": "common_local_source_103079215400.h",
   "local_source_103079215405": "common_local_source_103079215405.h",
   "local_source_103079215407": "common_local_source_103079215407.h",
+  "local_source_103079215415": "common_local_source_103079215415.h",
   "local_source_103079215418": "common_local_source_103079215418.h",
   "local_source_103079215420": "common_local_source_103079215420.h",
   "local_source_103079215421": "common_local_source_103079215421.h",
@@ -6071,6 +6032,7 @@
   "local_source_103079215452": "common_local_source_103079215452.h",
   "local_source_103079215460": "common_local_source_103079215460.h",
   "local_source_103079215461": "common_local_source_103079215461.h",
+  "local_source_103079215462": "common_local_source_103079215462.h",
   "local_source_103079215469": "common_local_source_103079215469.h",
   "local_source_103079215470": "common_local_source_103079215470.h",
   "local_source_103079215473": "common_local_source_103079215473.h",
@@ -6224,9 +6186,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80051EDC_06E7E0": "common_code_80051EDC_06E7E0.h",
-  "code_80009510": "common_code_80009510.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -7134,10 +7094,10 @@
    "matched_by": "manual-31446ec9be854e85",
    "readable": true
   },
-  "func_800175EC": {
+  "isChainInputP1": {
    "vram": 2147579372,
    "matched_by": "manual-31446ec9be854e85",
-   "readable": false
+   "readable": true
   },
   "func_80017660": {
    "vram": 2147579488,
@@ -7476,8 +7436,8 @@
   },
   "func_80022310": {
    "vram": 2147623696,
-   "best_score": 28245,
-   "best_by": "autopilot"
+   "best_score": 120,
+   "best_by": "manual-22efee1dba234bcd"
   },
   "drawFontString": {
    "vram": 2147624900,
@@ -7711,8 +7671,8 @@
   },
   "func_80030938": {
    "vram": 2147682616,
-   "best_score": 800,
-   "best_by": "autopilot"
+   "matched_by": "manual-429c5555c0e24d8e",
+   "readable": false
   },
   "getStickDpadPresses": {
    "vram": 2147682720,
@@ -7744,10 +7704,10 @@
    "best_score": 43715,
    "best_by": "permuter-103079216337"
   },
-  "func_80031E90": {
+  "buildModelTriangles": {
    "vram": 2147688080,
-   "best_score": 3530,
-   "best_by": "manual-b12f2820ce13471d"
+   "matched_by": "manual-b9b9002322de4d25",
+   "readable": true
   },
   "testTriangleOverlap": {
    "vram": 2147688916,
@@ -7981,8 +7941,8 @@
   },
   "func_80035698": {
    "vram": 2147702424,
-   "best_score": 270,
-   "best_by": "permuter-103079215462"
+   "matched_by": "manual-87e639d089c44a56",
+   "readable": false
   },
   "updateExplosion": {
    "vram": 2147702524,
@@ -9611,8 +9571,8 @@
   },
   "func_800494E0": {
    "vram": 2147783904,
-   "best_score": 360,
-   "best_by": "autopilot"
+   "matched_by": "manual-0d8fd0f55cd0475b",
+   "readable": false
   },
   "func_8004952C": {
    "vram": 2147783980,
@@ -10159,10 +10119,10 @@
    "best_score": 21860,
    "best_by": "permuter-103079215899"
   },
-  "func_80051EDC": {
+  "resetPlayerShip": {
    "vram": 2147819228,
-   "best_score": 5565,
-   "best_by": "permuter-103079215900"
+   "matched_by": "manual-fe0d280e82094143",
+   "readable": true
   },
   "updateShooterActor": {
    "vram": 2147820264,
@@ -10239,10 +10199,10 @@
    "matched_by": "manual-8ff6724b5a874ba7",
    "readable": true
   },
-  "func_800536B8": {
+  "updateExitingActor": {
    "vram": 2147825336,
-   "best_score": 1880,
-   "best_by": "manual-c4ae172823c24d20"
+   "matched_by": "manual-c4ae172823c24d20",
+   "readable": true
   },
   "updateLatchActor": {
    "vram": 2147826388,
@@ -12148,6 +12108,7 @@
   "func_8002F068": "local_source_103079215400",
   "func_800300D8": "local_source_103079215405",
   "startNewGame": "local_source_103079215407",
+  "buildModelTriangles": "local_source_103079215415",
   "flipTriangleIfNegative": "local_source_103079215418",
   "transformPointToScreen": "local_source_103079215420",
   "projectPointToScreen": "local_source_103079215421",
@@ -12161,6 +12122,7 @@
   "updateEntityByState": "local_source_103079215452",
   "updateSweepingFlash": "local_source_103079215460",
   "updateTimedEntity": "local_source_103079215461",
+  "func_80035698": "local_source_103079215462",
   "updateExhaustParticle": "local_source_103079215469",
   "initPulseEntity": "local_source_103079215470",
   "initRandomDriftEntity": "local_source_103079215473",
@@ -13427,7 +13389,7 @@
    "status": "open"
   },
   {
-   "name": "func_800175EC",
+   "name": "isChainInputP1",
    "vram": 2147579372,
    "size": 116,
    "status": "open"
@@ -14177,7 +14139,7 @@
    "status": "open"
   },
   {
-   "name": "func_80031E90",
+   "name": "buildModelTriangles",
    "vram": 2147688080,
    "size": 836,
    "status": "open"
@@ -17081,7 +17043,7 @@
    "status": "open"
   },
   {
-   "name": "func_80051EDC",
+   "name": "resetPlayerShip",
    "vram": 2147819228,
    "size": 1036,
    "status": "open"
@@ -17177,7 +17139,7 @@
    "status": "open"
   },
   {
-   "name": "func_800536B8",
+   "name": "updateExitingActor",
    "vram": 2147825336,
    "size": 1052,
    "status": "open"
@@ -20575,6 +20537,12 @@
    "kind": "func"
   },
   {
+   "name": "isChainInputP1",
+   "address": 2147579372,
+   "size": 116,
+   "kind": "func"
+  },
+  {
    "name": "checkActionPressed",
    "address": 2147579592,
    "size": 156,
@@ -20830,6 +20798,12 @@
    "name": "drawParticles",
    "address": 2147684432,
    "size": 820,
+   "kind": "func"
+  },
+  {
+   "name": "buildModelTriangles",
+   "address": 2147688080,
+   "size": 836,
    "kind": "func"
   },
   {
@@ -22867,6 +22841,12 @@
    "kind": "func"
   },
   {
+   "name": "resetPlayerShip",
+   "address": 2147819228,
+   "size": 1036,
+   "kind": "func"
+  },
+  {
    "name": "updateShooterActor",
    "address": 2147820264,
    "size": 404,
@@ -22924,6 +22904,12 @@
    "name": "updateFlashGrowth",
    "address": 2147825024,
    "size": 312,
+   "kind": "func"
+  },
+  {
+   "name": "updateExitingActor",
+   "address": 2147825336,
+   "size": 1052,
    "kind": "func"
   },
   {
@@ -26531,7 +26517,7 @@
   },
   {
    "address": 2147984480,
-   "type": "Particle[]",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -26566,7 +26552,7 @@
   },
   {
    "address": 2148006172,
-   "type": "s32",
+   "type": "u32",
    "source": "match"
   },
   {
@@ -26621,7 +26607,7 @@
   },
   {
    "address": 2148006616,
-   "type": "char[]",
+   "type": "s16[]",
    "source": "match"
   },
   {
@@ -26661,7 +26647,7 @@
   },
   {
    "address": 2148006996,
-   "type": "s32",
+   "type": "Ent *[]",
    "source": "match"
   },
   {
@@ -27077,6 +27063,21 @@
   {
    "address": 2148522944,
    "type": "M2C_UNK",
+   "source": "match"
+  },
+  {
+   "address": 2148523024,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148523028,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148523036,
+   "type": "s32",
    "source": "match"
   },
   {

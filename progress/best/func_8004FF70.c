@@ -25,7 +25,7 @@ s32 checkFireInput(void); /* matched callee */
 s32 isActionHeld();
 s32 isConfirmPressed();
 s32 isAltActionHeld();
-s32 func_800175EC();
+s32 isChainInputP1();
 s32 func_80017660();
 s32 checkActionPressed();
 s32 func_80017764();
@@ -1310,7 +1310,7 @@ block_422:
         temp_v1_33 = M2C_FIELD(arg0, u8 *, 0x6E);
         var_s0_6 = 0;
         if (temp_v1_33 == 0) {
-            var_s0_6 = func_800175EC() != 0;
+            var_s0_6 = isChainInputP1() != 0;
         } else {
             if (temp_v1_33 == 1) {
                 var_v0_7 = func_80017918();

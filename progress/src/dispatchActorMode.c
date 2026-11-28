@@ -18,7 +18,7 @@ M2C_UNK updateEffectSprite();                            /* extern */
 M2C_UNK updateSlotIndicator();                            /* extern */
 M2C_UNK spawnLinkedPart();                            /* extern */
 M2C_UNK updateFlashGrowth();                            /* extern */
-M2C_UNK func_800536B8();                            /* extern */
+M2C_UNK updateExitingActor();                            /* extern */
 M2C_UNK updateLatchActor();                            /* extern */
 extern s32 D_80078EA4;
 extern s32 D_8007FA90;
@@ -51,7 +51,7 @@ extern s32 D_8007FA90;
         updateLatchActor();
         break;
     case 7:
-        func_800536B8();
+        updateExitingActor();
         break;
     }
     D_8007FA90 = 0;
