@@ -12,7 +12,7 @@ typedef struct E8DA30 {
 extern s32 gAudioVoiceCount;
 extern E8DA30 *gAudioVoices;
 
-/* Returns the id (f7C) of the voice channel whose key (f44) matches key; 0 if key is 0 or no channel matches. */ s32 func_80065AE8(s32 key) {
+/* Returns the id (f7C) of the voice channel whose key (f44) matches key; 0 if key is 0 or no channel matches. */ s32 MusHandleGetPtrBank(s32 key) {
     E8DA30 *channel;
     s32 i;
 

@@ -12,12 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK musRelocateBank();                            /* extern */
-extern s32 D_800FD8AC;
+M2C_UNK enqueueAudioEvent(s8 *);                        /* extern */
 
-void func_80065A54(s32 arg0) {
-    musRelocateBank();
-    if (D_800FD8AC == 0) {
-        D_800FD8AC = arg0;
-    }
+void MusHandleUnPause(s32 arg0) {
+    struct {
+        s8 f10;
+        s32 f14;
+    } __repair_frame;
+
+    __repair_frame.f10 = 1;
+    __repair_frame.f14 = arg0;
+    enqueueAudioEvent(&__repair_frame);
 }

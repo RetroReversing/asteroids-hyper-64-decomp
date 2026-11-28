@@ -13,14 +13,16 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK enqueueAudioEvent(s8 *);                        /* extern */
+extern s32 D_800FD8B4;
 
-void func_80065B68(s32 arg0) {
+void MusSetFxType(s32 arg0) {
     struct {
         s8 f10;
         s32 f14;
     } __repair_frame;
 
-    __repair_frame.f10 = 1;
     __repair_frame.f14 = arg0;
+    D_800FD8B4 = arg0;
+    __repair_frame.f10 = 2;
     enqueueAudioEvent(&__repair_frame);
 }

@@ -86,7 +86,7 @@
 <g><title>serviceCartCommands: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000A6B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>nameLengthWithNul: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initDriveThread: {&#x27;matched&#x27;: 1}</title>
@@ -1961,7 +1961,7 @@
 <g><title>func_80047A1C: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80047A24: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginPlayerChase: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initPageState: {&#x27;matched&#x27;: 1}</title>
@@ -2495,7 +2495,7 @@
 <g><title>func_8005844C: {&#x27;aside&#x27;: 1}</title>
 <rect x="270.000" y="260" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_80058CF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>strcpy: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>strCompare: {&#x27;matched&#x27;: 1}</title>
@@ -3080,7 +3080,7 @@
 <g><title>MusSetMasterVolume: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80065190: {&#x27;matched&#x27;: 1}</title>
+<g><title>MusStartSong: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>runSeqUntilMarker: {&#x27;matched&#x27;: 1}</title>
@@ -3101,10 +3101,10 @@
 <g><title>stopOwnerVoices: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800657A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>MusHandleAsk: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80065800: {&#x27;matched&#x27;: 1}</title>
+<g><title>MusHandleSetVolume: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setAudioVoicesByOwner: {&#x27;matched&#x27;: 1}</title>
@@ -3119,10 +3119,10 @@
 <g><title>setSoundVolumeById: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80065A54: {&#x27;matched&#x27;: 1}</title>
+<g><title>MusPtrBankInitialize: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80065A90: {&#x27;matched&#x27;: 1}</title>
+<g><title>MusPtrBankSetSingle: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80065AB8: {&#x27;matched&#x27;: 1}</title>
@@ -3131,19 +3131,19 @@
 <g><title>func_80065ADC: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80065AE8: {&#x27;matched&#x27;: 1}</title>
+<g><title>MusHandleGetPtrBank: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80065B44: {&#x27;matched&#x27;: 1}</title>
+<g><title>MusHandlePause: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80065B68: {&#x27;matched&#x27;: 1}</title>
+<g><title>MusHandleUnPause: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80065B90: {&#x27;matched&#x27;: 1}</title>
+<g><title>MusSetFxType: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80065BC0: {&#x27;matched&#x27;: 1}</title>
+<g><title>MusSetSongFxChange: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>relocateSoundBank: {&#x27;matched&#x27;: 1}</title>
@@ -3179,7 +3179,7 @@
 <g><title>func_80065DC4: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80065DD0: {&#x27;matched&#x27;: 1}</title>
+<g><title>__MusIntFifoOpen: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>processAudioEvent: {&#x27;matched&#x27;: 1}</title>
@@ -3215,10 +3215,10 @@
 <g><title>stepVoiceLfo: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80066DD4: {&#x27;matched&#x27;: 1}</title>
+<g><title>__MusIntProcessWobble: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80066E2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>__MusIntProcessVibrato: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>advanceSoundTrack: {&#x27;matched&#x27;: 1}</title>
@@ -3302,7 +3302,7 @@
 <g><title>func_80068080: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80068090: {&#x27;matched&#x27;: 1}</title>
+<g><title>Fdistort: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800680E8: {&#x27;matched&#x27;: 1}</title>
@@ -3359,13 +3359,13 @@
 <g><title>func_80068374: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80068384: {&#x27;matched&#x27;: 1}</title>
+<g><title>FrandNote: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800683D4: {&#x27;matched&#x27;: 1}</title>
+<g><title>FrandVolume: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80068424: {&#x27;matched&#x27;: 1}</title>
+<g><title>FrandPan: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80068474: {&#x27;matched&#x27;: 1}</title>
@@ -3374,13 +3374,13 @@
 <g><title>seqCmdAllocVoice: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80068554: {&#x27;matched&#x27;: 1}</title>
+<g><title>Fbendrange: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80068590: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800685A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>Fchangefx: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>stepActorScriptCmd: {&#x27;matched&#x27;: 1}</title>
@@ -3575,7 +3575,7 @@
 <g><title>alSaveParam: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006C610: {&#x27;matched&#x27;: 1}</title>
+<g><title>CustomInit: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initSynthesizer: {&#x27;matched&#x27;: 1}</title>
@@ -3626,10 +3626,10 @@
 <g><title>func_8006D570: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006D57C: {&#x27;matched&#x27;: 1}</title>
+<g><title>__OsSchedInstall: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006D5E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>__OsSchedWaitFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>submitRspTask: {&#x27;matched&#x27;: 1}</title>
@@ -3662,10 +3662,10 @@
 <g><title>func_8006DC58: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006DCA0: {&#x27;matched&#x27;: 1}</title>
+<g><title>__MusIntMemInit: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006DCEC: {&#x27;matched&#x27;: 1}</title>
+<g><title>__MusIntMemMalloc: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8006DD1C: {&#x27;matched&#x27;: 1}</title>

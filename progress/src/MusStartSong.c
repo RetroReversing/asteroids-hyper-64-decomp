@@ -12,16 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK initSynthesizer(s32, M2C_UNK);                /* extern */
-M2C_UNK func_8006CDF4(M2C_UNK);                     /* extern */
-extern s32 D_800835A0;
-extern s32 D_800FD8F0;
+M2C_UNK MusHandleUnPause(s32);                         /* extern */
+s32 startSeqBank();                                /* extern */
 
-void func_8006C610(s32 arg0, M2C_UNK arg1) {
-    if (D_800835A0 == 0) {
-        D_800835A0 = arg0;
-        func_8006CDF4(arg1);
-        D_800FD8F0 = D_800835A0;
-        initSynthesizer(D_800835A0, arg1);
-    }
+s32 MusStartSong(void) {
+    s32 temp_v0;
+
+    temp_v0 = startSeqBank();
+    MusHandleUnPause(temp_v0);
+    return temp_v0;
 }

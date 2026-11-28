@@ -9,7 +9,7 @@ s32 osPiStartDma(void *, s32, s32, u32, void *, u32, void *);
 s32 osRecvMesg(void *, void *, s32);
 s32 readAssetCount(u32);
 AssetEntry *findAssetEntry(u32, u8 *);
-u8 *func_80058CF0(u8 *, u8 *);
+u8 *strcpy(u8 *, u8 *);
 void decompressAsset(u32, u32);
 s32 loadModelObject(ModelSlot *, s32);
 extern s32 D_8006F660;
@@ -63,7 +63,7 @@ ModelSlot *loadModelAssetByName(u8 *assetName, s32 slot) {
         D_8006F660 = 1;
     }
     nameCursor = name;
-    func_80058CF0(nameCursor, assetName);
+    strcpy(nameCursor, assetName);
     while (*nameCursor != 0) {
         if (*nameCursor++ == '.') {
             goto found;

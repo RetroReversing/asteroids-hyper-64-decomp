@@ -16,7 +16,7 @@ typedef struct {
 } SlotLoad;
 
 extern void dmaRomToRam(s32 romStart, s32 ramStart, s32 byteCount);
-extern void func_80065A54();
+extern void MusPtrBankInitialize();
 extern void relocateSoundBank(s32);
 extern void func_80065CCC(s32, s32);
 extern RomEntryTable D_800014E0;
@@ -58,10 +58,10 @@ void loadAudioBanks(void) {
         }
     }
     gAudioHeapTop = heap;
-    func_80065A54(gAudioBanks[0].bank, D_B02DAE18);
-    func_80065A54(gAudioBanks[1].bank, D_B02DB920);
-    func_80065A54(gAudioBanks[2].bank, D_B02DC868);
-    func_80065A54(gAudioBanks[3].bank, D_B02DE290);
+    MusPtrBankInitialize(gAudioBanks[0].bank, D_B02DAE18);
+    MusPtrBankInitialize(gAudioBanks[1].bank, D_B02DB920);
+    MusPtrBankInitialize(gAudioBanks[2].bank, D_B02DC868);
+    MusPtrBankInitialize(gAudioBanks[3].bank, D_B02DE290);
     for (i = 0; i < 5; i++) {
         if (gAudioBanks[i].waves != 0) {
             relocateSoundBank(gAudioBanks[i].waves);

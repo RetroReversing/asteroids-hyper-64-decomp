@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795841717.3951192,
- "revision": 2847,
+ "saved_at": 1795867469.5381272,
+ "revision": 2865,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -1338,7 +1338,7 @@
   },
   "424492:2147905068": {
    "vram": 2147905068,
-   "function": "func_80066E2C",
+   "function": "__MusIntProcessVibrato",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1423,7 +1423,7 @@
   },
   "366832:2147847408": {
    "vram": 2147847408,
-   "function": "func_80058CF0",
+   "function": "strcpy",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -1546,7 +1546,7 @@
   },
   "296484:2147777060": {
    "vram": 2147777060,
-   "function": "func_80047A24",
+   "function": "beginPlayerChase",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5983,19 +5983,6 @@
     "-mhard-float",
     "-mfp32"
    ]
-  },
-  "420072:2147900648": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "findVoiceChannelValue",
-   "vram": 2147900648
   }
  },
  "instructions": "",
@@ -6233,8 +6220,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80051EDC_0668CC": "common_code_80051EDC_0668CC.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -6347,7 +6333,7 @@
    "matched_by": "manual-3d9def1c63a34274",
    "readable": true
   },
-  "func_8000A6B4": {
+  "nameLengthWithNul": {
    "vram": 2147526324,
    "matched_by": "autopilot",
    "readable": false
@@ -8519,8 +8505,8 @@
   },
   "func_8003D8CC": {
    "vram": 2147735756,
-   "best_score": 400,
-   "best_by": "manual-1e361b08a83d43c5"
+   "best_score": 320,
+   "best_by": "permuter"
   },
   "func_8003DBDC": {
    "vram": 2147736540,
@@ -9462,7 +9448,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80047A24": {
+  "beginPlayerChase": {
    "vram": 2147777060,
    "matched_by": "autopilot",
    "readable": false
@@ -10302,7 +10288,7 @@
    "matched_by": "permuter-103079215926",
    "readable": false
   },
-  "func_80058CF0": {
+  "strcpy": {
    "vram": 2147847408,
    "matched_by": "autopilot",
    "readable": false
@@ -11112,7 +11098,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80065190": {
+  "MusStartSong": {
    "vram": 2147897744,
    "matched_by": "autopilot",
    "readable": false
@@ -11147,12 +11133,12 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800657A8": {
+  "MusHandleAsk": {
    "vram": 2147899304,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80065800": {
+  "MusHandleSetVolume": {
    "vram": 2147899392,
    "matched_by": "autopilot",
    "readable": false
@@ -11177,12 +11163,12 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80065A54": {
+  "MusPtrBankInitialize": {
    "vram": 2147899988,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80065A90": {
+  "MusPtrBankSetSingle": {
    "vram": 2147900048,
    "matched_by": "autopilot",
    "readable": false
@@ -11197,27 +11183,27 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80065AE8": {
+  "MusHandleGetPtrBank": {
    "vram": 2147900136,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80065B44": {
+  "MusHandlePause": {
    "vram": 2147900228,
    "matched_by": "permuter-103079216152",
    "readable": false
   },
-  "func_80065B68": {
+  "MusHandleUnPause": {
    "vram": 2147900264,
    "matched_by": "permuter-103079216153",
    "readable": false
   },
-  "func_80065B90": {
+  "MusSetFxType": {
    "vram": 2147900304,
    "matched_by": "permuter-103079216154",
    "readable": false
   },
-  "func_80065BC0": {
+  "MusSetSongFxChange": {
    "vram": 2147900352,
    "matched_by": "autopilot",
    "readable": false
@@ -11277,7 +11263,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80065DD0": {
+  "__MusIntFifoOpen": {
    "vram": 2147900880,
    "matched_by": "autopilot",
    "readable": false
@@ -11337,12 +11323,12 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80066DD4": {
+  "__MusIntProcessWobble": {
    "vram": 2147904980,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80066E2C": {
+  "__MusIntProcessVibrato": {
    "vram": 2147905068,
    "matched_by": "permuter-103079216180",
    "readable": false
@@ -11482,7 +11468,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80068090": {
+  "Fdistort": {
    "vram": 2147909776,
    "matched_by": "autopilot",
    "readable": false
@@ -11577,17 +11563,17 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80068384": {
+  "FrandNote": {
    "vram": 2147910532,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800683D4": {
+  "FrandVolume": {
    "vram": 2147910612,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80068424": {
+  "FrandPan": {
    "vram": 2147910692,
    "matched_by": "autopilot",
    "readable": false
@@ -11602,7 +11588,7 @@
    "matched_by": "manual-324ba9122cbc4689",
    "readable": true
   },
-  "func_80068554": {
+  "Fbendrange": {
    "vram": 2147910996,
    "matched_by": "autopilot",
    "readable": false
@@ -11612,7 +11598,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800685A0": {
+  "Fchangefx": {
    "vram": 2147911072,
    "matched_by": "autopilot",
    "readable": false
@@ -11927,7 +11913,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8006C610": {
+  "CustomInit": {
    "vram": 2147927568,
    "matched_by": "autopilot",
    "readable": false
@@ -12007,12 +11993,12 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8006D57C": {
+  "__OsSchedInstall": {
    "vram": 2147931516,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8006D5E0": {
+  "__OsSchedWaitFrame": {
    "vram": 2147931616,
    "matched_by": "autopilot",
    "readable": false
@@ -12067,12 +12053,12 @@
    "matched_by": "permuter-103079216327",
    "readable": false
   },
-  "func_8006DCA0": {
+  "__MusIntMemInit": {
    "vram": 2147933344,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8006DCEC": {
+  "__MusIntMemMalloc": {
    "vram": 2147933420,
    "matched_by": "autopilot",
    "readable": false
@@ -12321,7 +12307,7 @@
   "stepChannelSequence": "local_source_103079216171",
   "updateVoicePitch": "local_source_103079216174",
   "stepVoiceEnvelope": "local_source_103079216176",
-  "func_80066E2C": "local_source_103079216180",
+  "__MusIntProcessVibrato": "local_source_103079216180",
   "advanceVoiceSequence": "local_source_103079216182",
   "allocSeqSlotVoice": "local_source_103079216190",
   "startSeqBank": "local_source_103079216191",
@@ -12471,7 +12457,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000A6B4",
+   "name": "nameLengthWithNul",
    "vram": 2147526324,
    "size": 32,
    "status": "open"
@@ -16245,7 +16231,7 @@
    "status": "open"
   },
   {
-   "name": "func_80047A24",
+   "name": "beginPlayerChase",
    "vram": 2147777060,
    "size": 36,
    "status": "open"
@@ -17319,7 +17305,7 @@
    "status": "asm"
   },
   {
-   "name": "func_80058CF0",
+   "name": "strcpy",
    "vram": 2147847408,
    "size": 48,
    "status": "open"
@@ -18489,7 +18475,7 @@
    "status": "open"
   },
   {
-   "name": "func_80065190",
+   "name": "MusStartSong",
    "vram": 2147897744,
    "size": 48,
    "status": "open"
@@ -18531,13 +18517,13 @@
    "status": "open"
   },
   {
-   "name": "func_800657A8",
+   "name": "MusHandleAsk",
    "vram": 2147899304,
    "size": 88,
    "status": "open"
   },
   {
-   "name": "func_80065800",
+   "name": "MusHandleSetVolume",
    "vram": 2147899392,
    "size": 96,
    "status": "open"
@@ -18567,13 +18553,13 @@
    "status": "open"
   },
   {
-   "name": "func_80065A54",
+   "name": "MusPtrBankInitialize",
    "vram": 2147899988,
    "size": 60,
    "status": "open"
   },
   {
-   "name": "func_80065A90",
+   "name": "MusPtrBankSetSingle",
    "vram": 2147900048,
    "size": 40,
    "status": "open"
@@ -18591,31 +18577,31 @@
    "status": "open"
   },
   {
-   "name": "func_80065AE8",
+   "name": "MusHandleGetPtrBank",
    "vram": 2147900136,
    "size": 92,
    "status": "open"
   },
   {
-   "name": "func_80065B44",
+   "name": "MusHandlePause",
    "vram": 2147900228,
    "size": 36,
    "status": "open"
   },
   {
-   "name": "func_80065B68",
+   "name": "MusHandleUnPause",
    "vram": 2147900264,
    "size": 40,
    "status": "open"
   },
   {
-   "name": "func_80065B90",
+   "name": "MusSetFxType",
    "vram": 2147900304,
    "size": 48,
    "status": "open"
   },
   {
-   "name": "func_80065BC0",
+   "name": "MusSetSongFxChange",
    "vram": 2147900352,
    "size": 92,
    "status": "open"
@@ -18687,7 +18673,7 @@
    "status": "open"
   },
   {
-   "name": "func_80065DD0",
+   "name": "__MusIntFifoOpen",
    "vram": 2147900880,
    "size": 100,
    "status": "open"
@@ -18759,13 +18745,13 @@
    "status": "open"
   },
   {
-   "name": "func_80066DD4",
+   "name": "__MusIntProcessWobble",
    "vram": 2147904980,
    "size": 88,
    "status": "open"
   },
   {
-   "name": "func_80066E2C",
+   "name": "__MusIntProcessVibrato",
    "vram": 2147905068,
    "size": 100,
    "status": "open"
@@ -18933,7 +18919,7 @@
    "status": "open"
   },
   {
-   "name": "func_80068090",
+   "name": "Fdistort",
    "vram": 2147909776,
    "size": 88,
    "status": "open"
@@ -19047,19 +19033,19 @@
    "status": "open"
   },
   {
-   "name": "func_80068384",
+   "name": "FrandNote",
    "vram": 2147910532,
    "size": 80,
    "status": "open"
   },
   {
-   "name": "func_800683D4",
+   "name": "FrandVolume",
    "vram": 2147910612,
    "size": 80,
    "status": "open"
   },
   {
-   "name": "func_80068424",
+   "name": "FrandPan",
    "vram": 2147910692,
    "size": 80,
    "status": "open"
@@ -19077,7 +19063,7 @@
    "status": "open"
   },
   {
-   "name": "func_80068554",
+   "name": "Fbendrange",
    "vram": 2147910996,
    "size": 60,
    "status": "open"
@@ -19089,7 +19075,7 @@
    "status": "open"
   },
   {
-   "name": "func_800685A0",
+   "name": "Fchangefx",
    "vram": 2147911072,
    "size": 68,
    "status": "open"
@@ -19479,7 +19465,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006C610",
+   "name": "CustomInit",
    "vram": 2147927568,
    "size": 88,
    "status": "open"
@@ -19581,13 +19567,13 @@
    "status": "open"
   },
   {
-   "name": "func_8006D57C",
+   "name": "__OsSchedInstall",
    "vram": 2147931516,
    "size": 100,
    "status": "open"
   },
   {
-   "name": "func_8006D5E0",
+   "name": "__OsSchedWaitFrame",
    "vram": 2147931616,
    "size": 96,
    "status": "open"
@@ -19653,13 +19639,13 @@
    "status": "open"
   },
   {
-   "name": "func_8006DCA0",
+   "name": "__MusIntMemInit",
    "vram": 2147933344,
    "size": 76,
    "status": "open"
   },
   {
-   "name": "func_8006DCEC",
+   "name": "__MusIntMemMalloc",
    "vram": 2147933420,
    "size": 48,
    "status": "open"
@@ -20018,6 +20004,12 @@
    "name": "serviceCartCommands",
    "address": 2147525764,
    "size": 560,
+   "kind": "func"
+  },
+  {
+   "name": "nameLengthWithNul",
+   "address": 2147526324,
+   "size": 32,
    "kind": "func"
   },
   {
@@ -22589,6 +22581,12 @@
    "kind": "func"
   },
   {
+   "name": "beginPlayerChase",
+   "address": 2147777060,
+   "size": 36,
+   "kind": "func"
+  },
+  {
    "name": "initPageState",
    "address": 2147777096,
    "size": 1152,
@@ -23342,6 +23340,12 @@
    "name": "setCop0Status",
    "address": 2147843696,
    "size": 12,
+   "kind": "func"
+  },
+  {
+   "name": "strcpy",
+   "address": 2147847408,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -24293,6 +24297,12 @@
    "kind": "func"
   },
   {
+   "name": "MusStartSong",
+   "address": 2147897744,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "runSeqUntilMarker",
    "address": 2147897792,
    "size": 592,
@@ -24329,6 +24339,18 @@
    "kind": "func"
   },
   {
+   "name": "MusHandleAsk",
+   "address": 2147899304,
+   "size": 88,
+   "kind": "func"
+  },
+  {
+   "name": "MusHandleSetVolume",
+   "address": 2147899392,
+   "size": 96,
+   "kind": "func"
+  },
+  {
    "name": "setAudioVoicesByOwner",
    "address": 2147899488,
    "size": 112,
@@ -24353,6 +24375,48 @@
    "kind": "func"
   },
   {
+   "name": "MusPtrBankInitialize",
+   "address": 2147899988,
+   "size": 60,
+   "kind": "func"
+  },
+  {
+   "name": "MusPtrBankSetSingle",
+   "address": 2147900048,
+   "size": 40,
+   "kind": "func"
+  },
+  {
+   "name": "MusHandleGetPtrBank",
+   "address": 2147900136,
+   "size": 92,
+   "kind": "func"
+  },
+  {
+   "name": "MusHandlePause",
+   "address": 2147900228,
+   "size": 36,
+   "kind": "func"
+  },
+  {
+   "name": "MusHandleUnPause",
+   "address": 2147900264,
+   "size": 40,
+   "kind": "func"
+  },
+  {
+   "name": "MusSetFxType",
+   "address": 2147900304,
+   "size": 48,
+   "kind": "func"
+  },
+  {
+   "name": "MusSetSongFxChange",
+   "address": 2147900352,
+   "size": 92,
+   "kind": "func"
+  },
+  {
    "name": "relocateSoundBank",
    "address": 2147900444,
    "size": 132,
@@ -24368,6 +24432,12 @@
    "name": "getAudioVoiceLevel",
    "address": 2147900748,
    "size": 120,
+   "kind": "func"
+  },
+  {
+   "name": "__MusIntFifoOpen",
+   "address": 2147900880,
+   "size": 100,
    "kind": "func"
   },
   {
@@ -24428,6 +24498,18 @@
    "name": "stepVoiceLfo",
    "address": 2147904796,
    "size": 184,
+   "kind": "func"
+  },
+  {
+   "name": "__MusIntProcessWobble",
+   "address": 2147904980,
+   "size": 88,
+   "kind": "func"
+  },
+  {
+   "name": "__MusIntProcessVibrato",
+   "address": 2147905068,
+   "size": 100,
    "kind": "func"
   },
   {
@@ -24527,6 +24609,12 @@
    "kind": "func"
   },
   {
+   "name": "Fdistort",
+   "address": 2147909776,
+   "size": 88,
+   "kind": "func"
+  },
+  {
    "name": "seqCmdPushCallFrame",
    "address": 2147909920,
    "size": 108,
@@ -24545,9 +24633,39 @@
    "kind": "func"
   },
   {
+   "name": "FrandNote",
+   "address": 2147910532,
+   "size": 80,
+   "kind": "func"
+  },
+  {
+   "name": "FrandVolume",
+   "address": 2147910612,
+   "size": 80,
+   "kind": "func"
+  },
+  {
+   "name": "FrandPan",
+   "address": 2147910692,
+   "size": 80,
+   "kind": "func"
+  },
+  {
    "name": "seqCmdAllocVoice",
    "address": 2147910788,
    "size": 208,
+   "kind": "func"
+  },
+  {
+   "name": "Fbendrange",
+   "address": 2147910996,
+   "size": 60,
+   "kind": "func"
+  },
+  {
+   "name": "Fchangefx",
+   "address": 2147911072,
+   "size": 68,
    "kind": "func"
   },
   {
@@ -24893,6 +25011,12 @@
    "kind": "func"
   },
   {
+   "name": "CustomInit",
+   "address": 2147927568,
+   "size": 88,
+   "kind": "func"
+  },
+  {
    "name": "initSynthesizer",
    "address": 2147927656,
    "size": 716,
@@ -24959,6 +25083,18 @@
    "kind": "func"
   },
   {
+   "name": "__OsSchedInstall",
+   "address": 2147931516,
+   "size": 100,
+   "kind": "func"
+  },
+  {
+   "name": "__OsSchedWaitFrame",
+   "address": 2147931616,
+   "size": 96,
+   "kind": "func"
+  },
+  {
    "name": "submitRspTask",
    "address": 2147931712,
    "size": 220,
@@ -24992,6 +25128,18 @@
    "name": "calcAudioBufferSize",
    "address": 2147933152,
    "size": 120,
+   "kind": "func"
+  },
+  {
+   "name": "__MusIntMemInit",
+   "address": 2147933344,
+   "size": 76,
+   "kind": "func"
+  },
+  {
+   "name": "__MusIntMemMalloc",
+   "address": 2147933420,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -29323,7 +29471,7 @@
    "name": "alFxNew",
    "vram": 2147919172,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -29347,7 +29495,7 @@
     "target_sha256": "8eb4e89a96f67617ee5755c977f2c4edc8d5f70aa89591cecfc4978716d44717",
     "bytes": 1176,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1795804373.466261,
+    "at": 1795867461.591207,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."

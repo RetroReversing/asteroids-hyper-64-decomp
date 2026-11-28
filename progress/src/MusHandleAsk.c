@@ -20,7 +20,7 @@ typedef s32 M2C_UNK32;
 extern s32 gAudioVoiceCount;
 extern u8 *gAudioVoices;
 
-/* Counts the voice channels whose +0x44 field equals soundId; returns 0 for soundId 0. */ s32 func_800657A8(s32 soundId) {
+/* Counts the voice channels whose +0x44 field equals soundId; returns 0 for soundId 0. */ s32 MusHandleAsk(s32 soundId) {
     u8 *channel;
     s32 count;
     s32 i;

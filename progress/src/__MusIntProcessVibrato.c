@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 f32 sinRadians(f32);                             /* extern */
 
-f32 func_80066E2C(void *arg0) {
+f32 __MusIntProcessVibrato(void *arg0) {
     f32 ret;
     f32 temp_fv0;
     s32 temp_v1;

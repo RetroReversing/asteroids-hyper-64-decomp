@@ -1,6 +1,6 @@
 s32 loadSlotAssets(s32);
-s32 func_80065190(s32);
-s32 func_80065A90(s32);
+s32 MusStartSong(s32);
+s32 MusPtrBankSetSingle(s32);
 extern s32 D_8006DF60;
 extern s32 sSlotAssetsLoaded;
 extern s16 sRequestedSlot;
@@ -30,9 +30,9 @@ void requestSlotLoad(s16 slotId)
   {
     loadSlotAssets(0x11);
     slotEntry = (void *) (&sSlotLoadAddrs);
-    func_80065A90(*((s32 *) (((char *) slotEntry) + 0x110)));
+    MusPtrBankSetSingle(*((s32 *) (((char *) slotEntry) + 0x110)));
     slotEntry = (void *) (((char *) slotEntry) + 0x110);
-    *((s32 *) (((char *) slotEntry) + 8)) = func_80065190(*((s32 *) (((char *) slotEntry) + 4)));
+    *((s32 *) (((char *) slotEntry) + 8)) = MusStartSong(*((s32 *) (((char *) slotEntry) + 4)));
     sSlotAssetsLoaded = 1;
     do { sRequestedSlot = slotId; } while (0);
   }

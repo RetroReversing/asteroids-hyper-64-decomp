@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK MusSetMasterVolume(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_80065A54(s32, s32);                    /* extern */
+M2C_UNK MusPtrBankInitialize(s32, s32);                    /* extern */
 M2C_UNK relocateSoundBank(s32);                         /* extern */
-M2C_UNK func_80065DD0(s32);                         /* extern */
+M2C_UNK __MusIntFifoOpen(s32);                         /* extern */
 M2C_UNK resetSeqChannel(s32);                         /* extern */
 M2C_UNK func_8006D570(s32);                         /* extern */
 M2C_UNK setupAudioSynthThread(void *, s32, M2C_UNK);        /* extern */
-M2C_UNK func_8006DCA0(s32, s32);                    /* extern */
-s32 func_8006DCEC(s32);                             /* extern */
+M2C_UNK __MusIntMemInit(s32, s32);                    /* extern */
+s32 __MusIntMemMalloc(s32);                             /* extern */
 M2C_UNK func_8006DD1C();                            /* extern */
 M2C_UNK alSynAddPlayer(M2C_UNK *, s32 *);            /* extern */
 M2C_UNK alSynAllocVoice(M2C_UNK *, s32, s16 *);       /* extern */
@@ -73,20 +73,20 @@ void initAudioDriver(void *config) {
         D_800FD894 = 0x3C;
     }
     gAudioFrameUsec = 0xF4240 / (s32) D_800FD894;
-    func_8006DCA0(M2C_FIELD(config, const s32 *, 0x10), M2C_FIELD(config, const s32 *, 0x14));
+    __MusIntMemInit(M2C_FIELD(config, const s32 *, 0x10), M2C_FIELD(config, const s32 *, 0x14));
     func_8006D570(M2C_FIELD(config, const s32 *, 8));
-    gAudioSynVoiceBase = func_8006DCEC((gAudioVoiceCount - 4) * 0x1C);
-    voiceBlock = func_8006DCEC(gAudioVoiceCount * 0x13C);
+    gAudioSynVoiceBase = __MusIntMemMalloc((gAudioVoiceCount - 4) * 0x1C);
+    voiceBlock = __MusIntMemMalloc(gAudioVoiceCount * 0x13C);
     gAudioVoices = voiceBlock;
     gAudioDynVoices = voiceBlock + 0x4F0;
-    func_80065DD0(M2C_FIELD(config, const s32 *, 0x24));
+    __MusIntFifoOpen(M2C_FIELD(config, const s32 *, 0x24));
     tableA = M2C_FIELD(config, const s32 *, 0x18);
     sSoundBankData = 0;
     D_800FD8AC = 0;
     if (tableA != 0) {
         tableB = M2C_FIELD(config, const s32 *, 0x1C);
         if (tableB != 0) {
-            func_80065A54(tableA, tableB);
+            MusPtrBankInitialize(tableA, tableB);
         }
     }
     tableC = M2C_FIELD(config, const s32 *, 0x20);

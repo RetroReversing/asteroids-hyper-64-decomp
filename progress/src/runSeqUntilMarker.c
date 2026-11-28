@@ -31,7 +31,7 @@ typedef struct Chan {
 } Chan;
 
 extern u8 *(*D_800834E0[])(Chan *, u8 *);
-void func_80065B68(s32);
+void MusHandleUnPause(s32);
 void advanceSoundTrack(Chan *);
 void advanceVoiceSequence(Chan *);
 s32 startSeqBank(void);
@@ -124,6 +124,6 @@ s32 runSeqUntilMarker(s32 seqId, s32 stopMarker)
             advanceVoiceSequence(chan);
         }
     }
-    func_80065B68(handle);
+    MusHandleUnPause(handle);
     return handle;
 }

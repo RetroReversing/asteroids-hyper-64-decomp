@@ -12,15 +12,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK enqueueAudioEvent(s8 *);                        /* extern */
+u8 *strcpy(u8 *arg0, u8 *arg1) {
+    u8 *var_a1;
+    u8 *var_v1;
 
-void func_80065B44(s32 arg0) {
-    struct {
-        s8 f10;
-        s32 f14;
-    } __repair_frame;
-
-    __repair_frame.f10 = 0;
-    __repair_frame.f14 = arg0;
-    enqueueAudioEvent(&__repair_frame);
+    var_a1 = arg1;
+    var_v1 = arg0;
+    if (*var_a1 != 0) {
+        do {
+            *var_v1 = *var_a1;
+            var_a1 += 1;
+            var_v1 += 1;
+        } while (*var_a1 != 0);
+    }
+    *var_v1 = 0;
+    return arg0;
 }

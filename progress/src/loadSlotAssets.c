@@ -2,7 +2,7 @@ typedef struct { u8 *addr; s32 size; } Entry;
 typedef struct { s32 a; s32 b; s32 c; s32 d; } Slot;
 s32 dmaRomToRam();
 s32 memSet();
-s32 func_80065A54();
+s32 MusPtrBankInitialize();
 extern s32 gAudioHeapTop;
 extern Slot sSlotLoadAddrs[];
 extern u8 D_B03EA380[];
@@ -33,6 +33,6 @@ extern u8 D_B03FEFA0[];
         nextAddr += size;
         sSlotLoadAddrs[slotId].b = (u32) (nextAddr + 0xF) / 16 * 16;
         dmaRomToRam(secondary[slotId].addr, sSlotLoadAddrs[slotId].b, (u32) (secondary[slotId].size + 0xF) / 16 * 16);
-        func_80065A54(sSlotLoadAddrs[slotId].a, tertiary[slotId].addr);
+        MusPtrBankInitialize(sSlotLoadAddrs[slotId].a, tertiary[slotId].addr);
     }
 }

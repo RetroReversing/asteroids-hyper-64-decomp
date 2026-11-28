@@ -10,7 +10,7 @@ typedef struct DmaBuf {
     s32 f10;
 } DmaBuf;
 s32 osCartRomInit(void);
-s32 func_8006DCEC(s32);
+s32 __MusIntMemMalloc(s32);
 void func_8006DD40(DmaBuf *, s32, s32);
 void osCreateMesgQueue(void *, s32, s32);
 s32 func_8006D134(void);
@@ -28,17 +28,17 @@ extern s32 sRomPiHandle;
     s32 blockIndex;
 
     sRomPiHandle = osCartRomInit();
-    sDmaMsgPool = func_8006DCEC(blockCount * 48);
-    D_800FD930 = func_8006DCEC(blockCount * 8);
-    dmaBlocks = (DmaBuf *)func_8006DCEC(blockCount * sizeof(DmaBuf));
+    sDmaMsgPool = __MusIntMemMalloc(blockCount * 48);
+    D_800FD930 = __MusIntMemMalloc(blockCount * 8);
+    dmaBlocks = (DmaBuf *)__MusIntMemMalloc(blockCount * sizeof(DmaBuf));
     func_8006DD40(dmaBlocks, 0, blockCount * sizeof(DmaBuf));
     for (blockIndex = 0; blockIndex < blockCount - 1; blockIndex++) {
         dmaBlocks[blockIndex].f4 = &dmaBlocks[blockIndex] + 1;
         dmaBlocks[blockIndex + 1].f0 = &dmaBlocks[blockIndex];
-        dmaBlocks[blockIndex].f10 = func_8006DCEC(bufSize);
+        dmaBlocks[blockIndex].f10 = __MusIntMemMalloc(bufSize);
         dmaBlocks[blockIndex].fC = -1;
     }
-    dmaBlocks[blockIndex].f10 = func_8006DCEC(bufSize);
+    dmaBlocks[blockIndex].f10 = __MusIntMemMalloc(bufSize);
     dmaBlocks[blockIndex].fC = -1;
     dmaBufSize = bufSize;
     sDmaMsgCount = 0;

@@ -33,10 +33,10 @@ typedef struct C908D0 {
     s32 q;
 } C908D0;
 
-s32 func_8006C610(void *, A908D0 *);
+s32 CustomInit(void *, A908D0 *);
 s32 initDmaPool(s32, s32);
 s32 calcAudioBufferSize(s32, s32, s32, s32);
-s32 func_8006DCEC(s32);
+s32 __MusIntMemMalloc(s32);
 s32 func_8006DD34(void);
 s32 osAiSetFrequency(s32);
 void osCreateThread(void *, s32, void (*)(void *), void *, void *, s32);
@@ -60,14 +60,14 @@ extern char gAudioSynth[];
     b.d = arg2;
     b.c = osAiSetFrequency(config->f2C);
     b.b = func_8006DD34();
-    func_8006C610(gAudioSynth, &a);
+    CustomInit(gAudioSynth, &a);
     bufLen = calcAudioBufferSize(config->f34, b.c, arg1, 30);
-    audioCmdList = func_8006DCEC(config->f30 * 8);
-    audioBufs = (C908D0 *)func_8006DCEC(0x18);
+    audioCmdList = __MusIntMemMalloc(config->f30 * 8);
+    audioBufs = (C908D0 *)__MusIntMemMalloc(0x18);
     for (i = 0; i < 3; i++) {
-        audioBufs[i].p = func_8006DCEC(bufLen * 4);
+        audioBufs[i].p = __MusIntMemMalloc(bufLen * 4);
     }
-    D_800FDBB0 = func_8006DCEC(0x2000);
+    D_800FDBB0 = __MusIntMemMalloc(0x2000);
     osCreateThread(D_800FDA00, 3, audioThreadLoop, 0, (void *)(D_800FDBB0 + 0x2000), config->fC);
     osStartThread(D_800FDA00);
 }

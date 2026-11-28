@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006DCEC(s32);                             /* extern */
+s32 __MusIntMemMalloc(s32);                             /* extern */
 extern s32 gAudioEventHead;
 extern s32 gAudioEventTail;
 extern s32 gAudioEventCapacity;
 extern s32 gAudioEventQueue;
 
-void func_80065DD0(s32 arg0) {
+void __MusIntFifoOpen(s32 arg0) {
     s32 var_s0;
 
     var_s0 = arg0;
@@ -27,7 +27,7 @@ void func_80065DD0(s32 arg0) {
     } else if (var_s0 >= 0x401) {
         var_s0 = 0x400;
     }
-    gAudioEventQueue = func_8006DCEC(var_s0 * 8);
+    gAudioEventQueue = __MusIntMemMalloc(var_s0 * 8);
     gAudioEventCapacity = var_s0;
     gAudioEventTail = 0;
     gAudioEventHead = 0;

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK osRecvMesg(s32, s16 **, M2C_UNK);           /* extern */
 extern s32 D_800FD9F4;
 
-void func_8006D5E0(void) {
+void __OsSchedWaitFrame(void) {
     s16 *sp10;
 
     do {

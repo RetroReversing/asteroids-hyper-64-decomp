@@ -1,7 +1,7 @@
 typedef struct { s32 handle; s32 unk4; s32 voice; u8 playing; u8 paused; u8 pad[2]; } Sound12FD8;
 extern Sound12FD8 sSoundSlots[];
 extern s32 D_8006DF60;
-void func_80065800(s32, s32);
+void MusHandleSetVolume(s32, s32);
 
 /* Sets the voice volume of a paused sound effect to 0 when muted or 0x80 otherwise. Some ids are exempt while the global flag (D_8006DF60) is set. */ void setSoundEffectMuted(s16 soundId, s32 muted) {
     if (soundId < 0xA3) {
@@ -25,9 +25,9 @@ void func_80065800(s32, s32);
         }
         if (sSoundSlots[soundId].handle != 0 && sSoundSlots[soundId].playing != 0 && sSoundSlots[soundId].paused != 0) {
             if (muted != 0) {
-                func_80065800(sSoundSlots[soundId].voice, 0);
+                MusHandleSetVolume(sSoundSlots[soundId].voice, 0);
             } else {
-                func_80065800(sSoundSlots[soundId].voice, 0x80);
+                MusHandleSetVolume(sSoundSlots[soundId].voice, 0x80);
             }
         }
     }

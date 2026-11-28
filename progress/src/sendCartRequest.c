@@ -1,7 +1,7 @@
 extern s32 sServiceState;
 extern u8 sServiceMsgQueue[];
 extern u8 sServiceReplyQueue[];
-s32 func_8000A6B4(void);
+s32 nameLengthWithNul(void);
 void osSendMesg(void *, void *, s32);
 void osRecvMesg(void *, void *, s32);
 s32 disableInterrupts(void);

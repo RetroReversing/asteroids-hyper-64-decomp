@@ -18,7 +18,7 @@ typedef s32 M2C_UNK32;
 typedef struct L8C774 { u8 pad0[0x30]; f32 f30; u8 pad34[0x5C]; f32 f90; } L8C774;
 extern f64 D_80009308;
 
-/* Reads one signed byte from src, scales it to a delta (value / 100), and adds it to state->f30, remembering the delta in state->f90; returns the advanced source pointer. */ u8 *func_80068090(L8C774 *state, u8 *src) {
+/* Reads one signed byte from src, scales it to a delta (value / 100), and adds it to state->f30, remembering the delta in state->f90; returns the advanced source pointer. */ u8 *Fdistort(L8C774 *state, u8 *src) {
     s32 raw;
     f32 delta;
 

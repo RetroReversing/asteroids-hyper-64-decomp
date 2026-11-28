@@ -12,13 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f64 D_80009310;
+M2C_UNK initSynthesizer(s32, M2C_UNK);                /* extern */
+M2C_UNK func_8006CDF4(M2C_UNK);                     /* extern */
+extern s32 D_800835A0;
+extern s32 D_800FD8F0;
 
-void *func_80068554(void *arg0, u8 *arg1) {
-    f32 temp_fv0;
-
-    temp_fv0 = (f32) ((f64) (f32) *arg1 * D_80009310);
-    M2C_FIELD(arg0, f32 *, 0x6C) = temp_fv0;
-    M2C_FIELD(arg0, f32 *, 0x24) = (f32) (M2C_FIELD(arg0, f32 *, 0x70) * temp_fv0);
-    return arg1 + 1;
+void CustomInit(s32 arg0, M2C_UNK arg1) {
+    if (D_800835A0 == 0) {
+        D_800835A0 = arg0;
+        func_8006CDF4(arg1);
+        D_800FD8F0 = D_800835A0;
+        initSynthesizer(D_800835A0, arg1);
+    }
 }

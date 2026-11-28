@@ -26,7 +26,7 @@ typedef struct E8D72C {
 extern s32 gAudioVoiceCount;
 extern E8D72C *gAudioVoices;
 
-/* Sets the parameter on every voice channel owned by owner and returns how many channels matched; owner 0 matches nothing. */ s32 func_80065800(s32 owner, s16 value) {
+/* Sets the parameter on every voice channel owned by owner and returns how many channels matched; owner 0 matches nothing. */ s32 MusHandleSetVolume(s32 owner, s16 value) {
     E8D72C *channel;
     s32 index;
     s32 matchCount;

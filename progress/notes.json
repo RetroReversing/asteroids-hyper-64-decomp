@@ -3448,5 +3448,30 @@
   "score_before": 17134,
   "score_after": 105,
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:f6c91c47acd123f85623dfc9e0cdc66e79587050107f31ca1c34d9eb09e7eb99"
+ },
+ {
+  "function": "func_80013874",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary issue: real entry is 0x80013880 (10 jal there, none to 0x80013874); first three words are alignment padding. Needs trim_start review. Do not tune this extent.",
+  "by": "opencode-beam-free-4",
+  "created_at": 1795864380.36553,
+  "score_before": 4606,
+  "score_after": 4606
+ },
+ {
+  "function": "func_8000B230",
+  "text": "Proposed split_end at 0x8000B2B0: bootstrap (128 bytes, infinite loop) and main loop thread body. Awaiting user approval. After split, the main loop function (0x8000B2B0) is the real target; bootstrap is tiny.",
+  "by": "opencode-beam-free-4",
+  "created_at": 1795864501.210028,
+  "score_before": 17000,
+  "score_after": 17000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:0248257a37aea489b302075141d1e153dd2c6a973e2ca32e341eff5914d32cde"
+ },
+ {
+  "function": "func_8005CF60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Proposed set_aside_sdk: 64-bit signed division runtime (__divdi3-style) using __clz_tab at D_80008BD0. Awaiting user approval.",
+  "by": "opencode-beam-free-4",
+  "created_at": 1795865940.808865,
+  "score_before": 12835,
+  "score_after": 12835
  }
 ]

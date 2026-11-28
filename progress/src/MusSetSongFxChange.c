@@ -7,7 +7,7 @@ s32 enqueueAudioEvent(s8 *);                            /* extern */
 extern s32 D_800FD8B0;
 extern s32 D_800FD8B4;
 
-void func_80065BC0(s32 arg0) {
+void MusSetSongFxChange(s32 arg0) {
     s32 *__base_D_800A5A84;
     struct {
         s8 f10;

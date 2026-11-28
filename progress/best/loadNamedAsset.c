@@ -22,7 +22,7 @@ void swapNibblesInBuffer(u8 *, void *); /* matched callee */
 s32 convertPaletteToRgba16(u16 *, s32, s32 *); /* matched callee */
 void func_8000FCC4(u16 *, u32); /* matched callee */
 s32 readAssetCount(void *); /* matched callee */
-u8 * func_80058CF0(u8 *, u8 *); /* matched callee */
+u8 * strcpy(u8 *, u8 *); /* matched callee */
 s32 strCompare(u8 *, u8 *); /* matched callee */
 u8 * func_80058DD0(u8 *, u8 *); /* matched callee */
 void * memSet(void *, s32, u32); /* matched callee */
@@ -251,7 +251,7 @@ loop_10:
             D_8006DFD0 = 1;
             var_s0_2 = &sp12C0;
         }
-        func_80058CF0(var_s0_2, arg0);
+        strcpy(var_s0_2, arg0);
         if (sp12C0 != 0) {
 loop_21:
             temp_v1 = *var_s0_2;
@@ -411,7 +411,7 @@ block_47:
         } else {
             func_80058EC0((u8 *) temp_fp_2, spB0, sp1428);
         }
-        func_80058CF0((sTextureEntryCount * 0x18) + &sTextureEntries, arg0);
+        strcpy((sTextureEntryCount * 0x18) + &sTextureEntries, arg0);
         if (sp1410 == 0) {
             M2C_FIELD(((sTextureEntryCount * 0x18) + &sTextureEntries), u8 *, 0xC) = unksp1423;
             M2C_FIELD(((sTextureEntryCount * 0x18) + &sTextureEntries), u8 *, 0xD) = unksp1427;
@@ -454,9 +454,9 @@ block_47:
         *arg1 = 0;
     }
     if (sp1414 != 0) {
-        func_80058CF0(sp20, arg0);
+        strcpy(sp20, arg0);
         var_s0_3 = &sp12C0;
-        func_80058CF0(var_s0_3, sp20);
+        strcpy(var_s0_3, sp20);
         if (sp12C0 != 0) {
 loop_81:
             temp_v1_6 = *var_s0_3;

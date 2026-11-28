@@ -12,11 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *sSoundBankData;
+M2C_UNK enqueueAudioEvent(s8 *);                        /* extern */
 
-void *func_80065A90(void *arg0) {
-    if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 *, 0x10) < 0)) {
-        sSoundBankData = arg0;
-    }
-    return sSoundBankData;
+void MusHandlePause(s32 arg0) {
+    struct {
+        s8 f10;
+        s32 f14;
+    } __repair_frame;
+
+    __repair_frame.f10 = 0;
+    __repair_frame.f14 = arg0;
+    enqueueAudioEvent(&__repair_frame);
 }

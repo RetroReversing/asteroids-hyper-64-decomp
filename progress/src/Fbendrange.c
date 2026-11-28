@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80065B68(s32);                         /* extern */
-s32 startSeqBank();                                /* extern */
+extern f64 D_80009310;
 
-s32 func_80065190(void) {
-    s32 temp_v0;
+void *Fbendrange(void *arg0, u8 *arg1) {
+    f32 temp_fv0;
 
-    temp_v0 = startSeqBank();
-    func_80065B68(temp_v0);
-    return temp_v0;
+    temp_fv0 = (f32) ((f64) (f32) *arg1 * D_80009310);
+    M2C_FIELD(arg0, f32 *, 0x6C) = temp_fv0;
+    M2C_FIELD(arg0, f32 *, 0x24) = (f32) (M2C_FIELD(arg0, f32 *, 0x70) * temp_fv0);
+    return arg1 + 1;
 }

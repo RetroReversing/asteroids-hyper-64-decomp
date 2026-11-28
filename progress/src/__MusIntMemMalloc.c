@@ -12,11 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006DD40();
-s32 alHeapInit();
-extern char D_800FDC20[];
+M2C_UNK alHeapDBAlloc(M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK, s32); /* extern */
+extern M2C_UNK D_800FDC20;
 
-void func_8006DCA0(s32 arg0, s32 arg1) {
-    func_8006DD40(arg0, 0, arg1);
-    alHeapInit(D_800FDC20, arg0, arg1);
+void __MusIntMemMalloc(s32 arg0) {
+    alHeapDBAlloc(0, 0, &D_800FDC20, 1, arg0);
 }

@@ -12,19 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 *func_80058CF0(u8 *arg0, u8 *arg1) {
-    u8 *var_a1;
-    u8 *var_v1;
+M2C_UNK musRelocateBank();                            /* extern */
+extern s32 D_800FD8AC;
 
-    var_a1 = arg1;
-    var_v1 = arg0;
-    if (*var_a1 != 0) {
-        do {
-            *var_v1 = *var_a1;
-            var_a1 += 1;
-            var_v1 += 1;
-        } while (*var_a1 != 0);
+void MusPtrBankInitialize(s32 arg0) {
+    musRelocateBank();
+    if (D_800FD8AC == 0) {
+        D_800FD8AC = arg0;
     }
-    *var_v1 = 0;
-    return arg0;
 }

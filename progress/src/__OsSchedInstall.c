@@ -13,15 +13,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osCreateMesgQueue(s32, s32, M2C_UNK);           /* extern */
-s32 func_8006DCEC(M2C_UNK);                         /* extern */
+s32 __MusIntMemMalloc(M2C_UNK);                         /* extern */
 M2C_UNK osScAddClient(s32, s32, s32);               /* extern */
 extern s32 D_800FD9F0;
 extern s32 D_800FD9F4;
 
-void func_8006D57C(void) {
+void __OsSchedInstall(void) {
     s32 temp_v0;
 
-    temp_v0 = func_8006DCEC(0x58);
+    temp_v0 = __MusIntMemMalloc(0x58);
     D_800FD9F4 = temp_v0;
     osCreateMesgQueue(temp_v0 + 8, temp_v0 + 0x20, 4);
     osCreateMesgQueue(D_800FD9F4 + 0x30, D_800FD9F4 + 0x48, 4);

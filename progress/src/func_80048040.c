@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80047A24();                            /* extern */
+M2C_UNK beginPlayerChase();                            /* extern */
 extern s32 D_80078DD0;
 
 void func_80048040(s32 arg0) {
     D_80078DD0 = arg0;
-    func_80047A24();
+    beginPlayerChase();
 }

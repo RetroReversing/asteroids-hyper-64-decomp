@@ -1,7 +1,7 @@
 extern s32 sServiceState;
 extern u8 sServiceMsgQueue[];
 extern u8 sServiceReplyQueue[];
-s32 func_8000A6B4(void);
+s32 nameLengthWithNul(void);
 void osSendMesg(void *, void *, s32);
 void osRecvMesg(void *, void *, s32);
 s32 disableInterrupts(void);
@@ -28,7 +28,7 @@ s32 sendDriveCommand303(s32 src, s32 dst) {
     s32 handle;
     s32 savedMask;
 
-    handle = func_8000A6B4();
+    handle = nameLengthWithNul();
     if (sServiceState == 2) {
         msg.src = src;
         msg.handle = handle;
