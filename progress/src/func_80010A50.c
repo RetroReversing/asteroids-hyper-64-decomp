@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800109E0();
+s32 startRumbleThread();
 extern s32 D_800F9040;
 extern s32 D_800F9050;
 
@@ -22,7 +22,7 @@ void func_80010A50(void) {
     u32 var_s0;
 
     var_s0 = 0;
-    func_800109E0();
+    startRumbleThread();
     var_a0 = &D_800F9040;
     var_v1 = &D_800F9050;
     do {

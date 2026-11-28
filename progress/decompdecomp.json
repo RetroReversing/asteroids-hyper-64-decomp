@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795832074.502208,
- "revision": 2770,
+ "saved_at": 1795832377.6526048,
+ "revision": 2772,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5959,22 +5959,6 @@
     "-mhard-float",
     "-mfp64"
    ]
-  },
-  "41436:2147522012": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "spinDelay",
-   "vram": 2147522012
   }
  },
  "instructions": "",
@@ -6209,8 +6193,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80009510": "common_code_80009510.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -6603,10 +6586,10 @@
    "matched_by": "manual-26cf8fd8c8b6491a",
    "readable": true
   },
-  "func_800109E0": {
+  "startRumbleThread": {
    "vram": 2147551712,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80010A50": {
    "vram": 2147551824,
@@ -10115,8 +10098,8 @@
   },
   "func_8004F764": {
    "vram": 2147809124,
-   "best_score": 7285,
-   "best_by": "autopilot"
+   "matched_by": "manual-976aa898f2864c3d",
+   "readable": false
   },
   "startShipRegen": {
    "vram": 2147810304,
@@ -10290,8 +10273,8 @@
   },
   "func_80058D60": {
    "vram": 2147847520,
-   "best_score": 310,
-   "best_by": "autopilot"
+   "matched_by": "manual-f1424664a6af4613",
+   "readable": false
   },
   "func_80058D80": {
    "vram": 2147847552,
@@ -12792,7 +12775,7 @@
    "status": "open"
   },
   {
-   "name": "func_800109E0",
+   "name": "startRumbleThread",
    "vram": 2147551712,
    "size": 112,
    "status": "open"
@@ -20198,6 +20181,12 @@
    "kind": "func"
   },
   {
+   "name": "startRumbleThread",
+   "address": 2147551712,
+   "size": 112,
+   "kind": "func"
+  },
+  {
    "name": "queueRumbleCommand",
    "address": 2147551904,
    "size": 424,
@@ -25772,6 +25761,24 @@
    "kind": "data"
   },
   {
+   "name": "sRumbleMsgBuf",
+   "address": 2148494856,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sRumbleThread",
+   "address": 2148494864,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sRumbleThreadStack",
+   "address": 2148503488,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "sRumbleActive",
    "address": 2148503552,
    "size": 0,
@@ -26799,7 +26806,7 @@
   },
   {
    "address": 2148006608,
-   "type": "s16",
+   "type": "u16[]",
    "source": "match"
   },
   {
@@ -27039,7 +27046,22 @@
   },
   {
    "address": 2148494832,
-   "type": "u8[]",
+   "type": "M2C_UNK",
+   "source": "match"
+  },
+  {
+   "address": 2148494856,
+   "type": "M2C_UNK",
+   "source": "match"
+  },
+  {
+   "address": 2148494864,
+   "type": "M2C_UNK",
+   "source": "match"
+  },
+  {
+   "address": 2148503488,
+   "type": "M2C_UNK",
    "source": "match"
   },
   {

@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,13 +15,14 @@ M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, void *, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
 extern M2C_UNK sRumbleMsgQueue;
-extern M2C_UNK D_800F6E08;
-extern M2C_UNK D_800F6E10;
-extern M2C_UNK D_800F8FC0;
-extern M2C_UNK func_800108F4;
+extern M2C_UNK sRumbleMsgBuf;
+extern M2C_UNK sRumbleThread;
+extern M2C_UNK sRumbleThreadStack;
+void rumbleThreadMain(void);
 
-void func_800109E0(void) {
-    osCreateMesgQueue(&sRumbleMsgQueue, &D_800F6E08, 1);
-    osCreateThread(&D_800F6E10, 8, &func_800108F4 + 3, 0, &D_800F8FC0, 0xF);
-    osStartThread(&D_800F6E10);
+/* Creates the rumble message queue and thread, then starts the thread. */
+void startRumbleThread(void) {
+    osCreateMesgQueue(&sRumbleMsgQueue, &sRumbleMsgBuf, 1);
+    osCreateThread(&sRumbleThread, 8, rumbleThreadMain, 0, &sRumbleThreadStack, 0xF);
+    osStartThread(&sRumbleThread);
 }
