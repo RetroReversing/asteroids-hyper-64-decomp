@@ -15,7 +15,7 @@ extern s32 gAudioVoiceCount;
 extern E8D790 *gAudioVoices;
 
 /* Sets the value of every voice channel owned by ownerId and marks those channels dirty. Returns how many channels matched. */
-s32 func_80065860(s32 ownerId, s16 value) {
+s32 setAudioVoicesByOwner(s32 ownerId, s16 value) {
     E8D790 *channel;
     s32 i;
     s32 count;

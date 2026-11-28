@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initSoundOverrideEntity();                            /* extern */
-M2C_UNK func_8004EA50();                            /* extern */
+M2C_UNK updateDimmingEntity();                            /* extern */
 
 void func_8004EAC0(void *arg0) {
     u8 temp_v1;
@@ -24,7 +24,7 @@ void func_8004EAC0(void *arg0) {
         initSoundOverrideEntity();
         return;
     case 1:
-        func_8004EA50();
+        updateDimmingEntity();
         return;
     }
 }

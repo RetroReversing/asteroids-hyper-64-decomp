@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795832780.9836118,
- "revision": 2779,
+ "saved_at": 1795833135.368455,
+ "revision": 2784,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5718,7 +5718,7 @@
   },
   "123324:2147603900": {
    "vram": 2147603900,
-   "function": "func_8001D5BC",
+   "function": "drawSpriteObj",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5959,54 +5959,6 @@
     "-mhard-float",
     "-mfp64"
    ]
-  },
-  "99308:2147579884": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "isEntryReady",
-   "vram": 2147579884
-  },
-  "99420:2147579996": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "isAltEntryReady",
-   "vram": 2147579996
-  },
-  "265824:2147746400": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "updateShrinkingPhase",
-   "vram": 2147746400
   }
  },
  "instructions": "",
@@ -6241,9 +6193,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_8000F114": "common_code_8000F114.h",
-  "code_80036BD0": "common_code_80036BD0.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -7376,10 +7326,10 @@
    "best_score": 161194,
    "best_by": "autopilot"
   },
-  "func_8001D5BC": {
+  "drawSpriteObj": {
    "vram": 2147603900,
-   "best_score": 8240,
-   "best_by": "autopilot"
+   "matched_by": "manual-48bb0cbe575f4e46",
+   "readable": true
   },
   "func_8001D990": {
    "vram": 2147604880,
@@ -10101,10 +10051,10 @@
    "matched_by": "permuter-103079215884",
    "readable": true
   },
-  "func_8004EA50": {
+  "updateDimmingEntity": {
    "vram": 2147805776,
    "matched_by": "manual-194c562752bc41df",
-   "readable": false
+   "readable": true
   },
   "func_8004EAC0": {
    "vram": 2147805888,
@@ -11166,7 +11116,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80065860": {
+  "setAudioVoicesByOwner": {
    "vram": 2147899488,
    "matched_by": "autopilot",
    "readable": false
@@ -13731,7 +13681,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001D5BC",
+   "name": "drawSpriteObj",
    "vram": 2147603900,
    "size": 980,
    "status": "open"
@@ -17007,7 +16957,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004EA50",
+   "name": "updateDimmingEntity",
    "vram": 2147805776,
    "size": 112,
    "status": "open"
@@ -18549,7 +18499,7 @@
    "status": "open"
   },
   {
-   "name": "func_80065860",
+   "name": "setAudioVoicesByOwner",
    "vram": 2147899488,
    "size": 112,
    "status": "open"
@@ -20708,6 +20658,12 @@
    "name": "findAssetEntry",
    "address": 2147591536,
    "size": 168,
+   "kind": "func"
+  },
+  {
+   "name": "drawSpriteObj",
+   "address": 2147603900,
+   "size": 980,
    "kind": "func"
   },
   {
@@ -22997,6 +22953,12 @@
    "kind": "func"
   },
   {
+   "name": "updateDimmingEntity",
+   "address": 2147805776,
+   "size": 112,
+   "kind": "func"
+  },
+  {
    "name": "handleEntityCollisions",
    "address": 2147805968,
    "size": 816,
@@ -24155,6 +24117,12 @@
    "kind": "func"
   },
   {
+   "name": "setAudioVoicesByOwner",
+   "address": 2147899488,
+   "size": 112,
+   "kind": "func"
+  },
+  {
    "name": "setSoundVoiceVolume",
    "address": 2147899712,
    "size": 140,
@@ -25081,6 +25049,12 @@
   {
    "name": "sSceneMatrixIndex",
    "address": 2147948392,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "sSpritesThisFrame",
+   "address": 2147948404,
    "size": 4,
    "kind": "data"
   },
@@ -26554,6 +26528,11 @@
    "source": "match"
   },
   {
+   "address": 2147936778,
+   "type": "u8",
+   "source": "match"
+  },
+  {
    "address": 2147936785,
    "type": "u8",
    "source": "match"
@@ -26575,12 +26554,12 @@
   },
   {
    "address": 2147948376,
-   "type": "s32",
+   "type": "u32",
    "source": "match"
   },
   {
    "address": 2147948380,
-   "type": "s32",
+   "type": "Vtx *",
    "source": "match"
   },
   {
@@ -26590,6 +26569,11 @@
   },
   {
    "address": 2147948392,
+   "type": "u32",
+   "source": "match"
+  },
+  {
+   "address": 2147948404,
    "type": "u32",
    "source": "match"
   },
@@ -26974,6 +26958,11 @@
    "source": "match"
   },
   {
+   "address": 2148007068,
+   "type": "s32",
+   "source": "match"
+  },
+  {
    "address": 2148007072,
    "type": "s32",
    "source": "match"
@@ -26990,6 +26979,11 @@
   },
   {
    "address": 2148007108,
+   "type": "u32",
+   "source": "match"
+  },
+  {
+   "address": 2148007116,
    "type": "u32",
    "source": "match"
   },
@@ -27065,7 +27059,7 @@
   },
   {
    "address": 2148022960,
-   "type": "s32",
+   "type": "Vtx *",
    "source": "match"
   },
   {
@@ -27095,7 +27089,7 @@
   },
   {
    "address": 2148080536,
-   "type": "u8 *",
+   "type": "SceneBuf *",
    "source": "match"
   },
   {

@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001D5BC();
+s32 drawSpriteObj();
 
 void func_8003DDC8(s32 arg0, s32 arg1) {
-    func_8001D5BC(arg1);
+    drawSpriteObj(arg1);
 }
