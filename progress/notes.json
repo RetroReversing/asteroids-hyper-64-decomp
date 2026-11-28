@@ -2022,7 +2022,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:d539c5496a0483916f6a8ef102ff1a2091a6cc1bd73658d973823cead4ba0dd1"
  },
  {
-  "function": "func_80037440",
+  "function": "loadNumberedAssets",
   "text": "Small-model attempt at func_80037440: 11 tries.\n  best 335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 513 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 540 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 773 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns kept as compiler trial 6c45af38f24a0f55cb6a (not applied).\n11 tries, no match. Best under the own profile was the saved C (300); the saved frame 0x68 and the lui hoisted out of the loop match when a base pointer local holds D_80005E10, but the addiu gets hoisted into the prologue and arg0/base swap s2/s3, and the goto loop shape with a base local scored 380 under own. Not kept. Open: why gcc keeps the addiu inside the loop in the target.",
   "by": "manual-ca0fff12c837484d",
   "created_at": 1795777019.2887821,
@@ -2030,7 +2030,7 @@
   "score_after": 300
  },
  {
-  "function": "func_80037440",
+  "function": "loadNumberedAssets",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80037440: 11 tries.\n  best 335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 513 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 540 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 773 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns kept as compiler trial 6c45af38f24a0f55cb6a (not applied).\n11 tries, no match. Best under the own profile was the saved C (300); the saved frame 0x68 and the lui hoisted out of the loop match when a base pointer local holds D_80005E10, but the addiu gets hoisted into the prologue and arg0/base swap s2/s3, and the goto loop shape with a base local scored 380 under own. Not kept. Open: why gcc keeps the addiu inside the loop in the target.",
   "by": "manual-ca0fff12c837484d",
   "created_at": 1795777019.5646772,
@@ -3355,5 +3355,21 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:9b7b39ad5d25f45a2de0cef67d4a7e0fd2290c0c957e517925c1f1d5f1f97cc0"
+ },
+ {
+  "function": "driveThreadMain",
+  "text": "Boundary verdict: this extent holds two functions. The thread loop ends with 'j 0x8000A8A0' plus its delay slot at 0x8000AA20; from 0x8000AA24 to 0x8000AA78 is a second function with its own prologue and jr ra (disableInterrupts, sets sServiceState = 1, calls func_8000A7BC(0x101,0,0,0), restoreInterrupts, returns that call's result). It is real code, not padding: split it in Review function boundaries rather than setting it aside. No compile was submitted. The saved best was scored under the function's sn-n64-281 -mfp64 profile.",
+  "by": "manual-d2333142a5ad4493",
+  "created_at": 1795827225.6382551,
+  "score_before": 4357,
+  "score_after": 4357
+ },
+ {
+  "function": "driveThreadMain",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary verdict: this extent holds two functions. The thread loop ends with 'j 0x8000A8A0' plus its delay slot at 0x8000AA20; from 0x8000AA24 to 0x8000AA78 is a second function with its own prologue and jr ra (disableInterrupts, sets sServiceState = 1, calls func_8000A7BC(0x101,0,0,0), restoreInterrupts, returns that call's result). It is real code, not padding: split it in Review function boundaries rather than setting it aside. No compile was submitted. The saved best was scored under the function's sn-n64-281 -mfp64 profile.",
+  "by": "manual-d2333142a5ad4493",
+  "created_at": 1795827228.614638,
+  "score_before": 4357,
+  "score_after": 4357
  }
 ]

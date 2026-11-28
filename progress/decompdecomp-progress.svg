@@ -146,7 +146,7 @@
 <g><title>func_8000BB2C: {&#x27;attempt&#x27;: 1}</title>
 <rect x="440.000" y="160" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8000BB70: {&#x27;matched&#x27;: 1}</title>
+<g><title>setViewportSize: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>appendZBufferClearDlist: {&#x27;matched&#x27;: 1}</title>
@@ -1121,7 +1121,7 @@
 <g><title>updateActorEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80037440: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadNumberedAssets: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800374BC: {&#x27;attempt&#x27;: 1}</title>

@@ -25,7 +25,7 @@ void osViBlack(s32); /* matched callee */
 s32 osVirtualToPhysical(s32); /* matched callee */
 M2C_UNK func_8000B6F4();                            /* extern */
 void *func_8000BB2C(void *, s32, void *, void *);   /* extern */
-M2C_UNK func_8000BB70(s16, s16);                    /* extern */
+M2C_UNK setViewportSize(s16, s16);                    /* extern */
 void *func_8000CBA0(void *);                        /* extern */
 M2C_UNK guPerspective(s32, u16 *, M2C_UNK, f32, f32, f32, f32); /* extern */
 M2C_UNK osSendMesg(s32, void *, M2C_UNK);           /* extern */
@@ -86,7 +86,7 @@ s32 func_8000BE04(void *arg0) {
     sSceneLights = temp_s1;
     D_8006DEA0 = M2C_FIELD(arg0, s32 *, 0x27168);
     D_8006DEA4 = D_800DFEA0;
-    func_8000BB70(gScreenWidth, gScreenHeight);
+    setViewportSize(gScreenWidth, gScreenHeight);
     D_800DFE98 = (f32) ((s16) (u16) gScreenWidth / 2);
     D_800DFEA4 = (f32) ((s16) (u16) gScreenHeight / 2);
     temp_v0 = appendFrameSetupCommands(D_8008F670, temp_s1);

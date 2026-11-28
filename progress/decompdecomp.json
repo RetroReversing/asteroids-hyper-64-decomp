@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795827231.231052,
- "revision": 2692,
+ "saved_at": 1795827305.5368462,
+ "revision": 2696,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5574,7 +5574,7 @@
   },
   "229440:2147710016": {
    "vram": 2147710016,
-   "function": "func_80037440",
+   "function": "loadNumberedAssets",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5943,38 +5943,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "90672:2147571248": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "buildPositionMatrix",
-   "vram": 2147571248
-  },
-  "71328:2147551904": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "queueRumbleCommand",
-   "vram": 2147551904
   }
  },
  "instructions": "",
@@ -6202,8 +6170,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_8000F114": "common_code_8000F114.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -6416,10 +6383,10 @@
    "best_score": 621,
    "best_by": "permuter-103079215147"
   },
-  "func_8000BB70": {
+  "setViewportSize": {
    "vram": 2147531632,
    "matched_by": "manual-905762dd265d48bb",
-   "readable": false
+   "readable": true
   },
   "appendZBufferClearDlist": {
    "vram": 2147531772,
@@ -8031,7 +7998,7 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80037440": {
+  "loadNumberedAssets": {
    "vram": 2147710016,
    "matched_by": "manual-dbfd76b0f23c4a88",
    "readable": false
@@ -12141,7 +12108,7 @@
   "initPulseEntity": "local_source_103079215470",
   "initRandomDriftEntity": "local_source_103079215473",
   "updateEntityLifetime": "local_source_103079215475",
-  "func_80037440": "local_source_103079215477",
+  "loadNumberedAssets": "local_source_103079215477",
   "updateFadeOutEntity": "local_source_103079215483",
   "dispatchEntityEffect": "local_source_103079215490",
   "func_80038080": "local_source_103079215492",
@@ -12550,7 +12517,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000BB70",
+   "name": "setViewportSize",
    "vram": 2147531632,
    "size": 140,
    "status": "open"
@@ -14524,7 +14491,7 @@
    "status": "open"
   },
   {
-   "name": "func_80037440",
+   "name": "loadNumberedAssets",
    "vram": 2147710016,
    "size": 124,
    "status": "open"
@@ -19740,6 +19707,12 @@
    "kind": "data"
   },
   {
+   "name": "sAssetNameFormat",
+   "address": 2147507728,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "sExcaliburUnlockedText",
    "address": 2147507984,
    "size": 0,
@@ -20001,6 +19974,12 @@
    "name": "appendFrameSetupCommands",
    "address": 2147531260,
    "size": 304,
+   "kind": "func"
+  },
+  {
+   "name": "setViewportSize",
+   "address": 2147531632,
+   "size": 140,
    "kind": "func"
   },
   {
@@ -21081,6 +21060,12 @@
    "name": "updateActorEntity",
    "address": 2147709832,
    "size": 184,
+   "kind": "func"
+  },
+  {
+   "name": "loadNumberedAssets",
+   "address": 2147710016,
+   "size": 124,
    "kind": "func"
   },
   {
@@ -24444,6 +24429,12 @@
    "kind": "data"
   },
   {
+   "name": "sViewport",
+   "address": 2147933816,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gScreenWidth",
    "address": 2147933864,
    "size": 2,
@@ -25868,6 +25859,11 @@
   {
    "address": 2147933732,
    "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2147933816,
+   "type": "s16[]",
    "source": "match"
   },
   {
