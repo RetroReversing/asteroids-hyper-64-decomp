@@ -24,7 +24,7 @@ M2C_UNK func_80025454();                            /* extern */
 extern s32 D_8006DF60;
 extern s32 D_8006DFC4;
 
-void func_8000DAF4(void) {
+/* Runs the end-of-frame cleanup: resets particle buffers when flagged, runs the per-frame draw and update hooks, and resets the pool usage. */ void endFrameCleanup(void) {
     if (D_8006DF60 != 0) {
         resetParticleBuffers();
     }

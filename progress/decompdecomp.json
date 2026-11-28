@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795833748.594765,
- "revision": 2791,
+ "saved_at": 1795834020.745781,
+ "revision": 2793,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -3884,7 +3884,7 @@
   },
   "59124:2147539700": {
    "vram": 2147539700,
-   "function": "func_8000DAF4",
+   "function": "endFrameCleanup",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -4661,7 +4661,7 @@
   },
   "430564:2147911140": {
    "vram": 2147911140,
-   "function": "func_800685E4",
+   "function": "stepActorScriptCmd",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5959,48 +5959,6 @@
     "-mhard-float",
     "-mfp64"
    ]
-  },
-  "428860:2147909436": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "readEffectSegmentParams",
-   "vram": 2147909436
-  },
-  "429828:2147910404": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "readEffectPosition",
-   "vram": 2147910404
-  },
-  "72604:2147553180": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_80010F9C",
-   "vram": 2147553180
   }
  },
  "instructions": "",
@@ -6235,9 +6193,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80051EDC_068828": "common_code_80051EDC_068828.h",
-  "code_8000F114": "common_code_8000F114.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -6510,10 +6466,10 @@
    "matched_by": "manual-9063ddf599a04403",
    "readable": true
   },
-  "func_8000DAF4": {
+  "endFrameCleanup": {
    "vram": 2147539700,
    "matched_by": "manual-7930567e541d47ee",
-   "readable": false
+   "readable": true
   },
   "func_8000DB60": {
    "vram": 2147539808,
@@ -11620,10 +11576,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800685E4": {
+  "stepActorScriptCmd": {
    "vram": 2147911140,
    "matched_by": "manual-9766213473b44a1b",
-   "readable": false
+   "readable": true
   },
   "func_80068654": {
    "vram": 2147911252,
@@ -12114,7 +12070,7 @@
   "initControllers": "local_source_103079215153",
   "refreshPfsPortState": "local_source_103079215155",
   "initControllerPaks": "local_source_103079215157",
-  "func_8000DAF4": "local_source_103079215161",
+  "endFrameCleanup": "local_source_103079215161",
   "requestSoundPageSlot": "local_source_103079215163",
   "loadModelObject": "local_source_103079216336",
   "saveModelLoadState": "local_source_103079215165",
@@ -12325,7 +12281,7 @@
   "advanceVoiceSequence": "local_source_103079216182",
   "allocSeqSlotVoice": "local_source_103079216190",
   "startSeqBank": "local_source_103079216191",
-  "func_800685E4": "local_source_103079216235",
+  "stepActorScriptCmd": "local_source_103079216235",
   "alSynSetPitch": "local_source_103079216247",
   "alSynSetFXMix": "local_source_103079216250",
   "_pullSubFrame": "local_source_103079216284",
@@ -12669,7 +12625,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000DAF4",
+   "name": "endFrameCleanup",
    "vram": 2147539700,
    "size": 108,
    "status": "open"
@@ -19095,7 +19051,7 @@
    "status": "open"
   },
   {
-   "name": "func_800685E4",
+   "name": "stepActorScriptCmd",
    "vram": 2147911140,
    "size": 112,
    "status": "open"
@@ -20144,6 +20100,12 @@
    "name": "updateLevelTransition",
    "address": 2147538960,
    "size": 740,
+   "kind": "func"
+  },
+  {
+   "name": "endFrameCleanup",
+   "address": 2147539700,
+   "size": 108,
    "kind": "func"
   },
   {
@@ -24371,6 +24333,12 @@
    "kind": "func"
   },
   {
+   "name": "stepActorScriptCmd",
+   "address": 2147911140,
+   "size": 112,
+   "kind": "func"
+  },
+  {
    "name": "alSynAddPlayer",
    "address": 2147911264,
    "size": 80,
@@ -26107,6 +26075,12 @@
   {
    "name": "sNextSoundBank",
    "address": 2148522172,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gActorCmdCallback",
+   "address": 2148522176,
    "size": 0,
    "kind": "data"
   },

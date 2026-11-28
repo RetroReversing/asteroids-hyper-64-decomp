@@ -42,7 +42,7 @@ extern s32 D_800FD8AC;
 extern s32 D_800FD8B4;
 extern s32 gFirstSoundBank;
 extern s32 sNextSoundBank;
-extern s32 D_800FD8C0;
+extern s32 gActorCmdCallback;
 extern s32 sDmaFlags;
 extern s32 s64ddPiHandle;
 extern M2C_UNK gAudioSynth;
@@ -95,7 +95,7 @@ void initAudioDriver(void *config) {
     if (tableC != 0) {
         relocateSoundBank(tableC);
     }
-    D_800FD8C0 = 0;
+    gActorCmdCallback = 0;
     D_800FD8B4 = 2;
     setupAudioSynthThread(config, D_800FD894, 2);
     MusSetMasterVolume(3, 0x7FFF);

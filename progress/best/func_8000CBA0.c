@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000DAF4(void); /* matched callee */
+void endFrameCleanup(void); /* matched callee */
 void func_8000DB60(void); /* matched callee */
 void resetObjectPools(void); /* matched callee */
 void func_800119A0(void); /* matched callee */
@@ -391,7 +391,7 @@ block_79:
                 M2C_FIELD(M2C_FIELD(D_800F2120, M2C_UNK **, 0xC), s8 *, 2) = 0;
             }
         } else if (D_8006DF14 == 1) {
-            func_8000DAF4();
+            endFrameCleanup();
             if (D_8006DF14 != D_8006DF1C) {
                 D_8006DF20 = 1;
                 goto block_116;
@@ -475,7 +475,7 @@ block_136:
             }
         }
     } else if ((D_80072980 != 0) || (D_8006DEF4 == 1) || (D_8006DEF8 == 1)) {
-        func_8000DAF4();
+        endFrameCleanup();
     } else {
         if (*M2C_FIELD(D_800F21B0, u16 **, 0) & 0xD000) {
             D_8006DF20 = 1;
@@ -498,7 +498,7 @@ block_136:
                     D_8006DF0C = 0x190;
                 }
                 func_800216C0();
-                func_8000DAF4();
+                endFrameCleanup();
                 if (D_8006DF0C >= 0xC8) {
                     D_8006DF0C = 0;
                     D_8006DF08 = 1;
