@@ -1,7 +1,7 @@
 /* identical to osPfsIsPlug in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u16 type; u8 status; u8 errno; } PfsChannelStatus;
 extern u8 gNumControllers;
-extern char D_800F301E[];
+extern char gPfsBuffer[];
 s32 osPfsRequestData(s32);
 void contGetPakStatus();
 void func_8005B524();
@@ -21,7 +21,7 @@ s32 osPfsIsPlug(s32 queue, u8 *pattern) {
     s32 retries = 3;
     u8 *pifRam;
     func_8005B524();
-    pifRam = (u8*)(D_800F301E + 0x7E82);
+    pifRam = (u8*)(gPfsBuffer + 0x7E82);
     do {
         osPfsRequestData(0);
         osSiRawStartDma(1, pifRam);

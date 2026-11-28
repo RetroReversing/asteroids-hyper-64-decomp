@@ -26,19 +26,19 @@ typedef struct E8D594 {
 extern s32 gAudioVoiceCount;
 extern E8D594 *gAudioVoices;
 
-/* Counts the voice channels that are in use and match the mask: bit 1 for channels whose f78 is set, bit 2 for the rest. */ s32 func_80065674(s32 mask) {
-    E8D594 *channel;
-    s32 index;
+/* Counts the in-use voices whose kind matches mask: bit 1 selects voices with a bank (f78 set), bit 2 selects the rest. */ /* Counts the in-use voices whose kind matches mask: bit 1 selects voices with a bank (f78 set), bit 2 selects the rest. */ /* Counts the voice channels that are in use and match the mask: bit 1 for channels whose f78 is set, bit 2 for the rest. */ s32 countVoicesMatchingMask(s32 mask) {
+    E8D594 *voice;
+    s32 voiceIndex;
     s32 count;
 
     count = 0;
-    index = 0;
-    channel = gAudioVoices;
-    for (; index < gAudioVoiceCount; index++, channel++) {
-        if (channel->f4 == 0) {
+    voiceIndex = 0;
+    voice = gAudioVoices;
+    for (; voiceIndex < gAudioVoiceCount; voiceIndex++, voice++) {
+        if (voice->f4 == 0) {
             continue;
         }
-        if (channel->f78 != 0 ? (mask & 1) : (mask & 2)) {
+        if (voice->f78 != 0 ? (mask & 1) : (mask & 2)) {
             count++;
         }
     }

@@ -37,11 +37,11 @@ extern s32 D_800FD894;
 extern s32 gAudioFrameUsec;
 extern s32 gVoiceSerial;
 extern s32 sRandomSeed;
-extern s32 D_800FD8A8;
+extern s32 sSoundBankData;
 extern s32 D_800FD8AC;
 extern s32 D_800FD8B4;
 extern s32 gFirstSoundBank;
-extern s32 D_800FD8BC;
+extern s32 sNextSoundBank;
 extern s32 D_800FD8C0;
 extern s32 sDmaFlags;
 extern s32 s64ddPiHandle;
@@ -81,7 +81,7 @@ void initAudioDriver(void *config) {
     gAudioDynVoices = voiceBlock + 0x4F0;
     func_80065DD0(M2C_FIELD(config, const s32 *, 0x24));
     tableA = M2C_FIELD(config, const s32 *, 0x18);
-    D_800FD8A8 = 0;
+    sSoundBankData = 0;
     D_800FD8AC = 0;
     if (tableA != 0) {
         tableB = M2C_FIELD(config, const s32 *, 0x1C);
@@ -90,7 +90,7 @@ void initAudioDriver(void *config) {
         }
     }
     tableC = M2C_FIELD(config, const s32 *, 0x20);
-    D_800FD8BC = 0;
+    sNextSoundBank = 0;
     gFirstSoundBank = 0;
     if (tableC != 0) {
         relocateSoundBank(tableC);

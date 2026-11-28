@@ -9,7 +9,7 @@ extern GameName D_800017C0;
 extern u8 sPakReady;
 extern u8 sPfsPaks[];
 extern SaveBlock sMessageLog;
-extern s32 D_80072948, D_8007294C, D_80072950, sSaveBadFlag, sSaveBadCount;
+extern s32 sPakFileLimitHit, sPakOutOfSpace, D_80072950, sSaveBadFlag, sSaveBadCount;
 
 /* Finds or creates the save file in the controller pak, clears the record table, then writes the save block
  * from sMessageLog into it. Returns 0 on success, 1 on failure (error flags are set for the pak errors). */
@@ -28,10 +28,10 @@ s32 saveSaveBlockToPak(void) {
         err = func_8005FCD0(sPfsPaks, 0x345A, 0x4E414845, &name, ext, 0x300, &fileNo);
         if (err != 0) {
             if (err == 8) {
-                D_80072948 = 1;
+                sPakFileLimitHit = 1;
                 D_80072950 = 0;
             } else if (err == 7) {
-                D_8007294C = 1;
+                sPakOutOfSpace = 1;
                 D_80072950 = 0;
             } else if (err == 4) {
                 sSaveBadFlag = 1;
@@ -56,10 +56,10 @@ s32 saveSaveBlockToPak(void) {
         err = readWritePakFile(sPfsPaks, fileNo, 1, 0, 0x300, saveBuf);
         if (err != 0) {
             if (err == 8) {
-                D_80072948 = 1;
+                sPakFileLimitHit = 1;
                 D_80072950 = 0;
             } else if (err == 7) {
-                D_8007294C = 1;
+                sPakOutOfSpace = 1;
                 D_80072950 = 0;
             } else if (err == 4) {
                 sSaveBadFlag = 1;

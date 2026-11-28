@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title desc">
-<title id="title">1,033 / 1,139 functions matched (90.7%)</title>
+<title id="title">1,041 / 1,139 functions matched (91.4%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="340" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">n64</text>
-<text x="20" y="59" font-size="16">1,033 / 1,139 functions matched (90.7%)</text>
+<text x="20" y="59" font-size="16">1,041 / 1,139 functions matched (91.4%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="725.549" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="731.168" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 1,033</text>
+<text x="36" y="118" font-size="13">Matched: 1,041</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 106</text>
+<text x="236" y="118" font-size="13">Attempt: 98</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 0</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -152,8 +152,8 @@
 <g><title>appendZBufferClearDlist: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000BD44: {&#x27;attempt&#x27;: 1}</title>
-<rect x="470.000" y="160" width="8.000" height="8" fill="#bf8700"/>
+<g><title>appendFillScreenDlist: {&#x27;matched&#x27;: 1}</title>
+<rect x="470.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000BE04: {&#x27;attempt&#x27;: 1}</title>
 <rect x="480.000" y="160" width="8.000" height="8" fill="#bf8700"/>
@@ -449,8 +449,8 @@
 <g><title>func_80014DD8: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80014DFC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="660.000" y="170" width="8.000" height="8" fill="#bf8700"/>
+<g><title>checkPakSpaceForSave: {&#x27;matched&#x27;: 1}</title>
+<rect x="660.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80015030: {&#x27;attempt&#x27;: 1}</title>
 <rect x="670.000" y="170" width="8.000" height="8" fill="#bf8700"/>
@@ -461,8 +461,8 @@
 <g><title>func_80015380: {&#x27;attempt&#x27;: 1}</title>
 <rect x="690.000" y="170" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8001541C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="700.000" y="170" width="8.000" height="8" fill="#bf8700"/>
+<g><title>appendDotFillDlist: {&#x27;matched&#x27;: 1}</title>
+<rect x="700.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawTextString: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="170" width="8.000" height="8" fill="#238636"/>
@@ -842,8 +842,8 @@
 <g><title>drawMenuIconColumn: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002E150: {&#x27;attempt&#x27;: 1}</title>
-<rect x="370.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>drawIconMeterPanel: {&#x27;matched&#x27;: 1}</title>
+<rect x="370.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8002E3E8: {&#x27;attempt&#x27;: 1}</title>
 <rect x="380.000" y="190" width="8.000" height="8" fill="#bf8700"/>
@@ -854,8 +854,8 @@
 <g><title>insertHighScore: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002EA54: {&#x27;attempt&#x27;: 1}</title>
-<rect x="410.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>drawScrollingTextPage: {&#x27;matched&#x27;: 1}</title>
+<rect x="410.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initSystemDefaults: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="190" width="8.000" height="8" fill="#238636"/>
@@ -1157,8 +1157,8 @@
 <g><title>initLabelPair: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80037CA8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="620.000" y="200" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateKeyframeEntity: {&#x27;matched&#x27;: 1}</title>
+<rect x="620.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>dispatchEntityEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="200" width="8.000" height="8" fill="#238636"/>
@@ -2108,8 +2108,8 @@
 <g><title>updateExplosionSpark: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>updateKillScore: {&#x27;attempt&#x27;: 1}</title>
-<rect x="590.000" y="240" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateKillScore: {&#x27;matched&#x27;: 1}</title>
+<rect x="590.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>explodeEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="240" width="8.000" height="8" fill="#238636"/>
@@ -2156,7 +2156,7 @@
 <g><title>updateRisingEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004B2FC: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateScaleFadeEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004B37C: {&#x27;matched&#x27;: 1}</title>
@@ -2279,8 +2279,8 @@
 <g><title>updateLaserBeam: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004E064: {&#x27;attempt&#x27;: 1}</title>
-<rect x="360.000" y="250" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8004E064: {&#x27;matched&#x27;: 1}</title>
+<rect x="360.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004E0E4: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="250" width="8.000" height="8" fill="#238636"/>
@@ -3086,7 +3086,7 @@
 <g><title>runSeqUntilMarker: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80065410: {&#x27;matched&#x27;: 1}</title>
+<g><title>allocSoundBankVoice: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>playVoiceClip: {&#x27;matched&#x27;: 1}</title>
@@ -3095,7 +3095,7 @@
 <g><title>fadeVoiceChannels: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80065674: {&#x27;matched&#x27;: 1}</title>
+<g><title>countVoicesMatchingMask: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>stopOwnerVoices: {&#x27;matched&#x27;: 1}</title>

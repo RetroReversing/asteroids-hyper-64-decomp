@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80065410(M2C_UNK);                         /* extern */
+s32 allocSoundBankVoice(M2C_UNK);                         /* extern */
 M2C_UNK func_80065CB4(s32);                         /* extern */
 extern s32 D_8006DF60;
 extern M2C_UNK gAudioBanks;
@@ -26,7 +26,7 @@ void func_80012EB0(s16 arg0) {
         temp_s0 = (void *) (((arg0 * 0x10)) + (s32) __base_D_800F9230);
         if (M2C_FIELD(temp_s0, s32 *, 0) != 0) {
             func_80065CB4(M2C_FIELD(temp_s0, s32 *, 4));
-            M2C_FIELD(temp_s0, s32 *, 8) = func_80065410(0);
+            M2C_FIELD(temp_s0, s32 *, 8) = allocSoundBankVoice(0);
         }
     }
 }

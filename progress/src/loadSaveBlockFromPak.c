@@ -9,7 +9,7 @@ extern GameName D_800017C0;
 extern u8 sPakReady;
 extern u8 sPfsPaks[];
 extern SaveBlock sMessageLog;
-extern s32 D_80072948, D_8007294C, D_80072950, sSaveBadFlag, sSaveBadCount;
+extern s32 sPakFileLimitHit, sPakOutOfSpace, D_80072950, sSaveBadFlag, sSaveBadCount;
 
 /* Finds the save file in the controller pak, clears the record table, then reads the save block back into
  * sMessageLog. Returns 0 on success, 1 if the pak is not ready or the read fails. */

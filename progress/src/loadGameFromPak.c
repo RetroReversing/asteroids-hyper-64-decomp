@@ -10,7 +10,7 @@ extern u8 sPfsPaks[];
 extern u8 D_8006EA00[], D_8006EA08[], D_8006EA10[], D_8006EA18[];
 extern u8 D_800728A3, D_8006DF5F, D_8006DF5B, D_8006DF4B, D_8006DF4F, D_8006DF53, D_8006DF57, D_800728B1, D_800728B3;
 extern u8 sHighScoreNamesMain[], sHighScoresMain[];
-extern s32 D_80072948, D_8007294C, D_80072950, sSaveBadFlag, sSaveBadCount;
+extern s32 sPakFileLimitHit, sPakOutOfSpace, D_80072950, sSaveBadFlag, sSaveBadCount;
 
 void copyDefaultStateBlocks(void *, void *, void *, void *);
 void func_80065164(s32, s32);

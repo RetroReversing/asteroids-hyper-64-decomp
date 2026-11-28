@@ -1,11 +1,11 @@
 s32 nextRandom();
 
-void setSpawnRandomOffset(void *arg0, s32 arg1) {
-    s32 var_v0; s32 r;
-    void *temp_s0;
+/* Sets the entity's +0x20 field to a fixed 10000 when its bounds have no spread flag, otherwise to a random value within the bounds. */ void setSpawnRandomOffset(void *entity, s32 arg1) {
+    s32 offset; s32 rand;
+    void *bounds;
 
-    temp_s0 = *(void **)((char *)arg0 + 0x5C);
-    if (temp_s0 != 0) {
-        if (*(s32 *)((char *)temp_s0 + 4) == 0) { var_v0 = 0x2710; } else { r = nextRandom(); var_v0 = (((*(s32 *)((char *)temp_s0 + 8) << 1) * r) / 32767) - *(s32 *)((char *)temp_s0 + 8); } *(s32 *)((char *)arg0 + 0x20) = var_v0;
+    bounds = *(void **)((char *)entity + 0x5C);
+    if (bounds != 0) {
+        if (*(s32 *)((char *)bounds + 4) == 0) { offset = 0x2710; } else { rand = nextRandom(); offset = (((*(s32 *)((char *)bounds + 8) << 1) * rand) / 32767) - *(s32 *)((char *)bounds + 8); } *(s32 *)((char *)entity + 0x20) = offset;
     }
 }

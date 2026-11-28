@@ -9,9 +9,9 @@ typedef struct Entry {
 
 extern s32 gAudioVoiceCount;
 extern Entry *gAudioDynVoices;
-extern s32 D_800FD8A8;
+extern s32 sSoundBankData;
 extern u8 *gFirstSoundBank;
-extern u8 *D_800FD8BC;
+extern u8 *sNextSoundBank;
 s32 setupVoiceClip(Entry *e, u8 *obj, s32 a, s32 b, s32 c, s32 d);
 s32 allocSeqSlotVoice(u8 *obj, s32 a, s32 b, s32 c, s32 d);
 
@@ -22,18 +22,18 @@ s32 allocSeqSlotVoice(u8 *obj, s32 a, s32 b, s32 c, s32 d);
     s32 idx;
     s32 result;
 
-    if (D_800FD8BC != NULL) {
-        bank = D_800FD8BC;
-        D_800FD8BC = NULL;
+    if (sNextSoundBank != NULL) {
+        bank = sNextSoundBank;
+        sNextSoundBank = NULL;
     } else {
         bank = gFirstSoundBank;
         if (bank == NULL) {
-            D_800FD8A8 = 0;
+            sSoundBankData = 0;
             return 0;
         }
     }
-    if (D_800FD8A8 == 0) {
-        D_800FD8A8 = *(s32 *)(bank + 0x10);
+    if (sSoundBankData == 0) {
+        sSoundBankData = *(s32 *)(bank + 0x10);
     }
     if (useDynVoice != 0) {
         dynVoice = gAudioDynVoices;
@@ -43,12 +43,12 @@ s32 allocSeqSlotVoice(u8 *obj, s32 a, s32 b, s32 c, s32 d);
                     pitchParam = *(s32 *)(bank + (slot << 3) + 0x1C);
                 }
                 result = setupVoiceClip(dynVoice, bank, slot, offset1, offset2, pitchParam);
-                D_800FD8A8 = 0;
+                sSoundBankData = 0;
                 return result;
             }
         }
     }
     result = allocSeqSlotVoice(bank, slot, offset1, offset2, pitchParam);
-    D_800FD8A8 = 0;
+    sSoundBankData = 0;
     return result;
 }

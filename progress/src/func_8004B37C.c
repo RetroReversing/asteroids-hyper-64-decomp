@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK spawnLinkedPiece();                            /* extern */
 M2C_UNK updateRisingEffect();                            /* extern */
-M2C_UNK func_8004B2FC();                            /* extern */
+M2C_UNK updateScaleFadeEntity();                            /* extern */
 
 void func_8004B37C(void *arg0) {
     u8 temp_v1;
@@ -28,7 +28,7 @@ void func_8004B37C(void *arg0) {
         updateRisingEffect();
         return;
     case 2:
-        func_8004B2FC();
+        updateScaleFadeEntity();
         return;
     }
 }

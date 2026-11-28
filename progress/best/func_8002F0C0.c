@@ -26,8 +26,8 @@ extern u8 D_80003E20;
 extern f64 D_800042C8;
 extern s32 D_80072828;
 extern s32 D_8007282C;
-extern f32 D_80072844;
-extern f32 D_80072848;
+extern f32 sTextX;
+extern f32 sScrollOffset;
 extern s32 D_800728AC;
 extern u8 *D_80075B40;
 
@@ -43,8 +43,8 @@ void func_8002F0C0(void) {
     sp20[0] = M2C_FIELD(&D_800038E4, s8 *, 0);
     sp20[1] = M2C_FIELD(&D_800038E4, s8 *, 1);
     sp20[2] = M2C_FIELD(&D_800038E4, s8 *, 2);
-    temp_s3 = (s32) D_80072844;
-    var_s1 = (s32) D_80072848;
+    temp_s3 = (s32) sTextX;
+    var_s1 = (s32) sScrollOffset;
 loop_1:
     if (strCompare(&D_80003E20, *var_s2) != 0) {
         if ((u32) (var_s1 - 0x1F) < 0xB3U) {
@@ -66,7 +66,7 @@ block_27:
         var_s1 += 0xA;
         goto loop_1;
     }
-    D_80072848 = (f32) ((f64) D_80072848 - D_800042C8);
+    sScrollOffset = (f32) ((f64) sScrollOffset - D_800042C8);
     if ((f32) var_s1 < 0.0f) {
         D_800728AC = 0;
         D_8007282C = 0;

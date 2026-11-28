@@ -17,9 +17,9 @@ void *func_8000B9FC(void *, void *, f32 *);         /* extern */
 void *func_8000BB2C(void *, void *, void *, void *); /* extern */
 M2C_UNK func_8000BB70(s16, s16);                    /* extern */
 void *func_8000BBFC(void *, s32);                   /* extern */
-void *func_8000BD44(void *);                        /* extern */
+void *appendFillScreenDlist(void *);                        /* extern */
 void *func_8000CBA0(void *);                        /* extern */
-void *func_8001541C(void *);                        /* extern */
+void *appendDotFillDlist(void *);                        /* extern */
 s32 func_8001E8A0(void);                                /* extern */
 M2C_UNK guPerspective(void *, u16 *, f32, f32, f32, f32, f32); /* extern */
 M2C_UNK osSendMesg(s32, void *, M2C_UNK);           /* extern */
@@ -102,7 +102,7 @@ s32 func_8000BE04(void *arg0) {
     D_8008F670 = temp_a1;
     ((__repair_record_temp_s0*)temp_s0)->field_4 = osVirtualToPhysical(M2C_FIELD(arg0, s32 *, 0x27168), temp_a1);
     if (func_8001E8A0() != 0) {
-        D_8008F670 = func_8000BD44(D_8008F670);
+        D_8008F670 = appendFillScreenDlist(D_8008F670);
     }
     temp_ft2 = (f32) (*__base_D_8006DEA8);
     temp_ft1 = (f32) gScreenHeight;
@@ -158,22 +158,22 @@ guPerspective(temp_s1, &sp20, 52.0f, temp_ft2 / temp_ft1, D_800004B4, D_800004B8
     
     D_8008F670 = func_8000BB2C(D_8008F670, temp_s1, var_a2, __base_D_80054900 + 0x80000000);}
     if (D_8006DE60 != 0) {
-        D_8008F670 = func_8000BD44(D_8008F670);
+        D_8008F670 = appendFillScreenDlist(D_8008F670);
     } else {
         __base_D_8006DF20 = &D_8006DF20;
         if ((*__base_D_8006DF20) == sentinel_const0) {
-            D_8008F670 = func_8000BD44(D_8008F670);
+            D_8008F670 = appendFillScreenDlist(D_8008F670);
             (*__base_D_8006DF20) = 0;
         }
         temp_v0_2 = func_8000CBA0(D_8008F670);
         D_8008F670 = temp_v0_2;
         if ((*__base_D_8006DF20) == sentinel_const0) {
-            D_8008F670 = func_8000BD44(temp_v0_2);
+            D_8008F670 = appendFillScreenDlist(temp_v0_2);
             (*__base_D_8006DF20) = 0;
         }
     }
     if (D_8006DF60 != 0) {
-        D_8008F670 = func_8001541C(D_8008F670);
+        D_8008F670 = appendDotFillDlist(D_8008F670);
     }
     temp_v1_2 = D_8008F670 + 8;
     M2C_FIELD(D_8008F670, s32 *, 0) = 0xE7000000;

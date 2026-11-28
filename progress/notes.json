@@ -3275,7 +3275,7 @@
   "score_after": 1125
  },
  {
-  "function": "func_8000BD44",
+  "function": "appendFillScreenDlist",
   "text": "Profile probe: this saved C scores 4005 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (22 functions of this project were built with it), 4465 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-103079215150",
   "created_at": 1795820295.2377942,
@@ -3338,5 +3338,13 @@
   "created_at": 1795822898.66919,
   "score_before": 1155,
   "score_after": 1280
+ },
+ {
+  "function": "drawScrollingTextPage",
+  "text": "Profile probe: this saved C scores 740 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 2120 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-103079215388",
+  "created_at": 1795824047.3790028,
+  "score_before": 2120,
+  "score_after": 740
  }
 ]

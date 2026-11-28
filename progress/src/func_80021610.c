@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000BD44(s32);                             /* extern */
+s32 appendFillScreenDlist(s32);                             /* extern */
 extern s32 gDisplayListPtr;
 
 void func_80021610(void) {
-    gDisplayListPtr = func_8000BD44(gDisplayListPtr);
+    gDisplayListPtr = appendFillScreenDlist(gDisplayListPtr);
 }

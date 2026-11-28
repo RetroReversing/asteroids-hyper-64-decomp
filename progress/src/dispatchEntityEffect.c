@@ -16,7 +16,7 @@ M2C_UNK initEmitterSpark();                            /* extern */
 M2C_UNK updateSparkleEmitter();                            /* extern */
 M2C_UNK updateProximityAlarm();                            /* extern */
 M2C_UNK initLabelPair();                            /* extern */
-M2C_UNK func_80037CA8();                            /* extern */
+M2C_UNK updateKeyframeEntity();                            /* extern */
 
 /* Runs the init or update routine for an entity's effect kind (stored at offset 0x78). */ void dispatchEntityEffect(void *entity) {
     u8 effectKind;
@@ -36,7 +36,7 @@ M2C_UNK func_80037CA8();                            /* extern */
         initLabelPair();
         return;
     case 3:
-        func_80037CA8();
+        updateKeyframeEntity();
         /* fallthrough */
     default:
         return;

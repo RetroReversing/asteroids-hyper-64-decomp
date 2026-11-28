@@ -31,7 +31,7 @@ s32 allocSeqVoice(Bank *, s32);
 void resetSeqChannel(Voice *);
 extern Voice *gAudioVoices;
 extern s32 gVoiceSerial;
-extern s32 D_800FD8A8;
+extern s32 sSoundBankData;
 
 static inline void relocate(s32 *list, s32 n, s32 base) {
     s32 offset = base;
@@ -82,6 +82,6 @@ s32 startSeqBank(Bank *bank) {
             voice->unk44 = bankHandle;
         }
     }
-    D_800FD8A8 = 0;
+    sSoundBankData = 0;
     return bankHandle;
 }

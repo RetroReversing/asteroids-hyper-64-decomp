@@ -10,7 +10,7 @@ extern u8 sPfsPaks[];
 extern u8 D_8006EA00[], D_8006EA08[], D_8006EA10[], D_8006EA18[];
 extern u8 D_800728A3, D_8006DF5F, D_8006DF5B, D_8006DF4B, D_8006DF4F, D_8006DF53, D_8006DF57, D_800728B1, D_800728B3;
 extern u8 D_800729E9[], sHighScoresMain[];
-extern s32 D_80072948, D_8007294C, D_80072950, sSaveBadFlag, sSaveBadCount;
+extern s32 sPakFileLimitHit, sPakOutOfSpace, D_80072950, sSaveBadFlag, sSaveBadCount;
 
 /* Writes the save block to the controller pak; returns 1 if the pak reports an error. */ /* Writes the save block to the controller pak; returns 1 if the pak reports an error. */ /* Writes the save block to the controller pak; returns 1 if the pak reports an error. */ s32 saveGameToPak(void) {
     u8 saveBuf[0x100];
@@ -25,10 +25,10 @@ extern s32 D_80072948, D_8007294C, D_80072950, sSaveBadFlag, sSaveBadCount;
         err = func_8005FCD0(sPfsPaks, 0x345A, 0x4E414845, &fileName, fileExt, 0x100, &fileNo);
         if (err != 0) {
             if (err == 8) {
-                D_80072948 = 1;
+                sPakFileLimitHit = 1;
                 D_80072950 = 0;
             } else if (err == 7) {
-                D_8007294C = 1;
+                sPakOutOfSpace = 1;
                 D_80072950 = 0;
             } else if (err == 4) {
                 sSaveBadFlag = 1;
@@ -58,10 +58,10 @@ extern s32 D_80072948, D_8007294C, D_80072950, sSaveBadFlag, sSaveBadCount;
         err = readWritePakFile(sPfsPaks, fileNo, 1, 0, 0x100, saveBuf);
         if (err != 0) {
             if (err == 8) {
-                D_80072948 = 1;
+                sPakFileLimitHit = 1;
                 D_80072950 = 0;
             } else if (err == 7) {
-                D_8007294C = 1;
+                sPakOutOfSpace = 1;
                 D_80072950 = 0;
             } else if (err == 4) {
                 sSaveBadFlag = 1;

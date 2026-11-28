@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK fadeVoiceChannels(M2C_UNK, M2C_UNK);            /* extern */
-s32 func_80065674(M2C_UNK);                         /* extern */
+s32 countVoicesMatchingMask(M2C_UNK);                         /* extern */
 extern s32 D_8006DF60;
 extern s32 sSlotAssetsLoaded;
 extern s16 sRequestedSlot;
@@ -23,7 +23,7 @@ void func_80013168(void) {
         fadeVoiceChannels(2, 0);
         do {
 
-        } while (func_80065674(2) != 0);
+        } while (countVoicesMatchingMask(2) != 0);
         sSlotAssetsLoaded = 0;
         sRequestedSlot = 0;
     }

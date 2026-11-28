@@ -9,7 +9,7 @@ extern s8 D_8006DFAA;
 extern s32 D_8006DFB0;
 extern s32 D_8006DFB8;
 extern s32 D_8006DFBC;
-extern s32 D_80072840;
+extern s32 sScrollActive;
 extern s32 D_80072890;
 extern s32 D_80072898;
 extern s32 D_800728AC;
@@ -20,7 +20,7 @@ extern s32 D_80078DA0;
 s32 func_80013258(void) {
     s32 temp_v1;
 
-    if ((D_80072840 != 0) || (D_80072890 != 0) || (D_800728C0 != 0) || (D_800728AC != 0) || (D_800728B8 != 0) || (D_80072898 != 0)) {
+    if ((sScrollActive != 0) || (D_80072890 != 0) || (D_800728C0 != 0) || (D_800728AC != 0) || (D_800728B8 != 0) || (D_80072898 != 0)) {
         D_8006DFB0 = 0;
         /* Duplicate return node #7. Try simplifying control flow for better match */
         return 0;

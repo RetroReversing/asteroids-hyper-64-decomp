@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795823527.426965,
- "revision": 2621,
+ "saved_at": 1795824724.546845,
+ "revision": 2638,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -4019,7 +4019,7 @@
   },
   "311036:2147791612": {
    "vram": 2147791612,
-   "function": "func_8004B2FC",
+   "function": "updateScaleFadeEntity",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -4942,8 +4942,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "60664:2147541240": {
    "vram": 2147541240,
@@ -5663,17 +5662,18 @@
   },
   "194132:2147674708": {
    "vram": 2147674708,
-   "function": "func_8002EA54",
+   "function": "drawScrollingTextPage",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-O1",
+    "-O2",
     "-mgas",
     "-meb",
     "-mcpu=VR4300",
     "-mhard-float",
-    "-mfp64"
+    "-mfp32",
+    "-fno-schedule-insns"
    ]
   },
   "207504:2147688080": {
@@ -5893,14 +5893,17 @@
   },
   "51524:2147532100": {
    "vram": 2147532100,
-   "function": "func_8000BD44",
-   "toolchain": "gcc-2.7.2-kmc",
+   "function": "appendFillScreenDlist",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
    ]
   },
   "300652:2147781228": {
@@ -5941,6 +5944,7 @@
   "local_source_103079215109": "common_local_source_103079215109.h",
   "local_source_103079215132": "common_local_source_103079215132.h",
   "local_source_103079215139": "common_local_source_103079215139.h",
+  "local_source_103079215150": "common_local_source_103079215150.h",
   "local_source_103079215155": "common_local_source_103079215155.h",
   "local_source_103079215157": "common_local_source_103079215157.h",
   "local_source_103079215161": "common_local_source_103079215161.h",
@@ -5978,6 +5982,7 @@
   "local_source_103079215376": "common_local_source_103079215376.h",
   "local_source_103079215377": "common_local_source_103079215377.h",
   "local_source_103079215378": "common_local_source_103079215378.h",
+  "local_source_103079215388": "common_local_source_103079215388.h",
   "local_source_103079215390": "common_local_source_103079215390.h",
   "local_source_103079215391": "common_local_source_103079215391.h",
   "local_source_103079215392": "common_local_source_103079215392.h",
@@ -6370,10 +6375,10 @@
    "matched_by": "manual-fa0ef229d5354b65",
    "readable": true
   },
-  "func_8000BD44": {
+  "appendFillScreenDlist": {
    "vram": 2147532100,
-   "best_score": 3025,
-   "best_by": "permuter-103079215150"
+   "matched_by": "manual-63faff1b80f049de",
+   "readable": true
   },
   "func_8000BE04": {
    "vram": 2147532292,
@@ -6860,10 +6865,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80014DFC": {
+  "checkPakSpaceForSave": {
    "vram": 2147569148,
-   "best_score": 8978,
-   "best_by": "autopilot"
+   "matched_by": "manual-3229239e55b643e0",
+   "readable": true
   },
   "func_80015030": {
    "vram": 2147569712,
@@ -6880,10 +6885,10 @@
    "best_score": 860,
    "best_by": "permuter-103079215253"
   },
-  "func_8001541C": {
+  "appendDotFillDlist": {
    "vram": 2147570716,
-   "best_score": 5445,
-   "best_by": "autopilot"
+   "matched_by": "manual-195b1eaa81db49d3",
+   "readable": true
   },
   "drawTextString": {
    "vram": 2147571044,
@@ -7510,10 +7515,10 @@
    "matched_by": "manual-00b1f2fdc7434336",
    "readable": true
   },
-  "func_8002E150": {
+  "drawIconMeterPanel": {
    "vram": 2147672400,
-   "best_score": 8431,
-   "best_by": "autopilot"
+   "matched_by": "manual-eb7093e3031b4722",
+   "readable": true
   },
   "func_8002E3E8": {
    "vram": 2147673064,
@@ -7530,10 +7535,10 @@
    "matched_by": "manual-4fd2ec80946d4962",
    "readable": true
   },
-  "func_8002EA54": {
+  "drawScrollingTextPage": {
    "vram": 2147674708,
-   "best_score": 3145,
-   "best_by": "autopilot"
+   "matched_by": "manual-8a5fa8e48d20450f",
+   "readable": true
   },
   "initSystemDefaults": {
    "vram": 2147675136,
@@ -8035,10 +8040,10 @@
    "matched_by": "manual-2bbb80697ba24c41",
    "readable": true
   },
-  "func_80037CA8": {
+  "updateKeyframeEntity": {
    "vram": 2147712168,
-   "best_score": 4900,
-   "best_by": "permuter-103079215489"
+   "matched_by": "manual-68dce878dec54f31",
+   "readable": true
   },
   "dispatchEntityEffect": {
    "vram": 2147712848,
@@ -9608,7 +9613,7 @@
   "setSpawnRandomOffset": {
    "vram": 2147785400,
    "matched_by": "manual-2668a8222ff24d0a",
-   "readable": false
+   "readable": true
   },
   "updateSpawnPoint": {
    "vram": 2147785528,
@@ -9622,8 +9627,8 @@
   },
   "updateKillScore": {
    "vram": 2147786620,
-   "best_score": 4050,
-   "best_by": "autopilot"
+   "matched_by": "manual-0343fd487729415d",
+   "readable": true
   },
   "explodeEntity": {
    "vram": 2147787536,
@@ -9700,10 +9705,10 @@
    "matched_by": "manual-946c13d0a0ed4516",
    "readable": true
   },
-  "func_8004B2FC": {
+  "updateScaleFadeEntity": {
    "vram": 2147791612,
    "matched_by": "manual-c858431d4d69461d",
-   "readable": false
+   "readable": true
   },
   "func_8004B37C": {
    "vram": 2147791740,
@@ -9907,8 +9912,8 @@
   },
   "func_8004E064": {
    "vram": 2147803236,
-   "best_score": 360,
-   "best_by": "autopilot"
+   "matched_by": "manual-e21a4897867d4190",
+   "readable": false
   },
   "func_8004E0E4": {
    "vram": 2147803364,
@@ -10813,7 +10818,7 @@
   "__osPfsGetOneChannelData": {
    "vram": 2147882244,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "osPfsInitPak": {
    "vram": 2147882384,
@@ -11035,10 +11040,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80065410": {
+  "allocSoundBankVoice": {
    "vram": 2147898384,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "playVoiceClip": {
    "vram": 2147898512,
@@ -11050,10 +11055,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80065674": {
+  "countVoicesMatchingMask": {
    "vram": 2147898996,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "stopOwnerVoices": {
    "vram": 2147899124,
@@ -12020,6 +12025,7 @@
   "readRomWord": "local_source_103079215109",
   "requestDriveService": "local_source_103079215132",
   "main": "local_source_103079215139",
+  "appendFillScreenDlist": "local_source_103079215150",
   "refreshPfsPortState": "local_source_103079215155",
   "initControllerPaks": "local_source_103079215157",
   "func_8000DAF4": "local_source_103079215161",
@@ -12058,6 +12064,7 @@
   "func_80027DD8": "local_source_103079215376",
   "func_80027DE8": "local_source_103079215377",
   "func_80027E24": "local_source_103079215378",
+  "drawScrollingTextPage": "local_source_103079215388",
   "func_8002ED44": "local_source_103079215390",
   "func_8002ED98": "local_source_103079215391",
   "func_8002EDF4": "local_source_103079215392",
@@ -12164,7 +12171,7 @@
   "setSpawnRandomOffset": "local_source_103079215805",
   "updatePlayerHudEntry": "local_source_103079215815",
   "updateLevelMessageFade": "local_source_103079215819",
-  "func_8004B2FC": "local_source_103079215824",
+  "updateScaleFadeEntity": "local_source_103079215824",
   "updateFlashingEntity": "local_source_103079215834",
   "updateFadeWithCollision": "local_source_103079215838",
   "updateFadeWithStep": "local_source_103079215839",
@@ -12500,7 +12507,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000BD44",
+   "name": "appendFillScreenDlist",
    "vram": 2147532100,
    "size": 192,
    "status": "open"
@@ -13106,7 +13113,7 @@
    "status": "open"
   },
   {
-   "name": "func_80014DFC",
+   "name": "checkPakSpaceForSave",
    "vram": 2147569148,
    "size": 564,
    "status": "open"
@@ -13130,7 +13137,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001541C",
+   "name": "appendDotFillDlist",
    "vram": 2147570716,
    "size": 328,
    "status": "open"
@@ -13904,7 +13911,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002E150",
+   "name": "drawIconMeterPanel",
    "vram": 2147672400,
    "size": 664,
    "status": "open"
@@ -13928,7 +13935,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002EA54",
+   "name": "drawScrollingTextPage",
    "vram": 2147674708,
    "size": 428,
    "status": "open"
@@ -14534,7 +14541,7 @@
    "status": "open"
   },
   {
-   "name": "func_80037CA8",
+   "name": "updateKeyframeEntity",
    "vram": 2147712168,
    "size": 680,
    "status": "open"
@@ -16532,7 +16539,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004B2FC",
+   "name": "updateScaleFadeEntity",
    "vram": 2147791612,
    "size": 128,
    "status": "open"
@@ -18398,7 +18405,7 @@
    "status": "open"
   },
   {
-   "name": "func_80065410",
+   "name": "allocSoundBankVoice",
    "vram": 2147898384,
    "size": 128,
    "status": "open"
@@ -18416,7 +18423,7 @@
    "status": "open"
   },
   {
-   "name": "func_80065674",
+   "name": "countVoicesMatchingMask",
    "vram": 2147898996,
    "size": 128,
    "status": "open"
@@ -19948,6 +19955,12 @@
    "kind": "func"
   },
   {
+   "name": "appendFillScreenDlist",
+   "address": 2147532100,
+   "size": 192,
+   "kind": "func"
+  },
+  {
    "name": "setScreenMode",
    "address": 2147533836,
    "size": 292,
@@ -20221,6 +20234,18 @@
    "name": "loadGameFromPak",
    "address": 2147568080,
    "size": 1032,
+   "kind": "func"
+  },
+  {
+   "name": "checkPakSpaceForSave",
+   "address": 2147569148,
+   "size": 564,
+   "kind": "func"
+  },
+  {
+   "name": "appendDotFillDlist",
+   "address": 2147570716,
+   "size": 328,
    "kind": "func"
   },
   {
@@ -20536,9 +20561,21 @@
    "kind": "func"
   },
   {
+   "name": "drawIconMeterPanel",
+   "address": 2147672400,
+   "size": 664,
+   "kind": "func"
+  },
+  {
    "name": "insertHighScore",
    "address": 2147674192,
    "size": 516,
+   "kind": "func"
+  },
+  {
+   "name": "drawScrollingTextPage",
+   "address": 2147674708,
+   "size": 428,
    "kind": "func"
   },
   {
@@ -20941,6 +20978,12 @@
    "name": "initLabelPair",
    "address": 2147711928,
    "size": 240,
+   "kind": "func"
+  },
+  {
+   "name": "updateKeyframeEntity",
+   "address": 2147712168,
+   "size": 680,
    "kind": "func"
   },
   {
@@ -22258,6 +22301,12 @@
    "kind": "func"
   },
   {
+   "name": "updateScaleFadeEntity",
+   "address": 2147791612,
+   "size": 128,
+   "kind": "func"
+  },
+  {
    "name": "spawnChildPiece",
    "address": 2147791856,
    "size": 268,
@@ -23560,6 +23609,12 @@
    "kind": "func"
   },
   {
+   "name": "allocSoundBankVoice",
+   "address": 2147898384,
+   "size": 128,
+   "kind": "func"
+  },
+  {
    "name": "playVoiceClip",
    "address": 2147898512,
    "size": 280,
@@ -23569,6 +23624,12 @@
    "name": "fadeVoiceChannels",
    "address": 2147898792,
    "size": 204,
+   "kind": "func"
+  },
+  {
+   "name": "countVoicesMatchingMask",
+   "address": 2147898996,
+   "size": 128,
    "kind": "func"
   },
   {
@@ -24298,6 +24359,12 @@
    "kind": "data"
   },
   {
+   "name": "sScreenDots",
+   "address": 2147934480,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "sCharGlyphIds",
    "address": 2147935948,
    "size": 0,
@@ -24307,6 +24374,12 @@
    "name": "sCharAdvances",
    "address": 2147936348,
    "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sScreenDotCount",
+   "address": 2147936448,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -24454,6 +24527,36 @@
    "kind": "data"
   },
   {
+   "name": "sScrollActive",
+   "address": 2147952704,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "sTextX",
+   "address": 2147952708,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "sScrollOffset",
+   "address": 2147952712,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "sPakFileLimitHit",
+   "address": 2147952968,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sPakOutOfSpace",
+   "address": 2147952972,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "sSaveBadFlag",
    "address": 2147952984,
    "size": 0,
@@ -24534,6 +24637,24 @@
   {
    "name": "sSecondEmitter",
    "address": 2147966532,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sScaleKeys",
+   "address": 2147966536,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sLinkedHeightKeys",
+   "address": 2147966560,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sHeightKeys",
+   "address": 2147966584,
    "size": 0,
    "kind": "data"
   },
@@ -25060,6 +25181,12 @@
    "kind": "data"
   },
   {
+   "name": "gPfsBuffer",
+   "address": 2148479006,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "sRumbleMsgQueue",
    "address": 2148494832,
    "size": 0,
@@ -25234,9 +25361,21 @@
    "kind": "data"
   },
   {
+   "name": "sSoundBankData",
+   "address": 2148522152,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "gFirstSoundBank",
    "address": 2148522168,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "sNextSoundBank",
+   "address": 2148522172,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -25501,7 +25640,7 @@
   },
   {
    "address": 2147933968,
-   "type": "Gfx *",
+   "type": "GfxCmd *",
    "source": "match"
   },
   {
@@ -25585,6 +25724,11 @@
    "source": "match"
   },
   {
+   "address": 2147934480,
+   "type": "ScreenDot *",
+   "source": "match"
+  },
+  {
    "address": 2147935948,
    "type": "s32[]",
    "source": "match"
@@ -25592,6 +25736,11 @@
   {
    "address": 2147936348,
    "type": "s8[]",
+   "source": "match"
+  },
+  {
+   "address": 2147936448,
+   "type": "s32",
    "source": "match"
   },
   {
@@ -25700,6 +25849,21 @@
    "source": "match"
   },
   {
+   "address": 2147952704,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2147952708,
+   "type": "f32",
+   "source": "match"
+  },
+  {
+   "address": 2147952712,
+   "type": "f32",
+   "source": "match"
+  },
+  {
    "address": 2147953120,
    "type": "Name[]",
    "source": "match"
@@ -25732,6 +25896,21 @@
   {
    "address": 2147966512,
    "type": "u16",
+   "source": "match"
+  },
+  {
+   "address": 2147966536,
+   "type": "ScaleKey[]",
+   "source": "match"
+  },
+  {
+   "address": 2147966560,
+   "type": "ScaleKey[]",
+   "source": "match"
+  },
+  {
+   "address": 2147966584,
+   "type": "ScaleKey[]",
    "source": "match"
   },
   {
@@ -25851,12 +26030,12 @@
   },
   {
    "address": 2148006032,
-   "type": "s32",
+   "type": "s32[]",
    "source": "match"
   },
   {
    "address": 2148006048,
-   "type": "s32",
+   "type": "s32[]",
    "source": "match"
   },
   {
@@ -26135,6 +26314,11 @@
    "source": "match"
   },
   {
+   "address": 2148479006,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
    "address": 2148494832,
    "type": "u8[]",
    "source": "match"
@@ -26236,7 +26420,7 @@
   },
   {
    "address": 2148522124,
-   "type": "Rec *",
+   "type": "E8D594 *",
    "source": "match"
   },
   {
@@ -26261,6 +26445,11 @@
   },
   {
    "address": 2148522148,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148522152,
    "type": "s32",
    "source": "match"
   },

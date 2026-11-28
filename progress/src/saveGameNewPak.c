@@ -9,7 +9,7 @@ extern GameName D_800017C0;
 extern u8 sPakReady;
 extern u8 sPfsPaks[];
 extern SaveBlock sMessageLog;
-extern s32 D_80072948, D_8007294C, D_80072950, sSaveBadFlag, sSaveBadCount;
+extern s32 sPakFileLimitHit, sPakOutOfSpace, D_80072950, sSaveBadFlag, sSaveBadCount;
 
 /* Creates a new save entry in the controller pak, then writes the save block into it. Returns 0 on success.
  * Error codes 3 and 4 set sSaveBadFlag (entry creation failed); codes 7 and 8 mark the write as failed. */
@@ -43,10 +43,10 @@ s32 saveGameNewPak(void) {
         err = readWritePakFile(sPfsPaks, fileNo, 1, 0, 0x300, saveBuf);
         if (err != 0) {
             if (err == 8) {
-                D_80072948 = 1;
+                sPakFileLimitHit = 1;
                 D_80072950 = 0;
             } else if (err == 7) {
-                D_8007294C = 1;
+                sPakOutOfSpace = 1;
                 D_80072950 = 0;
             } else if (err == 4) {
                 sSaveBadFlag = 1;

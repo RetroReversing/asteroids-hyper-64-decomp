@@ -3,7 +3,7 @@
 /* identical to func_80097B9C in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in resetSeqChannel in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 extern s32 D_800FD894;
-extern s32 D_800FD8A8;
+extern s32 sSoundBankData;
 extern s32 D_800FD8AC;
 
 /* Resets a sound sequence channel block to its default state: zeroes it, sets default volume, pan, rate and envelope values, and keeps the byte at offset 0xC9. */ /* Resets a sound sequence channel block to its default state: zeroes it, sets default volume, pan, rate and envelope values, and keeps the byte at offset 0xC9. */ void resetSeqChannel(u8 *channel) {
@@ -31,7 +31,7 @@ extern s32 D_800FD8AC;
     channel[0xC2] = 0x7F;
     channel[0xC6] = 1;
     channel[0xC8] = 0xF;
-    bankId = D_800FD8A8;
+    bankId = sSoundBankData;
     *(u16 *) (channel + 0xA0) = 0xFFFF;
     *(s16 *) (channel + 0x9A) = 1;
     *(s16 *) (channel + 0xA2) = 1;

@@ -34,9 +34,9 @@ M2C_UNK initSessionState();                            /* extern */
 M2C_UNK func_80027A58(M2C_UNK);                     /* extern */
 M2C_UNK func_80027E54();                            /* extern */
 M2C_UNK func_8002D944(s32);                         /* extern */
-M2C_UNK func_8002E150();                            /* extern */
+M2C_UNK drawIconMeterPanel();                            /* extern */
 M2C_UNK func_8002E3E8();                            /* extern */
-M2C_UNK func_8002EA54(s32);                         /* extern */
+M2C_UNK drawScrollingTextPage(s32);                         /* extern */
 M2C_UNK func_8002EE48();                            /* extern */
 M2C_UNK func_8002F0C0(M2C_UNK *);                   /* extern */
 M2C_UNK func_8002F300(M2C_UNK, M2C_UNK, s16);       /* extern */
@@ -216,7 +216,7 @@ extern s32 D_80072828;
 extern s32 D_8007282C;
 extern s32 D_80072830;
 extern s32 D_80072834;
-extern s32 D_80072840;
+extern s32 sScrollActive;
 extern s32 D_80072890;
 extern s32 D_80072894;
 extern s32 D_80072898;
@@ -237,8 +237,8 @@ extern s32 D_80072928;
 extern s32 D_8007293C;
 extern s32 D_80072940;
 extern s32 D_80072944;
-extern s32 D_80072948;
-extern s32 D_8007294C;
+extern s32 sPakFileLimitHit;
+extern s32 sPakOutOfSpace;
 extern s32 D_80072950;
 extern s32 D_80072954;
 extern s32 sSaveBadFlag;
@@ -433,7 +433,7 @@ void func_80025454(void) {
         }
         goto block_75;
     }
-    temp_s0 = D_80072948;
+    temp_s0 = sPakFileLimitHit;
     if ((temp_s0 == 1) && (D_800728C4 == 0)) {
         func_8001E440(0, 1);
         temp_fs0_6 = D_80004104;
@@ -457,7 +457,7 @@ void func_80025454(void) {
         }
         goto block_12;
     }
-    temp_s0_2 = D_8007294C;
+    temp_s0_2 = sPakOutOfSpace;
     if ((temp_s0_2 == 1) && (D_800728C4 == 0)) {
         func_8001E440(0, 1);
         temp_fs0_7 = D_80004108;
@@ -466,7 +466,7 @@ void func_80025454(void) {
         drawFontString(&D_80003A7C, 0x2D, 0x4B, temp_fs0_7, &sp40, 0, temp_s0_2);
         drawFontString(&D_80003A2C, 0x2D, 0x55, temp_fs0_7, &sp40, 0, temp_s0_2);
         if (D_800728C0 == 0) {
-            if (D_80072840 == 0) {
+            if (sScrollActive == 0) {
                 var_a0_2 = &D_80003A9C;
             } else {
                 goto block_52;
@@ -678,9 +678,9 @@ loop_122:
                 D_80072830 += 1;
                 goto loop_122;
             }
-            temp_s0_3 = D_80072840;
+            temp_s0_3 = sScrollActive;
             func_80027E54();
-            if ((temp_s0_3 != 1) || (D_80072840 != 0)) {
+            if ((temp_s0_3 != 1) || (sScrollActive != 0)) {
                 if (D_80072940 != 0) {
                     temp_fs0_17 = D_80004130;
                     func_80023340(&D_80003E24, 0x2D, 0x2D, temp_fs0_17, &sp40, 1);
@@ -731,9 +731,9 @@ loop_122:
                     }
                     goto block_158;
                 }
-                if ((D_80072840 == 1) && (D_800728C0 == 0)) {
-                    func_8002EA54(func_80021BC0(&D_80003E24));
-                    if (D_80072840 != 0) {
+                if ((sScrollActive == 1) && (D_800728C0 == 0)) {
+                    drawScrollingTextPage(func_80021BC0(&D_80003E24));
+                    if (sScrollActive != 0) {
                         goto block_187;
                     }
                 } else if (D_800728AC != 0) {
@@ -836,7 +836,7 @@ block_182:
 block_187:
                     if (D_8007282C == 3) {
                         func_80010FC0(D_80072818);
-                        func_8002E150();
+                        drawIconMeterPanel();
                     } else if (D_8007282C == 7) {
                         if (D_8006DF60 == 0) {
                             func_8002E3E8();
@@ -919,7 +919,7 @@ block_205:
                     }
                     if (temp_v1_2 == 0xE) {
                         if (D_800728C8 != 0) {
-                            if ((D_80072840 == 1) && (D_800728C0 == D_80072840)) {
+                            if ((sScrollActive == 1) && (D_800728C0 == sScrollActive)) {
                                 func_8002EE48();
                             }
                         }
