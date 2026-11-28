@@ -28,7 +28,7 @@ void func_80015380(f32 *);
 
 #define SCENE_MTX ((Mtx *)(sSceneLights + ((sSceneMatrixIndex << 6) + 0xB8)))
 
-/* Draws a model: sets its matrix in the display list, projects each vertex to screen space (highlighting targets), then appends its vertices and lines as display list commands. */ GfxCmd *drawModel(GfxCmd *gdl, Model *model, f32 *rot, f32 *pos, f32 *scale) {
+GfxCmd *drawModel(GfxCmd *gdl, Model *model, f32 *rotation, f32 *position, f32 *scale) {
     Mtx mtx;
     f32 mf[4][4];
     f32 point[3];
@@ -36,13 +36,13 @@ void func_80015380(f32 *);
     u32 i;
     u32 numVerts;
     u32 numLines;
-    s32 isTarget;
+    s32 isTargetModel;
     ModelVert *verts;
     ModelLine *line;
     Vtx *vtx;
     Vtx *out;
 
-    guPosition(SCENE_MTX, rot[0], rot[1], rot[2], *scale, pos[0], pos[1], pos[2]);
+    guPosition(SCENE_MTX, rotation[0], rotation[1], rotation[2], *scale, position[0], position[1], position[2]);
     {
         GfxCmd *cmd = gDisplayListPtr++;
 
@@ -52,7 +52,7 @@ void func_80015380(f32 *);
     guMtxCatL(SCENE_MTX, &D_8006E8C8, &mtx);
     guMtxL2F(mf, &mtx);
 
-    isTarget = (model == &D_8006E114) | (model == &D_8006E6B4);
+    isTargetModel = (model == &D_8006E114) | (model == &D_8006E6B4);
     numVerts = model->numVerts;
     verts = model->verts;
     sSceneMatrixIndex++;
@@ -64,7 +64,7 @@ void func_80015380(f32 *);
             point[1] = verts->z;
             transformPointToScreen(screen, point, (f32 *) mf);
             screen[1] = 0;
-            if (verts->flag != 0 && isTarget) {
+            if (verts->flag != 0 && isTargetModel) {
                 func_80015380(screen);
             }
             i++;
