@@ -21,7 +21,7 @@ void resetPoolUsage(void); /* matched callee */
 void func_8000FCB4(void); /* matched callee */
 void initAllRumblePaks(void); /* matched callee */
 void func_80013168(void); /* matched callee */
-void func_80015310(void); /* matched callee */
+void resetParticleBuffers(void); /* matched callee */
 void func_8001A3F8(void); /* matched callee */
 void func_8001D990(void); /* matched callee */
 void func_80021610();
@@ -131,7 +131,7 @@ extern M2C_UNK D_B02D2B10;
         return;
     }
     if (D_8006DF60 != 0) {
-        func_80015310();
+        resetParticleBuffers();
     }
     D_8006DF3C = 0;
     func_80017ED8();

@@ -44,12 +44,12 @@ extern u16 gPlayerSpawnClear[];
 extern u32 D_8007FAE4[];
 extern u8 D_8007FB04[];
 
-void func_8004F764(Obj *obj) {
+/* Updates one player-linked object: handles its type, spawn/clear flags and copies position and scale down its child chain. */ void updatePlayerLinkedObj(Obj *obj) {
     u8 level;
-    u16 found;
-    Obj *p;
-    Obj *cur;
-    Obj *q;
+    u16 hasParentSpawn;
+    Obj *root;
+    Obj *node;
+    Obj *chainNode;
 
     level = 0;
     if (obj->player == 0) {
@@ -104,8 +104,8 @@ void func_8004F764(Obj *obj) {
         } else if (obj->player == 3) {
             D_8007FAC8 = 0;
         }
-        for (q = obj; q != NULL; q = q->child) {
-            q->timer = 0xFFFF;
+        for (chainNode = obj; chainNode != NULL; chainNode = chainNode->child) {
+            chainNode->timer = 0xFFFF;
         }
         return;
     }
@@ -144,27 +144,27 @@ void func_8004F764(Obj *obj) {
         updateSpawnClearance(obj);
         break;
     }
-    p = obj;
-    found = 0;
-    while (p->parent != NULL) {
-        p = p->parent;
-        if (p->id == 0x259) {
-            p = p->child;
-            found = 1;
+    root = obj;
+    hasParentSpawn = 0;
+    while (root->parent != NULL) {
+        root = root->parent;
+        if (root->id == 0x259) {
+            root = root->child;
+            hasParentSpawn = 1;
             break;
         }
     }
-    for (cur = obj; cur != NULL; cur = cur->child) {
-        cur->x = p->x;
-        cur->y = p->y;
-        if (found) {
-            cur->sx = p->sx;
-            cur->sy = p->sy;
-            cur->sz = p->sz;
+    for (node = obj; node != NULL; node = node->child) {
+        node->x = root->x;
+        node->y = root->y;
+        if (hasParentSpawn) {
+            node->sx = root->sx;
+            node->sy = root->sy;
+            node->sz = root->sz;
         } else {
-            cur->sx = 0x1400;
-            cur->sy = 0x1400;
-            cur->sz = 0x1400;
+            node->sx = 0x1400;
+            node->sy = 0x1400;
+            node->sz = 0x1400;
         }
     }
 }

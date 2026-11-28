@@ -24,7 +24,7 @@ M2C_UNK func_800447FC(void *);                      /* extern */
 M2C_UNK func_80048504(void *);                      /* extern */
 M2C_UNK func_80048520(void *);                      /* extern */
 M2C_UNK func_80048544();                            /* extern */
-M2C_UNK func_8004F764(void *);                      /* extern */
+M2C_UNK updatePlayerLinkedObj(void *);                      /* extern */
 M2C_UNK updateActorState(void *);                      /* extern */
 extern void *sEntityPool;
 extern s32 sParticleState;
@@ -70,7 +70,7 @@ void func_80048A6C(void) {
                 var_s1 += 1;
                 break;
             case 0x3:
-                func_8004F764(var_s0);
+                updatePlayerLinkedObj(var_s0);
                 var_s1 += 1;
                 break;
             case 0x1:

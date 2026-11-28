@@ -19,14 +19,14 @@ void resetPoolUsage(void); /* matched callee */
 void func_8001A3F8(void); /* matched callee */
 void func_8001D990(void); /* matched callee */
 M2C_UNK func_8000FCB4();                            /* extern */
-M2C_UNK func_80015310();                            /* extern */
+M2C_UNK resetParticleBuffers();                            /* extern */
 M2C_UNK func_80025454();                            /* extern */
 extern s32 D_8006DF60;
 extern s32 D_8006DFC4;
 
 void func_8000DAF4(void) {
     if (D_8006DF60 != 0) {
-        func_80015310();
+        resetParticleBuffers();
     }
     func_8001D990();
     func_80025454();

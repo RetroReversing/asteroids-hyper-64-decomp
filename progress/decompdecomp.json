@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795832377.6526048,
- "revision": 2772,
+ "saved_at": 1795832538.117119,
+ "revision": 2774,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -4646,7 +4646,7 @@
   },
   "89872:2147570448": {
    "vram": 2147570448,
-   "function": "func_80015310",
+   "function": "resetParticleBuffers",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5959,22 +5959,6 @@
     "-mhard-float",
     "-mfp64"
    ]
-  },
-  "366944:2147847520": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_80058D60",
-   "vram": 2147847520
   }
  },
  "instructions": "",
@@ -6209,8 +6193,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80051EDC_059960": "common_code_80051EDC_059960.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -6933,7 +6916,7 @@
    "matched_by": "manual-9585ced76d7d4ca8",
    "readable": true
   },
-  "func_80015310": {
+  "resetParticleBuffers": {
    "vram": 2147570448,
    "matched_by": "manual-9766213473b44a1b",
    "readable": false
@@ -10113,10 +10096,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8004F764": {
+  "updatePlayerLinkedObj": {
    "vram": 2147809124,
    "matched_by": "manual-976aa898f2864c3d",
-   "readable": false
+   "readable": true
   },
   "startShipRegen": {
    "vram": 2147810304,
@@ -12105,7 +12088,7 @@
   "func_80011F4C": "local_source_103079215216",
   "requestSlotLoad": "local_source_103079215235",
   "func_8001373C": "local_source_103079215239",
-  "func_80015310": "local_source_103079215252",
+  "resetParticleBuffers": "local_source_103079215252",
   "drawTextString": "local_source_103079215255",
   "updateActorVelocity": "local_source_103079215263",
   "updateTimedBomb": "local_source_103079215268",
@@ -13194,7 +13177,7 @@
    "status": "open"
   },
   {
-   "name": "func_80015310",
+   "name": "resetParticleBuffers",
    "vram": 2147570448,
    "size": 112,
    "status": "open"
@@ -17028,7 +17011,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004F764",
+   "name": "updatePlayerLinkedObj",
    "vram": 2147809124,
    "size": 1172,
    "status": "open"
@@ -20396,6 +20379,12 @@
    "kind": "func"
   },
   {
+   "name": "resetParticleBuffers",
+   "address": 2147570448,
+   "size": 112,
+   "kind": "func"
+  },
+  {
    "name": "addScreenDot",
    "address": 2147570560,
    "size": 156,
@@ -22979,6 +22968,12 @@
    "name": "updateSpawnClearance",
    "address": 2147808120,
    "size": 996,
+   "kind": "func"
+  },
+  {
+   "name": "updatePlayerLinkedObj",
+   "address": 2147809124,
+   "size": 1172,
    "kind": "func"
   },
   {
