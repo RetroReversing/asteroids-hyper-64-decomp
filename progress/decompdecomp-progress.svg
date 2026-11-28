@@ -2159,7 +2159,7 @@
 <g><title>updateScaleFadeEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004B37C: {&#x27;matched&#x27;: 1}</title>
+<g><title>dispatchEffectState: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnChildPiece: {&#x27;matched&#x27;: 1}</title>
@@ -2168,10 +2168,10 @@
 <g><title>updateRisingSpark: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004B578: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateGrowingPiece: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004B5E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>dispatchPieceState: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initSoundEntity: {&#x27;matched&#x27;: 1}</title>

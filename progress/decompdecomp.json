@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795830486.7275362,
- "revision": 2748,
+ "saved_at": 1795830591.128335,
+ "revision": 2751,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -9743,10 +9743,10 @@
    "matched_by": "manual-c858431d4d69461d",
    "readable": true
   },
-  "func_8004B37C": {
+  "dispatchEffectState": {
    "vram": 2147791740,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "spawnChildPiece": {
    "vram": 2147791856,
@@ -9758,15 +9758,15 @@
    "matched_by": "manual-9a1b2442187741f2",
    "readable": true
   },
-  "func_8004B578": {
+  "updateGrowingPiece": {
    "vram": 2147792248,
    "matched_by": "manual-939a8ca565b1497b",
    "readable": false
   },
-  "func_8004B5E0": {
+  "dispatchPieceState": {
    "vram": 2147792352,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "initSoundEntity": {
    "vram": 2147792468,
@@ -16587,7 +16587,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004B37C",
+   "name": "dispatchEffectState",
    "vram": 2147791740,
    "size": 116,
    "status": "open"
@@ -16605,13 +16605,13 @@
    "status": "open"
   },
   {
-   "name": "func_8004B578",
+   "name": "updateGrowingPiece",
    "vram": 2147792248,
    "size": 104,
    "status": "open"
   },
   {
-   "name": "func_8004B5E0",
+   "name": "dispatchPieceState",
    "vram": 2147792352,
    "size": 116,
    "status": "open"
@@ -22607,6 +22607,12 @@
    "kind": "func"
   },
   {
+   "name": "dispatchEffectState",
+   "address": 2147791740,
+   "size": 116,
+   "kind": "func"
+  },
+  {
    "name": "spawnChildPiece",
    "address": 2147791856,
    "size": 268,
@@ -22616,6 +22622,18 @@
    "name": "updateRisingSpark",
    "address": 2147792124,
    "size": 124,
+   "kind": "func"
+  },
+  {
+   "name": "updateGrowingPiece",
+   "address": 2147792248,
+   "size": 104,
+   "kind": "func"
+  },
+  {
+   "name": "dispatchPieceState",
+   "address": 2147792352,
+   "size": 116,
    "kind": "func"
   },
   {

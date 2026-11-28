@@ -1881,7 +1881,7 @@
   "score_after": 275
  },
  {
-  "function": "func_8004B578",
+  "function": "updateGrowingPiece",
   "text": "Small-model attempt at func_8004B578: 12 tries.\n  best 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 700 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1075 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1175 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1260 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns kept as compiler trial dd826e82b46773487612 (not applied).\n12 tries. Stuck at 60 under profile 4 (-fno-schedule-insns). Target computes sra right after the 0x3C store, before the sh's; in C the shift keeps being sunk to the nor (tried separate temp after store, int temp, inline into each sb, block-scoped temp). Own profile improved to 1175 with the shift inlined in each byte store (v7).",
   "by": "manual-af78dc304a8e48ef",
   "created_at": 1795776091.7588701,
@@ -1889,7 +1889,7 @@
   "score_after": 220
  },
  {
-  "function": "func_8004B578",
+  "function": "updateGrowingPiece",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8004B578: 12 tries.\n  best 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 700 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1075 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 1175 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 1260 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns kept as compiler trial dd826e82b46773487612 (not applied).\n12 tries. Stuck at 60 under profile 4 (-fno-schedule-insns). Target computes sra right after the 0x3C store, before the sh's; in C the shift keeps being sunk to the nor (tried separate temp after store, int temp, inline into each sb, block-scoped temp). Own profile improved to 1175 with the shift inlined in each byte store (v7).",
   "by": "manual-af78dc304a8e48ef",
   "created_at": 1795776092.3790212,
@@ -3227,7 +3227,7 @@
   "score_after": 3146
  },
  {
-  "function": "func_8004B578",
+  "function": "updateGrowingPiece",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 710 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1075 under its own settings (the saved C: 220); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-103079215828",
   "created_at": 1795820104.7810729,

@@ -12,23 +12,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK spawnLinkedPiece();                            /* extern */
-M2C_UNK updateRisingEffect();                            /* extern */
-M2C_UNK updateScaleFadeEntity();                            /* extern */
+M2C_UNK spawnChildPiece();                            /* extern */
+M2C_UNK updateRisingSpark();                            /* extern */
+M2C_UNK updateGrowingPiece();                            /* extern */
 
-void func_8004B37C(void *arg0) {
-    u8 temp_v1;
+/* Runs the handler for the piece's current state byte at offset 0x78. */ void dispatchPieceState(void *piece) {
+    u8 state;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    state = M2C_FIELD(piece, u8 *, 0x78);
+    switch (state) {                              /* irregular */
     case 0:
-        spawnLinkedPiece();
+        spawnChildPiece();
         return;
     case 1:
-        updateRisingEffect();
+        updateRisingSpark();
         return;
     case 2:
-        updateScaleFadeEntity();
+        updateGrowingPiece();
         return;
     }
 }
