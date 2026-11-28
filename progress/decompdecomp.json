@@ -5959,6 +5959,19 @@
     "-mhard-float",
     "-mfp64"
    ]
+  },
+  "428860:2147909436": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "readEffectSegmentParams",
+   "vram": 2147909436
   }
  },
  "instructions": "",
@@ -6193,7 +6206,8 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h"
+  "local_source_103079216336": "common_local_source_103079216336.h",
+  "code_80051EDC_068828": "common_code_80051EDC_068828.h"
  },
  "functions": {
   "disableInterrupts": {
