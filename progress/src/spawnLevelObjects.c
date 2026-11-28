@@ -38,84 +38,85 @@ extern Spawn332EC *sSpawnEntries;
 extern u8 sTwoPlayerMode;
 extern s32 sSoundPage;
 
+/* Spawns every level object from the spawn table, assigns owners per player mode and counts enemies by type. */
 void spawnLevelObjects(void) {
-    u16 i;
-    u8 player;
-    s32 type;
-    Obj332EC *obj;
+    u16 index;
+    u8 ownerSlot;
+    s32 entityType;
+    Obj332EC *entity;
 
-    player = 0;
+    ownerSlot = 0;
     D_80075E00 = 0;
     D_80075E04 = 0;
     D_80075E08 = 0;
     D_80075E0C = 0;
-    i = 0;
+    index = 0;
     while (1) {
-        if (i >= sSpawnHeader->count) {
+        if (index >= sSpawnHeader->count) {
             break;
         }
-        type = sSpawnEntries[i].type;
-        obj = allocEntity();
-        if (obj != NULL) {
-            obj->type = type;
-            obj->spawn = &sSpawnEntries[i];
+        entityType = sSpawnEntries[index].type;
+        entity = allocEntity();
+        if (entity != NULL) {
+            entity->type = entityType;
+            entity->spawn = &sSpawnEntries[index];
             if (sSoundPage == 5) {
-                obj->unk40 = obj->spawn->unk18;
+                entity->unk40 = entity->spawn->unk18;
             } else if (sTwoPlayerMode != 0) {
-                obj->unk40 = obj->spawn->unk18;
+                entity->unk40 = entity->spawn->unk18;
             }
-            setRandomEntityVelocity(obj);
-            placeOnRandomOpenEdge(obj);
+            setRandomEntityVelocity(entity);
+            placeOnRandomOpenEdge(entity);
             if (D_80072800 != 0) {
                 if (D_80072804 != 0) {
-                    obj->owner = player;
-                    if (player == 0) {
+                    entity->owner = ownerSlot;
+                    if (ownerSlot == 0) {
                         D_80075E00++;
-                    } else if (player == 1) {
+                    } else if (ownerSlot == 1) {
                         D_80075E04++;
                     }
-                    player++;
-                    if (player >= 2) {
-                        player = 0;
+                    ownerSlot++;
+                    if (ownerSlot >= 2) {
+                        ownerSlot = 0;
                     }
                     D_80075E08 = 1;
                     D_80075E0C = 1;
                 } else if (D_80072808 != 0) {
-                    obj->owner = player;
-                    if (player == 0) {
+                    entity->owner = ownerSlot;
+                    if (ownerSlot == 0) {
                         D_80075E00++;
-                    } else if (player == 1) {
+                    } else if (ownerSlot == 1) {
                         D_80075E04++;
-                    } else if (player == 2) {
+                    } else if (ownerSlot == 2) {
                         D_80075E08++;
                     }
-                    player++;
-                    if (player >= 3) {
-                        player = 0;
+                    ownerSlot++;
+                    if (ownerSlot >= 3) {
+                        ownerSlot = 0;
                     }
                     D_80075E0C = 1;
                 } else if (D_8007280C != 0) {
-                    obj->owner = player;
-                    if (player == 0) {
+                    entity->owner = ownerSlot;
+                    if (ownerSlot == 0) {
                         D_80075E00++;
-                    } else if (player == 1) {
+                    } else if (ownerSlot == 1) {
                         D_80075E04++;
-                    } else if (player == 2) {
+                    } else if (ownerSlot == 2) {
                         D_80075E08++;
-                    } else if (player == 3) {
+                    } else if (ownerSlot == 3) {
                         D_80075E0C++;
                     }
-                    player++;
-                    if (player >= 4) {
-                        player = 0;
+                    ownerSlot++;
+                    if (ownerSlot >= 4) {
+                        ownerSlot = 0;
                     }
                 }
             }
-            switch (obj->type) {
+            switch (entity->type) {
             case 0x130:
             case 0x138:
                 if (sSoundPage == 5) {
-                    obj->type = 0x138;
+                    entity->type = 0x138;
                 } else {
                     sEnemyCounts[0]++;
                 }
@@ -158,6 +159,6 @@ void spawnLevelObjects(void) {
                 break;
             }
         }
-        i++;
+        index++;
     }
 }

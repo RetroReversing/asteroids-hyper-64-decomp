@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795826554.412986,
- "revision": 2677,
+ "saved_at": 1795826611.558602,
+ "revision": 2678,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5958,6 +5958,22 @@
    "timeout": 20,
    "function": "handleEntityCollisions",
    "vram": 2147805968
+  },
+  "212716:2147693292": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "spawnLevelObjects",
+   "vram": 2147693292
   }
  },
  "instructions": "",
@@ -6186,7 +6202,8 @@
   "local_source_103079216336": "common_local_source_103079216336.h",
   "code_80036BD0": "common_code_80036BD0.h",
   "code_8000F114": "common_code_8000F114.h",
-  "local_source_103079215153": "common_local_source_103079215153.h"
+  "local_source_103079215153": "common_local_source_103079215153.h",
+  "code_8002D944": "common_code_8002D944.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -7802,7 +7819,7 @@
   "spawnLevelObjects": {
    "vram": 2147693292,
    "matched_by": "manual-d12d27248dee4d21",
-   "readable": false
+   "readable": true
   },
   "updateBonusSpark": {
    "vram": 2147694064,
@@ -24883,13 +24900,13 @@
   {
    "name": "sSpawnHeader",
    "address": 2147978560,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
    "name": "sSpawnEntries",
    "address": 2147978576,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
