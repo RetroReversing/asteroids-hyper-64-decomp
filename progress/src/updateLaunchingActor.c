@@ -1,4 +1,4 @@
-extern s32 D_8006E9E8;
+extern s32 sShotsFired;
 extern s32 gActorTarget;
 /* Per-frame update for an actor in its launch phase. For the first 0x15 frames it only counts up. After that it
  * starts the launch: it sets full scale on the actor and its partner, moves the actor along its heading, and
@@ -44,8 +44,8 @@ void updateLaunchingActor(void *actor) {
             (*(s8 *)((char *)(soundSlot) + 0x86)) = 1;
         }
         releaseEntity(actor);
-        remainingHits = D_8006E9E8 - 1;
-        D_8006E9E8 = (unsigned)remainingHits;
+        remainingHits = sShotsFired - 1;
+        sShotsFired = (unsigned)remainingHits;
         if (remainingHits == 0) {
             stopSoundEffect(0x53);
         }

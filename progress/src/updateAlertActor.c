@@ -18,16 +18,16 @@ typedef struct Ent {
 void updateWarningBeep();
 void updateActorVelocity();
 void spawnAlertBurst();
-void func_80015EF8();
+void spawnAlertShot();
 void playSoundEffect();
 void turnActorTowardTarget();
 extern u32 D_8006E9D0;
 extern u32 D_8006E9D4;
 extern s32 sSlideReverse;
 extern u32 D_8006E9E4;
-extern u32 D_8006E9E8;
+extern u32 sShotsFired;
 extern s32 D_8006E9EC;
-extern s32 D_8006E9F0;
+extern s32 sShotPattern;
 extern u32 D_8006E9F4;
 extern s32 sSoundPage;
 extern s32 sRegenPhase0;
@@ -79,14 +79,14 @@ extern s32 gActorTarget;
             if ((++D_8006E9E4 >= 0xB4) && (D_8006E9EC == 0)) {
                 D_8006E9E4 = 0;
                 D_8006E9EC = 1;
-                D_8006E9F0 = 0;
+                sShotPattern = 0;
             } else if (D_8006E9EC != 0) {
-                if (D_8006E9E8 < 3) {
+                if (sShotsFired < 3) {
                     if (++D_8006E9F4 >= 0x14) {
-                        func_80015EF8(actor);
+                        spawnAlertShot(actor);
                         D_8006E9F4 = 0;
                     }
-                    if (D_8006E9F0 == 4) {
+                    if (sShotPattern == 4) {
                         D_8006E9EC = 0;
                     }
                     D_8006E9E4 = 0;

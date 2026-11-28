@@ -17,8 +17,8 @@ extern s32 D_8006DE8C;
 extern s32 D_8006DE98;
 extern s32 D_8006DFD8;
 extern s32 D_8006DFDC;
-extern s32 D_8006DFE0;
-extern s32 D_8006DFE4;
+extern s32 sTextureEntryCount;
+extern s32 sMaskImageCount;
 extern s32 sSlotCount;
 extern s32 sType4Count;
 extern s32 sType8Count;
@@ -26,8 +26,8 @@ extern s32 D_8006E004;
 extern s32 D_8006E008;
 
 /* Resets the object pool state: clears usage counters and sets the pool start and end addresses from the base buffer, then resets the pool usage. */ void resetObjectPools(void) {
-    D_8006DFE0 = 0;
-    D_8006DFE4 = 0;
+    sTextureEntryCount = 0;
+    sMaskImageCount = 0;
     sSlotCount = 0;
     sType4Count = 0;
     sType8Count = 0;

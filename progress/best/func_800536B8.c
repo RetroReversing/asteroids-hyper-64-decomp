@@ -22,7 +22,7 @@ void func_8002ED44(void); /* matched callee */
 void releaseEntity(void *); /* matched callee */
 void initSoundVoices(void); /* matched callee */
 M2C_UNK stopControllerRumble(u8);                          /* extern */
-M2C_UNK func_80021970(s32, u32 *, s32);             /* extern */
+M2C_UNK func_80021970(s32);             /* extern */
 extern s32 D_8006DF28;
 extern s32 D_8006DF2C;
 extern s32 D_8006DF60;
@@ -35,151 +35,148 @@ extern s32 D_80078B00;
 extern s32 sParticleState;
 extern s32 D_80078EA8;
 extern u32 sLevelIndex;
-extern M2C_UNK D_8007F99C;
+extern s32 D_8007F99C[];
 extern u8 sTwoPlayerMode;
 extern u32 D_8007FC84;
 extern s32 D_8007FC8C;
 extern s32 sSoundPage;
 
-void func_800536B8(void *arg0) {
-    s32 var_a0_2;
-    s32 var_a2;
-    s32 var_v0;
-    u16 temp_v1;
-    u32 temp_v1_2;
-    u32 var_a0;
-    u8 temp_s0;
-    u8 temp_v0;
-    void *temp_v0_2;
-    void *temp_v0_3;
+typedef struct Obj {
+    u8 pad0[0xC];
+    u16 xC;
+    u16 xE;
+    u16 x10;
+    u8 pad12[0xA];
+    s32 f1C;
+    u8 pad20[0x14];
+    s32 f34;
+    u8 pad38[4];
+    s32 f3C;
+    u8 pad40[8];
+    s32 f48;
+    u8 pad4C[0x22];
+    u8 f6E;
+    u8 pad6F[2];
+    u8 f71;
+    u8 f72;
+    u8 f73;
+    u8 pad74[0xC];
+    s32 f80;
+} Obj;
 
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 0x28);
-    M2C_FIELD(arg0, s32 *, 0x34) = (s32) (M2C_FIELD(arg0, s32 *, 0x34) + 1);
-    temp_v1 = M2C_FIELD(arg0, u16 *, 0x10) - 0x80;
-    temp_v0 = M2C_FIELD(arg0, u8 *, 0x73) - 2;
-    M2C_FIELD(arg0, u8 *, 0x73) = temp_v0;
-    M2C_FIELD(arg0, u8 *, 0x72) = temp_v0;
-    M2C_FIELD(arg0, u8 *, 0x71) = temp_v0;
-    M2C_FIELD(arg0, u16 *, 0x10) = temp_v1;
-    M2C_FIELD(arg0, u16 *, 0xE) = temp_v1;
-    M2C_FIELD(arg0, u16 *, 0xC) = temp_v1;
-    if (((u32) (temp_v0 & 0xFF) < 0x20U) || (D_8006DF60 != 0)) {
+void func_800536B8(Obj *obj) {
+    s32 flag;
+    s32 page;
+    s32 count;
+    Obj *e;
+
+    obj->f1C += 0x28;
+    obj->f34++;
+    obj->xC = obj->xE = obj->x10 -= 0x80;
+    obj->f71 = obj->f72 = obj->f73 -= 2;
+    if (obj->f73 < 0x20 || D_8006DF60 != 0) {
         stopSoundEffect(5);
-        var_a2 = 1;
-        if (M2C_FIELD(arg0, s32 *, 0x3C) == 0) {
-            if (((sLevelIndex != 0) || (sSoundPage != 1) || (D_8006DFA0 != 0)) && (M2C_FIELD(arg0, u8 *, 0x6E) == 0)) {
+        flag = 1;
+        if (obj->f3C == 0) {
+            if ((sLevelIndex != 0 || sSoundPage != 1 || D_8006DFA0 != 0) && obj->f6E == 0) {
                 if (sTwoPlayerMode == 0) {
                     initSoundVoices();
                 }
                 if (D_80072804 != 0) {
                     initSoundVoices();
                 }
-            } else {
-                temp_s0 = sTwoPlayerMode;
-                if ((temp_s0 == 1) && (M2C_FIELD(arg0, u8 *, 0x6E) == 0)) {
-                    if (D_8007FC8C == 0) {
-                        initSoundVoices();
-                    }
-                    D_8007FC8C = (s32) temp_s0;
+            } else if (sTwoPlayerMode == 1 && obj->f6E == 0) {
+                if (D_8007FC8C == 0) {
+                    initSoundVoices();
                 }
+                D_8007FC8C = 1;
             }
-            if (M2C_FIELD(arg0, s32 *, 0x48) != 0) {
+            if (obj->f48 != 0) {
                 D_80078B00 = 0;
             }
-            if (D_8007280C != 0) {
-                if ((u8) M2C_FIELD(arg0, u8 *, 0x6E) < 4U) {
-                    if (D_8007FC8C == 0) {
-                        initSoundVoices();
-                        D_8007FC8C = 1;
-                    }
+            if (D_8007280C != 0 && obj->f6E < 4) {
+                if (D_8007FC8C == 0) {
+                    initSoundVoices();
+                    D_8007FC8C = 1;
                 }
             }
-            if ((sTwoPlayerMode == 0) && (sSoundPage == 1) && (sLevelIndex == 0xE)) {
-                temp_v0_2 = allocEntity();
-                if (temp_v0_2 != NULL) {
-                    M2C_FIELD(temp_v0_2, s32 *, 0x80) = 0x139;
+            if (sTwoPlayerMode == 0 && sSoundPage == 1 && sLevelIndex == 0xE) {
+                e = allocEntity();
+                if (e != NULL) {
+                    e->f80 = 0x139;
                 }
             }
-            if (M2C_FIELD(arg0, u8 *, 0x6E) == 0) {
+            if (obj->f6E == 0) {
                 D_80078EA8 = 0;
             }
-            if ((D_8007280C != 0) && ((u8) M2C_FIELD(arg0, u8 *, 0x6E) < 4U)) {
+            if (D_8007280C != 0 && obj->f6E < 4) {
                 D_80078EA8 = 0;
-            }
-            goto block_68;
-        }
-        temp_v1_2 = D_8007FC84 + 1;
-        D_8007FC84 = temp_v1_2;
-        if (sTwoPlayerMode != 0) {
-            if (D_80072804 != 0) {
-                var_a2 = (temp_v1_2 < 2U) ^ 1;
-            } else if (D_8007280C != 0) {
-                var_a0 = M2C_FIELD(&D_8007F99C, s32 *, 0) != 0;
-                if (M2C_FIELD(&D_8007F99C, s32 *, 4) != 0) {
-                    var_a0 += 1;
-                }
-                if (M2C_FIELD(&D_8007F99C, s32 *, 8) != 0) {
-                    var_a0 += 1;
-                }
-                if (D_80072808 == 0) {
-                    if (M2C_FIELD(&D_8007F99C, s32 *, 0xC) != 0) {
-                        var_a0 += 1;
-                    }
-                }
-                if ((u32) D_8007FC84 < var_a0) {
-                    var_a2 = 0;
-                }
-            }
-        }
-        if ((((u8) M2C_FIELD(arg0, u8 *, 0x6E) < 4U) && (sTwoPlayerMode == 0)) || (var_a2 != 0)) {
-            if (((u32) sLevelIndex >= 0xFU) && (sTwoPlayerMode == 0)) {
-                sParticleState = 3;
-                sLevelIndex = 0;
-                switch (sSoundPage) {
-                case 1:
-                    var_v0 = 2;
-block_60:
-                    sSoundPage = var_v0;
-                    var_a0_2 = var_v0;
-block_61:
-                    func_80021970(var_a0_2, &sLevelIndex, var_a2);
-                default:
-                    D_8006DF28 = 1;
-                    if ((D_8006DF2C == 0) && (sTwoPlayerMode == 0)) {
-                        func_8002ED44();
-                    }
-                    stopControllerRumble(M2C_FIELD(arg0, u8 *, 0x6E));
-                    return;
-                case 2:
-                    var_v0 = 3;
-                    goto block_60;
-                case 5:
-                    var_a0_2 = 6;
-                    sSoundPage = 6;
-                    D_80071778 = 1;
-                    goto block_61;
-                case 6:
-                    sSoundPage = 7;
-                    sParticleState = 6;
-                    D_8006DF2C = 1;
-                    return;
-                case 3:
-                    var_v0 = 4;
-                    goto block_60;
-                case 4:
-                    var_v0 = 5;
-                    goto block_60;
-                }
-            } else {
-                temp_v0_3 = allocEntity();
-                if (temp_v0_3 != NULL) {
-                    M2C_FIELD(temp_v0_3, s32 *, 0x80) = 0x40A;
-                }
             }
         } else {
-block_68:
-            stopControllerRumble(M2C_FIELD(arg0, u8 *, 0x6E));
-            releaseEntity(arg0);
+            D_8007FC84 += flag;
+            if (sTwoPlayerMode != 0) {
+                if (D_80072804 != 0) {
+                    flag ^= D_8007FC84 < 2;
+                } else if (D_8007280C != 0) {
+                    count = D_8007F99C[0] != 0;
+                    if (D_8007F99C[1] != 0) {
+                        count++;
+                    }
+                    if (D_8007F99C[2] != 0) {
+                        count++;
+                    }
+                    if (D_80072808 == 0 && D_8007F99C[3] != 0) {
+                        count++;
+                    }
+                    if (D_8007FC84 < count) {
+                        flag = 0;
+                    }
+                }
+            }
+            if ((obj->f6E < 4 && sTwoPlayerMode == 0) || flag != 0) {
+                if (sLevelIndex >= 0xF && sTwoPlayerMode == 0) {
+                    sParticleState = 3;
+                    sLevelIndex = 0;
+                    switch (sSoundPage) {
+                    case 1:
+                        func_80021970(sSoundPage = 2);
+                        break;
+                    case 2:
+                        func_80021970(sSoundPage = 3);
+                        break;
+                    case 5:
+                        page = 6;
+                        sSoundPage = page;
+                        D_80071778 = 1;
+                        func_80021970(page);
+                        break;
+                    case 6:
+                        sSoundPage = 7;
+                        sParticleState = 6;
+                        D_8006DF2C = 1;
+                        return;
+                    case 3:
+                        func_80021970(sSoundPage = 4);
+                        break;
+                    case 4:
+                        func_80021970(sSoundPage = 5);
+                        break;
+                    }
+                    D_8006DF28 = 1;
+                    if (D_8006DF2C == 0 && sTwoPlayerMode == 0) {
+                        func_8002ED44();
+                    }
+                    stopControllerRumble(obj->f6E);
+                    return;
+                }
+                e = allocEntity();
+                if (e != NULL) {
+                    e->f80 = 0x40A;
+                }
+                return;
+            }
         }
+        stopControllerRumble(obj->f6E);
+        releaseEntity(obj);
     }
 }

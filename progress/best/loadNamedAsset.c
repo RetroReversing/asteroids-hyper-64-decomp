@@ -55,16 +55,16 @@ extern s32 D_8006DFD0;
 extern s32 D_8006DFD4;
 extern s32 D_8006DFD8;
 extern s32 D_8006DFDC;
-extern u32 D_8006DFE0;
-extern M2C_UNK D_8006DFE4;
+extern u32 sTextureEntryCount;
+extern M2C_UNK sMaskImageCount;
 extern s32 D_8006DFFC;
 extern s32 D_8006E000;
 extern s32 D_8006E004;
 extern s32 D_8006E008;
 extern s32 sAssetHeap;
 extern M2C_UNK D_800F21C0;
-extern M2C_UNK D_800FDC30;
-extern u8 D_800FDD38;
+extern M2C_UNK sMaskImages;
+extern u8 sTextureEntries;
 extern M2C_UNK D_B00C8008;
 
 u32 loadNamedAsset(u8 *arg0, s32 *arg1, s32 arg2) {
@@ -176,7 +176,7 @@ u32 loadNamedAsset(u8 *arg0, s32 *arg1, s32 arg2) {
     sp141C = 0;
     sp1420 = 0;
     sp1424 = 0;
-    sp1434 = D_8006DFE0;
+    sp1434 = sTextureEntryCount;
     if ((s32) &D_80000530 & 3) {
         do {
             M2C_FIELD(var_t0, u8 *, 0) = M2C_UNALIGNED32(M2C_FIELD(var_a3, M2C_UNK *, 0));
@@ -209,8 +209,8 @@ u32 loadNamedAsset(u8 *arg0, s32 *arg1, s32 arg2) {
     var_s1 = 0;
     sp1440 = 0;
     sp143C = D_8006E008;
-    if (D_8006DFE0 != 0) {
-        var_s0 = &D_800FDD38;
+    if (sTextureEntryCount != 0) {
+        var_s0 = &sTextureEntries;
 loop_10:
         if (strCompare(var_s0, arg0) == 0) {
             var_s3 = 1;
@@ -218,7 +218,7 @@ loop_10:
         } else {
             var_s1 += 1;
             var_s0 += 0x18;
-            if (var_s1 < (u32) D_8006DFE0) {
+            if (var_s1 < (u32) sTextureEntryCount) {
                 goto loop_10;
             }
         }
@@ -411,38 +411,38 @@ block_47:
         } else {
             func_80058EC0((u8 *) temp_fp_2, spB0, sp1428);
         }
-        func_80058CF0((D_8006DFE0 * 0x18) + &D_800FDD38, arg0);
+        func_80058CF0((sTextureEntryCount * 0x18) + &sTextureEntries, arg0);
         if (sp1410 == 0) {
-            M2C_FIELD(((D_8006DFE0 * 0x18) + &D_800FDD38), u8 *, 0xC) = unksp1423;
-            M2C_FIELD(((D_8006DFE0 * 0x18) + &D_800FDD38), u8 *, 0xD) = unksp1427;
-            M2C_FIELD(((D_8006DFE0 * 0x18) + &D_800FDD38), s8 *, 0xE) = 0x10;
-            M2C_FIELD(((D_8006DFE0 * 0x18) + &D_800FDD38), s8 *, 0xF) = 0;
-            M2C_FIELD(((D_8006DFE0 * 0x18) + &D_800FDD38), s32 *, 0x10) = temp_fp_2;
+            M2C_FIELD(((sTextureEntryCount * 0x18) + &sTextureEntries), u8 *, 0xC) = unksp1423;
+            M2C_FIELD(((sTextureEntryCount * 0x18) + &sTextureEntries), u8 *, 0xD) = unksp1427;
+            M2C_FIELD(((sTextureEntryCount * 0x18) + &sTextureEntries), s8 *, 0xE) = 0x10;
+            M2C_FIELD(((sTextureEntryCount * 0x18) + &sTextureEntries), s8 *, 0xF) = 0;
+            M2C_FIELD(((sTextureEntryCount * 0x18) + &sTextureEntries), s32 *, 0x10) = temp_fp_2;
             func_8000FCC4((u16 *) temp_fp_2, sp1420 * sp1424);
             D_8006DFFC += 0x800;
         } else {
-            M2C_FIELD(((D_8006DFE0 * 0x18) + &D_800FDD38), u8 *, 0xC) = unksp1423;
-            M2C_FIELD(((D_8006DFE0 * 0x18) + &D_800FDD38), u8 *, 0xD) = unksp1427;
-            M2C_FIELD(((D_8006DFE0 * 0x18) + &D_800FDD38), u8 *, 0xE) = unksp141F;
-            M2C_FIELD(((D_8006DFE0 * 0x18) + &D_800FDD38), s8 *, 0xF) = 0;
-            temp_a1_3 = (D_8006DFE0 * 0x18) + &D_800FDD38;
+            M2C_FIELD(((sTextureEntryCount * 0x18) + &sTextureEntries), u8 *, 0xC) = unksp1423;
+            M2C_FIELD(((sTextureEntryCount * 0x18) + &sTextureEntries), u8 *, 0xD) = unksp1427;
+            M2C_FIELD(((sTextureEntryCount * 0x18) + &sTextureEntries), u8 *, 0xE) = unksp141F;
+            M2C_FIELD(((sTextureEntryCount * 0x18) + &sTextureEntries), s8 *, 0xF) = 0;
+            temp_a1_3 = (sTextureEntryCount * 0x18) + &sTextureEntries;
             M2C_FIELD(temp_a1_3, s32 *, 0x10) = temp_fp_2;
             func_8000E0F8((u8 *) temp_fp_2, temp_a1_3);
             D_8006DFFC += sp1428;
             if (sp142C == 0) {
-                M2C_FIELD(((D_8006DFE0 * 0x18) + &D_800FDD38), s8 *, 0xF) = addAssetSlot((s32) var_s7, sp141C);
+                M2C_FIELD(((sTextureEntryCount * 0x18) + &sTextureEntries), s8 *, 0xF) = addAssetSlot((s32) var_s7, sp141C);
             } else {
-                M2C_FIELD(((D_8006DFE0 * 0x18) + &D_800FDD38), u8 *, 0xF) = unksp1433;
+                M2C_FIELD(((sTextureEntryCount * 0x18) + &sTextureEntries), u8 *, 0xF) = unksp1433;
             }
         }
         if (sp1414 != 0) {
-            M2C_FIELD(((D_8006DFE0 * 0x18) + &D_800FDD38), s8 *, 0x14) = 1;
+            M2C_FIELD(((sTextureEntryCount * 0x18) + &sTextureEntries), s8 *, 0x14) = 1;
         } else {
-            M2C_FIELD(((D_8006DFE0 * 0x18) + &D_800FDD38), s8 *, 0x14) = 0;
+            M2C_FIELD(((sTextureEntryCount * 0x18) + &sTextureEntries), s8 *, 0x14) = 0;
         }
-        M2C_FIELD(((D_8006DFE0 * 0x18) + &D_800FDD38), s8 *, 0x15) = 0;
-        sp1440 = D_8006DFE0;
-        D_8006DFE0 += 1;
+        M2C_FIELD(((sTextureEntryCount * 0x18) + &sTextureEntries), s8 *, 0x15) = 0;
+        sp1440 = sTextureEntryCount;
+        sTextureEntryCount += 1;
         if (sp1410 == 0) {
             D_8006DFD8 += var_s3_3;
         } else {
@@ -483,7 +483,7 @@ loop_81:
         M2C_FIELD((temp_s0_4 + 1), s8 *, 1) = 0;
         temp_v0_5 = findAssetEntry(((u32) (&D_800F21C0 + 0xF) >> 4) * 0x10, &sp12C0);
         if (temp_v0_5 == NULL) {
-            M2C_FIELD(((sp1434 * 0x18) + &D_800FDD38), s8 *, 0x14) = 0;
+            M2C_FIELD(((sp1434 * 0x18) + &sTextureEntries), s8 *, 0x14) = 0;
         } else {
             temp_s2_5 = M2C_FIELD(temp_v0_5, u32 *, 0x24);
             temp_a1_4 = M2C_FIELD(temp_v0_5, u32 *, 0x20);
@@ -502,9 +502,9 @@ loop_81:
             temp_v1_9 = temp_s0_5 >> 0x10;
             temp_s0_6 = temp_a2 + (((temp_v1_9 & 0xFF) << 8) + (temp_v1_9 >> 8));
             decompressAsset(temp_s4_4, temp_fp_3, temp_a2);
-            *(s32 *)((M2C_FIELD(&D_8006DFE4, s32 *, 0) * 4) + &D_800FDC30) = temp_fp_3;
-            M2C_FIELD(((sp1434 * 0x18) + &D_800FDD38), u8 *, 0x15) = (u8) M2C_FIELD(&D_8006DFE4, u8 *, 3);
-            M2C_FIELD(&D_8006DFE4, s32 *, 0) = (s32) (M2C_FIELD(&D_8006DFE4, s32 *, 0) + 1);
+            *(s32 *)((M2C_FIELD(&sMaskImageCount, s32 *, 0) * 4) + &sMaskImages) = temp_fp_3;
+            M2C_FIELD(((sp1434 * 0x18) + &sTextureEntries), u8 *, 0x15) = (u8) M2C_FIELD(&sMaskImageCount, u8 *, 3);
+            M2C_FIELD(&sMaskImageCount, s32 *, 0) = (s32) (M2C_FIELD(&sMaskImageCount, s32 *, 0) + 1);
             D_8006DFDC += temp_s0_6;
             D_8006E000 += temp_s0_6;
         }

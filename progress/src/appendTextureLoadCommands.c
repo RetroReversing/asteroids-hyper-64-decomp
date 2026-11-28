@@ -19,30 +19,31 @@ typedef struct {
     unsigned char used;
     unsigned char maskIndex;
     char pad16[2];
-} Entry800104F4;
+} TextureEntry;
 
 extern char D_10000B8[];
-extern u32 D_8006DFE0;
-extern u32 D_8006DFE4;
+extern u32 sMaskImageCount;
+extern u32 sTextureEntryCount;
 extern s32 D_8006E034;
 extern s32 D_8006E038;
-extern unsigned int D_800FDC30[];
-extern Entry800104F4 D_800FDD38[];
+extern unsigned int sMaskImages[];
+extern TextureEntry sTextureEntries[];
 
-Gfx *func_800104F4(Gfx *gfx, u32 index, s32 *loaded) {
-    Entry800104F4 *entry;
+/* Appends the RDP commands that load texture entry 'index' (its image plus a mask image) to the display list at gfx. Sets *loaded to 1 on success, 0 if the entry is unused or out of range; returns the advanced display list pointer. */
+Gfx *appendTextureLoadCommands(Gfx *gfx, u32 index, s32 *loaded) {
+    TextureEntry *entry;
     u8 mask;
 
-    if (index >= D_8006DFE0) {
+    if (index >= sTextureEntryCount) {
         return gfx;
     }
-    entry = &D_800FDD38[index];
+    entry = &sTextureEntries[index];
     if (entry->used == 0) {
         *loaded = 0;
         return gfx;
     }
     mask = entry->maskIndex;
-    if (mask >= D_8006DFE4) {
+    if (mask >= sMaskImageCount) {
         *loaded = 0;
         return gfx;
     }
@@ -61,7 +62,7 @@ Gfx *func_800104F4(Gfx *gfx, u32 index, s32 *loaded) {
         gDPPipeSync(gfx++);
         gDPSetTile(gfx++, 0, 2, 8, 0, 0, 0, 2, 0, 0, 2, 0, 0);
         gDPSetTileSize(gfx++, 0, 0, 0, 124, 124);
-        gDPSetTextureImage(gfx++, 4, 2, 1, D_800FDC30[mask]);
+        gDPSetTextureImage(gfx++, 4, 2, 1, *(unsigned int *)((mask << 2) + (int)&sMaskImages[0]));
         gDPSetTile(gfx++, 4, 2, 0, 0x100, 7, 0, 2, 0, 0, 2, 0, 0);
         gDPLoadSync(gfx++);
         gDPLoadBlock(gfx++, 7, 0, 0, 511, 512);

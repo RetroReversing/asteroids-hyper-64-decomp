@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void * memSet(void *, s32, u32); /* matched callee */
-s32 *func_800104F4(s32 *, s32, s32 *, u32);         /* extern */
+s32 *appendTextureLoadCommands(s32 *, s32, s32 *, u32);         /* extern */
 M2C_UNK func_8001A620(); /* extern */
 M2C_UNK guPosition(s32, s32, s32, s32, f32, f32, f32, f32); /* extern */
 extern f32 D_80001AA0;
@@ -198,7 +198,7 @@ void func_8001D5BC(M2C_UNK *arg0) {
                 gDisplayListPtr = temp_a0_2;
                 sSceneMatrixIndex = temp_a3;
                 (((Rec_func_8001D5BC_temp_t0 *) temp_t0)->m4) = (s32) (sSceneLights + temp_v0 + 0x80000000);
-                gDisplayListPtr = func_800104F4(temp_a0_2, var_s2 - 1, &sp50, temp_a3);
+                gDisplayListPtr = appendTextureLoadCommands(temp_a0_2, var_s2 - 1, &sp50, temp_a3);
                 if (sp50 != 0) {
                     sRenderStateMask = 0;
                     temp_v0_2 = sParticleVtx + (sParticleVtxCount * 0x10);

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initSegmentedActor();                            /* extern */
-M2C_UNK func_80039404();                            /* extern */
+M2C_UNK advanceEntityAnimation();                            /* extern */
 M2C_UNK updateHomingShot();                            /* extern */
 M2C_UNK func_800395C0();                            /* extern */
 M2C_UNK updateBouncingPart();                            /* extern */
@@ -24,7 +24,7 @@ M2C_UNK updateSeekingActor();                            /* extern */
 M2C_UNK updateEntityAnimation();                            /* extern */
 M2C_UNK updateTwinGunPod();                            /* extern */
 M2C_UNK func_80039FAC();                            /* extern */
-M2C_UNK func_8003A698();                            /* extern */
+M2C_UNK updateFadeTimerEntity();                            /* extern */
 M2C_UNK updateShipUnlockEntity();                            /* extern */
 M2C_UNK updateFadingDebris();                            /* extern */
 M2C_UNK func_8003A824();                            /* extern */
@@ -62,7 +62,7 @@ M2C_UNK func_8003A824();                            /* extern */
         updateEntityAnimation();
         return;
     case 9:
-        func_80039404();
+        advanceEntityAnimation();
         return;
     case 10:
         updateTwinGunPod();
@@ -77,7 +77,7 @@ M2C_UNK func_8003A824();                            /* extern */
         updateShipUnlockEntity();
         return;
     case 14:
-        func_8003A698();
+        updateFadeTimerEntity();
         return;
     case 11:
         func_8003A824();

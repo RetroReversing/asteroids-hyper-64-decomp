@@ -10,7 +10,7 @@ typedef struct {
 extern s32 gAudioVoiceCount;
 extern Ent65D4C *gAudioVoices;
 
-s32 func_80065D4C(s32 id) {
+s32 getAudioVoiceLevel(s32 id) {
     s32 index;
     Ent65D4C *channel;
 

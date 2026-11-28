@@ -35,7 +35,7 @@ s16 angleSin(s16);
 s16 angleCos(s16);
 s16 vectorToAngle(s32, s32);
 s32 nextRandom(void);
-extern s32 D_8006E9D0, D_8006E9D4, sSlideReverse, bossWarningTimer, bossWarningBlinkTimer, D_8006E9E4, D_8006E9E8, D_8006E9EC, D_8006E9F0, D_8006E9F4, sBombTimer, D_8006E9FC;
+extern s32 D_8006E9D0, D_8006E9D4, sSlideReverse, bossWarningTimer, bossWarningBlinkTimer, D_8006E9E4, sShotsFired, D_8006E9EC, sShotPattern, D_8006E9F4, sBombTimer, D_8006E9FC;
 
 /* Re-initializes an object when it respawns: waits out its respawn delay, then
  * clears its motion, places it at the spawn point, sets its velocity from the
@@ -79,9 +79,9 @@ void initRespawnedObj(Obj15AF0 *obj) {
     D_8006E9D4 = 0;
     bossWarningTimer = 0;
     bossWarningBlinkTimer = 0;
-    D_8006E9E8 = 0;
+    sShotsFired = 0;
     D_8006E9EC = 0;
-    D_8006E9F0 = 0;
+    sShotPattern = 0;
     D_8006E9F4 = 0;
     sBombTimer = 0;
     obj->x0 = -0x61A8;

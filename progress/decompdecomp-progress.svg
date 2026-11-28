@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title desc">
-<title id="title">1,065 / 1,139 functions matched (93.5%)</title>
+<title id="title">1,069 / 1,139 functions matched (93.9%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="340" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">n64</text>
-<text x="20" y="59" font-size="16">1,065 / 1,139 functions matched (93.5%)</text>
+<text x="20" y="59" font-size="16">1,069 / 1,139 functions matched (93.9%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="748.025" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="750.834" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 1,065</text>
+<text x="36" y="118" font-size="13">Matched: 1,069</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 74</text>
+<text x="236" y="118" font-size="13">Attempt: 70</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 0</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -131,8 +131,8 @@
 <g><title>func_8000B6A4: {&#x27;attempt&#x27;: 1}</title>
 <rect x="390.000" y="160" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8000B6F4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="400.000" y="160" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8000B6F4: {&#x27;matched&#x27;: 1}</title>
+<rect x="400.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>allocScreenBuffers: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="160" width="8.000" height="8" fill="#238636"/>
@@ -251,8 +251,8 @@
 <g><title>func_8000FD60: {&#x27;attempt&#x27;: 1}</title>
 <rect x="790.000" y="160" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_800104F4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="800.000" y="160" width="8.000" height="8" fill="#bf8700"/>
+<g><title>appendTextureLoadCommands: {&#x27;matched&#x27;: 1}</title>
+<rect x="800.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>rumbleThreadMain: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="160" width="8.000" height="8" fill="#238636"/>
@@ -491,8 +491,8 @@
 <g><title>spawnAlertBurst: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80015EF8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="800.000" y="170" width="8.000" height="8" fill="#bf8700"/>
+<g><title>spawnAlertShot: {&#x27;matched&#x27;: 1}</title>
+<rect x="800.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateLaunchingActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="170" width="8.000" height="8" fill="#238636"/>
@@ -1268,7 +1268,7 @@
 <g><title>reflectActorAtBounds: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80039404: {&#x27;matched&#x27;: 1}</title>
+<g><title>advanceEntityAnimation: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateHomingShot: {&#x27;matched&#x27;: 1}</title>
@@ -1301,7 +1301,7 @@
 <g><title>func_80039FAC: {&#x27;attempt&#x27;: 1}</title>
 <rect x="290.000" y="210" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8003A698: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateFadeTimerEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateShipUnlockEntity: {&#x27;matched&#x27;: 1}</title>
@@ -2168,8 +2168,8 @@
 <g><title>updateRisingSpark: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004B578: {&#x27;attempt&#x27;: 1}</title>
-<rect x="790.000" y="240" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8004B578: {&#x27;matched&#x27;: 1}</title>
+<rect x="790.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004B5E0: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="240" width="8.000" height="8" fill="#238636"/>
@@ -3173,7 +3173,7 @@
 <g><title>func_80065CE8: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80065D4C: {&#x27;matched&#x27;: 1}</title>
+<g><title>getAudioVoiceLevel: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80065DC4: {&#x27;matched&#x27;: 1}</title>

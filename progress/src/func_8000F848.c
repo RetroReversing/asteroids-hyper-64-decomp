@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u32 D_8006DFE0;
-extern char D_800FDD38[];
+extern u32 sTextureEntryCount;
+extern char sTextureEntries[];
 
 u8 func_8000F848(u32 arg0) {
     char *__base_D_800FDD38;
 
-    if (arg0 >= (u32) D_8006DFE0) {
+    if (arg0 >= (u32) sTextureEntryCount) {
         return 0U;
     }
-    __base_D_800FDD38 = D_800FDD38;
+    __base_D_800FDD38 = sTextureEntries;
     return M2C_FIELD(((arg0 * 0x18) + __base_D_800FDD38), u8 *, 0xC);
 }

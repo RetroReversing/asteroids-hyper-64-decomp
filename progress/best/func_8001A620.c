@@ -25,7 +25,7 @@ void projectPointToScreen();
 s32 osVirtualToPhysical(s32); /* matched callee */
 void *func_8000F190();
 void *func_8000FD60();
-void *func_800104F4();
+void *appendTextureLoadCommands();
 s32 drawModel();
 s32 setRenderStateOnce();
 s32 fixedToFloatMatrix();
@@ -1396,7 +1396,7 @@ loop_587:
                                     if (sp164 != 0) {
                                         if (M2C_FIELD((s32)arg0, s32 *, 0x80) == 0x40D) {
                                             sp120 = 0;
-                                            gDisplayListPtr = func_800104F4(gDisplayListPtr, sp160, &sp120);
+                                            gDisplayListPtr = appendTextureLoadCommands(gDisplayListPtr, sp160, &sp120);
                                             if (sp120 != 0) {
                                                 sRenderStateMask = 0;
                                                 goto block_598;

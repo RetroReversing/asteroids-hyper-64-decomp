@@ -1,9 +1,9 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-extern u32 D_8006DFE0;
+extern u32 sTextureEntryCount;
 extern s32 D_8006E034;
 extern u32 D_8006E038;
-extern char D_800FDD38[];
+extern char sTextureEntries[];
 extern char D_800FF8E0[];
 
 void *func_8000F190(void *arg0, u32 arg1) {
@@ -79,7 +79,7 @@ void *func_8000F190(void *arg0, u32 arg1) {
 
     var_s0 = 0;
     var_t9 = 0;
-    if (arg1 < (u32) D_8006DFE0) {
+    if (arg1 < (u32) sTextureEntryCount) {
         if (D_8006E034 != 0) {
             var_v0_2 = arg1 * 2;
             if (D_8006E038 == arg1) {
@@ -89,7 +89,7 @@ void *func_8000F190(void *arg0, u32 arg1) {
         }
         var_v0_2 = arg1 * 2;
 block_5:
-        temp_t8 = ((var_v0_2 + arg1) * 8) + D_800FDD38;
+        temp_t8 = ((var_v0_2 + arg1) * 8) + sTextureEntries;
         temp_v1 = (*(u8 *)((char *)(temp_t8) + 0xC));
         temp_t0 = (*(u8 *)((char *)(temp_t8) + 0xF));
         switch (temp_v1) {                          /* switch 1 */

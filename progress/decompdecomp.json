@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795827891.3347042,
- "revision": 2709,
+ "saved_at": 1795828689.222807,
+ "revision": 2721,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -2086,7 +2086,7 @@
   },
   "242328:2147722904": {
    "vram": 2147722904,
-   "function": "func_8003A698",
+   "function": "updateFadeTimerEntity",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -3481,7 +3481,7 @@
   },
   "237572:2147718148": {
    "vram": 2147718148,
-   "function": "func_80039404",
+   "function": "advanceEntityAnimation",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5097,7 +5097,7 @@
   },
   "420172:2147900748": {
    "vram": 2147900748,
-   "function": "func_80065D4C",
+   "function": "getAudioVoiceLevel",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -5934,28 +5934,18 @@
   },
   "69876:2147550452": {
    "vram": 2147550452,
-   "function": "func_800104F4",
-   "toolchain": "gcc-2.7.2-kmc",
+   "function": "appendTextureLoadCommands",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
    ]
-  },
-  "431440:2147912016": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "alSynStopVoice",
-   "vram": 2147912016
   }
  },
  "instructions": "",
@@ -5981,6 +5971,7 @@
   "local_source_103079215166": "common_local_source_103079215166.h",
   "local_source_103079215167": "common_local_source_103079215167.h",
   "local_source_103079215169": "common_local_source_103079215169.h",
+  "local_source_103079215183": "common_local_source_103079215183.h",
   "local_source_103079215188": "common_local_source_103079215188.h",
   "local_source_103079215189": "common_local_source_103079215189.h",
   "local_source_103079215199": "common_local_source_103079215199.h",
@@ -6183,8 +6174,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80051EDC_069550": "common_code_80051EDC_069550.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -6374,8 +6364,8 @@
   },
   "func_8000B6F4": {
    "vram": 2147530484,
-   "best_score": 580,
-   "best_by": "permuter-103079215143"
+   "matched_by": "manual-ec76011ca97d456e",
+   "readable": false
   },
   "allocScreenBuffers": {
    "vram": 2147530576,
@@ -6567,10 +6557,10 @@
    "best_score": 27385,
    "best_by": "autopilot"
   },
-  "func_800104F4": {
+  "appendTextureLoadCommands": {
    "vram": 2147550452,
-   "best_score": 15706,
-   "best_by": "manual-d2333142a5ad4493"
+   "matched_by": "manual-d2333142a5ad4493",
+   "readable": true
   },
   "rumbleThreadMain": {
    "vram": 2147551488,
@@ -6967,10 +6957,10 @@
    "matched_by": "manual-47de3e2d3f2b42ae",
    "readable": true
   },
-  "func_80015EF8": {
+  "spawnAlertShot": {
    "vram": 2147573496,
-   "best_score": 5925,
-   "best_by": "autopilot"
+   "matched_by": "manual-943b7eb5cf5c4efc",
+   "readable": true
   },
   "updateLaunchingActor": {
    "vram": 2147574564,
@@ -8257,10 +8247,10 @@
    "matched_by": "manual-83ca4c9bcc724019",
    "readable": true
   },
-  "func_80039404": {
+  "advanceEntityAnimation": {
    "vram": 2147718148,
    "matched_by": "manual-3d4b034eec074908",
-   "readable": false
+   "readable": true
   },
   "updateHomingShot": {
    "vram": 2147718268,
@@ -8312,10 +8302,10 @@
    "best_score": 5090,
    "best_by": "permuter-103079215536"
   },
-  "func_8003A698": {
+  "updateFadeTimerEntity": {
    "vram": 2147722904,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "updateShipUnlockEntity": {
    "vram": 2147723024,
@@ -8670,7 +8660,7 @@
   "updateGrowingPhase": {
    "vram": 2147746280,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "updateShrinkingPhase": {
    "vram": 2147746400,
@@ -9759,8 +9749,8 @@
   },
   "func_8004B578": {
    "vram": 2147792248,
-   "best_score": 220,
-   "best_by": "permuter-103079215828"
+   "matched_by": "manual-939a8ca565b1497b",
+   "readable": false
   },
   "func_8004B5E0": {
    "vram": 2147792352,
@@ -9815,7 +9805,7 @@
   "updateFadeWithStep": {
    "vram": 2147794484,
    "matched_by": "manual-8a8d041f9fd84b2e",
-   "readable": false
+   "readable": true
   },
   "dispatchFadeEntityState": {
    "vram": 2147794604,
@@ -10199,8 +10189,8 @@
   },
   "func_800536B8": {
    "vram": 2147825336,
-   "best_score": 4375,
-   "best_by": "autopilot"
+   "best_score": 2390,
+   "best_by": "manual-c4ae172823c24d20"
   },
   "updateLatchActor": {
    "vram": 2147826388,
@@ -11217,7 +11207,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80065D4C": {
+  "getAudioVoiceLevel": {
    "vram": 2147900748,
    "matched_by": "manual-55dab9e199c9443c",
    "readable": false
@@ -12068,6 +12058,7 @@
   "restoreModelLoadState": "local_source_103079215166",
   "func_8000E0F8": "local_source_103079215167",
   "resetObjectPools": "local_source_103079215169",
+  "appendTextureLoadCommands": "local_source_103079215183",
   "tickRumbleTimer": "local_source_103079215188",
   "initAllRumblePaks": "local_source_103079215189",
   "func_800119E8": "local_source_103079215199",
@@ -12134,7 +12125,7 @@
   "beginFadeState": "local_source_103079215516",
   "setEntityFrameRange": "local_source_103079215522",
   "reflectActorAtBounds": "local_source_103079215525",
-  "func_80039404": "local_source_103079215526",
+  "advanceEntityAnimation": "local_source_103079215526",
   "func_800395C0": "local_source_103079215528",
   "updateFadingDebris": "local_source_103079215539",
   "spawnEffectFromEntity": "local_source_103079215554",
@@ -12257,7 +12248,7 @@
   "initHardware": "local_source_103079216117",
   "loadEnvelopeByIndex": "local_source_103079216131",
   "func_800658D0": "local_source_103079216144",
-  "func_80065D4C": "local_source_103079216165",
+  "getAudioVoiceLevel": "local_source_103079216165",
   "stepChannelSequence": "local_source_103079216171",
   "updateVoicePitch": "local_source_103079216174",
   "stepVoiceEnvelope": "local_source_103079216176",
@@ -12741,7 +12732,7 @@
    "status": "open"
   },
   {
-   "name": "func_800104F4",
+   "name": "appendTextureLoadCommands",
    "vram": 2147550452,
    "size": 1024,
    "status": "open"
@@ -13233,7 +13224,7 @@
    "status": "open"
   },
   {
-   "name": "func_80015EF8",
+   "name": "spawnAlertShot",
    "vram": 2147573496,
    "size": 1068,
    "status": "open"
@@ -14799,7 +14790,7 @@
    "status": "open"
   },
   {
-   "name": "func_80039404",
+   "name": "advanceEntityAnimation",
    "vram": 2147718148,
    "size": 120,
    "status": "open"
@@ -14865,7 +14856,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003A698",
+   "name": "updateFadeTimerEntity",
    "vram": 2147722904,
    "size": 120,
    "status": "open"
@@ -18615,7 +18606,7 @@
    "status": "open"
   },
   {
-   "name": "func_80065D4C",
+   "name": "getAudioVoiceLevel",
    "vram": 2147900748,
    "size": 120,
    "status": "open"
@@ -20135,6 +20126,12 @@
    "kind": "func"
   },
   {
+   "name": "appendTextureLoadCommands",
+   "address": 2147550452,
+   "size": 1024,
+   "kind": "func"
+  },
+  {
    "name": "rumbleThreadMain",
    "address": 2147551488,
    "size": 224,
@@ -20396,6 +20393,12 @@
    "name": "spawnAlertBurst",
    "address": 2147573132,
    "size": 364,
+   "kind": "func"
+  },
+  {
+   "name": "spawnAlertShot",
+   "address": 2147573496,
+   "size": 1068,
    "kind": "func"
   },
   {
@@ -21317,6 +21320,12 @@
    "kind": "func"
   },
   {
+   "name": "advanceEntityAnimation",
+   "address": 2147718148,
+   "size": 120,
+   "kind": "func"
+  },
+  {
    "name": "updateHomingShot",
    "address": 2147718268,
    "size": 324,
@@ -21362,6 +21371,12 @@
    "name": "updateTwinGunPod",
    "address": 2147720200,
    "size": 932,
+   "kind": "func"
+  },
+  {
+   "name": "updateFadeTimerEntity",
+   "address": 2147722904,
+   "size": 120,
    "kind": "func"
   },
   {
@@ -23891,6 +23906,12 @@
    "kind": "func"
   },
   {
+   "name": "getAudioVoiceLevel",
+   "address": 2147900748,
+   "size": 120,
+   "kind": "func"
+  },
+  {
    "name": "processAudioEvent",
    "address": 2147900980,
    "size": 128,
@@ -24521,6 +24542,18 @@
    "kind": "data"
   },
   {
+   "name": "sTextureEntryCount",
+   "address": 2147934176,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "sMaskImageCount",
+   "address": 2147934180,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "sSlotCount",
    "address": 2147934184,
    "size": 4,
@@ -24667,6 +24700,18 @@
   {
    "name": "bossWarningBlinkTimer",
    "address": 2147936736,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "sShotsFired",
+   "address": 2147936744,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "sShotPattern",
+   "address": 2147936752,
    "size": 4,
    "kind": "data"
   },
@@ -25793,6 +25838,18 @@
    "kind": "data"
   },
   {
+   "name": "sMaskImages",
+   "address": 2148523056,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sTextureEntries",
+   "address": 2148523320,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "sAssetRomBase",
    "address": 2955497992,
    "size": 0,
@@ -25986,6 +26043,16 @@
    "source": "match"
   },
   {
+   "address": 2147934176,
+   "type": "u32",
+   "source": "match"
+  },
+  {
+   "address": 2147934180,
+   "type": "u32",
+   "source": "match"
+  },
+  {
    "address": 2147934184,
    "type": "s32",
    "source": "match"
@@ -26103,6 +26170,16 @@
   {
    "address": 2147936736,
    "type": "u32",
+   "source": "match"
+  },
+  {
+   "address": 2147936744,
+   "type": "u32",
+   "source": "match"
+  },
+  {
+   "address": 2147936752,
+   "type": "s32",
    "source": "match"
   },
   {
@@ -26407,7 +26484,7 @@
   },
   {
    "address": 2148006140,
-   "type": "u32[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -26642,12 +26719,12 @@
   },
   {
    "address": 2148400780,
-   "type": "s32",
+   "type": "u16 *",
    "source": "match"
   },
   {
    "address": 2148400788,
-   "type": "s32",
+   "type": "u16 *",
    "source": "match"
   },
   {
@@ -26923,6 +27000,16 @@
   {
    "address": 2148522944,
    "type": "M2C_UNK",
+   "source": "match"
+  },
+  {
+   "address": 2148523056,
+   "type": "unsigned int[]",
+   "source": "match"
+  },
+  {
+   "address": 2148523320,
+   "type": "TextureEntry[]",
    "source": "match"
   },
   {

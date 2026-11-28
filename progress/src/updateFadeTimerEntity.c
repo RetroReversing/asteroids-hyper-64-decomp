@@ -17,20 +17,20 @@ M2C_UNK releaseEntity(void *);                      /* extern */
 extern s32 D_80075F60;
 extern s32 playerScores;
 
-void func_8003A698(void *arg0) {
-    s32 temp_v0;
-    s8 temp_v0_2;
+/* Advances the entity's fade timer, sets its colour channels from the fade level, and when the timer runs out releases the entity and awards 2000 points. */ void updateFadeTimerEntity(void *entity) {
+    s32 tick;
+    s8 fadeLevel;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x34) + 1;
-    M2C_FIELD(arg0, s32 *, 0x34) = temp_v0;
-    M2C_FIELD(arg0, s32 *, 0x30) = (s32) (temp_v0 >> 2);
+    tick = M2C_FIELD(entity, s32 *, 0x34) + 1;
+    M2C_FIELD(entity, s32 *, 0x34) = tick;
+    M2C_FIELD(entity, s32 *, 0x30) = (s32) (tick >> 2);
     updateStepRemainder();
-    temp_v0_2 = 0x78 - M2C_FIELD(arg0, u8 *, 0x37);
-    M2C_FIELD(arg0, s8 *, 0x73) = temp_v0_2;
-    M2C_FIELD(arg0, s8 *, 0x72) = temp_v0_2;
-    M2C_FIELD(arg0, s8 *, 0x71) = temp_v0_2;
-    if (M2C_FIELD(arg0, u8 *, 0x6F) != 0) {
-        releaseEntity(arg0);
+    fadeLevel = 0x78 - M2C_FIELD(entity, u8 *, 0x37);
+    M2C_FIELD(entity, s8 *, 0x73) = fadeLevel;
+    M2C_FIELD(entity, s8 *, 0x72) = fadeLevel;
+    M2C_FIELD(entity, s8 *, 0x71) = fadeLevel;
+    if (M2C_FIELD(entity, u8 *, 0x6F) != 0) {
+        releaseEntity(entity);
         D_80075F60 = 0;
         playerScores += 0x7D0;
     }

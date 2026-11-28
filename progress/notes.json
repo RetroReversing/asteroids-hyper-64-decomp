@@ -886,6 +886,14 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:c2b06e311525b305bd72bb33f51e8e3d45d1f9207503ae996297670bb48fdae9"
  },
  {
+  "function": "alSynStopVoice",
+  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 124-byte function fingerprint 8df89180a1d0a570a88ff0002b9658e36efd520c; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1795257250.908799,
+  "score_before": null,
+  "score_after": null
+ },
+ {
   "function": "alSynStartVoice",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 148-byte function fingerprint b6797613d4ac91295d60294380304995023a1419; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
@@ -3373,11 +3381,28 @@
   "score_after": 280
  },
  {
-  "function": "alSynStopVoice",
-  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 124-byte function fingerprint 8df89180a1d0a570a88ff0002b9658e36efd520c; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
-  "by": "autopilot",
-  "created_at": 1795257250.908799,
-  "score_before": null,
-  "score_after": null
+  "function": "func_80051EDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: claimed in error, the task asked for a different kind of function. No compiles.",
+  "by": "manual-ec76011ca97d456e",
+  "created_at": 1795827949.919199,
+  "score_before": 5565,
+  "score_after": 5565
+ },
+ {
+  "function": "driveThreadMain",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed from the target bytes: the extent holds two functions (second prologue at 0x8000AA24). Not workable until the boundary is split. No compiles.",
+  "by": "manual-ec76011ca97d456e",
+  "created_at": 1795828018.239916,
+  "score_before": 4357,
+  "score_after": 4357
+ },
+ {
+  "function": "func_80031E90",
+  "text": "Built with SN, not KMC: compiler_experiments trial bd398eaee9b70e9b8b2e (sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32) scores 835 (revision 7bfaa33a2f177a9ed610; KMC best 3530). Start from that source (get_compiler_trial), not from the m2c goto form. What it took: every loop written `for (;;) { if (c) goto done; ... } done:` (continue as goto to a label before the step); separate counters for the second loop; `p0 = &table[i]` slot pointers in loop 1; `tri = &out[count]` first in loop 2's body; integer-first address sums; `(s16)x > clip->max`. Left: (1) guard: target `lw a0; lw t6; beqz a0; move v0,zero`, ours loads the model into v0 and gets `bnez; move s3,a2; j; move v0,0` (tried early return, goto fail, nested if, result variable u16/u32, reusing the obj parameter); (2) loop-1 header `move v0,v1; addiu v1,v0,8; move t3,v1; move t5,0`; (3) registers/order in the second loop's body. No point repeating those spellings.",
+  "by": "manual-b12f2820ce13471d",
+  "created_at": 1795828438.4970381,
+  "score_before": 7065,
+  "score_after": 3530,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:0671bf94c8bf97d6824aa686664c2a094014657584556a00c301e5802404a41f"
  }
 ]

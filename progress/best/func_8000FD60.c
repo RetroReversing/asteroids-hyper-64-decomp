@@ -18,10 +18,10 @@ extern char D_80000854[];
 extern char D_80000860[];
 extern char D_80000870[];
 extern char D_80000880[];
-extern u32 D_8006DFE0;
+extern u32 sTextureEntryCount;
 extern s32 D_8006E034;
 extern u32 D_8006E038;
-extern char D_800FDD38[];
+extern char sTextureEntries[];
 extern char D_800FF8E0[];
 
 void *func_8000FD60(void *arg0, u32 arg1, s32 arg2) {
@@ -99,8 +99,8 @@ void *func_8000FD60(void *arg0, u32 arg1, s32 arg2) {
     var_s5 = arg1;
     var_s4 = 0;
     var_s3 = 0;
-    if (var_s5 < (u32) D_8006DFE0) {
-        temp_s2 = (var_s5 * 0x18) + D_800FDD38;
+    if (var_s5 < (u32) sTextureEntryCount) {
+        temp_s2 = (var_s5 * 0x18) + sTextureEntries;
         if (strCompare(temp_s2, D_8000084C) == 0) {
             var_s5 = (arg2 & 0xFF) + 0x76;
         } else if (strCompare(temp_s2, D_80000854) == 0) {
@@ -121,7 +121,7 @@ void *func_8000FD60(void *arg0, u32 arg1, s32 arg2) {
         }
         var_v0_2 = var_s5 * 2;
 block_16:
-        temp_s2_2 = ((var_v0_2 + var_s5) * 8) + D_800FDD38;
+        temp_s2_2 = ((var_v0_2 + var_s5) * 8) + sTextureEntries;
         temp_v1 = M2C_FIELD(temp_s2_2, u8 *, 0xC);
         temp_t0 = M2C_FIELD(temp_s2_2, u8 *, 0xF);
         switch (temp_v1) {                          /* switch 1 */
