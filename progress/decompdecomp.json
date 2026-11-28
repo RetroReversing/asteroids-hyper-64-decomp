@@ -5967,6 +5967,22 @@
    "timeout": 20,
    "function": "func_8004EB10",
    "vram": 2147805968
+  },
+  "327204:2147807780": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_8004F224",
+   "vram": 2147807780
   }
  },
  "instructions": "",
@@ -10078,8 +10094,8 @@
   },
   "func_8004F224": {
    "vram": 2147807780,
-   "best_score": 675,
-   "best_by": "permuter-103079215890"
+   "matched_by": "manual-92b231d719e8427b",
+   "readable": false
   },
   "initAutoShieldLabel": {
    "vram": 2147807936,
