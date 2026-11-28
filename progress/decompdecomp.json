@@ -5955,6 +5955,22 @@
     "-mhard-float",
     "-mfp64"
    ]
+  },
+  "303328:2147783904": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_800494E0",
+   "vram": 2147783904
   }
  },
  "instructions": "",
@@ -6186,7 +6202,8 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h"
+  "local_source_103079216336": "common_local_source_103079216336.h",
+  "code_80036BD0": "common_code_80036BD0.h"
  },
  "functions": {
   "disableInterrupts": {
