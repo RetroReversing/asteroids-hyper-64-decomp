@@ -86392,6 +86392,106 @@
    "vram": 2147689744,
    "unit": "code_8002D944",
    "mode": "rom"
+  },
+  "func_80031050": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
+   },
+   "symbols_sha256": "9ffe7ee32dec1a21fc4ecf6a226026f7c15acbbf88ca09ede90f9bfc17b5e8c7",
+   "recorded_at": 1795826153.79478,
+   "attempt_id": 103079240390,
+   "source_sha256": "bc42a11bdbe4c4ee1b50fd5d839ace64ccdf32a13050ec4d87a8f94a56916b54",
+   "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp32"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe",
+     "game_code": "NAHE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
+     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
+    "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
+   },
+   "target_sha256": "9f2001d4bb52fa949610232e88111306e0cc516bc73a2ca77f5a6d9b4d671679",
+   "relocations_sha256": "bcc761b422ef5d8287aa77661b126eae585136a3c9d25f929106dbc650e3a3a7",
+   "vram": 2147684432,
+   "unit": "code_8002D944",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -87445,7 +87545,8 @@
   "24a22cd95b8fdcbb0b167ed5e798f2d5c66c8f98f06562485cfa46353f9d119f": "extern s16 D_8006DE78[];\nextern s16 D_800DFE80;\nextern s16 D_800DFE82;\nextern s16 D_800DFE84;\nextern s16 D_800DFE86;\nextern s16 D_800DFE88;\nextern s16 D_800DFE90;\nvoid func_8000BB70(s16 arg0, s16 arg1) {\n    D_8006DE78[0] = arg0 * 2;\n    D_8006DE78[4] = arg0 * 2;\n    D_8006DE78[1] = arg1 * 2;\n    D_8006DE78[5] = arg1 * 2;\n    D_800DFE86 = D_800DFE80 = D_8006DE78[0] >> 2;\n    D_800DFE88 = D_800DFE82 = D_8006DE78[1] >> 2;\n    D_800DFE84 = D_8006DE78[2] >> 2;\n    D_800DFE90 = D_8006DE78[6] >> 2;\n}\n",
   "4f552cbee2fcb2e1b748138663f73f87e50910d7c1a2839ea69dc84161b823eb": "typedef struct {\n    char pad0[0x18];\n    s32 unk18;\n    char pad1C[0x4];\n    s32 type;\n    char pad24[0x2C];\n} Spawn332EC;\ntypedef struct {\n    char pad0[0x40];\n    s32 unk40;\n    char pad44[0x18];\n    Spawn332EC *spawn;\n    char pad60[0x20];\n    s32 type;\n    char pad84[0x2];\n    u8 owner;\n} Obj332EC;\ntypedef struct {\n    char pad0[0x14];\n    u32 count;\n} Level332EC;\n\nvoid *allocEntity(void);\nvoid setRandomEntityVelocity(void *);\nvoid placeOnRandomOpenEdge(void *);\nextern s32 D_80072800;\nextern s32 D_80072804;\nextern s32 D_80072808;\nextern s32 D_8007280C;\nextern s32 D_80075E00;\nextern s32 D_80075E04;\nextern s32 D_80075E08;\nextern s32 D_80075E0C;\nextern s32 D_80075E20;\nextern u8 sEnemyCounts[];\nextern Level332EC *D_80078D40;\nextern Spawn332EC *D_80078D50;\nextern u8 sTwoPlayerMode;\nextern s32 sSoundPage;\n\nvoid func_800332EC(void) {\n    u16 i;\n    u8 player;\n    s32 type;\n    Obj332EC *obj;\n\n    player = 0;\n    D_80075E00 = 0;\n    D_80075E04 = 0;\n    D_80075E08 = 0;\n    D_80075E0C = 0;\n    i = 0;\n    while (1) {\n        if (i >= D_80078D40->count) {\n            break;\n        }\n        type = D_80078D50[i].type;\n        obj = allocEntity();\n        if (obj != NULL) {\n            obj->type = type;\n            obj->spawn = &D_80078D50[i];\n            if (sSoundPage == 5) {\n                obj->unk40 = obj->spawn->unk18;\n            } else if (sTwoPlayerMode != 0) {\n                obj->unk40 = obj->spawn->unk18;\n            }\n            setRandomEntityVelocity(obj);\n            placeOnRandomOpenEdge(obj);\n            if (D_80072800 != 0) {\n                if (D_80072804 != 0) {\n                    obj->owner = player;\n                    if (player == 0) {\n                        D_80075E00++;\n                    } else if (player == 1) {\n                        D_80075E04++;\n                    }\n                    player++;\n                    if (player >= 2) {\n                        player = 0;\n                    }\n                    D_80075E08 = 1;\n                    D_80075E0C = 1;\n                } else if (D_80072808 != 0) {\n                    obj->owner = player;\n                    if (player == 0) {\n                        D_80075E00++;\n                    } else if (player == 1) {\n                        D_80075E04++;\n                    } else if (player == 2) {\n                        D_80075E08++;\n                    }\n                    player++;\n                    if (player >= 3) {\n                        player = 0;\n                    }\n                    D_80075E0C = 1;\n                } else if (D_8007280C != 0) {\n                    obj->owner = player;\n                    if (player == 0) {\n                        D_80075E00++;\n                    } else if (player == 1) {\n                        D_80075E04++;\n                    } else if (player == 2) {\n                        D_80075E08++;\n                    } else if (player == 3) {\n                        D_80075E0C++;\n                    }\n                    player++;\n                    if (player >= 4) {\n                        player = 0;\n                    }\n                }\n            }\n            switch (obj->type) {\n            case 0x130:\n            case 0x138:\n                if (sSoundPage == 5) {\n                    obj->type = 0x138;\n                } else {\n                    sEnemyCounts[0]++;\n                }\n                break;\n            case 0x12E:\n                D_80075E20++;\n                break;\n            case 0x135:\n                D_80075E20++;\n                break;\n            case 0x12C:\n                sEnemyCounts[0]++;\n                break;\n            case 0x136:\n                sEnemyCounts[0]++;\n                break;\n            case 0x137:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13A:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13B:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13C:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13D:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13E:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13F:\n                sEnemyCounts[0]++;\n                break;\n            case 0x140:\n                sEnemyCounts[0]++;\n                break;\n            }\n        }\n        i++;\n    }\n}\n",
   "855910226a1e1de94a3a05530126b368fc35c725184ccda22f5e0221dafaa601": "extern char D_80005E10[];\ns32 sprintf();\ns32 loadNamedAsset();\n\nvoid func_80037440(s32 arg0, u8 count) {\n    char name[0x38];\n    s32 size;\n    s32 i;\n\n    i = 0;\n    while (1) {\n        if ((u16) i >= count) break;\n        sprintf(name, D_80005E10, arg0, (u16) i);\n        size = 0;\n        loadNamedAsset(name, &size, 0);\n        i++;\n    }\n}\n",
-  "7f74a99258f8e537cb7338a067da80929d27743141ceb786ba56476f1ce7a433": "\nvoid func_80032510(void *arg0, s32 *arg1) {\n    f32 (*mf)[4] = arg0;\n    s32 i, j;\n    u32 *ai, *af;\n    u32 a, b;\n    u32 e1, e2;\n\n    ai = (u32 *) arg1;\n    af = ai + 8;\n\n    for (i = 0; i < 4; i++) {\n        for (j = 0; j < 2; j++) {\n            a = *ai;\n            b = *af++;\n            e1 = (a & 0xFFFF0000) | (b >> 16);\n            e2 = ((a << 16) & 0xFFFF0000) | (b & 0xFFFF);\n            mf[i][j * 2] = (f32) (s32) e1 * (1.0f / 65536.0f);\n            mf[i][j * 2 + 1] = (f32) (s32) e2 * (1.0f / 65536.0f);\n            ai++;\n        }\n    }\n}\n"
+  "7f74a99258f8e537cb7338a067da80929d27743141ceb786ba56476f1ce7a433": "\nvoid func_80032510(void *arg0, s32 *arg1) {\n    f32 (*mf)[4] = arg0;\n    s32 i, j;\n    u32 *ai, *af;\n    u32 a, b;\n    u32 e1, e2;\n\n    ai = (u32 *) arg1;\n    af = ai + 8;\n\n    for (i = 0; i < 4; i++) {\n        for (j = 0; j < 2; j++) {\n            a = *ai;\n            b = *af++;\n            e1 = (a & 0xFFFF0000) | (b >> 16);\n            e2 = ((a << 16) & 0xFFFF0000) | (b & 0xFFFF);\n            mf[i][j * 2] = (f32) (s32) e1 * (1.0f / 65536.0f);\n            mf[i][j * 2 + 1] = (f32) (s32) e2 * (1.0f / 65536.0f);\n            ai++;\n        }\n    }\n}\n",
+  "bc42a11bdbe4c4ee1b50fd5d839ace64ccdf32a13050ec4d87a8f94a56916b54": "typedef struct { u32 w0; u32 w1; } GfxCmd;\ntypedef struct { s16 ob[3]; u16 flag; s16 tc[2]; u8 cn[4]; } Vtx;\ntypedef struct {\n    s16 x;\n    s16 y;\n    u8 pad4[0x10];\n    u8 alpha;\n    u8 pad15[3];\n    s32 type;\n} Particle;\n\nextern GfxCmd *gDisplayListPtr;\nextern s32 D_8006DF60;\nextern s32 D_8006DE58;\nextern u32 D_80071758;\nextern Vtx *D_8007175C;\nextern s32 D_80071760;\nextern u32 sSceneMatrixIndex;\nextern s32 D_80072800;\nextern Particle sParticlePool[];\nextern Vtx *sAssetHeap;\nextern Vtx *D_80083AB4;\nextern u8 D_F2128[];\n\nvoid func_80021BD0(s32);\n\nvoid func_80031050(void) {\n    f32 pos[3];\n    u16 i;\n    Particle *p;\n    Vtx *v;\n    u8 r, g, b, a;\n\n    if (D_8006DF60 == 0 && D_80071758 < 0x176C && D_80072800 == 0) {\n        p = sParticlePool;\n        if (sSceneMatrixIndex < 0x80) {\n        if (D_8006DE58 == 0) {\n            D_8007175C = sAssetHeap;\n        } else {\n            D_8007175C = D_80083AB4;\n        }\n        func_80021BD0(4);\n        D_80071760 = 0;\n        {\n            GfxCmd *cmd = gDisplayListPtr++;\n            cmd->w0 = 0xE7000000;\n            cmd->w1 = 0;\n        }\n        {\n            GfxCmd *cmd = gDisplayListPtr++;\n            cmd->w0 = 0xE200001C;\n            cmd->w1 = 0x504240;\n        }\n        {\n            GfxCmd *cmd = gDisplayListPtr++;\n            cmd->w0 = 0xDA380003;\n            cmd->w1 = (u32) D_F2128;\n        }\n        i = 0;\n        while (1) {\n            if (i == 500) {\n                break;\n            }\n            if (p->type != 0) {\n                pos[0] = p->x / 1.8f;\n                pos[1] = -(f32) p->y / 1.8f;\n                r = 0;\n                g = 0;\n                b = 0;\n                a = p->alpha;\n                if (p->type == 5 || p->type == 7) {\n                    r = 0xFF;\n                    g = 0xFF;\n                    b = 0xFF;\n                } else if (p->type == 6) {\n                    r = 0;\n                    g = 0xFF;\n                }\n                v = &D_8007175C[D_80071758];\n                v->ob[0] = pos[0] + -30.0f;\n                v->ob[1] = pos[1] + 30.0f;\n                v->ob[2] = 0;\n                v->cn[0] = r;\n                v->cn[1] = g;\n                v->cn[2] = b;\n                v->cn[3] = a;\n                v++;\n                v->ob[0] = pos[0] + 30.0f;\n                v->ob[1] = pos[1] + 30.0f;\n                v->ob[2] = 0;\n                v->cn[0] = r;\n                v->cn[1] = g;\n                v->cn[2] = b;\n                v->cn[3] = a;\n                v++;\n                v->ob[0] = pos[0] + 30.0f;\n                v->ob[1] = pos[1] + -30.0f;\n                v->ob[2] = 0;\n                v->cn[0] = r;\n                v->cn[1] = g;\n                v->cn[2] = b;\n                v->cn[3] = a;\n                v++;\n                v->ob[0] = pos[0] + -30.0f;\n                v->ob[1] = pos[1] + -30.0f;\n                v->ob[2] = 0;\n                v->cn[0] = r;\n                v->cn[1] = g;\n                v->cn[2] = b;\n                v->cn[3] = a;\n                {\n                    GfxCmd *cmd = gDisplayListPtr++;\n                    cmd->w0 = 0x01004008;\n                    cmd->w1 = (u32) &D_8007175C[D_80071758] + 0x80000000;\n                }\n                D_80071758 += 4;\n                if (D_80071758 >= 0x176C) {\n                    return;\n                }\n                {\n                    GfxCmd *cmd = gDisplayListPtr++;\n                    cmd->w0 = 0x06000402;\n                    cmd->w1 = 0x00040006;\n                }\n            }\n            i++;\n            p++;\n        }\n    }\n    }\n}\n"
  },
  "headers": {
   "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643": "/* context.h for Asteroids Hyper 64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795826133.575674,
- "revision": 2664,
+ "saved_at": 1795826155.371028,
+ "revision": 2665,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5851,7 +5851,8 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ]
+   ],
+   "timeout": 20
   },
   "204688:2147685264": {
    "vram": 2147685264,
@@ -7759,8 +7760,8 @@
   },
   "func_80031050": {
    "vram": 2147684432,
-   "best_score": 12471,
-   "best_by": "autopilot"
+   "matched_by": "manual-609568d41473488d",
+   "readable": false
   },
   "func_80031390": {
    "vram": 2147685264,
