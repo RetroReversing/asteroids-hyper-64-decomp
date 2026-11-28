@@ -17,7 +17,7 @@ M2C_UNK setSoundPageMatrices();                            /* extern */
 M2C_UNK hiscore_refresh_all();                            /* extern */
 M2C_UNK loadBootAssets();                            /* extern */
 M2C_UNK func_8004723C();                            /* extern */
-M2C_UNK func_80048490();                            /* extern */
+M2C_UNK resetEffectPools();                            /* extern */
 M2C_UNK startPageSounds();                            /* extern */
 extern s32 D_8006DF60;
 extern s32 D_800728E4;
@@ -39,7 +39,7 @@ extern s32 D_80078E9C;
         }
         D_80078E9C = 0;
     }
-    func_80048490();
+    resetEffectPools();
     startPageSounds();
     setSoundPageMatrices();
     sParticleState = 1;

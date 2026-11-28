@@ -16,11 +16,11 @@ M2C_UNK activateEnemy();                            /* extern */
 M2C_UNK updateActorCycleFrame();                            /* extern */
 M2C_UNK destroyEnemyEntity();                            /* extern */
 
-void func_800444E8(void *arg0) {
-    u8 temp_v1;
+/* Dispatches an enemy to its update for its current state: 0 activates it, 1 cycles its animation frame, 2 destroys it. */ void dispatchEnemyState(void *enemy) {
+    u8 state;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    state = M2C_FIELD(enemy, u8 *, 0x78);
+    switch (state) {                              /* irregular */
     case 0:
         activateEnemy();
         return;

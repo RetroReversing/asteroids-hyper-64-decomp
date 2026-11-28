@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795830253.549939,
- "revision": 2745,
+ "saved_at": 1795830486.7275362,
+ "revision": 2748,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -2641,7 +2641,7 @@
   },
   "299152:2147779728": {
    "vram": 2147779728,
-   "function": "func_80048490",
+   "function": "resetEffectPools",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5561,8 +5561,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "242576:2147723152": {
    "vram": 2147723152,
@@ -5657,13 +5656,11 @@
   "139716:2147620292": {
    "vram": 2147620292,
    "function": "func_800215C4",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O1"
+    "-mips2",
+    "-O2"
    ]
   },
   "381456:2147862032": {
@@ -6006,6 +6003,7 @@
   "local_source_103079215331": "common_local_source_103079215331.h",
   "local_source_103079215332": "common_local_source_103079215332.h",
   "local_source_103079215339": "common_local_source_103079215339.h",
+  "local_source_103079215348": "common_local_source_103079215348.h",
   "local_source_103079215357": "common_local_source_103079215357.h",
   "local_source_103079215363": "common_local_source_103079215363.h",
   "local_source_103079215376": "common_local_source_103079215376.h",
@@ -7377,8 +7375,8 @@
   },
   "func_800215C4": {
    "vram": 2147620292,
-   "best_score": 390,
-   "best_by": "autopilot"
+   "matched_by": "manual-8d1e4ca7256b40b4",
+   "readable": false
   },
   "func_80021610": {
    "vram": 2147620368,
@@ -9080,10 +9078,10 @@
    "matched_by": "manual-b45fc6fca7de4b72",
    "readable": true
   },
-  "func_800444E8": {
+  "dispatchEnemyState": {
    "vram": 2147763432,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "launchAfterDelay": {
    "vram": 2147763548,
@@ -9515,10 +9513,10 @@
    "matched_by": "manual-321b5d83c16344a9",
    "readable": false
   },
-  "func_80048490": {
+  "resetEffectPools": {
    "vram": 2147779728,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80048504": {
    "vram": 2147779844,
@@ -10047,8 +10045,8 @@
   },
   "func_8004EA50": {
    "vram": 2147805776,
-   "best_score": 105,
-   "best_by": "manual-194c562752bc41df"
+   "matched_by": "manual-194c562752bc41df",
+   "readable": false
   },
   "func_8004EAC0": {
    "vram": 2147805888,
@@ -12096,6 +12094,7 @@
   "getModelRadius": "local_source_103079215331",
   "readAssetCount": "local_source_103079215332",
   "multiplyFixedMatrices": "local_source_103079215339",
+  "func_800215C4": "local_source_103079215348",
   "stepSoundPageCycle": "local_source_103079215357",
   "func_80022BD4": "local_source_103079215363",
   "func_80027DD8": "local_source_103079215376",
@@ -15790,7 +15789,7 @@
    "status": "open"
   },
   {
-   "name": "func_800444E8",
+   "name": "dispatchEnemyState",
    "vram": 2147763432,
    "size": 116,
    "status": "open"
@@ -16312,7 +16311,7 @@
    "status": "open"
   },
   {
-   "name": "func_80048490",
+   "name": "resetEffectPools",
    "vram": 2147779728,
    "size": 116,
    "status": "open"
@@ -22176,6 +22175,12 @@
    "kind": "func"
   },
   {
+   "name": "dispatchEnemyState",
+   "address": 2147763432,
+   "size": 116,
+   "kind": "func"
+  },
+  {
    "name": "launchAfterDelay",
    "address": 2147763548,
    "size": 200,
@@ -22407,6 +22412,12 @@
    "name": "applyVelocity",
    "address": 2147779664,
    "size": 64,
+   "kind": "func"
+  },
+  {
+   "name": "resetEffectPools",
+   "address": 2147779728,
+   "size": 116,
    "kind": "func"
   },
   {
@@ -26454,7 +26465,7 @@
   },
   {
    "address": 2147966912,
-   "type": "Entity *",
+   "type": "M2C_UNK *",
    "source": "match"
   },
   {
@@ -26554,7 +26565,7 @@
   },
   {
    "address": 2147984480,
-   "type": "char[]",
+   "type": "M2C_UNK",
    "source": "match"
   },
   {

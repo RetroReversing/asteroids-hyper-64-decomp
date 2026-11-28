@@ -22,7 +22,7 @@ extern M2C_UNK sParticlePool;
 extern s32 gActiveEffectCount;
 extern s32 D_8007FA3C;
 
-void func_80048490(void) {
+/* Clears the entity and particle pools and the effect counters when a new sound page starts. */ void resetEffectPools(void) {
     D_80075FA8 = 0;
     D_80075FA4 = 0;
     gActiveEffectCount = 0;
