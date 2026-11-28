@@ -16,7 +16,7 @@ M2C_UNK initEnemyActor();                            /* extern */
 M2C_UNK func_8004E3B0();                            /* extern */
 M2C_UNK updateTimedPhase();                            /* extern */
 
-void func_8004E56C(void *arg0) {
+void dispatchTimedEffectState(void *arg0) {
     u8 temp_v1;
 
     temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
