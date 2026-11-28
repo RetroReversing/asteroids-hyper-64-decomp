@@ -34,49 +34,50 @@ extern u8 D_800F9EB8[];
 extern u8 sRumbleMsgQueue[];
 extern u8 sRumbleReady[];
 
-void queueRumbleCommand(s32 arg0, s16 arg1, s32 arg2) {
+/* Queues a rumble effect for a pad (remapped to a connected slot) if it is enabled and ready; a rumble value of 1 or 2 is sent to the pad and duration is stored for the timer. */
+void queueRumbleCommand(s32 padSlot, s16 rumbleCmd, s32 duration) {
     s32 *temp_v1;
     s32 temp_a0;
     s32 var_a3;
 
     var_a3 = 1;
     if (D_8006DF60 == 0) {
-        if (arg0 == 1) {
+        if (padSlot == 1) {
             if (D_800F0F0C[1] == 0) {
-                if (D_800F0F0C[2] == arg0) {
-                    arg0 = 2;
-                } else if (D_800F0F0C[3] == arg0) {
-                    arg0 = 3;
+                if (D_800F0F0C[2] == padSlot) {
+                    padSlot = 2;
+                } else if (D_800F0F0C[3] == padSlot) {
+                    padSlot = 3;
                 }
             }
-        } else if ((arg0 == 2) && (D_800F0F0C[2] == 0)) {
+        } else if ((padSlot == 2) && (D_800F0F0C[2] == 0)) {
             if (D_800F0F0C[3] == 1) {
-                arg0 = 3;
+                padSlot = 3;
             }
         }
         D_800F9EB8[0] = D_8007292F;
         D_800F9EB8[1] = D_80072933;
         D_800F9EB8[2] = D_80072937;
         D_800F9EB8[3] = D_8007293B;
-        if ((D_800F9EB8[arg0] != 1) && (sRumbleReady[arg0] != 0)) {
-            temp_a0 = arg1 & 0xFFFF;
+        if ((D_800F9EB8[padSlot] != 1) && (sRumbleReady[padSlot] != 0)) {
+            temp_a0 = rumbleCmd & 0xFFFF;
             if (D_8006DFA0 == 0) {
                 if (temp_a0 == 1) {
-                    if (D_800F9050[arg0] != temp_a0) {
-                        D_800F9050[arg0] = temp_a0;
+                    if (D_800F9050[padSlot] != temp_a0) {
+                        D_800F9050[padSlot] = temp_a0;
                     } else {
                         goto block_20;
                     }
                 } else if (temp_a0 == 2) {
-                    stopControllerRumble(arg0);
+                    stopControllerRumble(padSlot);
 block_20:
                     var_a3 = 0;
                 }
                 if (var_a3 != 0) {
-                    sRumbleDuration[arg0] = arg2;
-                    sRumbleElapsed[arg0] = 0;
-                    D_8006E040.type = arg1;
-                    D_8006E040.slot = arg0;
+                    sRumbleDuration[padSlot] = duration;
+                    sRumbleElapsed[padSlot] = 0;
+                    D_8006E040.type = rumbleCmd;
+                    D_8006E040.slot = padSlot;
                     osSendMesg(sRumbleMsgQueue, &D_8006E040, 1);
                 }
             }

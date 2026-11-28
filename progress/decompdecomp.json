@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795827160.822596,
- "revision": 2690,
+ "saved_at": 1795827231.231052,
+ "revision": 2692,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5959,6 +5959,22 @@
    "timeout": 20,
    "function": "buildPositionMatrix",
    "vram": 2147571248
+  },
+  "71328:2147551904": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "queueRumbleCommand",
+   "vram": 2147551904
   }
  },
  "instructions": "",
@@ -6593,7 +6609,7 @@
   "queueRumbleCommand": {
    "vram": 2147551904,
    "matched_by": "manual-d5358c5b5f8b4baa",
-   "readable": false
+   "readable": true
   },
   "tickRumbleTimer": {
    "vram": 2147552328,
