@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK initSegmentedActor();                            /* extern */
 M2C_UNK advanceEntityAnimation();                            /* extern */
 M2C_UNK updateHomingShot();                            /* extern */
-M2C_UNK func_800395C0();                            /* extern */
+M2C_UNK updateWaitForBounce();                            /* extern */
 M2C_UNK updateBouncingPart();                            /* extern */
 M2C_UNK updateEnemyMotion();                            /* extern */
 M2C_UNK updateEnemyAimAndFrame();                            /* extern */
@@ -41,7 +41,7 @@ M2C_UNK updateFadeMoveEntity();                            /* extern */
         updateHomingShot();
         return;
     case 2:
-        func_800395C0();
+        updateWaitForBounce();
         return;
     case 3:
         updateBouncingPart();

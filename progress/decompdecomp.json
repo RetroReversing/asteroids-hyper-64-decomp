@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795834632.071573,
- "revision": 2798,
+ "saved_at": 1795834911.023813,
+ "revision": 2800,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -2367,8 +2367,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "255088:2147735664": {
    "vram": 2147735664,
@@ -3392,7 +3391,7 @@
   },
   "238016:2147718592": {
    "vram": 2147718592,
-   "function": "func_800395C0",
+   "function": "updateWaitForBounce",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -4448,8 +4447,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "344272:2147824848": {
    "vram": 2147824848,
@@ -6195,8 +6193,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_8000F114": "common_code_8000F114.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -7361,8 +7358,8 @@
   },
   "func_8001E440": {
    "vram": 2147607616,
-   "best_score": 18861,
-   "best_by": "permuter-103079215342"
+   "best_score": 10,
+   "best_by": "manual-f11b0d7976194c4d"
   },
   "func_8001E8A0": {
    "vram": 2147608736,
@@ -8279,10 +8276,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800395C0": {
+  "updateWaitForBounce": {
    "vram": 2147718592,
    "matched_by": "manual-0ca1b7d00c8841d7",
-   "readable": false
+   "readable": true
   },
   "updateBouncingPart": {
    "vram": 2147718700,
@@ -10236,8 +10233,8 @@
   },
   "func_80053F28": {
    "vram": 2147827496,
-   "best_score": 5043,
-   "best_by": "permuter-103079215921"
+   "best_score": 780,
+   "best_by": "manual-6ab5db0e226c47f3"
   },
   "func_80054530": {
    "vram": 2147829040,
@@ -12153,7 +12150,7 @@
   "setEntityFrameRange": "local_source_103079215522",
   "reflectActorAtBounds": "local_source_103079215525",
   "advanceEntityAnimation": "local_source_103079215526",
-  "func_800395C0": "local_source_103079215528",
+  "updateWaitForBounce": "local_source_103079215528",
   "updateFadingDebris": "local_source_103079215539",
   "updateFadeMoveEntity": "local_source_103079215540",
   "spawnEffectFromEntity": "local_source_103079215554",
@@ -14830,7 +14827,7 @@
    "status": "open"
   },
   {
-   "name": "func_800395C0",
+   "name": "updateWaitForBounce",
    "vram": 2147718592,
    "size": 108,
    "status": "open"
@@ -21444,6 +21441,12 @@
    "kind": "func"
   },
   {
+   "name": "updateWaitForBounce",
+   "address": 2147718592,
+   "size": 108,
+   "kind": "func"
+  },
+  {
    "name": "updateBouncingPart",
    "address": 2147718700,
    "size": 252,
@@ -26907,7 +26910,7 @@
   },
   {
    "address": 2148006172,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
