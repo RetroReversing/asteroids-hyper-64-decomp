@@ -5,15 +5,15 @@ extern s32 D_80078DC4;
 extern s32 playerScores;
 extern s32 D_8007F90C;
 extern s32 sLevelIndex;
-void loadSessionSnapshot(void *arg0)
+/* Restores the session state from a saved snapshot block: score, sound page, and the two setup values (passed to func_8002EEF0 and func_8002EEFC). */ void loadSessionSnapshot(void *snapshot)
 {
-  s32 temp;
-  D_8007F90C = *((s32 *) (((char *) arg0) + 0x10));
+  s32 levelIndex;
+  D_8007F90C = *((s32 *) (((char *) snapshot) + 0x10));
   sLevelIndex = 0;
-  playerScores = *((s32 *) (((char *) arg0) + 0x14));
-  temp = *((s32 *) (((char *) arg0) + 0x24));
-  sSoundPageValue = *((s32 *) (((char *) arg0) + 0x18));
-  D_80078DC4 = *((s32 *) (((char *) arg0) + 0x20));
-  func_8002EEF0(temp);
-  func_8002EEFC(*((s32 *) (((char *) arg0) + 0x28)));
+  playerScores = *((s32 *) (((char *) snapshot) + 0x14));
+  levelIndex = *((s32 *) (((char *) snapshot) + 0x24));
+  sSoundPageValue = *((s32 *) (((char *) snapshot) + 0x18));
+  D_80078DC4 = *((s32 *) (((char *) snapshot) + 0x20));
+  func_8002EEF0(levelIndex);
+  func_8002EEFC(*((s32 *) (((char *) snapshot) + 0x28)));
 }
