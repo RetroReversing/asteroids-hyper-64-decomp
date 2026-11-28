@@ -1,28 +1,28 @@
-s32 readBits(u8 **arg0, s32 *arg1, s32 *arg2, s32 arg3) {
-    s32 bits;
-    s32 count;
+/* Reads numBits bits MSB-first from a byte stream, keeping the partial byte in bitBuf/bitCount between calls. */ s32 readBits(u8 **srcPtr, s32 *bitBuf, s32 *bitCount, s32 numBits) {
+    s32 buf;
+    s32 bitsLeft;
     s32 result;
-    u8 n = arg3;
+    u8 remaining = numBits;
 
     result = 0;
-    bits = *arg1;
-    count = *arg2;
+    buf = *bitBuf;
+    bitsLeft = *bitCount;
     while (1) {
-        if ((u8)--n == 0xFF) break;
-        if (count == 0) {
-            u8 *p = *arg0;
-            count = 8;
-            bits = *p;
-            *arg0 = p + 1;
+        if ((u8)--remaining == 0xFF) break;
+        if (bitsLeft == 0) {
+            u8 *p = *srcPtr;
+            bitsLeft = 8;
+            buf = *p;
+            *srcPtr = p + 1;
         }
         result *= 2;
-        if (bits & 0x80) {
+        if (buf & 0x80) {
             result += 1;
         }
-        bits *= 2;
-        count -= 1;
+        buf *= 2;
+        bitsLeft -= 1;
     }
-    *arg1 = bits;
-    *arg2 = count;
+    *bitBuf = buf;
+    *bitCount = bitsLeft;
     return result;
 }

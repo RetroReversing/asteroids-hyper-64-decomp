@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795836288.161963,
- "revision": 2816,
+ "saved_at": 1795836425.8420281,
+ "revision": 2817,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5975,6 +5975,22 @@
    "timeout": 20,
    "function": "dmaRomToRamAddr",
    "vram": 2147930432
+  },
+  "96900:2147577476": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "readBits",
+   "vram": 2147577476
   }
  },
  "instructions": "",
@@ -6210,7 +6226,8 @@
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
   "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80051EDC_06DC64": "common_code_80051EDC_06DC64.h"
+  "code_80051EDC_06DC64": "common_code_80051EDC_06DC64.h",
+  "code_8000F114": "common_code_8000F114.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -7051,7 +7068,7 @@
   "readBits": {
    "vram": 2147577476,
    "matched_by": "manual-93929cabb3844b9a",
-   "readable": false
+   "readable": true
   },
   "readVarLength": {
    "vram": 2147577580,
