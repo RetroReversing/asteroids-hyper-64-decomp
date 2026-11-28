@@ -26,7 +26,7 @@ M2C_UNK drawTextString(M2C_UNK, M2C_UNK *, f32 *);   /* extern */
 M2C_UNK func_80015630(f32 *, f32 *, s32 *, void **); /* extern */
 M2C_UNK func_800156C4(M2C_UNK);                     /* extern */
 M2C_UNK func_8001E440(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_800219F8(u8);                          /* extern */
+M2C_UNK setSoundPage(u8);                          /* extern */
 s32 func_80021BC0(M2C_UNK *);                       /* extern */
 M2C_UNK func_80022BD4(M2C_UNK *, M2C_UNK, M2C_UNK, f32, s8 *, s32); /* extern */
 M2C_UNK func_80023340(); /* extern */
@@ -344,7 +344,7 @@ void func_80025454(void) {
     }
     if ((D_8006DF08 == 0) && (D_8006DEF4 == 0) && (D_8006DEF8 == 0)) {
         if (func_80013260() != 0) {
-            func_800219F8(D_8006DFA8);
+            setSoundPage(D_8006DFA8);
             D_8006DF3C = 1;
             D_8006DF14 = 2;
             D_8006DF24 = 1;
@@ -628,7 +628,7 @@ block_12:
         } else {
             if (D_8007282C == 0) {
                 if (func_80013260(0) != 0) {
-                    func_800219F8(D_8006DFA8);
+                    setSoundPage(D_8006DFA8);
                     D_8006DF3C = 1;
                     D_8006DF14 = 2;
                     D_8006DF24 = 1;

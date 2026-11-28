@@ -38,7 +38,7 @@ void * memSet(void *, s32, u32); /* matched callee */
 u16 ** readControllerPorts(void); /* matched callee */
 u16 ** refreshPfsPortState(s32); /* matched callee */
 void setAllSoundsMutedAlt(s32); /* matched callee */
-M2C_UNK func_800219F8(s32);                         /* extern */
+M2C_UNK setSoundPage(s32);                         /* extern */
 M2C_UNK guPosition(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, f32, M2C_UNK, M2C_UNK, f32); /* extern */
 M2C_UNK updateCheatCodeInput(u8);                   /* extern */
 M2C_UNK updateLevelTransition();                    /* extern */
@@ -169,7 +169,7 @@ s32 func_8000CBA0(s32 arg0) {
         D_8006DEF0 = sStateCounter;
     }
     if (D_8006DF40 != 0) {
-        func_800219F8(1);
+        setSoundPage(1);
         D_8006DF40 = 0;
         func_800119A0();
         func_800119E8();
@@ -446,7 +446,7 @@ block_136:
                     D_8007281C = 0;
                     D_80072820 = 0;
                     D_8006DF28 = 1;
-                    func_800219F8(1);
+                    setSoundPage(1);
                     D_8006DF34 = 0;
                     resetObjectPools();
                     if (D_80072800 == 0) {

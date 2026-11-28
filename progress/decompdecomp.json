@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795825289.3908212,
- "revision": 2652,
+ "saved_at": 1795825467.3582,
+ "revision": 2658,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -2296,7 +2296,7 @@
   },
   "269464:2147750040": {
    "vram": 2147750040,
-   "function": "func_80041098",
+   "function": "updateAngledMotion",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5934,22 +5934,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "98672:2147579248": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "isAltActionHeld",
-   "vram": 2147579248
   }
  },
  "instructions": "",
@@ -6174,8 +6158,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_8000F114": "common_code_8000F114.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -7398,10 +7381,10 @@
    "best_score": 200,
    "best_by": "autopilot"
   },
-  "func_800219F8": {
+  "setSoundPage": {
    "vram": 2147621368,
-   "best_score": 565,
-   "best_by": "autopilot"
+   "matched_by": "manual-c167095ca99046fd",
+   "readable": true
   },
   "stepSoundPageCycle": {
    "vram": 2147621504,
@@ -8616,7 +8599,7 @@
   "spawnDeathEffectAndRelease": {
    "vram": 2147743760,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "stepChainSegment": {
    "vram": 2147743884,
@@ -8768,10 +8751,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80041098": {
+  "updateAngledMotion": {
    "vram": 2147750040,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "updateEdgeSpawnWaitVariant": {
    "vram": 2147750164,
@@ -9743,10 +9726,10 @@
    "matched_by": "manual-6081b5105ca14825",
    "readable": true
   },
-  "func_8004B4FC": {
+  "updateRisingSpark": {
    "vram": 2147792124,
    "matched_by": "manual-9a1b2442187741f2",
-   "readable": false
+   "readable": true
   },
   "func_8004B578": {
    "vram": 2147792248,
@@ -13767,7 +13750,7 @@
    "status": "asm"
   },
   {
-   "name": "func_800219F8",
+   "name": "setSoundPage",
    "vram": 2147621368,
    "size": 136,
    "status": "open"
@@ -15411,7 +15394,7 @@
    "status": "open"
   },
   {
-   "name": "func_80041098",
+   "name": "updateAngledMotion",
    "vram": 2147750040,
    "size": 124,
    "status": "open"
@@ -16581,7 +16564,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004B4FC",
+   "name": "updateRisingSpark",
    "vram": 2147792124,
    "size": 124,
    "status": "open"
@@ -20543,6 +20526,12 @@
    "kind": "func"
   },
   {
+   "name": "setSoundPage",
+   "address": 2147621368,
+   "size": 136,
+   "kind": "func"
+  },
+  {
    "name": "stepSoundPageCycle",
    "address": 2147621504,
    "size": 156,
@@ -21629,6 +21618,12 @@
    "kind": "func"
   },
   {
+   "name": "updateAngledMotion",
+   "address": 2147750040,
+   "size": 124,
+   "kind": "func"
+  },
+  {
    "name": "updateEdgeSpawnWaitVariant",
    "address": 2147750164,
    "size": 304,
@@ -22376,6 +22371,12 @@
    "name": "spawnChildPiece",
    "address": 2147791856,
    "size": 268,
+   "kind": "func"
+  },
+  {
+   "name": "updateRisingSpark",
+   "address": 2147792124,
+   "size": 124,
    "kind": "func"
   },
   {

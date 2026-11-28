@@ -2234,7 +2234,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:55e9dcb3c891dfb5e22dcda4e8698d280dcf1acd44ba9100de5a29d62cd595c5"
  },
  {
-  "function": "func_8004B4FC",
+  "function": "updateRisingSpark",
   "text": "Small-model attempt at func_8004B4FC: 12 tries.\n  best 245 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 460 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 460 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 595 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 915 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 245 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 53e0442f643b318f1a53 (not applied).\n12 tries from the saved C (profile 1 score 245). Tried: reordering stores, declaration order, register hints, dropping the register hint, moving the halfword store after the sum (245), explicit copy before the shift (255), loading the bound early (540), inline shift rewrite (770). Plateau at 245 under sn-n64-281; the remaining diff is the regalloc of the counter into $a1 instead of $v1 and the move $v0,$v1 before the shift.",
   "by": "manual-16d4a361299a43dd",
   "created_at": 1795778287.0380712,
@@ -2242,7 +2242,7 @@
   "score_after": 460
  },
  {
-  "function": "func_8004B4FC",
+  "function": "updateRisingSpark",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8004B4FC: 12 tries.\n  best 245 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 460 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 460 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 595 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 915 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 245 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 53e0442f643b318f1a53 (not applied).\n12 tries from the saved C (profile 1 score 245). Tried: reordering stores, declaration order, register hints, dropping the register hint, moving the halfword store after the sum (245), explicit copy before the shift (255), loading the bound early (540), inline shift rewrite (770). Plateau at 245 under sn-n64-281; the remaining diff is the regalloc of the counter into $a1 instead of $v1 and the move $v0,$v1 before the shift.",
   "by": "manual-16d4a361299a43dd",
   "created_at": 1795778287.573555,

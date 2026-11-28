@@ -48,7 +48,7 @@ s32 func_80013880();
 s32 checkSaveFile();
 s32 checkPakSpaceForSave();
 s32 func_8001E440();
-s32 func_800219F8();
+s32 setSoundPage();
 s32 loadShellAsset();
 s32 initControllerState();
 s32 func_8002EFE8();
@@ -2776,7 +2776,7 @@ block_1286:
                                 D_80072800 = 1;
                                 D_80072804 = 1;
                                 D_8006DF3C = 1;
-                                func_800219F8(D_80072824);
+                                setSoundPage(D_80072824);
                                 D_8007293C = 0;
                                 D_800F9EB8 = D_8007292F;
                                 D_800F9EB9 = (u8) D_80072933;
@@ -2801,7 +2801,7 @@ loop_1289:
                                 D_80072800 = 1;
                                 D_8007280C = 1;
                                 D_8006DF3C = 1;
-                                func_800219F8(D_80072824);
+                                setSoundPage(D_80072824);
                                 D_8007293C = 0;
                                 D_800F9EB8 = D_8007292F;
                                 D_800F9EB9 = (u8) D_80072933;
@@ -2829,7 +2829,7 @@ loop_1295:
                                 D_8007280C = 1;
                                 D_80072808 = 1;
                                 D_8006DF3C = 1;
-                                func_800219F8(D_80072824);
+                                setSoundPage(D_80072824);
                                 D_8007293C = 0;
                                 D_800F9EB8 = D_8007292F;
                                 D_800F9EB9 = (u8) D_80072933;

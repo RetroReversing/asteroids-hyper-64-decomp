@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK resetObjectPools();                            /* extern */
-M2C_UNK func_800219F8(M2C_UNK);                     /* extern */
+M2C_UNK setSoundPage(M2C_UNK);                     /* extern */
 extern s32 D_8006DF28;
 extern s32 D_8006DF34;
 extern s32 D_8007281C;
@@ -23,7 +23,7 @@ void func_8002F024(void) {
     D_8007281C = 0;
     D_80072820 = 0;
     D_8006DF28 = 1;
-    func_800219F8(1);
+    setSoundPage(1);
     D_8006DF34 = 0;
     resetObjectPools();
 }

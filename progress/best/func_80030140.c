@@ -26,7 +26,7 @@ void * memSet(void *, s32, u32); /* matched callee */
 void updateMainMenuInput(void); /* matched callee */
 M2C_UNK func_80015630(M2C_UNK *, f32 *, s32 *, void **); /* extern */
 M2C_UNK func_800156C4(M2C_UNK);                     /* extern */
-M2C_UNK func_800219F8(M2C_UNK, s32 *);              /* extern */
+M2C_UNK setSoundPage(M2C_UNK, s32 *);              /* extern */
 M2C_UNK sprintf();              /* extern */
 extern u8 D_80005AAC;
 extern u8 D_80005ABC;
@@ -229,7 +229,7 @@ block_14:
             D_80075C80 = 0;
             D_8006DF38 = 0;
             D_8006DF28 = 1;
-            func_800219F8(1, &D_8006DF38);
+            setSoundPage(1, &D_8006DF38);
             D_8006DF34 = 0;
             D_80075D60 = 1;
             resetObjectPools();

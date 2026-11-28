@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK resetObjectPools();                            /* extern */
 M2C_UNK func_80013168();                            /* extern */
 M2C_UNK func_80017238();                            /* extern */
-M2C_UNK func_800219F8(M2C_UNK);                     /* extern */
+M2C_UNK setSoundPage(M2C_UNK);                     /* extern */
 M2C_UNK func_8002E7FC(s32);                         /* extern */
 extern s32 D_8006DF14;
 extern s32 D_8006DF28;
@@ -47,7 +47,7 @@ extern s32 playerScores;
     D_8007281C = 0;
     D_80072820 = 0;
     D_8006DF28 = 1;
-    func_800219F8(1);
+    setSoundPage(1);
     D_8006DF34 = 0;
     D_80075D60 = 1;
     resetObjectPools();

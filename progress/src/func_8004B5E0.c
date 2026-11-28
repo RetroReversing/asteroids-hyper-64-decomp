@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK spawnChildPiece();                            /* extern */
-M2C_UNK func_8004B4FC();                            /* extern */
+M2C_UNK updateRisingSpark();                            /* extern */
 M2C_UNK func_8004B578();                            /* extern */
 
 void func_8004B5E0(void *arg0) {
@@ -25,7 +25,7 @@ void func_8004B5E0(void *arg0) {
         spawnChildPiece();
         return;
     case 1:
-        func_8004B4FC();
+        updateRisingSpark();
         return;
     case 2:
         func_8004B578();

@@ -1,6 +1,6 @@
 void func_8001373C(void *);
 void loadShellAsset(s32);
-void func_800219F8(s32);
+void setSoundPage(s32);
 s32 initPakDevices(s32);
 extern s32 D_800F9EC8[];
 extern s32 D_8006DF3C, D_8006DF24, sScrollActive, D_8007282C, D_80072828, D_8006DF28, D_8007292C, D_8007293C, D_80072924, D_80072928;
@@ -17,7 +17,7 @@ extern u8 D_800F9EB8, sRumbleReady;
     loadShellAsset(0);
     sTextX = 55.0f;
     sScrollOffset = 190.0f;
-    func_800219F8(D_800F9EC8[6]);
+    setSoundPage(D_800F9EC8[6]);
     D_8006DF28 = 1;
     D_800F9EB8 = D_8007292C;
     if (D_8007292C == 0) {

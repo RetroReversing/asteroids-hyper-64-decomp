@@ -12,7 +12,7 @@ typedef struct {
 } Obj;
 s32 playSoundEffect(s32);
 s32 turnActorTowardTarget();
-void func_80041098(Obj *);
+void updateAngledMotion(Obj *);
 void updateScoreBonusChain(Obj *);
 extern s32 gActorTarget;
 
@@ -21,7 +21,7 @@ void updateFallingBonus(Obj *obj)
 {
     obj->y = obj->prevY;
     turnActorTowardTarget(obj, 0x11, 0, gActorTarget);
-    func_80041098(obj);
+    updateAngledMotion(obj);
     updateScoreBonusChain(obj);
     obj->speed += 0x7A;
     obj->prevY = obj->y;

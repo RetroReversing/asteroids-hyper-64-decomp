@@ -36,7 +36,7 @@ M2C_UNK loadBackgroundPak();                            /* extern */
 M2C_UNK func_8001E440(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8001E8E0();
 M2C_UNK func_800215C4();                            /* extern */
-M2C_UNK func_800219F8(u8);                          /* extern */
+M2C_UNK setSoundPage(u8);                          /* extern */
 M2C_UNK func_80022310();                            /* extern */
 M2C_UNK initPageState(u8, M2C_UNK, s32);            /* extern */
 M2C_UNK osInvalDCache(s32, M2C_UNK);                /* extern */
@@ -93,7 +93,7 @@ extern M2C_UNK D_B02D2B10;
         if ((D_8006DFA4 != 0) || (D_8006DFA0 != 0)) {
             sPadIndex = 0;
             memSet(&sPadButtons, 0, 0x1000U);
-            func_800219F8(D_8006DFA8);
+            setSoundPage(D_8006DFA8);
             if (D_8006DFA0 != 0) {
                 dmaSize = 0x1000;
                 if (D_8006DFA8 == 1) {
