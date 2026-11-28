@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *sSoundBankData;
+extern void *D_800FD8A8;
 
-void *MusPtrBankSetSingle(void *arg0) {
+void *func_80065A90(void *arg0) {
     if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 *, 0x10) < 0)) {
-        sSoundBankData = arg0;
+        D_800FD8A8 = arg0;
     }
-    return sSoundBankData;
+    return D_800FD8A8;
 }

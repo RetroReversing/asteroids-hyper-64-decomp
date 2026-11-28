@@ -5983,6 +5983,19 @@
     "-mhard-float",
     "-mfp32"
    ]
+  },
+  "419472:2147900048": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "MusPtrBankSetSingle",
+   "vram": 2147900048
   }
  },
  "instructions": "",
@@ -6220,7 +6233,8 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h"
+  "local_source_103079216336": "common_local_source_103079216336.h",
+  "code_80051EDC_066690": "common_code_80051EDC_066690.h"
  },
  "functions": {
   "disableInterrupts": {
