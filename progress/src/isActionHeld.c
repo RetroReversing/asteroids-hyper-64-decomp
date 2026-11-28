@@ -6,7 +6,7 @@ extern u8 D_8006EA00;
 extern s32 D_80075D70;
 extern u32 sPadButtons[];
 
-s32 func_80017280(void) {
+/* Returns nonzero while the action button is held for the current player; reads the pad when the game is in pad-input mode, otherwise the per-player flag array. */ s32 isActionHeld(void) {
     if (sStateCounter <= 0) {
         return 0;
     }

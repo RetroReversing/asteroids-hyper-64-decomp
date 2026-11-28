@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795825148.035651,
- "revision": 2644,
+ "saved_at": 1795825167.736038,
+ "revision": 2646,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -4687,8 +4687,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "140928:2147621504": {
    "vram": 2147621504,
@@ -6871,10 +6870,10 @@
    "matched_by": "manual-3229239e55b643e0",
    "readable": true
   },
-  "func_80015030": {
+  "drawModel": {
    "vram": 2147569712,
-   "best_score": 570,
-   "best_by": "manual-9585ced76d7d4ca8"
+   "matched_by": "manual-9585ced76d7d4ca8",
+   "readable": false
   },
   "func_80015310": {
    "vram": 2147570448,
@@ -7036,10 +7035,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80017280": {
+  "isActionHeld": {
    "vram": 2147578496,
    "matched_by": "manual-31446ec9be854e85",
-   "readable": false
+   "readable": true
   },
   "isConfirmPressed": {
    "vram": 2147578620,
@@ -8293,8 +8292,8 @@
   },
   "func_8003A790": {
    "vram": 2147723152,
-   "best_score": 245,
-   "best_by": "permuter-103079215539"
+   "best_score": 160,
+   "best_by": "manual-d6175c837cfa450b"
   },
   "func_8003A824": {
    "vram": 2147723300,
@@ -13120,7 +13119,7 @@
    "status": "open"
   },
   {
-   "name": "func_80015030",
+   "name": "drawModel",
    "vram": 2147569712,
    "size": 736,
    "status": "open"
@@ -13318,7 +13317,7 @@
    "status": "open"
   },
   {
-   "name": "func_80017280",
+   "name": "isActionHeld",
    "vram": 2147578496,
    "size": 124,
    "status": "open"
@@ -20256,6 +20255,12 @@
    "kind": "func"
   },
   {
+   "name": "drawModel",
+   "address": 2147569712,
+   "size": 736,
+   "kind": "func"
+  },
+  {
    "name": "appendDotFillDlist",
    "address": 2147570716,
    "size": 328,
@@ -20391,6 +20396,12 @@
    "name": "setAllSoundsMutedAlt",
    "address": 2147578284,
    "size": 140,
+   "kind": "func"
+  },
+  {
+   "name": "isActionHeld",
+   "address": 2147578496,
+   "size": 124,
    "kind": "func"
   },
   {

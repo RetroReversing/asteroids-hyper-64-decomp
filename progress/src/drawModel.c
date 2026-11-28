@@ -28,7 +28,7 @@ void func_80015380(f32 *);
 
 #define SCENE_MTX ((Mtx *)(sSceneLights + ((sSceneMatrixIndex << 6) + 0xB8)))
 
-GfxCmd *func_80015030(GfxCmd *gdl, Model *model, f32 *rot, f32 *pos, f32 *scale) {
+GfxCmd *drawModel(GfxCmd *gdl, Model *model, f32 *rot, f32 *pos, f32 *scale) {
     Mtx mtx;
     f32 mf[4][4];
     f32 point[3];
@@ -76,7 +76,11 @@ GfxCmd *func_80015030(GfxCmd *gdl, Model *model, f32 *rot, f32 *pos, f32 *scale)
 
     verts = model->verts;
     numLines = model->numLines;
-    vtx = &D_8007175C[D_80071758];
+    {
+        s32 base = D_80071758;
+
+        vtx = &D_8007175C[base];
+    }
     out = vtx;
     for (i = 0; i < numVerts; i++) {
         out->ob[0] = verts->x;
@@ -90,7 +94,7 @@ GfxCmd *func_80015030(GfxCmd *gdl, Model *model, f32 *rot, f32 *pos, f32 *scale)
     {
         GfxCmd *cmd = gDisplayListPtr++;
 
-        cmd->w0 = ((numVerts & 0xFF) << 12) | (((numVerts & 0x7F) << 1) | 0x01000000);
+        cmd->w0 = 0x01000000 | ((u32) (numVerts & 0xFF) << 12) | ((u32) (numVerts & 0x7F) << 1);
         cmd->w1 = (u32) vtx + 0x80000000;
     }
     line = model->lines;
@@ -98,9 +102,10 @@ GfxCmd *func_80015030(GfxCmd *gdl, Model *model, f32 *rot, f32 *pos, f32 *scale)
     while (1) {
         GfxCmd *cmd;
 
-        if (!(i++ < numLines)) {
+        if (!(i < numLines)) {
             break;
         }
+        i++;
         cmd = gDisplayListPtr++;
 
         cmd->w0 = (((line->v0 * 2) & 0xFF) << 16) | (((line->v1 * 2) & 0xFF) << 8) | 0x08000000;

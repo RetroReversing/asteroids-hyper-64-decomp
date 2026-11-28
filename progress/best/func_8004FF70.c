@@ -22,7 +22,7 @@ s16 angleCos(s16); /* matched callee */
 s16 angleSin(s16); /* matched callee */
 void applyVelocity(void *); /* matched callee */
 s32 checkFireInput(void); /* matched callee */
-s32 func_80017280();
+s32 isActionHeld();
 s32 isConfirmPressed();
 s32 func_80017570();
 s32 func_800175EC();
@@ -306,7 +306,7 @@ block_12:
     temp_v1_2 = M2C_FIELD(arg0, u8 *, 0x6E);
     var_s1 = 0;
     if (temp_v1_2 == 0) {
-        if (func_80017280() != 0) {
+        if (isActionHeld() != 0) {
             var_s2 = 1;
         } else {
             var_v0 = isConfirmPressed();

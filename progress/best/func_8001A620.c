@@ -26,7 +26,7 @@ s32 osVirtualToPhysical(s32); /* matched callee */
 void *func_8000F190();
 void *func_8000FD60();
 void *func_800104F4();
-s32 func_80015030();
+s32 drawModel();
 s32 func_80021BD0();
 s32 func_80032510();
 s32 guMtxCatL();
@@ -867,7 +867,7 @@ block_186:
                                     sp20 = D_80001A6C;
                                     sp24 = D_80001A6C;
                                     sp28 = D_80001A6C;
-                                    func_80015030(M2C_PTR_FROM_F32(s32 *, var_fa0), NULL, &D_8006E114, &sp30, &sp40, &sp20);
+                                    drawModel(M2C_PTR_FROM_F32(s32 *, var_fa0), NULL, &D_8006E114, &sp30, &sp40, &sp20);
                                 } else if (temp_v1_11 == 0xC8) {
                                     if (D_8006DF38 == 0) {
                                         temp_v1_12 = temp_t2 + 0x30;
@@ -880,13 +880,13 @@ block_186:
                                         sp20 = D_80001A70;
                                         sp24 = D_80001A70;
                                         sp28 = D_80001A70;
-                                        func_80015030(M2C_PTR_FROM_F32(s32 *, var_fa0), NULL, &D_8006E12C, &sp30, &sp40, &sp20);
+                                        drawModel(M2C_PTR_FROM_F32(s32 *, var_fa0), NULL, &D_8006E12C, &sp30, &sp40, &sp20);
                                         if (D_80071751 == 1) {
                                             if (D_80071750 != 0) {
                                                 sp20 = D_80001A74;
                                                 sp24 = D_80001A74;
                                                 sp28 = D_80001A74;
-                                                func_80015030(NULL, D_8006E144, &sp30, &sp40, &sp20);
+                                                drawModel(NULL, D_8006E144, &sp30, &sp40, &sp20);
                                                 D_80071751 = 0;
                                             }
                                         } else if (D_80071750 != 0) {
@@ -1013,13 +1013,13 @@ block_186:
                                         if (temp_a0_3 == 0xF) {
                                             var_a1 = &D_8006E69C;
 block_262:
-                                            func_80015030(M2C_PTR_FROM_F32(s32 *, var_fa0), NULL, var_a1, &sp30, &sp40);
+                                            drawModel(M2C_PTR_FROM_F32(s32 *, var_fa0), NULL, var_a1, &sp30, &sp40);
                                         }
                                     } else if (temp_v1_11 == 0x25A) {
                                         sp30 = 0.0f;
                                         sp34 = 0.0f;
                                         sp38 = 0.0f;
-                                        func_80015030(M2C_PTR_FROM_F32(s32 *, var_fa0), NULL, &D_8006E6B4, &sp30, &sp40, &sp20);
+                                        drawModel(M2C_PTR_FROM_F32(s32 *, var_fa0), NULL, &D_8006E6B4, &sp30, &sp40, &sp20);
                                     } else if (temp_v1_11 == 0x190) {
                                         sp30 = 0.0f;
                                         sp34 = 0.0f;
@@ -1027,7 +1027,7 @@ block_262:
                                         sp20 = (f32) ((f64) M2C_FIELD((s32)arg0, s16 *, 0xC) * D_80001A88);
                                         sp24 = (f32) ((f64) M2C_FIELD((s32)arg0, s16 *, 0xE) * D_80001A88);
                                         sp28 = (f32) ((f64) M2C_FIELD((s32)arg0, s16 *, 0x10) * D_80001A88);
-                                        func_80015030(M2C_PTR_FROM_F32(s32 *, var_fa0), NULL, &D_8006E15C, &sp30, &sp40, &sp20);
+                                        drawModel(M2C_PTR_FROM_F32(s32 *, var_fa0), NULL, &D_8006E15C, &sp30, &sp40, &sp20);
                                     }
                                 }
                             } else {
