@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *gAudioVoice;
+extern void *volatile gAudioVoice;
 
 void func_80010F9C(void) {
     M2C_FIELD(gAudioVoice, s32 *, 0x14) = 0x2E1;
