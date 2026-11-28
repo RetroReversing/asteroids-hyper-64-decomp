@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795836071.2882922,
- "revision": 2814,
+ "saved_at": 1795836220.008018,
+ "revision": 2815,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5972,6 +5972,19 @@
    "timeout": 20,
    "function": "waitForPiAccessQueue",
    "vram": 2147887412
+  },
+  "429344:2147909920": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "seqCmdPushCallFrame",
+   "vram": 2147909920
   }
  },
  "instructions": "",
@@ -6207,7 +6220,8 @@
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
   "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80051EDC_063534": "common_code_80051EDC_063534.h"
+  "code_80051EDC_063534": "common_code_80051EDC_063534.h",
+  "code_80051EDC_068828": "common_code_80051EDC_068828.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -11483,7 +11497,7 @@
   "seqCmdPushCallFrame": {
    "vram": 2147909920,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "stepActorKeyframe": {
    "vram": 2147910028,
