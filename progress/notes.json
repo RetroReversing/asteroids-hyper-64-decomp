@@ -2136,22 +2136,6 @@
   "score_after": 760
  },
  {
-  "function": "fixedRatioToAngle",
-  "text": "Small-model attempt at func_800481A0: 12 tries.\n  best 40 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 570 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 40 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 08f2b0762734dc5332eb (not applied).\n12 tries, no match. Closest: saved draft under profile 1 (sn-n64-281 -mfp64) at 40; target uses even FP regs ($f2/$f4), which is -mfp32 (own profile, 330). Variants of the mul/div/cast order and temporaries moved the own score to 345-485 or left it at 330; none beat 330 under own. Remaining diff is regalloc under own profile.",
-  "by": "manual-1f728bff82ad4036",
-  "created_at": 1795777665.014299,
-  "score_before": 330,
-  "score_after": 330
- },
- {
-  "function": "fixedRatioToAngle",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800481A0: 12 tries.\n  best 40 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 570 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 40 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 08f2b0762734dc5332eb (not applied).\n12 tries, no match. Closest: saved draft under profile 1 (sn-n64-281 -mfp64) at 40; target uses even FP regs ($f2/$f4), which is -mfp32 (own profile, 330). Variants of the mul/div/cast order and temporaries moved the own score to 345-485 or left it at 330; none beat 330 under own. Remaining diff is regalloc under own profile.",
-  "by": "manual-1f728bff82ad4036",
-  "created_at": 1795777665.971072,
-  "score_before": 330,
-  "score_after": 330
- },
- {
   "function": "sinDouble",
   "text": "Small-model attempt at func_80058F00: 13 tries.\n  best 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 480 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 730 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 990 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 2235 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\nNear-miss 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns kept as compiler trial 032008e0bde15f7bfb4a (not applied).\n13 tries. Best 25 under -O2 -fno-schedule-insns, 730 under own profile. Remaining diff: register choice (div result in f6 not f2, offset in f2 not f0), target loads the offset after the 0.0 compare. Division hoisted before the offset select, select via if, fence structure kept from saved C.",
   "by": "manual-4d17077b65a4488b",
@@ -3448,5 +3432,21 @@
   "score_before": 17134,
   "score_after": 105,
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:f6c91c47acd123f85623dfc9e0cdc66e79587050107f31ca1c34d9eb09e7eb99"
+ },
+ {
+  "function": "fixedRatioToAngle",
+  "text": "Small-model attempt at func_800481A0: 12 tries.\n  best 40 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 570 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 40 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 08f2b0762734dc5332eb (not applied).\n12 tries, no match. Closest: saved draft under profile 1 (sn-n64-281 -mfp64) at 40; target uses even FP regs ($f2/$f4), which is -mfp32 (own profile, 330). Variants of the mul/div/cast order and temporaries moved the own score to 345-485 or left it at 330; none beat 330 under own. Remaining diff is regalloc under own profile.",
+  "by": "manual-1f728bff82ad4036",
+  "created_at": 1795777665.014299,
+  "score_before": 330,
+  "score_after": 330
+ },
+ {
+  "function": "fixedRatioToAngle",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800481A0: 12 tries.\n  best 40 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 570 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 40 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 08f2b0762734dc5332eb (not applied).\n12 tries, no match. Closest: saved draft under profile 1 (sn-n64-281 -mfp64) at 40; target uses even FP regs ($f2/$f4), which is -mfp32 (own profile, 330). Variants of the mul/div/cast order and temporaries moved the own score to 345-485 or left it at 330; none beat 330 under own. Remaining diff is regalloc under own profile.",
+  "by": "manual-1f728bff82ad4036",
+  "created_at": 1795777665.971072,
+  "score_before": 330,
+  "score_after": 330
  }
 ]
