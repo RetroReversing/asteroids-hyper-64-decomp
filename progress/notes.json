@@ -3251,7 +3251,7 @@
   "score_after": 270
  },
  {
-  "function": "func_80032510",
+  "function": "fixedToFloatMatrix",
   "text": "Profile probe: this saved C scores 890 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 1180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-103079215419",
   "created_at": 1795820140.995469,

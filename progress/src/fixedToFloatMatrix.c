@@ -1,12 +1,12 @@
-
-void func_80032510(void *arg0, s32 *arg1) {
-    f32 (*mf)[4] = arg0;
+/* Converts a 4x4 matrix stored in N64 packed 16.16 fixed-point form (integer halves, then fraction halves) into floats. */
+void fixedToFloatMatrix(void *dstMtx, s32 *srcFixed) {
+    f32 (*mf)[4] = dstMtx;
     s32 i, j;
     u32 *ai, *af;
     u32 a, b;
     u32 e1, e2;
 
-    ai = (u32 *) arg1;
+    ai = (u32 *) srcFixed;
     af = ai + 8;
 
     for (i = 0; i < 4; i++) {

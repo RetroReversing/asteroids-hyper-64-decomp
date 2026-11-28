@@ -15,6 +15,7 @@ typedef struct Spark {
     s32 active;
 } Spark;
 
+/* Per-frame update for a spark: brightens it until it peaks, then fades it out and unlinks it from the spark list. */
 void updateSparkFade(Spark *spark) {
     spark->kind = 0x11;
     if (spark->fading != 0) {

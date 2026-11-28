@@ -21,7 +21,7 @@ extern short D_80075DA2;
 extern short D_80075DA4;
 extern short D_80075DA6;
 void projectPointToScreen();
-s32 func_80032510();
+s32 fixedToFloatMatrix();
 s32 guMtxCatL();
 s32 guPosition(s32 *, f32, f32, f32, f32, f32, f32, f32); /* extern */
 extern f32 D_80005B70;
@@ -368,7 +368,7 @@ block_103:
         }
         guPosition(&sp50, -sp30, sp34, -sp38, sp20, sp40, -sp44, sp48);
         guMtxCatL(&sp50, D_800DFE9C, &sp90);
-        func_80032510(&spD0, &sp90);
+        fixedToFloatMatrix(&spD0, &sp90);
         temp_a0 = M2C_FIELD(temp_s7, s32 **, 0);
         var_a1 = 0;
         if (M2C_FIELD(temp_a0, u8 *, 0) == 0x4D) {

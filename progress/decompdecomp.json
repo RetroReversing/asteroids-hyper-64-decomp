@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795826881.00073,
- "revision": 2685,
+ "saved_at": 1795826965.442218,
+ "revision": 2687,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5532,7 +5532,7 @@
   },
   "209168:2147689744": {
    "vram": 2147689744,
-   "function": "func_80032510",
+   "function": "fixedToFloatMatrix",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5615,8 +5615,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "89984:2147570560": {
    "vram": 2147570560,
@@ -6171,8 +6170,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_8000F114": "common_code_8000F114.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -7710,10 +7708,10 @@
    "matched_by": "manual-e8b419dea67743a1",
    "readable": true
   },
-  "func_80032510": {
+  "fixedToFloatMatrix": {
    "vram": 2147689744,
    "matched_by": "manual-7f38174b7c1b4eea",
-   "readable": false
+   "readable": true
   },
   "transformPointToScreen": {
    "vram": 2147689904,
@@ -10058,7 +10056,7 @@
   "updateSparkFade": {
    "vram": 2147807780,
    "matched_by": "manual-92b231d719e8427b",
-   "readable": false
+   "readable": true
   },
   "initAutoShieldLabel": {
    "vram": 2147807936,
@@ -14145,7 +14143,7 @@
    "status": "open"
   },
   {
-   "name": "func_80032510",
+   "name": "fixedToFloatMatrix",
    "vram": 2147689744,
    "size": 152,
    "status": "open"
@@ -20729,6 +20727,12 @@
    "kind": "func"
   },
   {
+   "name": "fixedToFloatMatrix",
+   "address": 2147689744,
+   "size": 152,
+   "kind": "func"
+  },
+  {
    "name": "transformPointToScreen",
    "address": 2147689904,
    "size": 276,
@@ -26318,7 +26322,7 @@
   },
   {
    "address": 2148006624,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {

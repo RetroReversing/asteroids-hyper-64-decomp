@@ -28,7 +28,7 @@ void *func_8000FD60();
 void *func_800104F4();
 s32 drawModel();
 s32 setRenderStateOnce();
-s32 func_80032510();
+s32 fixedToFloatMatrix();
 s32 guMtxCatL();
 s32 guPosition();
 extern f32 D_80001880;
@@ -1056,7 +1056,7 @@ block_262:
                                                 var_s3_2 = 0;
                                                 guPosition(&sp50, M2C_BITWISE(s32, -sp30), sp34, -sp38, sp20, sp40, -sp44, sp48);
                                                 guMtxCatL(&sp50, D_800DFE9C, &sp90);
-                                                func_80032510(&spD0, &sp90);
+                                                fixedToFloatMatrix(&spD0, &sp90);
                                                 var_s0 = &D_8007177C;
                                                 var_s1 = &D_80071B7C;
                                                 D_8007176C = 0x140;
