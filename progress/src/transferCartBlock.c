@@ -5,7 +5,7 @@ s32 readRomBlock(u32, u32, u32);
 volatile unsigned int copyFromRomBytes(u32, u32, u32);
 s32 storeBytes(u32, u32, u32);
 s32 fillBytes(u32, s32, u32);
-s32 func_80009F9C(u32, u32, u32);
+s32 copyRomBytes(u32, u32, u32);
 extern MemRegion sMemRegions[];
 extern u8 D_8F0FA1F0[];
 /* Copies a block between the cart buffer at 0xB1FE0000 and the mapped memory region at remoteAddr: direction 1 loads memory into the buffer (zero-filling unmapped parts), any other value writes the buffer back. */ void transferCartBlock(s32 direction)
@@ -62,11 +62,11 @@ extern u8 D_8F0FA1F0[];
     {
       if (direction == 1)
       {
-        func_80009F9C(cartBuf, remoteAddr, chunk);
+        copyRomBytes(cartBuf, remoteAddr, chunk);
       }
       else
       {
-        func_80009F9C(remoteAddr, cartBuf, chunk);
+        copyRomBytes(remoteAddr, cartBuf, chunk);
       }
     }
     else if (direction == 1)

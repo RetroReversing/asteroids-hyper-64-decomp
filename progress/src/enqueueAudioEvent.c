@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006DD6C(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK moveBytes(s32, s32, M2C_UNK);           /* extern */
 extern s32 gAudioEventHead;
 extern s32 gAudioEventTail;
 extern s32 gAudioEventCapacity;
@@ -25,7 +25,7 @@ extern s32 gAudioEventQueue;
     if (nextTail == gAudioEventHead) {
         return 0;
     }
-    func_8006DD6C(gAudioEventQueue + (gAudioEventTail * 8), eventData, 8);
+    moveBytes(gAudioEventQueue + (gAudioEventTail * 8), eventData, 8);
     gAudioEventTail = nextTail;
     return 1;
 }

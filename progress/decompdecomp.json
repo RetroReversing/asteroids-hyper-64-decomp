@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795831639.224504,
- "revision": 2765,
+ "saved_at": 1795832074.502208,
+ "revision": 2770,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -1872,8 +1872,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "254428:2147735004": {
    "vram": 2147735004,
@@ -5837,13 +5836,16 @@
   "76508:2147557084": {
    "vram": 2147557084,
    "function": "heapAlloc",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
    ]
   },
   "203856:2147684432": {
@@ -5989,6 +5991,7 @@
   "local_source_103079215206": "common_local_source_103079215206.h",
   "local_source_103079215207": "common_local_source_103079215207.h",
   "local_source_103079215211": "common_local_source_103079215211.h",
+  "local_source_103079215212": "common_local_source_103079215212.h",
   "local_source_103079215216": "common_local_source_103079215216.h",
   "local_source_103079215235": "common_local_source_103079215235.h",
   "local_source_103079215239": "common_local_source_103079215239.h",
@@ -6190,8 +6193,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80051EDC_053794": "common_code_80051EDC_053794.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -6216,8 +6218,8 @@
   },
   "spinDelay": {
    "vram": 2147522012,
-   "best_score": 715,
-   "best_by": "permuter-103079215110"
+   "matched_by": "manual-eede3f058e1f420e",
+   "readable": false
   },
   "initTlbMemRegions": {
    "vram": 2147522064,
@@ -6279,10 +6281,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80009F9C": {
+  "copyRomBytes": {
    "vram": 2147524508,
    "matched_by": "manual-437827b4613c4f01",
-   "readable": false
+   "readable": true
   },
   "transferCartBlock": {
    "vram": 2147524620,
@@ -6706,8 +6708,8 @@
   },
   "func_80011E68": {
    "vram": 2147556968,
-   "best_score": 1110,
-   "best_by": "permuter-103079215210"
+   "matched_by": "manual-362be05c042f4063",
+   "readable": false
   },
   "func_80011E94": {
    "vram": 2147557012,
@@ -6716,8 +6718,8 @@
   },
   "heapAlloc": {
    "vram": 2147557084,
-   "best_score": 1155,
-   "best_by": "permuter-103079215212"
+   "matched_by": "manual-6cce9ad8feff4dff",
+   "readable": false
   },
   "func_80011F34": {
    "vram": 2147557172,
@@ -11409,10 +11411,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80067FAC": {
+  "readEffectSpinParams": {
    "vram": 2147909548,
    "matched_by": "manual-e3a2494a26dc429d",
-   "readable": false
+   "readable": true
   },
   "func_80068020": {
    "vram": 2147909664,
@@ -12049,10 +12051,10 @@
    "matched_by": "permuter-103079216332",
    "readable": false
   },
-  "func_8006DD6C": {
+  "moveBytes": {
    "vram": 2147933548,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alHeapInit": {
    "vram": 2147933664,
@@ -12082,6 +12084,7 @@
   "copyDefaultStateBlocks": "local_source_103079215206",
   "setDefaultStateBlocks": "local_source_103079215207",
   "func_80011E94": "local_source_103079215211",
+  "heapAlloc": "local_source_103079215212",
   "func_80011F4C": "local_source_103079215216",
   "requestSlotLoad": "local_source_103079215235",
   "func_8001373C": "local_source_103079215239",
@@ -12394,7 +12397,7 @@
    "status": "open"
   },
   {
-   "name": "func_80009F9C",
+   "name": "copyRomBytes",
    "vram": 2147524508,
    "size": 112,
    "status": "open"
@@ -18850,7 +18853,7 @@
    "status": "open"
   },
   {
-   "name": "func_80067FAC",
+   "name": "readEffectSpinParams",
    "vram": 2147909548,
    "size": 116,
    "status": "open"
@@ -19636,7 +19639,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006DD6C",
+   "name": "moveBytes",
    "vram": 2147933548,
    "size": 116,
    "status": "open"
@@ -19818,6 +19821,18 @@
    "kind": "data"
   },
   {
+   "name": "kTwoPi",
+   "address": 2147521272,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kSpinRateScale",
+   "address": 2147521280,
+   "size": 8,
+   "kind": "data"
+  },
+  {
    "name": "disableInterrupts",
    "address": 2147521808,
    "size": 52,
@@ -19911,6 +19926,12 @@
    "name": "fillBytes",
    "address": 2147524308,
    "size": 200,
+   "kind": "func"
+  },
+  {
+   "name": "copyRomBytes",
+   "address": 2147524508,
+   "size": 112,
    "kind": "func"
   },
   {
@@ -24216,6 +24237,12 @@
    "kind": "func"
   },
   {
+   "name": "readEffectSpinParams",
+   "address": 2147909548,
+   "size": 116,
+   "kind": "func"
+  },
+  {
    "name": "stepActorKeyframe",
    "address": 2147910028,
    "size": 156,
@@ -24657,6 +24684,12 @@
    "name": "calcAudioBufferSize",
    "address": 2147933152,
    "size": 120,
+   "kind": "func"
+  },
+  {
+   "name": "moveBytes",
+   "address": 2147933548,
+   "size": 116,
    "kind": "func"
   },
   {
@@ -26190,6 +26223,16 @@
   {
    "address": 2147518784,
    "type": "M2C_UNK",
+   "source": "match"
+  },
+  {
+   "address": 2147521272,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2147521280,
+   "type": "f64",
    "source": "match"
   },
   {
