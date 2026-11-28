@@ -5991,6 +5991,22 @@
    "timeout": 20,
    "function": "isAltEntryReady",
    "vram": 2147579996
+  },
+  "265824:2147746400": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "updateShrinkingPhase",
+   "vram": 2147746400
   }
  },
  "instructions": "",
@@ -6226,7 +6242,8 @@
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
   "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_8000F114": "common_code_8000F114.h"
+  "code_8000F114": "common_code_8000F114.h",
+  "code_80036BD0": "common_code_80036BD0.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -8717,7 +8734,7 @@
   "updateShrinkingPhase": {
    "vram": 2147746400,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "updateHoldPhase": {
    "vram": 2147746512,
