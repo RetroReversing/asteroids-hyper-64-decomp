@@ -24,7 +24,7 @@ void guPosition(void *, f32, f32, f32, f32, f32, f32, f32);
 void guMtxCatL(void *, void *, void *);
 void guMtxL2F(f32 mf[4][4], void *m);
 void transformPointToScreen(f32 *, f32 *, f32 *);
-void func_80015380(f32 *);
+void addScreenDot(f32 *);
 
 #define SCENE_MTX ((Mtx *)(sSceneLights + ((sSceneMatrixIndex << 6) + 0xB8)))
 
@@ -65,7 +65,7 @@ GfxCmd *drawModel(GfxCmd *gdl, Model *model, f32 *rotation, f32 *position, f32 *
             transformPointToScreen(screen, point, (f32 *) mf);
             screen[1] = 0;
             if (verts->flag != 0 && isTargetModel) {
-                func_80015380(screen);
+                addScreenDot(screen);
             }
             i++;
             verts++;

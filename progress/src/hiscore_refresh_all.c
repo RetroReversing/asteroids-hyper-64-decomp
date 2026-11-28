@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80037648();                            /* extern */
+M2C_UNK loadCurrentSoundPage();                            /* extern */
 M2C_UNK queueSoundPageSounds();                            /* extern */
 M2C_UNK loadMeshList();                            /* extern */
 
 void hiscore_refresh_all(void) {
     loadMeshList();
     queueSoundPageSounds();
-    func_80037648();
+    loadCurrentSoundPage();
 }

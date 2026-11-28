@@ -7,7 +7,8 @@ extern u16 sEmitterSerial;
 extern u16 D_80075FC6;
 extern s32 sSoundPage;
 
-void func_80037648(void) {
+/* Loads the PSD sound set for the active sound page (pages 1-6) and resets the emitter serial. */
+void loadCurrentSoundPage(void) {
     PsdNames names = D_80005EC0;
     PsdCounts counts = D_80005ED8;
 

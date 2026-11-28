@@ -22,7 +22,7 @@ u8 func_80027E34();
 u8 func_80027E44();
 void spawnLinkedEntity();
 void updateBonusChain(void *); /* matched callee */
-s32 func_8004F224();
+s32 updateSparkFade();
 s32 updateSpawnClearance();
 s32 func_8004F75C();
 extern s32 sParticleState;
@@ -172,7 +172,7 @@ block_43:
                         goto block_76;
                     }
                 } else {
-                    func_8004F224(arg0);
+                    updateSparkFade(arg0);
                     var_v1 = arg0;
                 }
             } else {

@@ -15,7 +15,7 @@ typedef struct Spark {
     s32 active;
 } Spark;
 
-void func_8004F224(Spark *spark) {
+void updateSparkFade(Spark *spark) {
     spark->kind = 0x11;
     if (spark->fading != 0) {
         spark->red = spark->green = spark->blue -= 4;

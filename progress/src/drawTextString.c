@@ -1,4 +1,4 @@
-s32 func_800158A8();
+s32 drawModelWireframe();
 extern s32 sCharGlyphIds[];
 extern s8 sCharAdvances[];
 
@@ -10,7 +10,7 @@ extern s8 sCharAdvances[];
             goto done;
         default:
             if (sCharGlyphIds[*cursor] != 0) {
-                ctx = func_800158A8(ctx, sCharGlyphIds[*cursor], xPos);
+                ctx = drawModelWireframe(ctx, sCharGlyphIds[*cursor], xPos);
             }
             *xPos += sCharAdvances[*cursor];
             break;

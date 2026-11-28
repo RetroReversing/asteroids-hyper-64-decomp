@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK MusSetMasterVolume(M2C_UNK, s32);           /* extern */
 M2C_UNK loadBootDataBlock();                            /* extern */
-M2C_UNK func_8000C530(M2C_UNK);                     /* extern */
+M2C_UNK initControllers(M2C_UNK);                     /* extern */
 M2C_UNK func_80010A50();                            /* extern */
 M2C_UNK initAudioSystem();                            /* extern */
 s32 func_8005E230(M2C_UNK *);                       /* extern */
@@ -56,7 +56,7 @@ extern s32 D_80091B9C;
     osScAddClient(&sAudioSched, &D_80091B90, &D_8008F630);
     D_80091B9C = func_8005E230(&sAudioSched);
     loadBootDataBlock();
-    func_8000C530(4);
+    initControllers(4);
     initAudioSystem();
     MusSetMasterVolume(2, D_800728B0 * D_800728B4);
     MusSetMasterVolume(1, D_800728B2 * D_800728B4);

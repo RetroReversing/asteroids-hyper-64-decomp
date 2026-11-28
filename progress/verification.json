@@ -3320,6 +3320,80 @@
    "unit": "code_80009510",
    "mode": "rom"
   },
+  "initControllers": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
+   },
+   "symbols_sha256": "607e7d066019e7231893b1d86f2c00e08ed2237964980f3c8f1cd1b68ace9a3f",
+   "recorded_at": 1795826761.5394502,
+   "attempt_id": 103079240428,
+   "source_sha256": "43234fe572d6bf75f617b4f6d3f09ff5ab54b857d9c213c7e6a0234b830c1fd6",
+   "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
+   "context_version": 217,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe",
+     "game_code": "NAHE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_103079215153",
+    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
+    "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
+   },
+   "target_sha256": "ac556ed165bda12b0667904d0bcf8ba51f58df73c87bd0de7c46c0a66dcd17b5",
+   "relocations_sha256": "365296bb020e6d18db9f3476f734f7708a846391724932fbe314a70d381a211b",
+   "vram": 2147534128,
+   "unit": "local_source_103079215153",
+   "mode": "rom"
+  },
   "readControllerPorts": {
    "format": 1,
    "verdict": "exact",
@@ -10225,6 +10299,80 @@
    "unit": "local_source_103079215252",
    "mode": "rom"
   },
+  "addScreenDot": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
+   },
+   "symbols_sha256": "084773b82b5b6f1f3969761430495a74878ffe972a760bff5a5dde369d1edadc",
+   "recorded_at": 1795826866.8571992,
+   "attempt_id": 103079240432,
+   "source_sha256": "dd8e3ed485c740248d71c7dd45598231a2141b1f938a716c620627467be59c9f",
+   "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp32"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe",
+     "game_code": "NAHE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
+    "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
+   },
+   "target_sha256": "aa7fa8d14b195efce6bad29ddb5b3009351fe4412a3a985fc6a9237c92f0cf3a",
+   "relocations_sha256": "aee869f2c1434f085c4f1ec85c2bc2a246ba629b997a215caf105efd6b8e681c",
+   "vram": 2147570560,
+   "unit": "code_8000F114",
+   "mode": "rom"
+  },
   "appendDotFillDlist": {
    "format": 1,
    "verdict": "exact",
@@ -10371,6 +10519,106 @@
    "relocations_sha256": "630cffc1ab3da16bdb0026edb267eda38b9077d4e144fcec351f7679fe433aa1",
    "vram": 2147571044,
    "unit": "local_source_103079215255",
+   "mode": "rom"
+  },
+  "func_80015630": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
+   },
+   "symbols_sha256": "29a0f8f73f6bb160b54ecc5c8d287a934d0efd82635ff9154450e117acf54572",
+   "recorded_at": 1795826760.282489,
+   "attempt_id": 103079240427,
+   "source_sha256": "f6f226bdff88da82c751c7fb635b37a381129809ca3e226fe205c8f7da15526b",
+   "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe",
+     "game_code": "NAHE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
+     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
+    "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
+   },
+   "target_sha256": "e0c33b01c92c5acd91e8b075249006ff8a97b14d8c206a205aa99bb6d666ee78",
+   "relocations_sha256": "d794dc85ac3f1c35b88723fc7014507438729a1086d7c1a5e70bd02c70447afc",
+   "vram": 2147571248,
+   "unit": "code_8000F114",
    "mode": "rom"
   },
   "loadModelViewMatrix": {
@@ -10521,7 +10769,7 @@
    "unit": "code_8000F114",
    "mode": "rom"
   },
-  "func_800158A8": {
+  "drawModelWireframe": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -10531,10 +10779,10 @@
     "platform": "n64",
     "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
    },
-   "symbols_sha256": "9ffe7ee32dec1a21fc4ecf6a226026f7c15acbbf88ca09ede90f9bfc17b5e8c7",
-   "recorded_at": 1795825707.131953,
-   "attempt_id": 103079240219,
-   "source_sha256": "7eb6993e4aef3587ec841eb35af6cad93f9cd95620ec130d8efd2e24e2663b62",
+   "symbols_sha256": "3b4a015470002c9f233e97b1106dba0fec7ccb62fae13b48bce721458c03cf47",
+   "recorded_at": 1795826692.571266,
+   "attempt_id": 103079240426,
+   "source_sha256": "c0784bce916c1fc391f1edbb1d01d44251e540759165438994ae9c892926bd61",
    "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
    "context_version": 1,
    "compiler": {
@@ -10576,7 +10824,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -10585,32 +10833,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
-     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp32"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
     "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
@@ -26370,7 +26592,7 @@
    "unit": "code_80036BD0",
    "mode": "rom"
   },
-  "func_80037648": {
+  "loadCurrentSoundPage": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -26380,10 +26602,10 @@
     "platform": "n64",
     "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
    },
-   "symbols_sha256": "5aed6e43beef7143045f9964b44269bbc139baa1b04214bf4799303325069a92",
-   "recorded_at": 1795826266.953217,
-   "attempt_id": 103079240418,
-   "source_sha256": "64fe6c6bcb916728937c45c2b893dab53b5f495b0e5ece346b6ea5b904237cfa",
+   "symbols_sha256": "4dd5367b84cd2af9b11e48ea27d76071e3828bc87185737e895767a23a6b0bf6",
+   "recorded_at": 1795826821.234315,
+   "attempt_id": 103079240430,
+   "source_sha256": "607036baf3fafff15705ff55b4e021369d519ff91c7cf72b751647e4a4d9bbb4",
    "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
    "context_version": 1,
    "compiler": {
@@ -26425,7 +26647,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -26434,32 +26656,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
-     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
     "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
@@ -52813,6 +53009,106 @@
    "unit": "code_80036BD0",
    "mode": "rom"
   },
+  "func_8004A668": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
+   },
+   "symbols_sha256": "084773b82b5b6f1f3969761430495a74878ffe972a760bff5a5dde369d1edadc",
+   "recorded_at": 1795826857.540388,
+   "attempt_id": 103079240433,
+   "source_sha256": "72292fd8f7f9aea4c45285052cb10b78b8994c14bb47c58c6ea1af7d98ffc085",
+   "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
+   "context_version": 218,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe",
+     "game_code": "NAHE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
+     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "language": "c",
+    "context_unit": "local_source_103079215812",
+    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
+    "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
+   },
+   "target_sha256": "f0cb9ae8212f1c6b7cc5cc3e611612f8b3a0b87680c1def284fce68fd04b8635",
+   "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "vram": 2147788392,
+   "unit": "local_source_103079215812",
+   "mode": "rom"
+  },
   "updateChildSpawnChain": {
    "format": 1,
    "verdict": "exact",
@@ -58519,7 +58815,7 @@
    "unit": "code_80036BD0",
    "mode": "rom"
   },
-  "func_8004F224": {
+  "updateSparkFade": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -86614,206 +86910,6 @@
    "vram": 2147810304,
    "unit": "code_80036BD0",
    "mode": "rom"
-  },
-  "func_80015380": {
-   "format": 1,
-   "verdict": "exact",
-   "abi": {
-    "arch": "mips",
-    "big_endian": true,
-    "gp": 0,
-    "platform": "n64",
-    "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
-   },
-   "symbols_sha256": "dd78fa3d091835acdffd2320a9cb5263dafc24d7c7e318739a8abb9423ebea35",
-   "recorded_at": 1795826395.1989062,
-   "attempt_id": 103079240421,
-   "source_sha256": "d4666ff31dcd563ba50ce192a84416029dbadabe631c631ab403c454f65b7c26",
-   "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
-   "context_version": 1,
-   "compiler": {
-    "toolchain": "sn-n64-281",
-    "flags": [
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp32"
-    ],
-    "timeout": 20
-   },
-   "compiler_identity": {
-    "toolchain": "sn-n64-281",
-    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
-    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
-    "executables": {
-     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
-    }
-   },
-   "settings": {
-    "mode": "rom",
-    "platform": "n64",
-    "compiler": {
-     "toolchain": "sn-n64-281",
-     "flags": [
-      "-G0",
-      "-mips3",
-      "-O2",
-      "-mgas",
-      "-meb",
-      "-mcpu=VR4300",
-      "-mhard-float",
-      "-mfp32"
-     ],
-     "timeout": 20
-    },
-    "settings_source": "compile invocation snapshot",
-    "gp": 0,
-    "big_endian": true,
-    "rom": {
-     "sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe",
-     "game_code": "NAHE",
-     "region": "North America",
-     "byte_order": "z64"
-    },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
-     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp32"
-    ],
-    "language": "c",
-    "context_unit": "",
-    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
-    "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
-   },
-   "target_sha256": "aa7fa8d14b195efce6bad29ddb5b3009351fe4412a3a985fc6a9237c92f0cf3a",
-   "relocations_sha256": "aee869f2c1434f085c4f1ec85c2bc2a246ba629b997a215caf105efd6b8e681c",
-   "vram": 2147570560,
-   "unit": "code_8000F114",
-   "mode": "rom"
-  },
-  "func_8000C530": {
-   "format": 1,
-   "verdict": "exact",
-   "abi": {
-    "arch": "mips",
-    "big_endian": true,
-    "gp": 0,
-    "platform": "n64",
-    "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
-   },
-   "symbols_sha256": "dd78fa3d091835acdffd2320a9cb5263dafc24d7c7e318739a8abb9423ebea35",
-   "recorded_at": 1795826549.1735308,
-   "attempt_id": 103079240423,
-   "source_sha256": "611bce55f6e34140bff08e99c6c8d263227b3d0215791c83fc9837734fb8411a",
-   "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
-   "context_version": 217,
-   "compiler": {
-    "toolchain": "sn-n64-281",
-    "flags": [
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64"
-    ],
-    "timeout": 20
-   },
-   "compiler_identity": {
-    "toolchain": "sn-n64-281",
-    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
-    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
-    "executables": {
-     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
-    }
-   },
-   "settings": {
-    "mode": "rom",
-    "platform": "n64",
-    "compiler": {
-     "toolchain": "sn-n64-281",
-     "flags": [
-      "-G0",
-      "-mips3",
-      "-O2",
-      "-mgas",
-      "-meb",
-      "-mcpu=VR4300",
-      "-mhard-float",
-      "-mfp64"
-     ],
-     "timeout": 20
-    },
-    "settings_source": "compile invocation snapshot",
-    "gp": 0,
-    "big_endian": true,
-    "rom": {
-     "sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe",
-     "game_code": "NAHE",
-     "region": "North America",
-     "byte_order": "z64"
-    },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
-     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64"
-    ],
-    "language": "c",
-    "context_unit": "local_source_103079215153",
-    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
-    "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
-   },
-   "target_sha256": "ac556ed165bda12b0667904d0bcf8ba51f58df73c87bd0de7c46c0a66dcd17b5",
-   "relocations_sha256": "365296bb020e6d18db9f3476f734f7708a846391724932fbe314a70d381a211b",
-   "vram": 2147534128,
-   "unit": "local_source_103079215153",
-   "mode": "rom"
   }
  },
  "sources": {
@@ -86856,6 +86952,7 @@
   "0254ca3785dbe24361b9fc2f35f5ebe12c95c0a72207a66c7281f3e79008290f": "typedef struct { u32 w0; u32 w1; } Gwords;\ntypedef union { Gwords words; long long force_structure_alignment; } Gfx_;\ns32 osVirtualToPhysical(s32);\nextern s16 gScreenWidth;\nextern s16 gScreenHeight;\n#define _SHIFTL(v, s, w) ((u32) (((u32) (v) & ((0x01 << (w)) - 1)) << (s)))\n#define gCmd(pkt, a, b) { Gfx_ *_g = (Gfx_ *) (pkt); _g->words.w0 = (a); _g->words.w1 = (u32) (b); }\n#define gSetImg(pkt, cmd, fmt, siz, width, i) gCmd(pkt, _SHIFTL(cmd, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL((width) - 1, 0, 12), i)\n#define gFillRect(pkt, ulx, uly, lrx, lry) gCmd(pkt, _SHIFTL(0xF6, 24, 8) | _SHIFTL((lrx), 14, 10) | _SHIFTL((lry), 2, 10), _SHIFTL((ulx), 14, 10) | _SHIFTL((uly), 2, 10))\n\n/* Appends RDP commands that clear the z-buffer: point the depth image at the buffer, fill the screen with max depth, then sync. */ /* Appends RDP commands to a display list that clears the z-buffer: sets the depth image, fills the screen with the max depth, then restores the colour image. */ Gfx_ *appendZBufferClearDlist(Gfx_ *dl, s32 zBufferAddr) {\n    gCmd(dl++, 0xE7000000, 0);\n    gSetImg(dl++, 0xFE, 0, 0, 1, osVirtualToPhysical(zBufferAddr));\n    gCmd(dl++, 0xE3000A01, 0x300000);\n    gCmd(dl++, 0xE200001C, 0x0F0A4000);\n    gSetImg(dl++, 0xFF, 0, 2, gScreenWidth, osVirtualToPhysical(zBufferAddr));\n    gCmd(dl++, 0xF7000000, 0xFFFCFFFC);\n    gFillRect(dl++, 0, 0, gScreenWidth - 1, gScreenHeight - 1);\n    gCmd(dl++, 0xE7000000, 0);\n    return dl;\n}\n",
   "ba57e2900b23a3adc967bd6d7236410f741f49508e3d3e2dd9467feba58bd9f2": "typedef struct { u32 w0; u32 w1; } Gwords;\ntypedef union { Gwords words; long long force_structure_alignment; } Gfx_;\nextern s16 gScreenWidth;\nextern s16 gScreenHeight;\n#define _SHIFTL(v, s, w) ((u32) (((u32) (v) & ((0x01 << (w)) - 1)) << (s)))\n#define gCmd(pkt, a, b) { Gfx_ *_g = (Gfx_ *) (pkt); _g->words.w0 = (a); _g->words.w1 = (u32) (b); }\n#define gFillRect(pkt, ulx, uly, lrx, lry) gCmd(pkt, _SHIFTL(0xF6, 24, 8) | _SHIFTL((lrx), 14, 10) | _SHIFTL((lry), 2, 10), _SHIFTL((ulx), 14, 10) | _SHIFTL((uly), 2, 10))\n/* Appends RDP commands that set fill mode, fill the whole screen rectangle, then return to cycle mode; returns the advanced write pointer. */ Gfx_ *appendFillScreenDlist(Gfx_ *dl) {\n    gCmd(dl++, 0xE7000000, 0);\n    gCmd(dl++, 0xE3000A01, 0x300000);\n    gCmd(dl++, 0xE200001C, 0x0F0A4000);\n    gCmd(dl++, 0xF7000000, 0x10001);\n    gFillRect(dl++, 0, 0, gScreenWidth - 1, gScreenHeight - 1);\n    gCmd(dl++, 0xE7000000, 0);\n    return dl;\n}\n",
   "9fc138c81e4db1026046317a89711ab1f6e8f758a513928e1441007784e65bff": "void func_8002F024();\nvoid osViSetMode(void *);\nvoid osViSetSpecialFeatures(u32);\nvoid func_8000B750(s32);\nvoid func_80011E68();\nvoid func_80011E94();\nextern s32 D_8006DE50;\nextern s16 gScreenWidth;\nextern s16 D_8006DEAA;\nextern char D_80082060[];\nextern char D_800820B0[];\nextern char D_80082150[];\nextern char D_800821A0[];\nextern s32 D_800DFE8C;\nextern s32 D_800DFE94;\ntypedef struct {\n    u8 pad0[0x27148];\n    s16 count;\n    u8 pad1[0x27168 - 0x2714A];\n    s32 buffer;\n    u8 pad2[0x27170 - 0x2716C];\n} FrameState;\nextern FrameState D_80091BA0[];\n\n/* Stores the screen width and height, then sets the VI mode and special features for the hi-res (width >= 321) or standard layout. */\ns32 setScreenMode(s32 result, s16 width, s16 height) {\n    s32 var_a0;\n\n    gScreenWidth = width;\n    D_8006DEAA = height;\n    func_80011E94();\n    func_80011E68();\n    if (gScreenWidth >= 0x141) { func_8000B750(1); } else { func_8000B750(0); }\n    D_80091BA0[0].count = 2;\n    D_80091BA0[1].count = 2;\n    D_80091BA0[0].buffer = D_800DFE8C;\n    D_80091BA0[1].buffer = D_800DFE94;\n    if (gScreenWidth >= 0x141) {\n        if (D_8006DE50 != 0) { osViSetMode(D_800821A0); } else { osViSetMode(D_800820B0); }\n        osViSetSpecialFeatures(0x9AU);\n        return result;\n    }\n    if (D_8006DE50 != 0) { osViSetMode(D_80082150); } else { osViSetMode(D_80082060); }\n    osViSetSpecialFeatures(0x56U);\n    func_8002F024();\n    return result;\n}",
+  "43234fe572d6bf75f617b4f6d3f09ff5ab54b857d9c213c7e6a0234b830c1fd6": "typedef struct { u16 button; s8 stick_x; s8 stick_y; u8 errnum; } OSContPad;\ntypedef struct { u16 type; u8 status; u8 errnum; } OSContStatus;\nvoid osCreateMesgQueue(void *, void *, s32);\nvoid osSetEventMesg(s32, void *, void *);\ns32 osContInit(void *, u8 *, OSContStatus *);\ns32 initPakDevices(s32);\nextern s32 sPfsMessageQueue;\nextern u8 D_800F0F08[];\nextern u16 D_8006DEC0[];\nextern u16 D_8006DEC8[];\nextern s32 sStateCounter;\nextern u16 *sPadData[];\nextern u16 *D_800F0EE8[];\nextern OSContStatus D_800F0EF8[];\nextern u8 D_800F0F0C[];\nextern s32 sPadConnected[];\nextern u8 D_800F10C0[];\nextern u8 sPakReady[];\nextern u8 sRumbleReady[];\nextern OSContPad sContReadData[];\nextern OSContPad D_800F0ED0[];\n\n/* Initialises the controller message queue and pad state, then records each connected controller up to maxPads. */\ns32 initControllers(s32 maxPads)\n{\n    u8 connectedMask;\n    s32 i;\n\n    osCreateMesgQueue(&sPfsMessageQueue, D_800F0F08, 1);\n    osSetEventMesg(5, &sPfsMessageQueue, 0);\n    osContInit(&sPfsMessageQueue, &connectedMask, D_800F0EF8);\n    for (i = 0; i < 4; i++) {\n        sPadData[i] = D_8006DEC0;\n        D_800F0EE8[i] = D_8006DEC8;\n        sRumbleReady[i] = 0;\n        sPakReady[i] = 0;\n        sPadConnected[i] = 0;\n        D_800F0F0C[i] = 0;\n        D_800F10C0[i] = 0;\n    }\n    initPakDevices(0);\n    for (i = 0; i < 4; i++) {\n        if (((connectedMask >> i) & 1) && !(D_800F0EF8[i].errnum & 8)) {\n            D_800F10C0[sStateCounter] = i;\n            sPadConnected[sStateCounter] = 1;\n            sPadData[sStateCounter] = (u16 *) &sContReadData[i];\n            D_800F0EE8[sStateCounter] = (u16 *) &D_800F0ED0[i];\n            sStateCounter++;\n            D_800F0F0C[i] = 1;\n            if (sStateCounter == maxPads) {\n                return sStateCounter;\n            }\n        }\n    }\n    return sStateCounter;\n}",
   "9a090ab34c7bfa7016f48c844970aceb56505ad49cd6d33b7d0a7c0bffdd410f": "extern u16 sPortButtons[];\nextern u16 *sPadData[];\nextern s32 sPadConnected[];\nextern s32 sPfsMessageQueue;\nextern s32 sContReadData;\ns32 osContStartReadData(void *);\ns32 osRecvMesg(void *, s32, s32);\nvoid osContGetReadData(void *);\n/* Reads the controllers and copies the first button word of each connected port into sPortButtons; returns the per-port pad data pointers. */ u16 **readControllerPorts(void) {\n    s32 i;\n    u16 buttons;\n    u16 v;\n    u16 *padData;\n    u16 *dst;\n    u16 **src;\n    s32 *connected;\n    osContStartReadData(&sPfsMessageQueue);\n    osRecvMesg(&sPfsMessageQueue, 0, 1);\n    osContGetReadData(&sContReadData);\n    i = 0;\n    dst = sPortButtons;\n    src = sPadData;\n    connected = sPadConnected;\n    for (; i < 4; i++) {\n        if (*connected != 0) {\n            padData = *src;\n            buttons = *padData;\n            if (connected && src && padData) { *dst = buttons; } else { *dst = buttons; }\n        }\n        dst++;\n        src++;\n        connected++;\n    }\n    return sPadData;\n}\n",
   "2246da4ec560fcda8cece856e69824d2d6f97dffd277ab7dd96f23c4fb2aeb15": "s32 osContGetReadData();\ns32 osContStartReadData();\ns32 osRecvMesg();\nextern u16 D_800F0EB8;\nextern char D_800F0ED0[];\nextern u16 *D_800F0EE8;\nextern s32 D_800F0F10;\nextern char sPfsMessageQueue[];\n/* Polls the controller-pak message queue, then for each of the four ports that is present, clears the masked bits in its saved state word. */ u16 **refreshPfsPortState(s32 keepMask)\n{\n  s32 port;\n  u16 *statePtr;\n  u16 stateValue;\n  u16 *maskPtr;\n  u16 **statePtrPtr;\n  s32 *presentPtr;\n  s32 clearMask;\n  osContStartReadData(sPfsMessageQueue);\n  osRecvMesg(sPfsMessageQueue, 0, 1);\n  osContGetReadData(D_800F0ED0);\n  port = 0;\n  clearMask = ~keepMask;\n  maskPtr = &D_800F0EB8;\n  statePtrPtr = &D_800F0EE8;\n  presentPtr = &D_800F0F10;\n  do\n  {\n    if (*presentPtr != 0)\n    {\n      statePtr = *statePtrPtr;\n      stateValue = *statePtr;\n      *statePtr = stateValue & ((~(*maskPtr)) | clearMask);\n      *maskPtr = stateValue;\n    }\n    maskPtr += 1;\n    statePtrPtr += 1;\n    presentPtr += 1;\n    port += 1;\n  }\n  while (port < 4);\n  return &D_800F0EE8;\n}\n",
   "e8e86ac61844c5c1f88c7b33cbc43c5b9a0d9c3a1a06dba5c91c2868442ef3e7": "s32 osMotorInit();\ns32 osPfsInitPak();\ns32 osPfsIsPlug();\nextern char sPfsPaks[];\nextern char sPakReady[];\nextern char sPfsMessageQueue[];\nextern u8 sRumbleReady[];\n\n/* Clears pak and rumble ready flags, then probes controller ports for controller paks and rumble paks; nonzero firstPortOnly probes port 0 only. */ /* Clears pak and rumble ready flags, then probes controller ports for controller paks and rumble paks; nonzero firstPortOnly probes port 0 only. */ s32 initPakDevices(s32 firstPortOnly)\n{\n  u8 pluggedMask;\n  s32 port;\n  s8 *rumbleFlag;\n  u8 *pakFlag;\n  s32 result;\n  s32 portResult;\n\n  port = 0;\n  pluggedMask = 0;\n  do\n  {\n    rumbleFlag = port + sRumbleReady;\n    pakFlag = port + sPakReady;\n    port += 1;\n    *rumbleFlag = 0;\n    *pakFlag = 0;\n  }\n  while (port < 4);\n  if (firstPortOnly == 0)\n  {\n    osPfsIsPlug(sPfsMessageQueue, &pluggedMask);\n    port = 0;\n    do\n    {\n      if ((((s32) pluggedMask) >> port) & 1)\n      {\n        portResult = osPfsInitPak(sPfsMessageQueue, ((char *) sPfsPaks) + (port * 0x68), port);\n        if (portResult == 0)\n        {\n          sPakReady[port] = 1;\n        }\n        else if (portResult == 0xB && osMotorInit(sPfsMessageQueue, ((char *) sPfsPaks) + (port * 0x68), port) == 0)\n        {\n          sRumbleReady[port] = 1;\n        }\n      }\n      port += 1;\n    }\n    while (port < 4);\n    return 0;\n  }\n  osPfsIsPlug(sPfsMessageQueue, &pluggedMask);\n  result = osPfsInitPak(sPfsMessageQueue, sPfsPaks, 0);\n  if (result == 0)\n  {\n    sPakReady[0] = 1;\n    result = 3;\n  }\n  else if (result == 0xB)\n  {\n    result = osMotorInit(sPfsMessageQueue, sPfsPaks, 0);\n    if (result == 0)\n    {\n      sRumbleReady[0] = 1;\n    }\n    else\n    {\n      result = 2;\n    }\n  }\n  else if (result == 1)\n  {\n    result = 0;\n  }\n  else if (result == 4 || result == 0xA)\n  {\n    result = 2;\n  }\n  return result;\n}\n",
@@ -86936,11 +87033,13 @@
   "a36eb6f1b1746cf6d9610dbb83609212426ca22ec34fb8a24fae26916b6b9449": "typedef struct { char c[16]; } GameName;\nvoid *memSet(void *, s32, u32);\ns32 osPfsFindFile(void *, u16, u32, void *, void *, s32 *);\nextern GameName D_800017C0;\nextern GameName sSaveGameName;\nextern u8 sPakReady;\nextern u8 sPfsPaks[];\nextern s32 sPakOutOfSpace, sPakFileLimitHit, D_80072950;\n\n/* Checks that the controller pak has room for a save: 0x300 free bytes for a new file, 0x100 for an existing one, and fewer than 16 files. Sets the matching sPak* flag and returns 0 when there is not enough room. */\ns32 checkPakSpaceForSave(s32 isNewFile) {\n    u8 saveBuf[0x200];\n    GameName fileName;\n    u8 newFileExt[4];\n    u8 saveFileExt[4];\n    s32 freeBytes = 0;\n    s32 maxFiles = 0;\n    s32 usedFiles = 0;\n    s32 result = 1;\n\n    initPakDevices(0);\n    osPfsFreeBlocks(sPfsPaks, &freeBytes);\n    pfsGetFileCount(sPfsPaks, &maxFiles, &usedFiles);\n    if (isNewFile != 0) {\n        s32 fileNo = 0;\n        fileName = D_800017C0;\n        memSet(newFileExt, 0, 4);\n        if (sPakReady == 1) {\n            if (osPfsFindFile(sPfsPaks, 0x345A, 0x4E414845, &fileName, newFileExt, &fileNo) == 5) {\n                if (freeBytes < 0x300) {\n                    result = 0;\n                    sPakOutOfSpace = 1;\n                    D_80072950 = 0;\n                    sPakFileLimitHit = 0;\n                } else if (usedFiles >= 16) {\n                    sPakFileLimitHit = 1;\n                    D_80072950 = 0;\n                    sPakOutOfSpace = 0;\n                }\n            }\n        }\n    } else {\n        s32 fileNo = 0;\n        fileName = sSaveGameName;\n        memSet(saveFileExt, 0, 4);\n        if (sPakReady == 1) {\n            if (osPfsFindFile(sPfsPaks, 0x345A, 0x4E414845, &fileName, saveFileExt, &fileNo) == 5) {\n                if (freeBytes < 0x100) {\n                    result = 0;\n                    sPakOutOfSpace = 1;\n                    D_80072950 = 0;\n                    sPakFileLimitHit = 0;\n                } else if (usedFiles >= 16) {\n                    sPakFileLimitHit = 1;\n                    D_80072950 = 0;\n                    sPakOutOfSpace = 0;\n                }\n            }\n        }\n    }\n    return result;\n}",
   "dde7445a7d69a440151a60d22a38990a6493b835ec3ca51fca9b1ffaed13c9cc": "typedef struct { u32 w0; u32 w1; } GfxCmd;\ntypedef struct { s32 m[4][4]; } Mtx;\ntypedef struct { s16 x, y, z, flag; } ModelVert;\ntypedef struct { s16 v0, v1, unk4, unk6; } ModelLine;\ntypedef struct {\n    u32 numVerts;\n    u32 numLines;\n    u32 unk8;\n    ModelVert *verts;\n    ModelLine *lines;\n} Model;\ntypedef struct { s16 ob[3]; u16 flag; s16 tc[2]; u8 cn[4]; } Vtx;\n\nextern GfxCmd *gDisplayListPtr;\nextern u8 *sSceneLights;\nextern s32 sSceneMatrixIndex;\nextern s32 D_80071758;\nextern Vtx *D_8007175C;\nextern Model D_8006E114;\nextern Model D_8006E6B4;\nextern Mtx D_8006E8C8;\n\nvoid guPosition(void *, f32, f32, f32, f32, f32, f32, f32);\nvoid guMtxCatL(void *, void *, void *);\nvoid guMtxL2F(f32 mf[4][4], void *m);\nvoid transformPointToScreen(f32 *, f32 *, f32 *);\nvoid func_80015380(f32 *);\n\n#define SCENE_MTX ((Mtx *)(sSceneLights + ((sSceneMatrixIndex << 6) + 0xB8)))\n\nGfxCmd *drawModel(GfxCmd *gdl, Model *model, f32 *rotation, f32 *position, f32 *scale) {\n    Mtx mtx;\n    f32 mf[4][4];\n    f32 point[3];\n    f32 screen[3];\n    u32 i;\n    u32 numVerts;\n    u32 numLines;\n    s32 isTargetModel;\n    ModelVert *verts;\n    ModelLine *line;\n    Vtx *vtx;\n    Vtx *out;\n\n    guPosition(SCENE_MTX, rotation[0], rotation[1], rotation[2], *scale, position[0], position[1], position[2]);\n    {\n        GfxCmd *cmd = gDisplayListPtr++;\n\n        cmd->w0 = 0xDA380003;\n        cmd->w1 = (u32) SCENE_MTX + 0x80000000;\n    }\n    guMtxCatL(SCENE_MTX, &D_8006E8C8, &mtx);\n    guMtxL2F(mf, &mtx);\n\n    isTargetModel = (model == &D_8006E114) | (model == &D_8006E6B4);\n    numVerts = model->numVerts;\n    verts = model->verts;\n    sSceneMatrixIndex++;\n    i = 0;\n    while (1) {\n        if (i < numVerts) {\n            point[0] = verts->x;\n            point[2] = verts->y;\n            point[1] = verts->z;\n            transformPointToScreen(screen, point, (f32 *) mf);\n            screen[1] = 0;\n            if (verts->flag != 0 && isTargetModel) {\n                func_80015380(screen);\n            }\n            i++;\n            verts++;\n        } else {\n            break;\n        }\n    }\n\n    verts = model->verts;\n    numLines = model->numLines;\n    {\n        s32 base = D_80071758;\n\n        vtx = &D_8007175C[base];\n    }\n    out = vtx;\n    for (i = 0; i < numVerts; i++) {\n        out->ob[0] = verts->x;\n        out->ob[1] = verts->y;\n        out->ob[2] = 0;\n        D_80071758++;\n        verts++;\n        out++;\n    }\n\n    {\n        GfxCmd *cmd = gDisplayListPtr++;\n\n        cmd->w0 = 0x01000000 | ((u32) (numVerts & 0xFF) << 12) | ((u32) (numVerts & 0x7F) << 1);\n        cmd->w1 = (u32) vtx + 0x80000000;\n    }\n    line = model->lines;\n    i = 0;\n    while (1) {\n        GfxCmd *cmd;\n\n        if (!(i < numLines)) {\n            break;\n        }\n        i++;\n        cmd = gDisplayListPtr++;\n\n        cmd->w0 = (((line->v0 * 2) & 0xFF) << 16) | (((line->v1 * 2) & 0xFF) << 8) | 0x08000000;\n        cmd->w1 = 0;\n        line++;\n    }\n    return gdl;\n}",
   "3af858fdb3fefbebb2d2b79ae8643ea12d6b63d108ddd3edfa60cdf1a0bfbd83": "/* machine-generated by m2c: a starting point, not a match */\nextern s32 D_8006DE58;\nextern s32 D_8006E110;\nextern s32 D_8006E8C0;\nextern s32 D_8006E9C8;\nextern s32 D_80071758;\nextern s32 D_8007175C;\nextern s32 sAssetHeap;\nextern s32 D_80083AB4;\n\nvoid func_80015310(void) {\n    D_8006E8C0 = 0;\n    D_80071758 = 0;\n    if (D_8006DE58 == 0) {\n        D_8007175C = sAssetHeap;\n        D_8006E110 = D_8006E9C8;\n        return;\n    }\n    D_8007175C = D_80083AB4;\n    D_8006E110 = D_8006E9C8 + 0x17700;\n}",
+  "dd8e3ed485c740248d71c7dd45598231a2141b1f938a716c620627467be59c9f": "extern s32 sScreenDotCount;\ntypedef struct { s32 x; s32 y; s32 z; s32 w; } ScreenPt;\ntypedef struct { f32 x; f32 y; f32 z; } Pt;\nextern ScreenPt *sScreenDots;\n\n/* Appends a point as a screen dot (x, z, y swapped to screen axes) while the dot list has room (800 max). */\nvoid addScreenDot(Pt *point) {\n    ScreenPt dot;\n    s32 count = sScreenDotCount;\n\n    if (count < 0x320) {\n        dot.x = (s16) point->x;\n        dot.y = (s16) point->z;\n        dot.z = (s16) point->y;\n        sScreenDotCount = count + 1;\n        sScreenDots[count] = dot;\n    }\n}",
   "8288609f7e58a9e445a12f7fa9fa13d4cac0e6b97d5ed8813114c4626ac858fa": "typedef struct { u32 w0; u32 w1; } Gwords;\ntypedef union { Gwords words; long long force_structure_alignment; } Gfx_;\ntypedef struct { s32 x; s32 y; s32 unk8; s32 unkC; } ScreenDot;\nextern s16 gScreenWidth;\nextern s16 gScreenHeight;\nextern ScreenDot *sScreenDots;\nextern s32 sScreenDotCount;\n#define _SHIFTL(v, s, w) ((u32) (((u32) (v) & ((0x01 << (w)) - 1)) << (s)))\n#define gCmd(pkt, a, b) { Gfx_ *_g = (Gfx_ *) (pkt); _g->words.w0 = (a); _g->words.w1 = (u32) (b); }\n#define gFillRect(pkt, ulx, uly, lrx, lry) gCmd(pkt, _SHIFTL(0xF6, 24, 8) | _SHIFTL((lrx), 14, 10) | _SHIFTL((lry), 2, 10), _SHIFTL((ulx), 14, 10) | _SHIFTL((uly), 2, 10))\n/* Appends RDP commands that fill a 1-pixel rectangle for each dot that lies on screen, in grey; returns the advanced write pointer. */ Gfx_ *appendDotFillDlist(Gfx_ *dl) {\n    s32 index;\n    ScreenDot *dot = sScreenDots;\n    s32 dotCount = sScreenDotCount;\n    s32 screenWidth = gScreenWidth;\n    s32 screenHeight = gScreenHeight;\n\n    gCmd(dl++, 0xE7000000, 0);\n    gCmd(dl++, 0xE3000A01, 0x300000);\n    gCmd(dl++, 0xE200001C, 0x0F0A4000);\n    gCmd(dl++, 0xF7000000, 0xC631C631);\n    index = 0;\n    while (1) {\n        if (index >= dotCount) {\n            goto done;\n        }\n        if (dot->x >= 0 && dot->x < screenWidth && dot->y >= 0 && dot->y < screenHeight) {\n            gFillRect(dl++, dot->x, dot->y, dot->x, dot->y);\n        }\n        index++;\n        dot++;\n    }\ndone:\n    gCmd(dl++, 0xE7000000, 0);\n    return dl;\n}\n",
   "89f1f878c8a5ee7035de21c06c2e59feaf70f93335e3b1b925b64c96d5deb355": "s32 func_800158A8();\nextern s32 sCharGlyphIds[];\nextern s8 sCharAdvances[];\n\n/* Walks a string, drawing each character's glyph (when it has one) and advancing the x position by the character's advance width; spaces advance a fixed 14 units. */ s32 drawTextString(s32 ctx, u8 *text, f32 *xPos) {\n    u8 *cursor = text;\n    for (;;) {\n        switch (*cursor) {\n        case 0:\n            goto done;\n        default:\n            if (sCharGlyphIds[*cursor] != 0) {\n                ctx = func_800158A8(ctx, sCharGlyphIds[*cursor], xPos);\n            }\n            *xPos += sCharAdvances[*cursor];\n            break;\n        case 32:\n            *xPos += 14.0f;\n            break;\n        }\n        cursor++;\n    }\ndone:\n    return ctx;\n}\n\n",
+  "f6f226bdff88da82c751c7fb635b37a381129809ca3e226fe205c8f7da15526b": "extern s32 D_8006DE58;\nextern s32 sViewMatrix;\nextern s32 D_8006E988;\nvoid guPosition(void *, f32, f32, f32, f32, f32, f32, f32);\n\nvoid func_80015630(f32 *rot, f32 *pos, f32 *scale) {\n    if (D_8006DE58 == 0) {\n        guPosition(&sViewMatrix, rot[0], rot[1], rot[2], *scale, pos[0], pos[1], pos[2]);\n    } else {\n        guPosition(&D_8006E988, rot[0], rot[1], rot[2], *scale, pos[0], pos[1], pos[2]);\n    }\n}\n",
   "1e6fbf41b35b95eb421c365aa6f2eee78e93da7e432df2b50fc3409e5a80bd58": "typedef struct { u32 w0; u32 w1; } Cmd_156C4;\ntypedef struct { s32 m[16]; } Mtx_156C4;\nextern u8 D_6E948[];\nextern u8 D_6E988[];\nextern s32 D_8006DE58;\nextern Cmd_156C4 *gDisplayListPtr;\nextern Mtx_156C4 sModelViewMatrix;\nextern Mtx_156C4 sViewMatrix;\nextern Mtx_156C4 D_8006E988;\n\n/* Emits a display-list matrix load for the model-view matrix, picks the source matrix by D_8006DE58, copies it into sModelViewMatrix, and returns its argument unchanged. */\ns32 loadModelViewMatrix(s32 value) {\n    if (D_8006DE58 == 0) {\n        {\n            Cmd_156C4 *cmd = gDisplayListPtr++;\n            cmd->w0 = 0xDA380003;\n            cmd->w1 = (u32) D_6E948;\n        }\n        sModelViewMatrix.m[0] = sViewMatrix.m[0];\n        sModelViewMatrix.m[1] = sViewMatrix.m[1];\n        sModelViewMatrix.m[2] = sViewMatrix.m[2];\n        sModelViewMatrix.m[3] = sViewMatrix.m[3];\n        sModelViewMatrix.m[4] = sViewMatrix.m[4];\n        sModelViewMatrix.m[5] = sViewMatrix.m[5];\n        sModelViewMatrix.m[6] = sViewMatrix.m[6];\n        sModelViewMatrix.m[7] = sViewMatrix.m[7];\n        sModelViewMatrix.m[8] = sViewMatrix.m[8];\n        sModelViewMatrix.m[9] = sViewMatrix.m[9];\n        sModelViewMatrix.m[10] = sViewMatrix.m[10];\n        sModelViewMatrix.m[11] = sViewMatrix.m[11];\n        sModelViewMatrix.m[12] = sViewMatrix.m[12];\n        sModelViewMatrix.m[13] = sViewMatrix.m[13];\n        sModelViewMatrix.m[14] = sViewMatrix.m[14];\n        sModelViewMatrix.m[15] = sViewMatrix.m[15];\n    } else {\n        {\n            Cmd_156C4 *cmd = gDisplayListPtr++;\n            cmd->w0 = 0xDA380003;\n            cmd->w1 = (u32) D_6E988;\n        }\n        sModelViewMatrix.m[0] = D_8006E988.m[0];\n        sModelViewMatrix.m[1] = D_8006E988.m[1];\n        sModelViewMatrix.m[2] = D_8006E988.m[2];\n        sModelViewMatrix.m[3] = D_8006E988.m[3];\n        sModelViewMatrix.m[4] = D_8006E988.m[4];\n        sModelViewMatrix.m[5] = D_8006E988.m[5];\n        sModelViewMatrix.m[6] = D_8006E988.m[6];\n        sModelViewMatrix.m[7] = D_8006E988.m[7];\n        sModelViewMatrix.m[8] = D_8006E988.m[8];\n        sModelViewMatrix.m[9] = D_8006E988.m[9];\n        sModelViewMatrix.m[10] = D_8006E988.m[10];\n        sModelViewMatrix.m[11] = D_8006E988.m[11];\n        sModelViewMatrix.m[12] = D_8006E988.m[12];\n        sModelViewMatrix.m[13] = D_8006E988.m[13];\n        sModelViewMatrix.m[14] = D_8006E988.m[14];\n        sModelViewMatrix.m[15] = D_8006E988.m[15];\n    }\n    return value;\n}",
   "fc637baca34bb9d5cd7577cfd8cc787ea9a4ccc4c075f5b450c097813225f8ec": "typedef struct { u32 w0; u32 w1; } GfxCmd;\nvoid guScale(void *, f32, f32, f32);\nvoid guMtxCatL(void *, void *, void *);\nextern u8 sModelViewMatrix[];\nextern u8 sViewMatrix[];\nextern s32 sSceneMatrixIndex;\nextern u8 *sSceneLights;\n\n/* Builds a scale matrix in the next scene matrix slot, emits a DL matrix-load command for it, and concatenates it with the view matrix. */ GfxCmd *appendScaledSceneMatrix(GfxCmd *gdl, f32 *scale) {\n    void *matrix;\n\n    guScale(sSceneLights + ((sSceneMatrixIndex << 6) + 0xB8), scale[0], scale[1], scale[2]);\n    {\n        GfxCmd *cmd = gdl++;\n\n        cmd->w0 = 0xDA380001;\n        matrix = sSceneLights + ((sSceneMatrixIndex << 6) + 0xB8);\n        cmd->w1 = (u32) matrix + 0x80000000;\n    }\n    guMtxCatL(sViewMatrix, matrix, sModelViewMatrix);\n    sSceneMatrixIndex += 1;\n    return gdl;\n}\n",
-  "7eb6993e4aef3587ec841eb35af6cad93f9cd95620ec130d8efd2e24e2663b62": "typedef struct { u32 w0; u32 w1; } GfxCmd;\ntypedef struct { s16 x, y, z, flag; } ModelVert;\ntypedef struct { s16 v0, v1, unk4, unk6; } ModelLine;\ntypedef struct {\n    u32 numVerts;\n    u32 numLines;\n    u32 unk8;\n    ModelVert *verts;\n    ModelLine *lines;\n} Model;\ntypedef struct { s16 ob[3]; u16 flag; s16 tc[2]; u8 cn[4]; } Vtx;\n\nextern void *gDisplayListPtr;\nextern char D_8006E8C8[];\nextern char sModelViewMatrix[];\nextern s32 D_80071758;\nextern s32 D_8007175C;\n\ns32 transformPointToScreen();\ns32 guMtxCatL();\ns32 guMtxL2F();\n\nGfxCmd *func_800158A8(GfxCmd *gdl, Model *model, f32 *position) {\n    s32 mtx[16];\n    f32 mf[4][4];\n    f32 point[3];\n    f32 screen[3];\n    u32 i;\n    u32 numVerts;\n    u32 numLines;\n    ModelVert *verts;\n    ModelLine *line;\n    Vtx *vtx;\n    Vtx *out;\n\n    guMtxCatL(sModelViewMatrix, D_8006E8C8, mtx);\n    guMtxL2F(mf, mtx);\n\n    numVerts = model->numVerts;\n    verts = model->verts;\n    i = 0;\n    while (1) {\n        if (i < numVerts) {\n            point[0] = verts->x + position[0];\n            point[2] = -verts->y + position[1];\n            point[1] = verts->z;\n            transformPointToScreen(screen, point, mf);\n            screen[1] = 0;\n            i++;\n            verts++;\n        } else {\n            break;\n        }\n    }\n\n    verts = model->verts;\n    numLines = model->numLines;\n    vtx = (Vtx *) D_8007175C + D_80071758;\n    out = vtx;\n    for (i = 0; i < numVerts; i++) {\n        out->ob[0] = verts->x + position[0];\n        out->ob[1] = -verts->y + position[1];\n        out->ob[2] = 0;\n        D_80071758++;\n        verts++;\n        out++;\n    }\n\n    {\n        GfxCmd *cmd = (*(GfxCmd **) &gDisplayListPtr)++;\n\n        cmd->w0 = 0x01000000 | ((numVerts & 0xFF) << 12) | ((numVerts & 0x7F) << 1);\n        cmd->w1 = (u32) vtx + 0x80000000;\n    }\n    line = model->lines;\n    i = 0;\n    while (1) {\n        GfxCmd *cmd;\n\n        if (!(i < numLines)) {\n            break;\n        }\n        i++;\n        cmd = (*(GfxCmd **) &gDisplayListPtr)++;\n\n        cmd->w0 = (((line->v0 * 2) & 0xFF) << 16) | (((line->v1 * 2) & 0xFF) << 8) | 0x08000000;\n        cmd->w1 = 0;\n        line++;\n    }\n    return gdl;\n}\n",
+  "c0784bce916c1fc391f1edbb1d01d44251e540759165438994ae9c892926bd61": "typedef struct { u32 w0; u32 w1; } GfxCmd;\ntypedef struct { s16 x, y, z, flag; } ModelVert;\ntypedef struct { s16 v0, v1, unk4, unk6; } ModelLine;\ntypedef struct {\n    u32 numVerts;\n    u32 numLines;\n    u32 unk8;\n    ModelVert *verts;\n    ModelLine *lines;\n} Model;\ntypedef struct { s16 ob[3]; u16 flag; s16 tc[2]; u8 cn[4]; } Vtx;\n\nextern void *gDisplayListPtr;\nextern char D_8006E8C8[];\nextern char sModelViewMatrix[];\nextern s32 sParticleVtxCount;\nextern s32 sParticleVtx;\n\ns32 transformPointToScreen();\ns32 guMtxCatL();\ns32 guMtxL2F();\n\n/* Projects each model vertex to screen space, then appends the model's vertices and line segments to the display list. */\nGfxCmd *drawModelWireframe(GfxCmd *gdl, Model *model, f32 *position) {\n    s32 mtx[16];\n    f32 mf[4][4];\n    f32 point[3];\n    f32 screen[3];\n    u32 i;\n    u32 numVerts;\n    u32 numLines;\n    ModelVert *verts;\n    ModelLine *line;\n    Vtx *vtx;\n    Vtx *out;\n\n    guMtxCatL(sModelViewMatrix, D_8006E8C8, mtx);\n    guMtxL2F(mf, mtx);\n\n    numVerts = model->numVerts;\n    verts = model->verts;\n    i = 0;\n    while (1) {\n        if (i < numVerts) {\n            point[0] = verts->x + position[0];\n            point[2] = -verts->y + position[1];\n            point[1] = verts->z;\n            transformPointToScreen(screen, point, mf);\n            screen[1] = 0;\n            i++;\n            verts++;\n        } else {\n            break;\n        }\n    }\n\n    verts = model->verts;\n    numLines = model->numLines;\n    vtx = (Vtx *) sParticleVtx + sParticleVtxCount;\n    out = vtx;\n    for (i = 0; i < numVerts; i++) {\n        out->ob[0] = verts->x + position[0];\n        out->ob[1] = -verts->y + position[1];\n        out->ob[2] = 0;\n        sParticleVtxCount++;\n        verts++;\n        out++;\n    }\n\n    {\n        GfxCmd *cmd = (*(GfxCmd **) &gDisplayListPtr)++;\n\n        cmd->w0 = 0x01000000 | ((numVerts & 0xFF) << 12) | ((numVerts & 0x7F) << 1);\n        cmd->w1 = (u32) vtx + 0x80000000;\n    }\n    line = model->lines;\n    i = 0;\n    while (1) {\n        GfxCmd *cmd;\n\n        if (!(i < numLines)) {\n            break;\n        }\n        i++;\n        cmd = (*(GfxCmd **) &gDisplayListPtr)++;\n\n        cmd->w0 = (((line->v0 * 2) & 0xFF) << 16) | (((line->v1 * 2) & 0xFF) << 8) | 0x08000000;\n        cmd->w1 = 0;\n        line++;\n    }\n    return gdl;\n}",
   "e59f05465fa41a6b0cad49c3b73c622deff7903f8babf54b455fac65c4621dda": "typedef struct {\n    s16 x0;\n    s16 x2;\n    u8 pad4[0x10];\n    s32 x14;\n    s32 x18;\n    s32 x1C;\n    s32 x20;\n    s32 x24;\n    u8 pad28[0xC];\n    s32 x34;\n    s32 x38;\n    s32 x3C;\n    s32 x40;\n    s32 x44;\n    u8 pad48[0x1E];\n    u16 x66;\n    u16 x68;\n    u16 x6A;\n    u8 pad6C[9];\n    s8 x75;\n    u8 pad76[2];\n    s8 x78;\n    u8 pad79[0xB];\n    s8 x84;\n    u8 pad85;\n    s8 x86;\n} Obj15AF0;\nvoid playSoundEffect(s32);\nvoid stopAllSounds(void);\nu16 lookupSoundPageValue(void *);\nvoid respawnOnOpenEdge(void *);\ns32 func_8003E3AC(void *);\ns16 angleSin(s16);\ns16 angleCos(s16);\ns16 vectorToAngle(s32, s32);\ns32 nextRandom(void);\nextern s32 D_8006E9D0, D_8006E9D4, D_8006E9D8, bossWarningTimer, bossWarningBlinkTimer, D_8006E9E4, D_8006E9E8, D_8006E9EC, D_8006E9F0, D_8006E9F4, sBombTimer, D_8006E9FC;\n\n/* Re-initializes an object when it respawns: waits out its respawn delay, then\n * clears its motion, places it at the spawn point, sets its velocity from the\n * spawn angle and resets the shared globals. */\nvoid initRespawnedObj(Obj15AF0 *obj) {\n    s32 startValue;\n    s16 angle;\n    s32 angleAdj;\n\n    stopAllSounds();\n    if (obj->x68 < obj->x66) {\n        obj->x68++;\n        return;\n    }\n    obj->x44 = 0;\n    obj->x40 = 0;\n    obj->x3C = 0;\n    obj->x38 = 0;\n    obj->x34 = 0;\n    respawnOnOpenEdge(obj);\n    startValue = func_8003E3AC(obj);\n    if (startValue == 0) {\n        obj->x34 = 0x3000;\n    } else {\n        obj->x34 = startValue;\n    }\n    do { obj->x38 = obj->x6A = lookupSoundPageValue(obj); } while (0);\n    { s32 x = obj->x0; s32 y = obj->x2; obj->x78 = 5; angle = vectorToAngle(x, y); }\n    \n    obj->x1C = (angleAdj = angle + 0x200) - (nextRandom() >> 5);\n    obj->x20 = (angleCos(*(s16 *)((u8 *)obj + 0x1E)) << 0x10) >> 0xC;\n    obj->x24 = (angleSin(*(s16 *)((u8 *)obj + 0x1E)) << 0x10) >> 0xC;\n    obj->x84 = 1;\n    obj->x34 = 0x1000;\n    obj->x14 = 0;\n    obj->x86 = 0;\n    obj->x44 = 0;\n    D_8006E9E4 = 0;\n    obj->x75 = 2;\n    playSoundEffect(0x48);\n    D_8006E9D4 = 0;\n    bossWarningTimer = 0;\n    bossWarningBlinkTimer = 0;\n    D_8006E9E8 = 0;\n    D_8006E9EC = 0;\n    D_8006E9F0 = 0;\n    D_8006E9F4 = 0;\n    sBombTimer = 0;\n    obj->x0 = -0x61A8;\n    D_8006E9D8 = 0;\n    D_8006E9D0 = 0;\n    D_8006E9E4 = 0;\n    obj->x14 = 0;\n    obj->x18 = 0;\n    D_8006E9FC = 0;\n}",
   "47fbde11cbd5b06f3b2241e99f934d34d0f55c222987a0fa93c7c9b0224b6014": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK playSoundEffect(M2C_UNK);                     /* extern */\nextern s32 sSoundPage;\n\n/* Plays the warning beep while the flag at +0x76 is set, bumping the beep counter at +0x85 each time; once the counter reaches 0x82 the state at +0x78 moves to 2. */ void updateWarningBeep(void *ent) {\n    M2C_UNK soundId;\n\n    if (M2C_FIELD(ent, u8 *, 0x76) != 0) {\n        if (M2C_FIELD(ent, u8 *, 0x78) != 5) {\n            M2C_FIELD(ent, u8 *, 0x85) = (u8) (M2C_FIELD(ent, u8 *, 0x85) + 1);\n        }\n        M2C_FIELD(ent, u8 *, 0x76) = 0U;\n        if ((u8) M2C_FIELD(ent, u8 *, 0x85) < 0x82U) {\n            soundId = 0x11;\n            if (sSoundPage == 4) {\n                soundId = 0x7E;\n            }\n            playSoundEffect(soundId);\n            goto block_7;\n        }\n        goto block_8;\n    }\nblock_7:\n    if ((u8) M2C_FIELD(ent, u8 *, 0x85) >= 0x82U) {\nblock_8:\n        M2C_FIELD(ent, u8 *, 0x78) = 2U;\n    }\n}\n",
   "c45bf04bdfd126a34679f225b4433b93623642243a43ab17486f9cda36a18448": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK updateWarningBeep(void *);                      /* extern */\ns16 angleSin(s16);                        /* extern */\ns16 angleCos(s16);                             /* extern */\nM2C_UNK applyVelocity(void *, s32);                 /* extern */\nM2C_UNK wrapActorAngles(void *);                      /* extern */\n\n/* Derives the actor's x/z velocity from its heading and speed, then applies motion, wraps angles, and updates the warning beep. */ void updateActorVelocity(void *actor) {\n    s32 moveSpeed;\n    \n    moveSpeed = angleCos(M2C_FIELD(actor, s16 *, 0x1E)) * M2C_FIELD(actor, s32 *, 0x34);\n    M2C_FIELD(actor, s32 *, 0x20) = (s32) (moveSpeed >> 0xB);\n    moveSpeed = angleSin(M2C_FIELD(actor, s16 *, 0x1E)) * M2C_FIELD(actor, s32 *, 0x34);\n    M2C_FIELD(actor, s32 *, 0x24) = (s32) ((s32) -moveSpeed >> 0xB);\n    applyVelocity(actor, moveSpeed);\n    wrapActorAngles(actor);\n    updateWarningBeep(actor);\n}\n",
@@ -87079,7 +87178,7 @@
   "88a76d653d5c56dc8cb818bb51d08b7ee858aad55f0245c03710059d6f80dc3d": "s32 nextRandom();\n\n/* Sets obj's spread offset (+0x44) to a random value within its area bounds, negated when obj's vx is negative. */ void setEdgeSpreadOffset(void *obj) {\n    s32 spread;\n    s32 offset;\n    s32 rand;\n    void *bounds;\n\n    bounds = *(void **)((char *)obj + 0x5C);\n    rand = nextRandom();\n    spread = *(s32 *)((char *)bounds + 8);\n    offset = (((spread << 1) * rand) / 32767) - spread;\n    offset = offset + *(s32 *)((char *)bounds + 4);\n    if (*(s32 *)((char *)obj + 0x20) < 0) {\n        offset = -offset;\n    }\n    *(s32 *)((char *)obj + 0x44) = offset;\n}\n",
   "874839253193aa79cb35cc2c7ff96f9b59535ba2ccccae22c9d3f4f93f23a413": "s32 nextRandom(void);\ns32 absS32(s32);\nvoid initEdgeParticlePosition(void *);\nvoid func_80032E40(void *);\nvoid func_80032D34(void *);\nextern s32 sSoundPage;\ntypedef struct { s32 low; s32 high; } EdgeRange;\ntypedef struct { u8 pad0[0x1C]; u8 open[4]; u8 pad20[8]; EdgeRange range[4]; } EdgeArea;\ntypedef struct { s16 x; s16 y; u8 pad4[0x1C]; s32 vx; s32 vy; u8 pad28[0x34]; EdgeArea *area; u8 pad60[0x20]; s32 type; } EdgeObj;\n\n/* Places obj at a random point along one of the open edges of its area, aimed inward.\n * Falls back to initEdgeParticlePosition when there is no area or no edge is open. */\nvoid placeOnRandomOpenEdge(EdgeObj *obj) {\n    s32 xLow;\n    s32 xHigh;\n    s32 yLow;\n    s32 yHigh;\n    s32 tries;\n    u16 edge;\n    EdgeArea *area = obj->area;\n    u8 *openEdges;\n    EdgeRange *edgeRanges;\n\n    if (area == 0) {\n        initEdgeParticlePosition(obj);\n        return;\n    }\n    edge = (u32)nextRandom() >> 13;\n    tries = 0;\n    openEdges = area->open;\n    edgeRanges = area->range;\n    while (openEdges[edge] == 0) {\n        if (++tries == 4) {\n            initEdgeParticlePosition(obj);\n            return;\n        }\n        ++edge;\n        edge = edge % 4;\n    }\n    switch (edge) {\n    case 0:\n        xHigh = -0x4000;\n        xLow = xHigh;\n        obj->vx = absS32(obj->vx);\n        break;\n    case 1:\n        xHigh = 0x4000;\n        xLow = xHigh;\n        obj->vx = -absS32(obj->vx);\n        break;\n    case 2:\n        yHigh = -0x3000;\n        yLow = yHigh;\n        obj->vy = absS32(obj->vy);\n        break;\n    case 3:\n        yHigh = 0x3000;\n        yLow = yHigh;\n        obj->vy = -absS32(obj->vy);\n        break;\n    }\n    if (obj->type == 0x12F) {\n        switch (edge) {\n        case 0:\n        case 1:\n            xLow = edgeRanges[edge].low;\n            xHigh = 0;\n            break;\n        case 2:\n        case 3:\n            yLow = edgeRanges[edge].low;\n            yHigh = 0;\n            break;\n        }\n    }\n    switch (edge) {\n    case 0:\n    case 1:\n        yLow = edgeRanges[edge].low;\n        yHigh = edgeRanges[edge].high;\n        break;\n    case 2:\n    case 3:\n        xLow = edgeRanges[edge].low;\n        xHigh = edgeRanges[edge].high;\n        break;\n    }\n    if (xLow == xHigh) {\n        obj->x = xHigh;\n    } else {\n        s32 span = absS32(xHigh - xLow);\n        s32 pos = span * nextRandom() / 32767;\n        if (xLow < xHigh) {\n            pos += xLow;\n        } else {\n            pos += xHigh;\n        }\n        obj->x = pos;\n    }\n    if (yLow == yHigh) {\n        obj->y = yHigh;\n    } else {\n        s32 span = absS32(yHigh - yLow);\n        s32 pos = span * nextRandom() / 32767;\n        if (yLow < yHigh) {\n            pos += yLow;\n        } else {\n            pos += yHigh;\n        }\n        obj->y = pos;\n    }\n    if (sSoundPage == 5) {\n        if (obj->type == 0x12C) {\n            func_80032D34(obj);\n            return;\n        }\n        if (obj->type == 0x130 || obj->type == 0x138) {\n            func_80032E40(obj);\n        }\n    }\n}",
   "3b0fdce928b0eb51e42043834ddc17e9eb7d263a2bd0ad85c9a813532bfb1e0a": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n\ns16 angleSin();\ns16 angleCos();\ns32 nextRandom();\n\n/* Gives an entity a random lifetime and a random velocity from an angle and a speed taken from its params block. */ void setRandomEntityVelocity(void *entity) {\nint __repair_literal;\n\n    s32 lifetime;\n    s32 baseSpeed;\n    s32 randSpeed;\n    s32 speedScale;\n    s32 speed;\n    s32 angle;\n    s32 randAngle;\n    s32 velX;\n    s32 velY;\n    void *params;\n\n    randSpeed = nextRandom();\n    randAngle = nextRandom();\n    params = (*(void **)((char *)(entity) + 0x5C));\n    lifetime = (*(s32 *)((char *)(params) + 0xC)) * 0x3C;\n    (*(s16 *)((char *)(entity) + 0x66)) = lifetime;\n    angle = randAngle >> 3;\n    if ((*(s32 *)((char *)(params) + 4)) == 0) {\n        do { speedScale = ((u32) (randSpeed & 0xFFFF) >> 6); speedScale += 0x266; } while (0);\n        velX = (s32) (angleSin((s16) angle) * (((u32) (randSpeed & 0xFFFF) >> 6) + 0x266)) >> 8;\n        velY = (s32) (angleCos((s16) angle) * (((u32) (randSpeed & 0xFFFF) >> 6) + 0x266)) >> 8;\n    } else {\n        baseSpeed = (*(s32 *)((char *)(params) + 8));\n__repair_literal = 2;\n\n        speed = (((((*(s32 *)((char *)(params) + 8))) * __repair_literal * nextRandom(lifetime)) / 32767) - ((*(s32 *)((char *)(params) + 8)))) + (*(s32 *)((char *)(params) + 4));\n        velX = (s32) (angleSin((s16) angle, ((*(s32 *)((char *)(params) + 8)))) * speed) >> 8;\n        velY = (s32) (angleCos((s16) angle) * speed) >> 8;\n    }\n    (*(s32 *)((char *)(entity) + 0x20)) = velX;\n    (*(s32 *)((char *)(entity) + 0x24)) = velY;\n}\n",
-  "4f552cbee2fcb2e1b748138663f73f87e50910d7c1a2839ea69dc84161b823eb": "typedef struct {\n    char pad0[0x18];\n    s32 unk18;\n    char pad1C[0x4];\n    s32 type;\n    char pad24[0x2C];\n} Spawn332EC;\ntypedef struct {\n    char pad0[0x40];\n    s32 unk40;\n    char pad44[0x18];\n    Spawn332EC *spawn;\n    char pad60[0x20];\n    s32 type;\n    char pad84[0x2];\n    u8 owner;\n} Obj332EC;\ntypedef struct {\n    char pad0[0x14];\n    u32 count;\n} Level332EC;\n\nvoid *allocEntity(void);\nvoid setRandomEntityVelocity(void *);\nvoid placeOnRandomOpenEdge(void *);\nextern s32 D_80072800;\nextern s32 D_80072804;\nextern s32 D_80072808;\nextern s32 D_8007280C;\nextern s32 D_80075E00;\nextern s32 D_80075E04;\nextern s32 D_80075E08;\nextern s32 D_80075E0C;\nextern s32 D_80075E20;\nextern u8 sEnemyCounts[];\nextern Level332EC *D_80078D40;\nextern Spawn332EC *D_80078D50;\nextern u8 sTwoPlayerMode;\nextern s32 sSoundPage;\n\nvoid func_800332EC(void) {\n    u16 i;\n    u8 player;\n    s32 type;\n    Obj332EC *obj;\n\n    player = 0;\n    D_80075E00 = 0;\n    D_80075E04 = 0;\n    D_80075E08 = 0;\n    D_80075E0C = 0;\n    i = 0;\n    while (1) {\n        if (i >= D_80078D40->count) {\n            break;\n        }\n        type = D_80078D50[i].type;\n        obj = allocEntity();\n        if (obj != NULL) {\n            obj->type = type;\n            obj->spawn = &D_80078D50[i];\n            if (sSoundPage == 5) {\n                obj->unk40 = obj->spawn->unk18;\n            } else if (sTwoPlayerMode != 0) {\n                obj->unk40 = obj->spawn->unk18;\n            }\n            setRandomEntityVelocity(obj);\n            placeOnRandomOpenEdge(obj);\n            if (D_80072800 != 0) {\n                if (D_80072804 != 0) {\n                    obj->owner = player;\n                    if (player == 0) {\n                        D_80075E00++;\n                    } else if (player == 1) {\n                        D_80075E04++;\n                    }\n                    player++;\n                    if (player >= 2) {\n                        player = 0;\n                    }\n                    D_80075E08 = 1;\n                    D_80075E0C = 1;\n                } else if (D_80072808 != 0) {\n                    obj->owner = player;\n                    if (player == 0) {\n                        D_80075E00++;\n                    } else if (player == 1) {\n                        D_80075E04++;\n                    } else if (player == 2) {\n                        D_80075E08++;\n                    }\n                    player++;\n                    if (player >= 3) {\n                        player = 0;\n                    }\n                    D_80075E0C = 1;\n                } else if (D_8007280C != 0) {\n                    obj->owner = player;\n                    if (player == 0) {\n                        D_80075E00++;\n                    } else if (player == 1) {\n                        D_80075E04++;\n                    } else if (player == 2) {\n                        D_80075E08++;\n                    } else if (player == 3) {\n                        D_80075E0C++;\n                    }\n                    player++;\n                    if (player >= 4) {\n                        player = 0;\n                    }\n                }\n            }\n            switch (obj->type) {\n            case 0x130:\n            case 0x138:\n                if (sSoundPage == 5) {\n                    obj->type = 0x138;\n                } else {\n                    sEnemyCounts[0]++;\n                }\n                break;\n            case 0x12E:\n                D_80075E20++;\n                break;\n            case 0x135:\n                D_80075E20++;\n                break;\n            case 0x12C:\n                sEnemyCounts[0]++;\n                break;\n            case 0x136:\n                sEnemyCounts[0]++;\n                break;\n            case 0x137:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13A:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13B:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13C:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13D:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13E:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13F:\n                sEnemyCounts[0]++;\n                break;\n            case 0x140:\n                sEnemyCounts[0]++;\n                break;\n            }\n        }\n        i++;\n    }\n}\n",
+  "45befdb70c3a59cf0e7d5a0bfe1296148e1c74ac62630fecc4e4c1c565e1566e": "typedef struct {\n    char pad0[0x18];\n    s32 unk18;\n    char pad1C[0x4];\n    s32 type;\n    char pad24[0x2C];\n} Spawn332EC;\ntypedef struct {\n    char pad0[0x40];\n    s32 unk40;\n    char pad44[0x18];\n    Spawn332EC *spawn;\n    char pad60[0x20];\n    s32 type;\n    char pad84[0x2];\n    u8 owner;\n} Obj332EC;\ntypedef struct {\n    char pad0[0x14];\n    u32 count;\n} Level332EC;\n\nvoid *allocEntity(void);\nvoid setRandomEntityVelocity(void *);\nvoid placeOnRandomOpenEdge(void *);\nextern s32 D_80072800;\nextern s32 D_80072804;\nextern s32 D_80072808;\nextern s32 D_8007280C;\nextern s32 D_80075E00;\nextern s32 D_80075E04;\nextern s32 D_80075E08;\nextern s32 D_80075E0C;\nextern s32 D_80075E20;\nextern u8 sEnemyCounts[];\nextern Level332EC *sSpawnHeader;\nextern Spawn332EC *sSpawnEntries;\nextern u8 sTwoPlayerMode;\nextern s32 sSoundPage;\n\n/* Spawns every level object from the spawn table, assigns owners per player mode and counts enemies by type. */\nvoid spawnLevelObjects(void) {\n    u16 index;\n    u8 ownerSlot;\n    s32 entityType;\n    Obj332EC *entity;\n\n    ownerSlot = 0;\n    D_80075E00 = 0;\n    D_80075E04 = 0;\n    D_80075E08 = 0;\n    D_80075E0C = 0;\n    index = 0;\n    while (1) {\n        if (index >= sSpawnHeader->count) {\n            break;\n        }\n        entityType = sSpawnEntries[index].type;\n        entity = allocEntity();\n        if (entity != NULL) {\n            entity->type = entityType;\n            entity->spawn = &sSpawnEntries[index];\n            if (sSoundPage == 5) {\n                entity->unk40 = entity->spawn->unk18;\n            } else if (sTwoPlayerMode != 0) {\n                entity->unk40 = entity->spawn->unk18;\n            }\n            setRandomEntityVelocity(entity);\n            placeOnRandomOpenEdge(entity);\n            if (D_80072800 != 0) {\n                if (D_80072804 != 0) {\n                    entity->owner = ownerSlot;\n                    if (ownerSlot == 0) {\n                        D_80075E00++;\n                    } else if (ownerSlot == 1) {\n                        D_80075E04++;\n                    }\n                    ownerSlot++;\n                    if (ownerSlot >= 2) {\n                        ownerSlot = 0;\n                    }\n                    D_80075E08 = 1;\n                    D_80075E0C = 1;\n                } else if (D_80072808 != 0) {\n                    entity->owner = ownerSlot;\n                    if (ownerSlot == 0) {\n                        D_80075E00++;\n                    } else if (ownerSlot == 1) {\n                        D_80075E04++;\n                    } else if (ownerSlot == 2) {\n                        D_80075E08++;\n                    }\n                    ownerSlot++;\n                    if (ownerSlot >= 3) {\n                        ownerSlot = 0;\n                    }\n                    D_80075E0C = 1;\n                } else if (D_8007280C != 0) {\n                    entity->owner = ownerSlot;\n                    if (ownerSlot == 0) {\n                        D_80075E00++;\n                    } else if (ownerSlot == 1) {\n                        D_80075E04++;\n                    } else if (ownerSlot == 2) {\n                        D_80075E08++;\n                    } else if (ownerSlot == 3) {\n                        D_80075E0C++;\n                    }\n                    ownerSlot++;\n                    if (ownerSlot >= 4) {\n                        ownerSlot = 0;\n                    }\n                }\n            }\n            switch (entity->type) {\n            case 0x130:\n            case 0x138:\n                if (sSoundPage == 5) {\n                    entity->type = 0x138;\n                } else {\n                    sEnemyCounts[0]++;\n                }\n                break;\n            case 0x12E:\n                D_80075E20++;\n                break;\n            case 0x135:\n                D_80075E20++;\n                break;\n            case 0x12C:\n                sEnemyCounts[0]++;\n                break;\n            case 0x136:\n                sEnemyCounts[0]++;\n                break;\n            case 0x137:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13A:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13B:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13C:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13D:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13E:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13F:\n                sEnemyCounts[0]++;\n                break;\n            case 0x140:\n                sEnemyCounts[0]++;\n                break;\n            }\n        }\n        index++;\n    }\n}",
   "45724a6f4c638ab3b15400ef65ac1795e4069883665608e9cca2c93d9be3ed9a": "typedef struct {\n    /* 0x00 */ s16 x;\n    /* 0x02 */ s16 y;\n    char pad4[0x1C];\n    /* 0x20 */ s32 velX;\n    /* 0x24 */ s32 velY;\n    char pad28[0x34];\n    /* 0x5C */ s32 owner;\n    char pad60[6];\n    /* 0x66 */ u16 limit;\n    /* 0x68 */ u16 timer;\n    /* 0x6A */ s16 frame;\n    char pad6C[0xC];\n    /* 0x78 */ u8 state;\n} Obj335F0;\n\ns32 lookupActorValue(void *);\ns32 absS32(s16);\ns16 angleSin(s16);\ns16 angleCos(s16);\ns32 releaseEntity(void *);\ns32 nextRandom();\nextern u8 D_80075E24;\nextern s32 sSoundPage;\n\n/* Per-frame update for a bonus spark: picks its animation frame, gives unowned sparks a random drift velocity, and rises on sound page 5. */ void updateBonusSpark(void *objPtr) {\n    Obj335F0 *obj = objPtr;\n    u16 rnd;\n    s16 angle;\n\n    if (sSoundPage == 5) {\n        if (obj->timer < obj->limit) {\n            obj->timer--;\n            return;\n        }\n        obj->frame = lookupActorValue(obj) + nextRandom() % 4;\n    } else {\n        obj->frame = lookupActorValue(obj) + nextRandom() % 3;\n    }\n    obj->state = 1;\n    if (obj->owner == 0) {\n        rnd = nextRandom();\n        angle = (s32) (nextRandom() << 0xD) >> 0x10;\n        obj->velX = (angleSin(angle) * ((rnd >> 6) + 0x733)) >> 0xA;\n        obj->velY = (angleCos(angle) * ((rnd >> 6) + 0x733)) >> 0xA;\n    }\n    if (sSoundPage == 5) {\n        obj->y = (absS32(obj->y) >> 1) + 0x1770;\n        if (++D_80075E24 == 2) {\n            D_80075E24--;\n            releaseEntity(obj);\n        }\n    }\n}\n",
   "e9003a453021479494f4f84de22f02158a3a1bcfc866311d97a03de4c693b384": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 playSoundEffect();\ns16 angleSin();\ns16 angleCos();\ns16 vectorToAngle();\ns32 releaseEntity();\ns32 func_80052C20();\nextern s32 sSoundPage;\nextern u8 sEnemyCounts;\nextern char playerScores[];\n\n/* Advances one voice's volume envelope each frame and applies the result to its pan and output levels. */ void updateVoiceEnvelope(void *voice) {\n    s16 temp_v0_2;\n    s32 *temp_v1_2;\n    s32 temp_v1;\n    s32 var_v0;\n    s8 temp_v0;\n    u8 temp_a0;\n    u8 temp_v0_3;\n\n    temp_v1 = M2C_FIELD(voice, s32 *, 0x34) + M2C_FIELD(voice, s32 *, 0x38);\n    M2C_FIELD(voice, s32 *, 0x34) = temp_v1;\n    if (temp_v1 >= 0x100) {\n        M2C_FIELD(voice, s32 *, 0x34) = 0xFF;\n        var_v0 = -4;\n        goto block_4;\n    }\n    if (temp_v1 < 0x80) {\n        M2C_FIELD(voice, s32 *, 0x34) = 0x80;\n        var_v0 = 4;\nblock_4:\n        M2C_FIELD(voice, s32 *, 0x38) = var_v0;\n    }\n    temp_v0 = M2C_FIELD(voice, s32 *, 0x34) << M2C_FIELD(voice, s32 *, 0x3C);\n    M2C_FIELD(voice, s8 *, 0x72) = temp_v0;\n    M2C_FIELD(voice, s8 *, 0x71) = temp_v0;\n    if (sSoundPage == 5) {\n        temp_v0_2 = vectorToAngle(M2C_FIELD(voice, s16 *, 0), M2C_FIELD(voice, s16 *, 2) - 0x4000);\n        M2C_FIELD(voice, s32 *, 0x20) = (s32) -((s32) (angleCos(temp_v0_2) * M2C_FIELD(voice, s32 *, 0x44)) >> 8);\n        M2C_FIELD(voice, s32 *, 0x24) = (s32) ((s32) (angleSin(temp_v0_2) * M2C_FIELD(voice, s32 *, 0x44)) >> 8);\n        if (M2C_FIELD(voice, s16 *, 2) >= 0x4E21) {\n            M2C_FIELD(voice, s8 *, 0x78) = 2;\n            return;\n        }\n    }\n    temp_a0 = M2C_FIELD(voice, u8 *, 0x76);\n    if (temp_a0 != 0) {\n        if (sSoundPage != 5) {\n            M2C_FIELD(voice, u8 *, 0x76) = 0U;\n            temp_v0_3 = M2C_FIELD(voice, u8 *, 0x7B) + temp_a0;\n            M2C_FIELD(voice, u8 *, 0x7B) = temp_v0_3;\n            if ((u32) (temp_v0_3 & 0xFF) >= 0xBU) {\n                playSoundEffect(0xF);\n                sEnemyCounts -= 1;\n                temp_v1_2 = (M2C_FIELD(voice, u8 *, 0x6E) * 4) + playerScores;\n                *temp_v1_2 += 0x32;\n                playSoundEffect(6);\n                func_80052C20(3);\n                releaseEntity(voice);\n            } else if (M2C_FIELD(voice, s16 *, 0x64) == 0) {\n                playSoundEffect(0x3D);\n                M2C_FIELD(voice, s16 *, 0x64) = 6;\n            }\n        } else {\n            playSoundEffect(0x8F);\n            M2C_FIELD(voice, u8 *, 0x76) = 0U;\n        }\n    }\n    if (M2C_FIELD(voice, s16 *, 0x64) > 0) {\n        M2C_FIELD(voice, s16 *, 0x64) = (s16) ((u16) M2C_FIELD(voice, s16 *, 0x64) - 1);\n    }\n}\n",
   "b5dd2971a6c56f37c6581c2b47295d4a738144e92fdb4bc5c25e3fd15641a2d7": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid releaseEntity(void *); /* matched callee */\nM2C_UNK placeOnRandomOpenEdge(void *);                      /* extern */\nM2C_UNK setRandomEntityVelocity(void *);                      /* extern */\nvoid *allocEntity();                              /* extern */\nextern u8 D_80075E24;\n\n/* Spawns a fragment entity copying the parent's two fields, randomizes its velocity and edge placement, and frees it again if the shared spawn counter reaches its cap; always releases the parent. */ void spawnFragmentEntity(void *parent) {\n    u8 oldCount;\n    u8 newCount;\n    void *child;\n\n    child = allocEntity();\n    if (child != NULL) {\n        M2C_FIELD(child, s32 *, 0x80) = (s32) M2C_FIELD(parent, s32 *, 0x80);\n        M2C_FIELD(child, s32 *, 0x5C) = (s32) M2C_FIELD(parent, s32 *, 0x5C);\n        setRandomEntityVelocity(child);\n        placeOnRandomOpenEdge(child);\n        oldCount = D_80075E24;\n        newCount = oldCount + 1;\n        D_80075E24 = newCount;\n        if ((newCount & 0xFF) == 2) {\n            D_80075E24 = oldCount;\n            releaseEntity(child);\n        }\n    }\n    releaseEntity(parent);\n}",
@@ -87122,7 +87221,7 @@
   "3e8f7a6f62eacffd7fe54305a07bbd9c82f11529082d57e83114259c7273e126": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK applyScaledVelocity(void *);                      /* extern */\nM2C_UNK initRandomDriftEntity(void *);                      /* extern */\nM2C_UNK updatePulsingPickupTarget(void *);                      /* extern */\nM2C_UNK updateEntityLifetime(void *);                      /* extern */\nM2C_UNK applyVelocity(void *);                      /* extern */\nM2C_UNK wrapActorAngles(void *);                      /* extern */\nextern s32 sActorUpdateTag;\n\n/* Runs the state-specific update for an actor, then, if it is active, applies velocity when its tag is stale, wraps its angles and integrates its drift. */ void updateActorEntity(void *actor) {\n    u8 state;\n\n    state = M2C_FIELD(actor, u8 *, 0x78);\n    switch (state) {                              /* irregular */\n    case 0:\n        initRandomDriftEntity(actor);\n        break;\n    case 1:\n        updatePulsingPickupTarget(actor);\n        break;\n    case 2:\n        updateEntityLifetime(actor);\n        break;\n    }\n    if (M2C_FIELD(actor, s32 *, 0x80) != 0) {\n        if (M2C_FIELD(actor, u8 *, 0x79) != sActorUpdateTag) {\n            applyVelocity(actor);\n        }\n        M2C_FIELD(actor, u8 *, 0x79) = 0U;\n        wrapActorAngles(actor);\n        applyScaledVelocity(actor);\n    }\n}\n",
   "855910226a1e1de94a3a05530126b368fc35c725184ccda22f5e0221dafaa601": "extern char D_80005E10[];\ns32 sprintf();\ns32 loadNamedAsset();\n\nvoid func_80037440(s32 arg0, u8 count) {\n    char name[0x38];\n    s32 size;\n    s32 i;\n\n    i = 0;\n    while (1) {\n        if ((u16) i >= count) break;\n        sprintf(name, D_80005E10, arg0, (u16) i);\n        size = 0;\n        loadNamedAsset(name, &size, 0);\n        i++;\n    }\n}\n",
   "fab0d53522b22c67daac78114b74b15f3a42aaf6ddc490e6a68c61de31b4caf7": "s32 func_80045398();\ns32 func_800480C8();\ns32 func_80058D20();\ns32 sprintf();\nextern char D_80005E34[];\nextern char D_80005E3C[];\nextern char D_80005E48[];\nextern char D_80005E54[];\nextern char D_80005E60[];\nextern char D_80005E6C[];\nextern char D_80005E78[];\nextern char D_80005E84[];\nextern s32 sSoundPage;\n\n/* Queues the PSD files for a named set: name%d.PSD for fileCount files. The MOTHER set on sound page 4 uses a fixed list. */ void loadPsdSet(char *setName, u8 fileCount) {\n    char fileName[0x38];\n    u16 fileIndex;\n\n    if (func_80058D20(setName, D_80005E34) == 0) {\n        fileIndex = 0;\n        if (sSoundPage == 4) {\n            func_800480C8(D_80005E3C, 0);\n            func_800480C8(D_80005E48, 0);\n            func_800480C8(D_80005E54, 0);\n            func_800480C8(D_80005E60, 0);\n            func_800480C8(D_80005E6C, 0);\n            return;\n        }\n        while (1) {\n            if (fileIndex < fileCount) {\n            sprintf(fileName, D_80005E78, setName, fileIndex);\n            func_80045398(D_80005E84, fileName);\n            func_800480C8(fileName, 0);\n                fileIndex++;\n            } else break;\n        }\n    } else {\n        fileIndex = 0;\n        while (1) {\n            if (fileIndex < fileCount) {\n            sprintf(fileName, D_80005E78, setName, fileIndex);\n            func_80045398(D_80005E84, fileName);\n            func_800480C8(fileName, 0);\n                fileIndex++;\n            } else break;\n        }\n    }\n}\n",
-  "64fe6c6bcb916728937c45c2b893dab53b5f495b0e5ece346b6ea5b904237cfa": "extern void loadPsdSet(char *, u8);\ntypedef struct { char *name[6]; } PsdNames;\ntypedef struct { u8 count[6]; } PsdCounts;\nextern PsdNames D_80005EC0;\nextern PsdCounts D_80005ED8;\nextern u16 sEmitterSerial;\nextern u16 D_80075FC6;\nextern s32 sSoundPage;\n\nvoid func_80037648(void) {\n    PsdNames names = D_80005EC0;\n    PsdCounts counts = D_80005ED8;\n\n    if (sSoundPage < 7) {\n        if (sSoundPage > 0) {\n            sEmitterSerial = D_80075FC6;\n            loadPsdSet(names.name[sSoundPage - 1], counts.count[sSoundPage - 1]);\n        }\n    }\n}\n",
+  "607036baf3fafff15705ff55b4e021369d519ff91c7cf72b751647e4a4d9bbb4": "extern void loadPsdSet(char *, u8);\ntypedef struct { char *name[6]; } PsdNames;\ntypedef struct { u8 count[6]; } PsdCounts;\nextern PsdNames D_80005EC0;\nextern PsdCounts D_80005ED8;\nextern u16 sEmitterSerial;\nextern u16 D_80075FC6;\nextern s32 sSoundPage;\n\n/* Loads the PSD sound set for the active sound page (pages 1-6) and resets the emitter serial. */\nvoid loadCurrentSoundPage(void) {\n    PsdNames names = D_80005EC0;\n    PsdCounts counts = D_80005ED8;\n\n    if (sSoundPage < 7) {\n        if (sSoundPage > 0) {\n            sEmitterSerial = D_80075FC6;\n            loadPsdSet(names.name[sSoundPage - 1], counts.count[sSoundPage - 1]);\n        }\n    }\n}",
   "a13a21d858da9150ea3f84ff12abe4db2d81c8b05e075e713bfdf3cd563f4aa8": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_80037708(void) {\n\n}\n",
   "18249478cc950b1c8ebd35cbfc1f21ecef93e073d511416c530308b7f2c50667": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 nextRandom();\n\n/* Initialises a flash spark: sets its timer and state, picks a random frame offset and colour, sets a large scale, and brightens its parent entity. */ void initFlashSpark(void *arg0) {\n    s32 temp_a0;\n    s32 temp_hi;\n    s32 randomSeed;\n    s32 randomValue;\n    s8 randomBrightness;\n    void *parent;\n    void *temp_v1_2;\n    void *temp_v1_3;\n\n    (*(s32 *)((s8 *)arg0 + 0x38)) = 0x20;\n    randomSeed = nextRandom();\n    randomValue = randomSeed;\n    (*(s8 *)((s8 *)arg0 + 0x74)) = 2;\n    (*(s8 *)((s8 *)arg0 + 0x78)) = 1;\n    (*(s16 *)((s8 *)arg0 + 0x6A)) = (s16) ((*(u16 *)((s8 *)arg0 + 0x3A)) + (randomValue % 3));\n    (*(s32 *)((s8 *)arg0 + 0x1C)) = nextRandom();\n    (*(s8 *)((s8 *)arg0 + 0x7A)) = 2;\n    parent = (*(void **)((s8 *)arg0 + 0x4C));\n    if (parent != NULL) {\n        (*(u8 *)((s8 *)parent + 0x71)) += 0x40;\n        temp_v1_2 = (*(void **)((s8 *)arg0 + 0x4C));\n        (*(u8 *)((s8 *)temp_v1_2 + 0x72)) += 0x40;\n        temp_v1_3 = (*(void **)((s8 *)arg0 + 0x4C));\n        (*(u8 *)((s8 *)temp_v1_3 + 0x73)) += 0x40;\n    }\n    randomBrightness = (nextRandom() >> 0xB) + 0x10;\n    (*(s8 *)((s8 *)arg0 + 0x73)) = randomBrightness;\n    (*(s8 *)((s8 *)arg0 + 0x72)) = randomBrightness;\n    (*(s8 *)((s8 *)arg0 + 0x71)) = randomBrightness;\n    (*(s16 *)((s8 *)arg0 + 0x10)) = 0x2800;\n    (*(s16 *)((s8 *)arg0 + 0xE)) = 0x2800;\n    (*(s16 *)((s8 *)arg0 + 0xC)) = 0x2800;\n    (*(s8 *)((s8 *)arg0 + 0x75)) = 0;\n    (*(u8 *)((s8 *)arg0 + 0x73)) = 0xFF;\n    (*(u8 *)((s8 *)arg0 + 0x72)) = 0xFF;\n    (*(u8 *)((s8 *)arg0 + 0x71)) = 0xFF;\n}\n",
   "11020ebd4b3eaa7a35286381b4eaea9895dd23a1844f8ac418c209b35e03bba2": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n\ns32 releaseEntity();\n\n/* Fades the entity out over four frames by lowering its glow level, then releases it. */ void updateFadeOutEntity(void *entity) {\n    s32 frame;\n    s8 fade;\n    void *glowEnd;\n    u16 phase;\n    void *glow;\n    s8 level;\n    u16 step;\n\n    frame = (*(s32 *)((char *)(entity) + 0x34)) + 1;\n    (*(s32 *)((char *)(entity) + 0x34)) = frame;\n    if (frame < 4) {\n        glow = (*(void **)((char *)(entity) + 0x4C));\n        if (glow != NULL) {\n            fade = (0xBF >> frame) + 0x40;\n            (*(s8 *)((char *)(glow) + 0x73)) = fade;\n            (*(s8 *)((char *)(glow) + 0x72)) = fade;\n            (*(s8 *)((char *)(glow) + 0x71)) = fade;\n        }\n        phase = (*(u16 *)((char *)(entity) + 0x6A)) + 1;\n        (*(u16 *)((char *)(entity) + 0x6A)) = phase;\n        (*(u16 *)((char *)(entity) + 0x6A)) = (u16) (phase - (*(u16 *)((char *)(entity) + 0x3A)));\n        step = (*(u16 *)((char *)(entity) + 0x6A)) % 3u;\n        level = (0x10 - (*(u8 *)((char *)(entity) + 0x37))) * 2;\n        (*(s8 *)((char *)(entity) + 0x73)) = level;\n        (*(s8 *)((char *)(entity) + 0x72)) = level;\n        (*(s8 *)((char *)(entity) + 0x71)) = level;\n        (*(u16 *)((char *)(entity) + 0x6A)) = (u16) ((*(u16 *)((char *)(entity) + 0x3A)) + step);\n        return;\n    }\n    glowEnd = (*(void **)((char *)(entity) + 0x4C));\n    (*(s8 *)((char *)(glowEnd) + 0x73)) = 0x40;\n    (*(s8 *)((char *)(glowEnd) + 0x72)) = 0x40;\n    (*(s8 *)((char *)(glowEnd) + 0x71)) = 0x40;\n    releaseEntity(entity);\n}\n",
@@ -87441,6 +87540,7 @@
   "20f01380a8a0daaff4ef37b57db1d528616eae9b126171e06590e9d1c2a01268": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid *allocEntity();                              /* extern */\nM2C_UNK releaseEntity(void *);                      /* extern */\ns32 nextRandom();                                /* extern */\n\n/* When the entity has no pending spawn, spawns a fragment (type 0x1F4) that keeps its variant or picks one at random, then releases the entity. */ void explodeEntity(void *entity) {\n    s32 variant;\n    void *fragment;\n\n    if (M2C_FIELD(entity, s32 *, 0x40) == 0) {\n        fragment = allocEntity();\n        if (fragment != NULL) {\n            M2C_FIELD(fragment, s32 *, 0x80) = 0x1F4;\n            variant = M2C_FIELD(entity, s32 *, 0x3C);\n            if (variant & 0x80) {\n                M2C_FIELD(fragment, s32 *, 0x3C) = variant;\n            } else {\n                M2C_FIELD(fragment, s32 *, 0x3C) = (s32) (nextRandom() % 5);\n            }\n            M2C_FIELD(fragment, s32 *, 0x38) = (s32) M2C_FIELD(entity, s32 *, 0x40);\n            M2C_FIELD(fragment, s32 *, 0x44) = (s32) M2C_FIELD(entity, s32 *, 0x44);\n        }\n    }\n    releaseEntity(entity);\n}\n",
   "0fba943fa76cfa5d0dad67641be01d365efd21581b3fa0c21eaa0e68fbef3c77": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK updateSpawnPoint();                            /* extern */\nM2C_UNK updateExplosionSpark();                            /* extern */\nM2C_UNK updateKillScore();                            /* extern */\nM2C_UNK explodeEntity();                            /* extern */\n\n/* Runs the update for an explosion-chain entity's current state (byte at +0x78): 0 spawns, 1 sparks, 2 scores the kill, 3 explodes. */ void dispatchExplosionState(void *entity) {\n    u8 state;\n\n    state = M2C_FIELD(entity, u8 *, 0x78);\n    switch (state) {                              /* irregular */\n    case 0:\n        updateSpawnPoint();\n        return;\n    case 1:\n        updateExplosionSpark();\n        return;\n    case 2:\n        updateKillScore();\n        return;\n    case 3:\n        explodeEntity();\n        return;\n    }\n}\n",
   "644a46dfeb0e14db2e24f43bc908d9bc7f952b0e0f5d931c9468115a7ff7ed14": "typedef struct Ent {\n    s16 x;\n    s16 y;\n    s16 unk4;\n    s16 velX;\n    s16 velY;\n    s16 unkA;\n    s16 scaleX;\n    s16 scaleY;\n    s16 scaleZ;\n    u8 pad12[0x26];\n    s32 unk38;\n    u8 pad3C[0xC];\n    struct Ent *child;\n    struct Ent *parent;\n    u8 pad50[0x1A];\n    u16 unk6A;\n    u8 pad6C[2];\n    u8 player;\n    u8 pad6F[2];\n    u8 colR;\n    u8 colG;\n    u8 colB;\n    u8 unk74;\n    u8 unk75;\n    u8 unk76;\n    u8 unk77;\n    u8 state;\n    u8 pad79[7];\n    u32 flags;\n    u8 unk84;\n} Ent;\n\nu8 func_80027DE8(void);\nu8 func_80027E24(void);\nEnt *allocEntity(void);\ns32 sprintf(char *, const char *, ...);\nextern char D_80008840[];\nextern s32 playerScores[];\nextern s32 D_8007F90C[];\ntypedef struct { char c[0x14]; } ScoreText;\nextern ScoreText D_8007F930[];\nextern u16 D_8007FC34[];\n\n/* Sets up one player's HUD: formats the score text, places the player's entity, spawns a child icon entity and two label/counter entities for the player. */ void initPlayerHud(Ent *playerEnt) {\n    Ent *iconEnt;\n    Ent *labelEnt;\n    Ent *counterEnt;\n    u8 iconMode;\n    s32 tmp;\n\n    sprintf(D_8007F930[playerEnt->player].c, D_80008840, playerScores[playerEnt->player]);\n    if (playerEnt->player == 0) {\n        playerEnt->x = -15000;\n        playerEnt->y = -8000;\n        playerEnt->unk75 = 9;\n    } else {\n        playerEnt->x = 11000;\n        playerEnt->y = -8000;\n        playerEnt->unk75 = 9;\n    }\n    if (playerEnt->player == 0) {\n        playerEnt->x = -14000;\n        playerEnt->y = -8000;\n        playerEnt->unk75 = 9;\n    } else {\n        playerEnt->x = 14800;\n        playerEnt->y = -8000;\n        playerEnt->unk75 = 9;\n    }\n    playerEnt->unk38 = D_8007F90C[playerEnt->player];\n\n    iconEnt = allocEntity();\n    if (iconEnt != 0) {\n        iconEnt->velX = 0;\n        iconEnt->velY = 0;\n        iconEnt->flags = 0x410;\n        iconEnt->parent = playerEnt;\n        iconEnt->unk75 = playerEnt->unk75;\n        playerEnt->child = iconEnt;\n        iconEnt->unk6A = D_8007FC34[playerEnt->player];\n        iconEnt->unk77 = playerEnt->player;\n        iconEnt->unk74 = 1;\n        iconEnt->colR = iconEnt->colG = iconEnt->colB = 0xFF;\n        iconEnt->scaleX = iconEnt->scaleY = iconEnt->scaleZ = 0x1400;\n        if (iconEnt->player == 0) {\n            iconMode = func_80027DE8();\n        } else {\n            iconMode = func_80027E24();\n        }\n        if (iconMode == 2) {\n            iconEnt->unk84 = 1;\n        }\n    }\n\n    labelEnt = allocEntity();\n    if (labelEnt != 0) {\n        if (playerEnt->player == 0) {\n            labelEnt->x = 0x28;\n        } else {\n            labelEnt->x = 0x1F4;\n        }\n        labelEnt->y = 0x20;\n        labelEnt->player = playerEnt->player;\n        tmp = 2;\n        labelEnt->state = tmp;\n        labelEnt->colR = labelEnt->colB = 0;\n        tmp = 0x408;\n        labelEnt->flags = tmp;\n    }\n\n    counterEnt = allocEntity();\n    if (counterEnt != 0) {\n        if (playerEnt->player == 0) {\n            counterEnt->x = 0x40;\n        } else {\n            counterEnt->x = 0x21C;\n        }\n        counterEnt->y = 0x30;\n        counterEnt->player = playerEnt->player;\n        tmp = 3;\n        counterEnt->state = tmp;\n        counterEnt->colR = counterEnt->colB = 0;\n        tmp = 0x408;\n        counterEnt->flags = tmp;\n    }\n    playerEnt->state = 1;\n}\n",
+  "72292fd8f7f9aea4c45285052cb10b78b8994c14bb47c58c6ea1af7d98ffc085": "typedef struct Digit {\n    u8 pad0[0x34];\n    u32 value;\n    u8 pad38[0x10];\n    struct Digit *next;\n    u8 pad4C[0x2B];\n    u8 frame;\n} Digit;\n\nvoid func_8004A668(Digit *self) {\n    Digit *node;\n    u32 div;\n    u16 i;\n\n    node = self;\n    div = 1;\n    for (i = 0; i < 7; i++) {\n        node = node->next;\n        node->frame = (self->value / div) % 10;\n        div *= 10;\n    }\n}\n",
   "30c2480745feb07b80a0c609870e5927b08659192c9e9cd65c193ef38d0bf98b": "typedef struct E {\n    /* 0x00 */ u8 pad0[6];\n    /* 0x06 */ s16 unk6;\n    /* 0x08 */ s16 unk8;\n    /* 0x0A */ u8 padA[2];\n    /* 0x0C */ s16 unkC;\n    /* 0x0E */ s16 unkE;\n    /* 0x10 */ s16 unk10;\n    /* 0x12 */ u8 pad12[0x26];\n    /* 0x38 */ s32 unk38;\n    /* 0x3C */ u8 pad3C[0xC];\n    /* 0x48 */ struct E *next;\n    /* 0x4C */ struct E *prev;\n    /* 0x50 */ u8 pad50[0x1A];\n    /* 0x6A */ u16 unk6A;\n    /* 0x6C */ u8 pad6C[2];\n    /* 0x6E */ u8 unk6E;\n    /* 0x6F */ u8 pad6F[2];\n    /* 0x71 */ u8 unk71;\n    /* 0x72 */ u8 unk72;\n    /* 0x73 */ u8 unk73;\n    /* 0x74 */ u8 unk74;\n    /* 0x75 */ u8 unk75;\n    /* 0x76 */ u8 pad76[0xA];\n    /* 0x80 */ s32 unk80;\n    /* 0x84 */ u8 unk84;\n} E;\nu8 func_80027DE8();\nu8 func_80027E24();\nu8 func_80027E34();\nu8 func_80027E44();\nvoid *allocEntity();\nvoid releaseEntity();\nextern s32 D_8007F90C[];\nextern u16 D_8007FC34[];\n\n/* Keeps a chain of child entities behind self. When the timer (unk38) passes the threshold for this kind, the last child is released if it has the matching id. Otherwise a new child is spawned at the tail, with its kind-specific setup. */\nvoid updateChildSpawnChain(E *self) {\n    E *tail;\n    E *child;\n    u8 kind;\n\n    tail = self->next;\n    if (tail != NULL) {\n        while (tail->next != NULL) {\n            tail = tail->next;\n        }\n        if (self->unk38 > D_8007F90C[self->unk6E]) {\n            if (tail->unk6A == D_8007FC34[self->unk6E]) {\n                releaseEntity(tail);\n            }\n        } else {\n            child = allocEntity();\n            if (child != NULL) {\n                child->unk6 = self->unk38 * 0x5DC;\n                child->unk8 = 0;\n                child->unk80 = 1;\n                child->prev = tail;\n                child->unk75 = tail->unk75;\n                tail->next = child;\n                child->unk6A = D_8007FC34[self->unk6E];\n                child->unk73 = 0xFF;\n                child->unk72 = 0xFF;\n                child->unk71 = 0xFF;\n                child->unk74 = 1;\n                child->unk10 = 0x1400;\n                child->unkE = 0x1400;\n                child->unkC = 0x1400;\n                if (child->unk6E == 0) {\n                    kind = func_80027DE8();\n                } else if (child->unk6E == 1) {\n                    kind = func_80027E24();\n                } else if (child->unk6E == 2) {\n                    kind = func_80027E34();\n                } else if (child->unk6E == 3) {\n                    kind = func_80027E44();\n                }\n                if (kind == 2) {\n                    child->unk84 = 1;\n                }\n            }\n        }\n    }\n}",
   "7f70c70ac9092adccc12ea75fd8e85a1ca0fd383258c202fc8d46fe6321a2b45": "typedef struct Ent {\n    u8 pad0[0x34];\n    s32 shownScore;\n    u8 pad38[0x36];\n    u8 player;\n} Ent;\ntypedef struct { char c[0x14]; } ScoreText;\ns32 getDifficultyLevel(void);\ns32 sprintf(char *, const char *, ...);\nextern char D_80008840[];\nextern s32 playerScores[];\nextern s32 D_8007F90C[];\nextern s32 D_8007F920[];\nextern ScoreText D_8007F930[];\n\n/* Refreshes one player's score text when the score changes, and grants a bonus step each time the score passes that player's next threshold. */\nvoid updatePlayerScoreDisplay(Ent *e) {\n    s32 difficulty;\n\n    if (e->shownScore != playerScores[e->player]) {\n        e->shownScore = playerScores[e->player];\n        sprintf(D_8007F930[e->player].c, D_80008840, playerScores[e->player]);\n        if ((u32) playerScores[e->player] > (u32) D_8007F920[e->player]) {\n            D_8007F90C[e->player]++;\n            difficulty = getDifficultyLevel();\n            if (difficulty == 0) {\n                D_8007F920[e->player] += 8000;\n            } else if (difficulty == 1) {\n                D_8007F920[e->player] += 12000;\n            } else if (difficulty == 2) {\n                D_8007F920[e->player] += 16000;\n            }\n        }\n    }\n}\n",
   "a9dd8e7deebcf4f8104ab024d124f781e6a553d49105b35780517b22029a57df": "extern char D_8007F930[];\ns32 func_80046DA0(void *arg0, void *arg1);\n\nvoid func_8004A9B8(void *arg0) {\n    char *base = D_8007F930;\n    u8 n = *(u8 *)((char *)arg0 + 0x6E);\n    s32 idx = (n << 2) + n;\n    idx = idx << 2;\n    func_80046DA0(arg0, base + idx);\n}\n",
@@ -87870,10 +87970,7 @@
   "3b8fdf48d503f48eaacb015b1f6cc203406ecc554c3ad32eafd633d5af2d33ef": "typedef struct { s16 unk0; s16 unk2; s16 unk4; u8 p6[6]; s16 unkC; s16 unkE; s16 unk10; u8 p12[2]; s32 unk14; s32 unk18; s32 unk1C; u8 p20[0x4A]; s16 unk6A; u8 p6C[5]; u8 unk71; u8 unk72; u8 unk73; u8 p74[6]; u8 unk7A; u8 p7B[4]; u8 unk7F; s32 unk80; } Voice80010EC0;\ntypedef struct { Voice80010EC0 *p; } VoiceRef;\n#define gVoice (((VoiceRef *) &gAudioVoice)->p)\nvoid * allocEntity(void);\nextern s32 D_80000AA0;\nextern s32 D_8006E078;\nextern void *gAudioVoice;\nextern s32 sSoundVolumes;\nvoid loadPsdSet(s32 *, s32);\n\n/* Loads the ship sound/sprite set and allocates the player ship entity, setting its default position, scale and flags. */ s32 initPlayerShip(void) {\n    D_8006E078 = sSoundVolumes;\n    loadPsdSet(&D_80000AA0, 8);\n    gVoice = allocEntity();\n    gVoice->unk80 = 1;\n    gVoice->unk6A = 0;\n    gVoice->unk7A = 5;\n    gVoice->unk7F = 0;\n    gVoice->unk71 = 0x64;\n    gVoice->unk72 = 0x64;\n    gVoice->unk73 = 0x64;\n    gVoice->unkC = 0x1000;\n    gVoice->unkE = 0x1000;\n    gVoice->unk10 = 0x1000;\n    gVoice->unk0 = 0x1999;\n    gVoice->unk2 = 0;\n    gVoice->unk4 = -0x2000;\n    gVoice->unk14 = 0;\n    gVoice->unk18 = 0;\n    gVoice->unk1C = 0;\n    return 0;\n}\n",
   "c5d27525c5095dbe4b0e812f60d336d8ae50ce043e6fdc768e7f2c464fb45d4a": "typedef struct { u8 b[0x18]; } OSMesgQueueX;\ntypedef struct { u8 b[0x18]; } OSIoMesgX;\ntypedef struct { u8 pad[0x20]; u32 offset; u32 size; } AssetEntry;\n\nvoid osInvalDCache(void *, s32);\nvoid osCreateMesgQueue(void *, void *, s32);\ns32 osPiStartDma(void *, s32, s32, u32, void *, u32, void *);\ns32 osRecvMesg(void *, void *, s32);\ns32 readAssetCount(u32);\nAssetEntry *findAssetEntry(u32, s32);\nvoid decompressAsset(u32, u32);\nvoid func_8001894C(u32);\nextern u32 D_8006DE70;\nextern u32 D_8006DE74;\nextern s32 D_8006EA20;\nextern s32 D_8006EA24;\nextern u8 D_8006EA44[];\nextern u8 D_B0085F08[];\n\n#define ALIGN16(x) ((((u32)(x) + 0xF) >> 4) << 4)\n#define SWAP16(v) ((((v) & 0xFF) << 8) + (((v) & 0xFF00) >> 8))\n#define SWAP32(v) ((SWAP16((u32)(v) & 0xFFFF) << 16) + SWAP16((u32)(v) >> 16))\n\n/* Loads an asset from the ROM by id: fetches the asset table on first use, DMAs the asset's compressed data into a buffer, decompresses it, and returns its address (or 0 if the id is not in the table). */\nu32 loadAssetFromRom(s32 assetId) {\n    OSMesgQueueX queue;\n    OSIoMesgX ioMsg;\n    s32 msgBuf[2];\n    u32 romAddr;\n    u32 buffer;\n    u32 tableSize;\n    AssetEntry *assetEntry;\n\n    romAddr = (u32) D_B0085F08;\n    buffer = D_8006DE70;\n    buffer = ALIGN16(buffer);\n    if (D_8006EA20 == 0) {\n        osInvalDCache((void *) buffer, 0x40);\n        osCreateMesgQueue(&queue, msgBuf, 1);\n        osPiStartDma(&ioMsg, 0, 0, romAddr, (void *) buffer, 0x40, &queue);\n        osRecvMesg(&queue, 0, 1);\n        D_8006EA24 = readAssetCount(buffer);\n        tableSize = ALIGN16(D_8006EA24 * 0x28 + 8);\n        osInvalDCache((void *) buffer, tableSize);\n        osCreateMesgQueue(&queue, msgBuf, 1);\n        osPiStartDma(&ioMsg, 0, 0, romAddr, (void *) buffer, tableSize, &queue);\n        osRecvMesg(&queue, 0, 1);\n    }\n    assetEntry = findAssetEntry(buffer, assetId);\n    if (assetEntry == NULL) {\n        return 0;\n    }\n    {\n        u32 loadBuf;\n        u32 dataSize;\n        u32 outBuf;\n        u32 dataOffset;\n        buffer = D_8006DE74;\n        buffer = ALIGN16(buffer);\n        dataSize = assetEntry->size;\n        dataOffset = assetEntry->offset;\n        dataSize = SWAP32(dataSize);\n        dataSize = ALIGN16(dataSize);\n        dataOffset = SWAP32(dataOffset);\n        romAddr += dataOffset;\n        osInvalDCache((void *) buffer, dataSize);\n        osCreateMesgQueue(&queue, msgBuf, 1);\n        osPiStartDma(&ioMsg, 0, 0, romAddr, (void *) buffer, dataSize, &queue);\n        osRecvMesg(&queue, 0, 1);\n        {\n            u32 base = (u32) D_8006EA44;\n            outBuf = ALIGN16(base);\n        }\n        decompressAsset(buffer, outBuf);\n        func_8001894C(outBuf);\n        return outBuf;\n    }\n}",
   "63337b012987b98e010ee4ff3eb7b4908a329e0e49d1cb15eb22a8a40d779d48": "typedef struct { u8 b[0x18]; } OSMesgQueueX;\ntypedef struct { u8 b[0x18]; } OSIoMesgX;\ntypedef struct { u8 pad[0x20]; u32 offset; u32 size; } AssetEntry;\ntypedef struct { u32 data; u8 pad[0x14]; } ModelSlot;\n\nvoid osInvalDCache(void *, s32);\nvoid osCreateMesgQueue(void *, void *, s32);\ns32 osPiStartDma(void *, s32, s32, u32, void *, u32, void *);\ns32 osRecvMesg(void *, void *, s32);\ns32 readAssetCount(u32);\nAssetEntry *findAssetEntry(u32, u8 *);\nu8 *func_80058CF0(u8 *, u8 *);\nvoid decompressAsset(u32, u32);\ns32 loadModelObject(ModelSlot *, s32);\nextern s32 D_8006F660;\nextern s32 D_8006F664;\nextern u32 D_8006F670;\nextern s32 D_8006F674;\nextern s32 D_8006F678;\nextern ModelSlot sModelSlots[];\nextern u8 D_B012CD08[];\nextern u32 sAssetHeap;\n\n#define ALIGN16(x) ((((u32)(x) + 0xF) >> 4) << 4)\n#define SWAP16(v) ((((v) & 0xFF) << 8) + (((v) & 0xFF00) >> 8))\n#define SWAP32(v) ((SWAP16((u32)(v) & 0xFFFF) << 16) + SWAP16((u32)(v) >> 16))\n\n/* Loads a model asset by name: reads the index on first use, finds the asset's entry, DMAs it from the ROM, decompresses it to the next free RAM address and registers it in a model slot. */\nModelSlot *loadModelAssetByName(u8 *assetName, s32 slot) {\n    OSMesgQueueX q;\n    OSIoMesgX io;\n    u8 name[0x20];\n    s32 msg;\n    ModelSlot *result;\n    u32 romAddr;\n    u32 dst;\n    u32 indexBuf;\n    u32 indexTable;\n    u32 headerBuf;\n    u32 loadBuf;\n    u32 size;\n    AssetEntry *entry;\n    u8 *nameCursor;\n\n    result = NULL;\n    indexBuf = ALIGN16(sAssetHeap + 0x7D00);\n    indexTable = indexBuf;\n    romAddr = (u32) D_B012CD08;\n    dst = D_8006F670;\n    headerBuf = ALIGN16(sAssetHeap);\n    loadBuf = headerBuf;\n    if (D_8006F660 == 0) {\n        osInvalDCache((void *) headerBuf, 0x40);\n        osCreateMesgQueue(&q, &msg, 1);\n        osPiStartDma(&io, 0, 0, romAddr, (void *) headerBuf, 0x40, &q);\n        osRecvMesg(&q, 0, 1);\n        D_8006F664 = readAssetCount(headerBuf);\n        size = ALIGN16(D_8006F664 * 0x28 + 8);\n        osInvalDCache((void *) indexBuf, size);\n        osCreateMesgQueue(&q, &msg, 1);\n        osPiStartDma(&io, 0, 0, romAddr, (void *) indexBuf, size, &q);\n        osRecvMesg(&q, 0, 1);\n        D_8006F660 = 1;\n    }\n    nameCursor = name;\n    func_80058CF0(nameCursor, assetName);\n    while (*nameCursor != 0) {\n        if (*nameCursor++ == '.') {\n            goto found;\n        }\n    }\n    nameCursor++;\nfound:\n    *nameCursor++ = 'P';\n    nameCursor[0] = 'A';\n    nameCursor[1] = 'K';\n    entry = findAssetEntry(indexTable, name);\n    if (entry == NULL) {\n        return NULL;\n    }\n    {\n        u32 romSize = entry->size;\n        u32 romOffset = entry->offset;\n        u32 outSize;\n        ModelSlot *obj;\n\n        romSize = SWAP32(romSize);\n        romOffset = SWAP32(romOffset);\n        romAddr += romOffset;\n        romSize += 0xF;\n        romSize >>= 4;\n        romSize <<= 4;\n        osInvalDCache((void *) loadBuf, romSize);\n        osCreateMesgQueue(&q, &msg, 1);\n        osPiStartDma(&io, 0, 0, romAddr, (void *) loadBuf, romSize, &q);\n        osRecvMesg(&q, 0, 1);\n        dst = ALIGN16(dst);\n        outSize = *(u32 *) (loadBuf + 4);\n        outSize = SWAP32(outSize);\n        outSize = ALIGN16(outSize);\n        decompressAsset(loadBuf, dst);\n        sModelSlots[D_8006F674].data = dst;\n        if (loadModelObject(&sModelSlots[D_8006F674], 0) != 0) {\n            sModelSlots[D_8006F674].data = 0;\n        } else {\n            result = &sModelSlots[D_8006F674];\n            D_8006F674++;\n            D_8006F670 += outSize;\n            D_8006F678 += outSize;\n        }\n    }\n    return result;\n}\n",
-  "df08ff5545fd109ac4a9af7e6735db4a98970928a09d7d73e5633915785d3305": "/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid debugPrintStub();\nextern u8 D_80008950[];\nextern s32 sRegenPhase0;\nextern s32 sRegenPhase1;\nextern s32 sRegenPhase2;\nextern s32 sRegenPhase3;\nextern M2C_UNK sRegenTint;\n\n/* Starts a ship's regeneration: shrinks its size, copies its tint into sRegenTint,\n * clears the regen phase flags, then sets the flag for the ship's regen type. */\nvoid startShipRegen(void *ship)\n{\n    u16 savedX;\n    u16 savedY;\n    u8 regenType;\n\n    savedX = M2C_FIELD(ship, u16 *, 0);\n    M2C_FIELD(ship, s16 *, 0x10) = 0xCCC;\n    M2C_FIELD(ship, s16 *, 0xE) = 0xCCC;\n    M2C_FIELD(ship, s16 *, 0xC) = 0xCCC;\n    M2C_FIELD(ship, u16 *, 0) = 0x28U;\n    savedY = M2C_FIELD(ship, u16 *, 2);\n    if (M2C_FIELD(ship, u8 *, 0x6E) != 0) {\n        M2C_FIELD(ship, u16 *, 0) = 0x168U;\n    }\n    M2C_FIELD(ship, u16 *, 2) = 0x50U;\n    debugPrintStub(ship, D_80008950);\n    M2C_FIELD(ship, u16 *, 0) = savedX;\n    M2C_FIELD(ship, u16 *, 2) = savedY;\n    M2C_FIELD(&sRegenTint, u8 *, 0) = (u8) M2C_FIELD(ship, u8 *, 0x71);\n    M2C_FIELD(&sRegenTint, u8 *, 1) = (u8) M2C_FIELD(ship, u8 *, 0x72);\n    M2C_FIELD(&sRegenTint, u8 *, 2) = (u8) M2C_FIELD(ship, u8 *, 0x73);\n    sRegenPhase0 = 0;\n    sRegenPhase1 = 0;\n    sRegenPhase2 = 0;\n    sRegenPhase3 = 0;\n    regenType = M2C_FIELD(ship, u8 *, 0x6E);\n    if (regenType == 0) {\n        sRegenPhase0 = 1;\n        return;\n    }\n    if (regenType == 1) {\n        sRegenPhase1 = 1;\n        return;\n    }\n    if (regenType == 2) {\n        sRegenPhase2 = 1;\n        return;\n    }\n    if (regenType == 3) {\n        sRegenPhase3 = 1;\n    }\n}",
-  "d4666ff31dcd563ba50ce192a84416029dbadabe631c631ab403c454f65b7c26": "extern s32 sScreenDotCount;\ntypedef struct { s32 x; s32 y; s32 z; s32 w; } ScreenPt;\ntypedef struct { f32 x; f32 y; f32 z; } Pt;\nextern ScreenPt *sScreenDots;\n\nvoid func_80015380(Pt *p) {\n    ScreenPt dot;\n    s32 n = sScreenDotCount;\n\n    if (n < 0x320) {\n        dot.x = (s16) p->x;\n        dot.y = (s16) p->z;\n        dot.z = (s16) p->y;\n        sScreenDotCount = n + 1;\n        sScreenDots[n] = dot;\n    }\n}\n",
-  "611bce55f6e34140bff08e99c6c8d263227b3d0215791c83fc9837734fb8411a": "typedef struct { u16 button; s8 stick_x; s8 stick_y; u8 errnum; } OSContPad;\ntypedef struct { u16 type; u8 status; u8 errnum; } OSContStatus;\nvoid osCreateMesgQueue(void *, void *, s32);\nvoid osSetEventMesg(s32, void *, void *);\ns32 osContInit(void *, u8 *, OSContStatus *);\ns32 initPakDevices(s32);\nextern s32 sPfsMessageQueue;\nextern u8 D_800F0F08[];\nextern u16 D_8006DEC0[];\nextern u16 D_8006DEC8[];\nextern s32 sStateCounter;\nextern u16 *sPadData[];\nextern u16 *D_800F0EE8[];\nextern OSContStatus D_800F0EF8[];\nextern u8 D_800F0F0C[];\nextern s32 sPadConnected[];\nextern u8 D_800F10C0[];\nextern u8 sPakReady[];\nextern u8 sRumbleReady[];\nextern OSContPad sContReadData[];\nextern OSContPad D_800F0ED0[];\n\ns32 func_8000C530(s32 maxPads)\n{\n    u8 pattern;\n    s32 i;\n\n    osCreateMesgQueue(&sPfsMessageQueue, D_800F0F08, 1);\n    osSetEventMesg(5, &sPfsMessageQueue, 0);\n    osContInit(&sPfsMessageQueue, &pattern, D_800F0EF8);\n    for (i = 0; i < 4; i++) {\n        sPadData[i] = D_8006DEC0;\n        D_800F0EE8[i] = D_8006DEC8;\n        sRumbleReady[i] = 0;\n        sPakReady[i] = 0;\n        sPadConnected[i] = 0;\n        D_800F0F0C[i] = 0;\n        D_800F10C0[i] = 0;\n    }\n    initPakDevices(0);\n    for (i = 0; i < 4; i++) {\n        if (((pattern >> i) & 1) && !(D_800F0EF8[i].errnum & 8)) {\n            D_800F10C0[sStateCounter] = i;\n            sPadConnected[sStateCounter] = 1;\n            sPadData[sStateCounter] = (u16 *) &sContReadData[i];\n            D_800F0EE8[sStateCounter] = (u16 *) &D_800F0ED0[i];\n            sStateCounter++;\n            D_800F0F0C[i] = 1;\n            if (sStateCounter == maxPads) {\n                return sStateCounter;\n            }\n        }\n    }\n    return sStateCounter;\n}\n",
-  "45befdb70c3a59cf0e7d5a0bfe1296148e1c74ac62630fecc4e4c1c565e1566e": "typedef struct {\n    char pad0[0x18];\n    s32 unk18;\n    char pad1C[0x4];\n    s32 type;\n    char pad24[0x2C];\n} Spawn332EC;\ntypedef struct {\n    char pad0[0x40];\n    s32 unk40;\n    char pad44[0x18];\n    Spawn332EC *spawn;\n    char pad60[0x20];\n    s32 type;\n    char pad84[0x2];\n    u8 owner;\n} Obj332EC;\ntypedef struct {\n    char pad0[0x14];\n    u32 count;\n} Level332EC;\n\nvoid *allocEntity(void);\nvoid setRandomEntityVelocity(void *);\nvoid placeOnRandomOpenEdge(void *);\nextern s32 D_80072800;\nextern s32 D_80072804;\nextern s32 D_80072808;\nextern s32 D_8007280C;\nextern s32 D_80075E00;\nextern s32 D_80075E04;\nextern s32 D_80075E08;\nextern s32 D_80075E0C;\nextern s32 D_80075E20;\nextern u8 sEnemyCounts[];\nextern Level332EC *sSpawnHeader;\nextern Spawn332EC *sSpawnEntries;\nextern u8 sTwoPlayerMode;\nextern s32 sSoundPage;\n\n/* Spawns every level object from the spawn table, assigns owners per player mode and counts enemies by type. */\nvoid spawnLevelObjects(void) {\n    u16 index;\n    u8 ownerSlot;\n    s32 entityType;\n    Obj332EC *entity;\n\n    ownerSlot = 0;\n    D_80075E00 = 0;\n    D_80075E04 = 0;\n    D_80075E08 = 0;\n    D_80075E0C = 0;\n    index = 0;\n    while (1) {\n        if (index >= sSpawnHeader->count) {\n            break;\n        }\n        entityType = sSpawnEntries[index].type;\n        entity = allocEntity();\n        if (entity != NULL) {\n            entity->type = entityType;\n            entity->spawn = &sSpawnEntries[index];\n            if (sSoundPage == 5) {\n                entity->unk40 = entity->spawn->unk18;\n            } else if (sTwoPlayerMode != 0) {\n                entity->unk40 = entity->spawn->unk18;\n            }\n            setRandomEntityVelocity(entity);\n            placeOnRandomOpenEdge(entity);\n            if (D_80072800 != 0) {\n                if (D_80072804 != 0) {\n                    entity->owner = ownerSlot;\n                    if (ownerSlot == 0) {\n                        D_80075E00++;\n                    } else if (ownerSlot == 1) {\n                        D_80075E04++;\n                    }\n                    ownerSlot++;\n                    if (ownerSlot >= 2) {\n                        ownerSlot = 0;\n                    }\n                    D_80075E08 = 1;\n                    D_80075E0C = 1;\n                } else if (D_80072808 != 0) {\n                    entity->owner = ownerSlot;\n                    if (ownerSlot == 0) {\n                        D_80075E00++;\n                    } else if (ownerSlot == 1) {\n                        D_80075E04++;\n                    } else if (ownerSlot == 2) {\n                        D_80075E08++;\n                    }\n                    ownerSlot++;\n                    if (ownerSlot >= 3) {\n                        ownerSlot = 0;\n                    }\n                    D_80075E0C = 1;\n                } else if (D_8007280C != 0) {\n                    entity->owner = ownerSlot;\n                    if (ownerSlot == 0) {\n                        D_80075E00++;\n                    } else if (ownerSlot == 1) {\n                        D_80075E04++;\n                    } else if (ownerSlot == 2) {\n                        D_80075E08++;\n                    } else if (ownerSlot == 3) {\n                        D_80075E0C++;\n                    }\n                    ownerSlot++;\n                    if (ownerSlot >= 4) {\n                        ownerSlot = 0;\n                    }\n                }\n            }\n            switch (entity->type) {\n            case 0x130:\n            case 0x138:\n                if (sSoundPage == 5) {\n                    entity->type = 0x138;\n                } else {\n                    sEnemyCounts[0]++;\n                }\n                break;\n            case 0x12E:\n                D_80075E20++;\n                break;\n            case 0x135:\n                D_80075E20++;\n                break;\n            case 0x12C:\n                sEnemyCounts[0]++;\n                break;\n            case 0x136:\n                sEnemyCounts[0]++;\n                break;\n            case 0x137:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13A:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13B:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13C:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13D:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13E:\n                sEnemyCounts[0]++;\n                break;\n            case 0x13F:\n                sEnemyCounts[0]++;\n                break;\n            case 0x140:\n                sEnemyCounts[0]++;\n                break;\n            }\n        }\n        index++;\n    }\n}"
+  "df08ff5545fd109ac4a9af7e6735db4a98970928a09d7d73e5633915785d3305": "/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid debugPrintStub();\nextern u8 D_80008950[];\nextern s32 sRegenPhase0;\nextern s32 sRegenPhase1;\nextern s32 sRegenPhase2;\nextern s32 sRegenPhase3;\nextern M2C_UNK sRegenTint;\n\n/* Starts a ship's regeneration: shrinks its size, copies its tint into sRegenTint,\n * clears the regen phase flags, then sets the flag for the ship's regen type. */\nvoid startShipRegen(void *ship)\n{\n    u16 savedX;\n    u16 savedY;\n    u8 regenType;\n\n    savedX = M2C_FIELD(ship, u16 *, 0);\n    M2C_FIELD(ship, s16 *, 0x10) = 0xCCC;\n    M2C_FIELD(ship, s16 *, 0xE) = 0xCCC;\n    M2C_FIELD(ship, s16 *, 0xC) = 0xCCC;\n    M2C_FIELD(ship, u16 *, 0) = 0x28U;\n    savedY = M2C_FIELD(ship, u16 *, 2);\n    if (M2C_FIELD(ship, u8 *, 0x6E) != 0) {\n        M2C_FIELD(ship, u16 *, 0) = 0x168U;\n    }\n    M2C_FIELD(ship, u16 *, 2) = 0x50U;\n    debugPrintStub(ship, D_80008950);\n    M2C_FIELD(ship, u16 *, 0) = savedX;\n    M2C_FIELD(ship, u16 *, 2) = savedY;\n    M2C_FIELD(&sRegenTint, u8 *, 0) = (u8) M2C_FIELD(ship, u8 *, 0x71);\n    M2C_FIELD(&sRegenTint, u8 *, 1) = (u8) M2C_FIELD(ship, u8 *, 0x72);\n    M2C_FIELD(&sRegenTint, u8 *, 2) = (u8) M2C_FIELD(ship, u8 *, 0x73);\n    sRegenPhase0 = 0;\n    sRegenPhase1 = 0;\n    sRegenPhase2 = 0;\n    sRegenPhase3 = 0;\n    regenType = M2C_FIELD(ship, u8 *, 0x6E);\n    if (regenType == 0) {\n        sRegenPhase0 = 1;\n        return;\n    }\n    if (regenType == 1) {\n        sRegenPhase1 = 1;\n        return;\n    }\n    if (regenType == 2) {\n        sRegenPhase2 = 1;\n        return;\n    }\n    if (regenType == 3) {\n        sRegenPhase3 = 1;\n    }\n}"
  },
  "headers": {
   "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643": "/* context.h for Asteroids Hyper 64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

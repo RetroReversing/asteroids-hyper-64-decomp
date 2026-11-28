@@ -20,14 +20,15 @@ extern u8 sRumbleReady[];
 extern OSContPad sContReadData[];
 extern OSContPad D_800F0ED0[];
 
-s32 func_8000C530(s32 maxPads)
+/* Initialises the controller message queue and pad state, then records each connected controller up to maxPads. */
+s32 initControllers(s32 maxPads)
 {
-    u8 pattern;
+    u8 connectedMask;
     s32 i;
 
     osCreateMesgQueue(&sPfsMessageQueue, D_800F0F08, 1);
     osSetEventMesg(5, &sPfsMessageQueue, 0);
-    osContInit(&sPfsMessageQueue, &pattern, D_800F0EF8);
+    osContInit(&sPfsMessageQueue, &connectedMask, D_800F0EF8);
     for (i = 0; i < 4; i++) {
         sPadData[i] = D_8006DEC0;
         D_800F0EE8[i] = D_8006DEC8;
@@ -39,7 +40,7 @@ s32 func_8000C530(s32 maxPads)
     }
     initPakDevices(0);
     for (i = 0; i < 4; i++) {
-        if (((pattern >> i) & 1) && !(D_800F0EF8[i].errnum & 8)) {
+        if (((connectedMask >> i) & 1) && !(D_800F0EF8[i].errnum & 8)) {
             D_800F10C0[sStateCounter] = i;
             sPadConnected[sStateCounter] = 1;
             sPadData[sStateCounter] = (u16 *) &sContReadData[i];

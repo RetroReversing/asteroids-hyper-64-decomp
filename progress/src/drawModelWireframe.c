@@ -20,7 +20,8 @@ s32 transformPointToScreen();
 s32 guMtxCatL();
 s32 guMtxL2F();
 
-GfxCmd *func_800158A8(GfxCmd *gdl, Model *model, f32 *position) {
+/* Projects each model vertex to screen space, then appends the model's vertices and line segments to the display list. */
+GfxCmd *drawModelWireframe(GfxCmd *gdl, Model *model, f32 *position) {
     s32 mtx[16];
     f32 mf[4][4];
     f32 point[3];
