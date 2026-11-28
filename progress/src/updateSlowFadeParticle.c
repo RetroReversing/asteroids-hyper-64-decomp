@@ -16,9 +16,9 @@ M2C_UNK func_8004952C();                            /* extern */
 M2C_UNK clearParticle(void);                     /* extern */
 extern void *sParticleCursor;
 
-void updateSlowFadeParticle(void) {
-    void **__base_D_8007F88C;
-    __base_D_8007F88C = &sParticleCursor;
+/* Fades the current particle's three color bytes (0x14-0x16) by 2 each step, clears it once the first byte falls below 2, then runs the particle update. */ void updateSlowFadeParticle(void) {
+    void **particleCursorRef;
+    particleCursorRef = &sParticleCursor;
     M2C_FIELD(sParticleCursor, u8 *, 0x14) = (u8) (M2C_FIELD(sParticleCursor, u8 *, 0x14) - 2);
     M2C_FIELD(sParticleCursor, u8 *, 0x15) = (u8) (M2C_FIELD(sParticleCursor, u8 *, 0x15) - 2);
     M2C_FIELD(sParticleCursor, u8 *, 0x16) = (u8) (M2C_FIELD(sParticleCursor, u8 *, 0x16) - 2);
