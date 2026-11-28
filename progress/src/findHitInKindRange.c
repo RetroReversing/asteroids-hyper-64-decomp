@@ -89,7 +89,7 @@ Ent *findHitInKindRange(Ent *self, s32 kindMin, s32 kindMax) {
             if (kind >= kindMin && kindMax >= kind && candidate != self && candidate->type != 0xFFFF
                 && (self->kind != 0xC8 || kind != 0x19A || candidate->unk78 < 0x63)
                 && (candidate->kind != 0x19C || candidate->x >= -0x1770 || candidate->y < 0xFA1)
-                && (candidate->kind != 0x12D || candidate->unk78 < 2)) {
+                && ((kind = candidate->kind) != 0x12D || candidate->unk78 < 2)) {
 
                 otherRadius = (u32) (sizes[candidate->type] * candidate->scale) >> 12;
                 if (kind == 0x12D) {

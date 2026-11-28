@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795836879.516696,
- "revision": 2820,
+ "saved_at": 1795837481.0924,
+ "revision": 2821,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5975,6 +5975,22 @@
    "timeout": 20,
    "function": "isStateInputHeld",
    "vram": 2147579488
+  },
+  "243980:2147724556": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "findHitInKindRange",
+   "vram": 2147724556
   }
  },
  "instructions": "",
@@ -6210,7 +6226,8 @@
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
   "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_8000F114": "common_code_8000F114.h"
+  "code_8000F114": "common_code_8000F114.h",
+  "code_80036BD0": "common_code_80036BD0.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -8375,8 +8392,8 @@
   },
   "findHitInKindRange": {
    "vram": 2147724556,
-   "best_score": 10,
-   "best_by": "manual-400069e4dd3c4c82"
+   "matched_by": "manual-400069e4dd3c4c82",
+   "readable": false
   },
   "findTouchingEntity": {
    "vram": 2147726296,
@@ -25414,7 +25431,7 @@
   {
    "name": "sModelHandles",
    "address": 2147976568,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
