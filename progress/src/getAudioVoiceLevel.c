@@ -10,20 +10,21 @@ typedef struct {
 extern s32 gAudioVoiceCount;
 extern Ent65D4C *gAudioVoices;
 
-s32 getAudioVoiceLevel(s32 id) {
+/* Finds the audio voice with the given id and returns its level: the alt value of its first sub-channel if present, otherwise the value of the second. Returns 0 if no voice matches. */
+s32 getAudioVoiceLevel(s32 voiceId) {
     s32 index;
-    Ent65D4C *channel;
+    Ent65D4C *voice;
 
-    if (id == 0) {
+    if (voiceId == 0) {
         return 0;
     }
-    channel = gAudioVoices;
-    for (index = 0; index < gAudioVoiceCount; index++, channel++) {
-        if (channel->id == id) {
-            if (channel->a != 0) {
-                return channel->a->alt;
+    voice = gAudioVoices;
+    for (index = 0; index < gAudioVoiceCount; index++, voice++) {
+        if (voice->id == voiceId) {
+            if (voice->a != 0) {
+                return voice->a->alt;
             }
-            return channel->b->val;
+            return voice->b->val;
         }
     }
     return 0;

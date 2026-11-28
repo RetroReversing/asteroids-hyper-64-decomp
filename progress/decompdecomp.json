@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795828819.6933272,
- "revision": 2722,
+ "saved_at": 1795828922.7907908,
+ "revision": 2723,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5106,7 +5106,8 @@
     "-mgp32",
     "-mfp32",
     "-O2"
-   ]
+   ],
+   "timeout": 20
   },
   "416128:2147896704": {
    "vram": 2147896704,
@@ -11211,7 +11212,7 @@
   "getAudioVoiceLevel": {
    "vram": 2147900748,
    "matched_by": "manual-55dab9e199c9443c",
-   "readable": false
+   "readable": true
   },
   "func_80065DC4": {
    "vram": 2147900868,
