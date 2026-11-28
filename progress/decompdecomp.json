@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795829036.3041978,
- "revision": 2727,
+ "saved_at": 1795829088.758098,
+ "revision": 2728,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5950,6 +5950,19 @@
     "-mhard-float",
     "-mfp64"
    ]
+  },
+  "452576:2147933152": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "calcAudioBufferSize",
+   "vram": 2147933152
   }
  },
  "instructions": "",
@@ -6179,7 +6192,8 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h"
+  "local_source_103079216336": "common_local_source_103079216336.h",
+  "code_80051EDC_06E7E0": "common_code_80051EDC_06E7E0.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -12005,7 +12019,7 @@
   "calcAudioBufferSize": {
    "vram": 2147933152,
    "matched_by": "permuter-103079216326",
-   "readable": false
+   "readable": true
   },
   "func_8006DC58": {
    "vram": 2147933272,
@@ -25852,19 +25866,19 @@
   {
    "name": "sAudioBufferBytes",
    "address": 2148523024,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
    "name": "sAudioBufferUsableBytes",
    "address": 2148523028,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
    "name": "sAudioReserveBytes",
    "address": 2148523036,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
