@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795828922.7907908,
- "revision": 2723,
+ "saved_at": 1795829036.3041978,
+ "revision": 2727,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -3492,8 +3492,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "260952:2147741528": {
    "vram": 2147741528,
@@ -5106,8 +5105,7 @@
     "-mgp32",
     "-mfp32",
     "-O2"
-   ],
-   "timeout": 20
+   ]
   },
   "416128:2147896704": {
    "vram": 2147896704,
@@ -5550,13 +5548,16 @@
   "242724:2147723300": {
    "vram": 2147723300,
    "function": "func_8003A824",
-   "toolchain": "gcc-2.7.2-kmc",
+   "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
     "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
    ]
   },
   "242576:2147723152": {
@@ -6043,6 +6044,7 @@
   "local_source_103079215526": "common_local_source_103079215526.h",
   "local_source_103079215528": "common_local_source_103079215528.h",
   "local_source_103079215539": "common_local_source_103079215539.h",
+  "local_source_103079215540": "common_local_source_103079215540.h",
   "local_source_103079215554": "common_local_source_103079215554.h",
   "local_source_103079215555": "common_local_source_103079215555.h",
   "local_source_103079215557": "common_local_source_103079215557.h",
@@ -8321,8 +8323,8 @@
   },
   "func_8003A824": {
    "vram": 2147723300,
-   "best_score": 135,
-   "best_by": "permuter-103079215540"
+   "matched_by": "manual-65f8e5904a264341",
+   "readable": false
   },
   "updateEnemyByState": {
    "vram": 2147723416,
@@ -10191,7 +10193,7 @@
   },
   "func_800536B8": {
    "vram": 2147825336,
-   "best_score": 2390,
+   "best_score": 1880,
    "best_by": "manual-c4ae172823c24d20"
   },
   "updateLatchActor": {
@@ -10541,8 +10543,8 @@
   },
   "func_8005C8A0": {
    "vram": 2147862688,
-   "best_score": 10572,
-   "best_by": "autopilot"
+   "best_score": 230,
+   "best_by": "manual-429c5555c0e24d8e"
   },
   "ldiv": {
    "vram": 2147863968,
@@ -11999,7 +12001,7 @@
    "best_score": 560,
    "best_by": "autopilot"
   },
-  "func_8006DBE0": {
+  "calcAudioBufferSize": {
    "vram": 2147933152,
    "matched_by": "permuter-103079216326",
    "readable": false
@@ -12130,6 +12132,7 @@
   "advanceEntityAnimation": "local_source_103079215526",
   "func_800395C0": "local_source_103079215528",
   "updateFadingDebris": "local_source_103079215539",
+  "func_8003A824": "local_source_103079215540",
   "spawnEffectFromEntity": "local_source_103079215554",
   "spawnSpark": "local_source_103079215555",
   "initLinkedChildEntity": "local_source_103079215557",
@@ -19574,7 +19577,7 @@
    "status": "asm"
   },
   {
-   "name": "func_8006DBE0",
+   "name": "calcAudioBufferSize",
    "vram": 2147933152,
    "size": 120,
    "status": "open"
@@ -24490,6 +24493,12 @@
    "kind": "func"
   },
   {
+   "name": "calcAudioBufferSize",
+   "address": 2147933152,
+   "size": 120,
+   "kind": "func"
+  },
+  {
    "name": "alHeapInit",
    "address": 2147933664,
    "size": 52,
@@ -25840,6 +25849,24 @@
    "kind": "data"
   },
   {
+   "name": "sAudioBufferBytes",
+   "address": 2148523024,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sAudioBufferUsableBytes",
+   "address": 2148523028,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sAudioReserveBytes",
+   "address": 2148523036,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "sMaskImages",
    "address": 2148523056,
    "size": 0,
@@ -26881,7 +26908,7 @@
   },
   {
    "address": 2148522124,
-   "type": "E8D594 *",
+   "type": "Ent65D4C *",
    "source": "match"
   },
   {

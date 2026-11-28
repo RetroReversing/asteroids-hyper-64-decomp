@@ -76,7 +76,6 @@ void func_800536B8(Obj *obj) {
     obj->f71 = obj->f72 = obj->f73 -= 2;
     if (obj->f73 < 0x20 || D_8006DF60 != 0) {
         stopSoundEffect(5);
-        flag = 1;
         if (obj->f3C == 0) {
             if ((sLevelIndex != 0 || sSoundPage != 1 || D_8006DFA0 != 0) && obj->f6E == 0) {
                 if (sTwoPlayerMode == 0) {
@@ -113,6 +112,7 @@ void func_800536B8(Obj *obj) {
                 D_80078EA8 = 0;
             }
         } else {
+            flag = 1;
             D_8007FC84 += flag;
             if (sTwoPlayerMode != 0) {
                 if (D_80072804 != 0) {

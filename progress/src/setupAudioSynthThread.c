@@ -35,7 +35,7 @@ typedef struct C908D0 {
 
 s32 func_8006C610(void *, A908D0 *);
 s32 initDmaPool(s32, s32);
-s32 func_8006DBE0(s32, s32, s32, s32);
+s32 calcAudioBufferSize(s32, s32, s32, s32);
 s32 func_8006DCEC(s32);
 s32 func_8006DD34(void);
 s32 osAiSetFrequency(s32);
@@ -61,7 +61,7 @@ extern char gAudioSynth[];
     b.c = osAiSetFrequency(config->f2C);
     b.b = func_8006DD34();
     func_8006C610(gAudioSynth, &a);
-    bufLen = func_8006DBE0(config->f34, b.c, arg1, 30);
+    bufLen = calcAudioBufferSize(config->f34, b.c, arg1, 30);
     audioCmdList = func_8006DCEC(config->f30 * 8);
     audioBufs = (C908D0 *)func_8006DCEC(0x18);
     for (i = 0; i < 3; i++) {
