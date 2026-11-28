@@ -28,7 +28,7 @@ void func_80015380(f32 *);
 
 #define SCENE_MTX ((Mtx *)(sSceneLights + ((sSceneMatrixIndex << 6) + 0xB8)))
 
-GfxCmd *drawModel(GfxCmd *gdl, Model *model, f32 *rot, f32 *pos, f32 *scale) {
+/* Draws a model: sets its matrix in the display list, projects each vertex to screen space (highlighting targets), then appends its vertices and lines as display list commands. */ GfxCmd *drawModel(GfxCmd *gdl, Model *model, f32 *rot, f32 *pos, f32 *scale) {
     Mtx mtx;
     f32 mf[4][4];
     f32 point[3];
