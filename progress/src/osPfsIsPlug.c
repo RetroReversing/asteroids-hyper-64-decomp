@@ -4,7 +4,7 @@ extern u8 gNumControllers;
 extern char gPfsBuffer[];
 s32 osPfsRequestData(s32);
 void contGetPakStatus();
-void func_8005B524();
+void waitForPiAccess();
 void func_8005B590();
 s32 osSiRawStartDma();
 s32 osRecvMesg(s32, s32 *, s32);
@@ -20,7 +20,7 @@ s32 osPfsIsPlug(s32 queue, u8 *pattern) {
     PfsChannelStatus data[4];
     s32 retries = 3;
     u8 *pifRam;
-    func_8005B524();
+    waitForPiAccess();
     pifRam = (u8*)(gPfsBuffer + 0x7E82);
     do {
         osPfsRequestData(0);

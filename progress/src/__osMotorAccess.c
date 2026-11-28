@@ -18,7 +18,7 @@ typedef struct {
 extern u8 D_800FAE60;
 extern s32 osRecvMesg(OSMesgQueue *, OSMesg *, s32);
 extern s32 osSiRawStartDma(s32, void *);
-void func_8005B524(void);
+void waitForPiAccess(void);
 void func_8005B590(void);
 static OSPifRam __MotorDataBuf[4] __attribute__((aligned(8)));
 
@@ -34,7 +34,7 @@ static OSPifRam __MotorDataBuf[4] __attribute__((aligned(8)));
         return 5;
     }
 
-    func_8005B524();
+    waitForPiAccess();
     __MotorDataBuf[controller->channel].pifstatus = 1;
     pakBlock += controller->channel;
 

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initRandomDriftActor(void *);                      /* extern */
-M2C_UNK func_80053F28(void *);                      /* extern */
+M2C_UNK handleActorDestroyed(void *);                      /* extern */
 M2C_UNK func_80054530(void *);                      /* extern */
 
 void func_80053DD0(void *arg0) {
@@ -25,7 +25,7 @@ void func_80053DD0(void *arg0) {
         initRandomDriftActor(arg0);
         break;
     case 1:
-        func_80053F28(arg0);
+        handleActorDestroyed(arg0);
         break;
     }
     if (M2C_FIELD(arg0, s32 *, 0x80) != 0) {

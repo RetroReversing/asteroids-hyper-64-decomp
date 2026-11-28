@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795835293.94105,
- "revision": 2804,
+ "saved_at": 1795835829.209329,
+ "revision": 2810,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -2292,8 +2292,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "269464:2147750040": {
    "vram": 2147750040,
@@ -2473,8 +2472,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "303728:2147784304": {
    "vram": 2147784304,
@@ -2489,8 +2487,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "237692:2147718268": {
    "vram": 2147718268,
@@ -6196,8 +6193,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80036BD0": "common_code_80036BD0.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -7360,10 +7356,10 @@
    "matched_by": "manual-2a02f7dad1fe436c",
    "readable": true
   },
-  "func_8001E440": {
+  "drawBackgroundTiles": {
    "vram": 2147607616,
-   "best_score": 10,
-   "best_by": "manual-f11b0d7976194c4d"
+   "matched_by": "manual-f11b0d7976194c4d",
+   "readable": true
   },
   "func_8001E8A0": {
    "vram": 2147608736,
@@ -8322,8 +8318,8 @@
   },
   "func_80039FAC": {
    "vram": 2147721132,
-   "best_score": 5090,
-   "best_by": "permuter-103079215536"
+   "matched_by": "manual-2534fb62f4b64fa4",
+   "readable": false
   },
   "updateFadeTimerEntity": {
    "vram": 2147722904,
@@ -10035,10 +10031,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8004E7B0": {
+  "initSoundPageObject": {
    "vram": 2147805104,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "updateSlotSpinner": {
    "vram": 2147805212,
@@ -10235,10 +10231,10 @@
    "matched_by": "manual-d3eafb6939694957",
    "readable": true
   },
-  "func_80053F28": {
+  "handleActorDestroyed": {
    "vram": 2147827496,
-   "best_score": 780,
-   "best_by": "manual-6ab5db0e226c47f3"
+   "matched_by": "manual-6ab5db0e226c47f3",
+   "readable": true
   },
   "func_80054530": {
    "vram": 2147829040,
@@ -10495,10 +10491,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8005B524": {
+  "waitForPiAccess": {
    "vram": 2147857700,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8005B590": {
    "vram": 2147857808,
@@ -13721,7 +13717,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001E440",
+   "name": "drawBackgroundTiles",
    "vram": 2147607616,
    "size": 1120,
    "status": "open"
@@ -16937,7 +16933,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004E7B0",
+   "name": "initSoundPageObject",
    "vram": 2147805104,
    "size": 108,
    "status": "open"
@@ -17183,7 +17179,7 @@
    "status": "open"
   },
   {
-   "name": "func_80053F28",
+   "name": "handleActorDestroyed",
    "vram": 2147827496,
    "size": 1544,
    "status": "open"
@@ -17627,7 +17623,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005B524",
+   "name": "waitForPiAccess",
    "vram": 2147857700,
    "size": 108,
    "status": "open"
@@ -20701,6 +20697,12 @@
    "kind": "func"
   },
   {
+   "name": "drawBackgroundTiles",
+   "address": 2147607616,
+   "size": 1120,
+   "kind": "func"
+  },
+  {
    "name": "loadDefaultName",
    "address": 2147620416,
    "size": 64,
@@ -22981,6 +22983,12 @@
    "kind": "func"
   },
   {
+   "name": "initSoundPageObject",
+   "address": 2147805104,
+   "size": 108,
+   "kind": "func"
+  },
+  {
    "name": "updateSlotSpinner",
    "address": 2147805212,
    "size": 352,
@@ -23158,6 +23166,12 @@
    "name": "initRandomDriftActor",
    "address": 2147827256,
    "size": 240,
+   "kind": "func"
+  },
+  {
+   "name": "handleActorDestroyed",
+   "address": 2147827496,
+   "size": 1544,
    "kind": "func"
   },
   {
@@ -23458,6 +23472,12 @@
    "name": "osSetTimer",
    "address": 2147857456,
    "size": 148,
+   "kind": "func"
+  },
+  {
+   "name": "waitForPiAccess",
+   "address": 2147857700,
+   "size": 108,
    "kind": "func"
   },
   {
@@ -26445,7 +26465,7 @@
   },
   {
    "address": 2147933968,
-   "type": "HsGfx *",
+   "type": "Gfx *",
    "source": "match"
   },
   {
@@ -26875,7 +26895,7 @@
   },
   {
    "address": 2147978924,
-   "type": "u8[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -26885,7 +26905,7 @@
   },
   {
    "address": 2147984480,
-   "type": "M2C_UNK",
+   "type": "Particle[]",
    "source": "match"
   },
   {
@@ -27010,7 +27030,7 @@
   },
   {
    "address": 2148006972,
-   "type": "ScreenPos[]",
+   "type": "ScreenPos",
    "source": "match"
   },
   {

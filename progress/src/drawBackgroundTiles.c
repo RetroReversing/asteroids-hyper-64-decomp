@@ -32,7 +32,7 @@ extern void *D_8006DE88;
     gCmd(pkt, _SHIFTL(0xE4, 24, 8) | _SHIFTL(xh, 12, 12) | _SHIFTL(yh, 0, 12), _SHIFTL(tile, 24, 3) | _SHIFTL(xl, 12, 12) | _SHIFTL(yl, 0, 12)); \
     gCmd(pkt, _SHIFTL(0xE1, 24, 8), _SHIFTL(s, 16, 16) | _SHIFTL(t, 0, 16)); \
     gCmd(pkt, _SHIFTL(0xF1, 24, 8), _SHIFTL(dsdx, 16, 16) | _SHIFTL(dtdy, 0, 16)); }
-void func_8001E440(s32 arg0, s32 arg1) {
+/* Appends the full-screen background to the display list as an 8x10 grid of 32-pixel textured tiles, with a palette setup chosen by bgVariant; skipped during transitions or when the render state mask is set. */ void drawBackgroundTiles(s32 bgMode, s32 bgVariant) {
     u32 i;
     u32 j;
     s32 x;
@@ -41,8 +41,8 @@ void func_8001E440(s32 arg0, s32 arg1) {
     if (D_80071F88 == 0x64) {
         D_80071F88 = 3;
     }
-    if (D_8006DF60 == 0 && D_800728E4 == 0 && (arg0 != 1 || sSoundPage != 2)) {
-        if (arg1 == 0) {
+    if (D_8006DF60 == 0 && D_800728E4 == 0 && (bgMode != 1 || sSoundPage != 2)) {
+        if (bgVariant == 0) {
             gSPDisplayList(gDisplayListPtr++, D_10000B8);
             gCmd(gDisplayListPtr++, 0xD7000002, 0x80008000);
             gDPPipeSync(gDisplayListPtr++);
@@ -69,8 +69,17 @@ void func_8001E440(s32 arg0, s32 arg1) {
             j = 0;
             while (1) {
                 if (j >= 10) break;
-                gDPLoadTextureTile(gDisplayListPtr++, D_8006DE88, 0, 2, 320, 240, x, y, x + 32, y + 32, 0, 2, 2, 0, 0, 0, 0);
-                gSPTextureRectangle(gDisplayListPtr++, x * 4, y * 4, (x + 32) * 4, (y + 32) * 4, 0, x << 5, y << 5, 0x400, 0x400);
+                {
+                void *timg = D_8006DE88;
+
+                gDPLoadTextureTile(gDisplayListPtr++, timg, 0, 2, 320, 240, x, y, x + 32, y + 32, 0, 2, 2, 0, 0, 0, 0);
+                }
+                {
+                s32 s = x << 5;
+                s32 t = y << 5;
+
+                gSPTextureRectangle(gDisplayListPtr++, x * 4, y * 4, (x + 32) * 4, (y + 32) * 4, 0, s, t, 0x400, 0x400);
+                }
                 x += 32;
                 j++;
             }

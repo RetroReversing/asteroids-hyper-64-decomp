@@ -13,7 +13,7 @@ typedef struct { u32 ramarray[15]; u32 pifstatus; } PifRam;
 extern u8 D_800FAE60;
 extern s32 D_80082280;
 extern PifRam D_800FAEA0;
-void func_8005B524(void);
+void waitForPiAccess(void);
 void func_8005B590(void);
 u8 __osContAddressCrc(u16);
 s32 osSiRawStartDma(s32, void *);
@@ -30,7 +30,7 @@ s32 __osContRamRead(void *mq, s32 channel, u16 address, u8 *buffer) {
     u8 *block;
     s32 retry = 2;
 
-    func_8005B524();
+    waitForPiAccess();
     do {
         block = (u8 *) &D_800FAEA0;
         if (D_800FAE60 != 2 || (u32) D_80082280 != channel) {

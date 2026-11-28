@@ -3,7 +3,7 @@
 extern char D_800FAE20[];
 extern u8 D_800FAE60;
 s32 osRecvMesg(s32, s32, s32);
-void func_8005B524(void);
+void waitForPiAccess(void);
 void func_8005B590(void);
 void packContReadData(void);
 s32 osSiRawStartDma(s32, void *);
@@ -15,7 +15,7 @@ s32 osSiRawStartDma(s32, void *);
 {
     s32 result;
 
-    func_8005B524();
+    waitForPiAccess();
     if (D_800FAE60 != 1) {
         packContReadData();
         osSiRawStartDma(1, D_800FAE20);

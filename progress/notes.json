@@ -1000,7 +1000,7 @@
   "score_after": null
  },
  {
-  "function": "func_8005B524",
+  "function": "waitForPiAccess",
   "text": "Autopilot matched from saved near miss",
   "by": "autopilot",
   "created_at": 1795257622.9161322,

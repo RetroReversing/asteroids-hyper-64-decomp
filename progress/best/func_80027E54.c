@@ -47,7 +47,7 @@ s32 func_800136D0();
 s32 func_80013880();
 s32 checkSaveFile();
 s32 checkPakSpaceForSave();
-s32 func_8001E440();
+s32 drawBackgroundTiles();
 s32 setSoundPage();
 s32 loadShellAsset();
 s32 initControllerState();
@@ -3547,7 +3547,7 @@ block_1611:
                                                             } else {
                                                                 if (D_800728C0 != 0) {
                                                                     if (saveSaveBlockToPak(6, 9, &D_80072828, 0xB) != 0) {
-                                                                        func_8001E440(0, 1);
+                                                                        drawBackgroundTiles(0, 1);
                                                                     }
                                                                     D_800728C4 = 0;
                                                                     D_80072828 = 1;
@@ -3565,7 +3565,7 @@ block_1611:
                                                                     sSaveBadFlag = 1;
                                                                 } else if (temp_v0_34 == temp_s1_3) {
                                                                     if (saveGameToPak() != 0) {
-                                                                        func_8001E440(0, 1);
+                                                                        drawBackgroundTiles(0, 1);
                                                                     } else {
                                                                         saveGameExistingPak(0);
                                                                     }

@@ -9,7 +9,7 @@ s32 osRecvMesg(void *, void *, s32);
 s32 readAssetCount(u32);
 AssetEntry *findAssetEntry(u32, s32);
 void decompressAsset(u32, u32);
-void func_8001E440(s32, s32);
+void drawBackgroundTiles(s32, s32);
 extern u32 D_8006DE88;
 extern s32 sAssetIndexLoaded;
 extern s32 sAssetCount;
@@ -69,6 +69,6 @@ void loadRomAsset(s32 assetName) {
         osRecvMesg(&q, 0, 1);
         dst = ALIGN16(dst);
         decompressAsset(loadBuf, dst);
-        func_8001E440(0, 0);
+        drawBackgroundTiles(0, 0);
     }
 }

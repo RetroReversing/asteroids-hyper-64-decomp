@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004E7B0();                            /* extern */
+M2C_UNK initSoundPageObject();                            /* extern */
 M2C_UNK updateSlotSpinner();                            /* extern */
 
 void func_8004E97C(void *arg0) {
@@ -21,7 +21,7 @@ void func_8004E97C(void *arg0) {
     temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
     switch (temp_v1) {                              /* irregular */
     case 0:
-        func_8004E7B0();
+        initSoundPageObject();
         return;
     case 1:
         updateSlotSpinner();
