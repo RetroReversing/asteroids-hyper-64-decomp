@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK func_8006D140;
+extern M2C_UNK dmaRomToRamAddr;
 
 M2C_UNK *func_8006D134(void) {
-    return &func_8006D140;
+    return &dmaRomToRamAddr;
 }

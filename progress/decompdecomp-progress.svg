@@ -3611,7 +3611,7 @@
 <g><title>func_8006D134: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006D140: {&#x27;matched&#x27;: 1}</title>
+<g><title>dmaRomToRamAddr: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>dmaCacheGet: {&#x27;matched&#x27;: 1}</title>
