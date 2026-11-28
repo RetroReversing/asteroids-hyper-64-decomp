@@ -1,179 +1,76 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
+#define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
+#define gWords(pkt, hi, lo) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (hi); _g->words.w1 = (unsigned int)(lo); }
+#define gSPDisplayList(pkt, dl) gWords(pkt, _SHIFTL(0xDE, 24, 8), dl)
+#define gSPTexture(pkt, s, t, level, tile, on) gWords(pkt, _SHIFTL(0xD7, 24, 8) | _SHIFTL(level, 11, 3) | _SHIFTL(tile, 8, 3) | _SHIFTL(on, 1, 7), _SHIFTL(s, 16, 16) | _SHIFTL(t, 0, 16))
+#define gSPSetOtherMode(pkt, cmd, sft, len, data) gWords(pkt, _SHIFTL(cmd, 24, 8) | _SHIFTL(32 - (sft) - (len), 8, 8) | _SHIFTL((len) - 1, 0, 8), data)
+#define gDPSetCombine(pkt, a, b) gWords(pkt, _SHIFTL(0xFC, 24, 8) | _SHIFTL(a, 0, 24), b)
+#define gDPSetTextureImage(pkt, f, s, w, i) gWords(pkt, _SHIFTL(0xFD, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w) - 1, 0, 12), i)
+#define gDPSetTile(pkt, fmt, siz, line, tmem, tile, palette, cmt, maskt, shiftt, cms, masks, shifts) gWords(pkt, _SHIFTL(0xF5, 24, 8) | _SHIFTL(fmt, 21, 3) | _SHIFTL(siz, 19, 2) | _SHIFTL(line, 9, 9) | _SHIFTL(tmem, 0, 9), _SHIFTL(tile, 24, 3) | _SHIFTL(palette, 20, 4) | _SHIFTL(cmt, 18, 2) | _SHIFTL(maskt, 14, 4) | _SHIFTL(shiftt, 10, 4) | _SHIFTL(cms, 8, 2) | _SHIFTL(masks, 4, 4) | _SHIFTL(shifts, 0, 4))
+#define gDPNoParam(pkt, cmd) gWords(pkt, _SHIFTL(cmd, 24, 8), 0)
+#define gDPLoadSync(pkt) gDPNoParam(pkt, 0xE6)
+#define gDPPipeSync(pkt) gDPNoParam(pkt, 0xE7)
+#define gDPLoadBlock(pkt, tile, uls, ult, lrs, dxt) gWords(pkt, _SHIFTL(0xF3, 24, 8) | _SHIFTL(uls, 12, 12) | _SHIFTL(ult, 0, 12), _SHIFTL(tile, 24, 3) | _SHIFTL(lrs, 12, 12) | _SHIFTL(dxt, 0, 12))
+#define gDPSetTileSize(pkt, t, uls, ult, lrs, lrt) gWords(pkt, _SHIFTL(0xF2, 24, 8) | _SHIFTL(uls, 12, 12) | _SHIFTL(ult, 0, 12), _SHIFTL(t, 24, 3) | _SHIFTL(lrs, 12, 12) | _SHIFTL(lrt, 0, 12))
 
-extern M2C_UNK D_10000B8;
+typedef struct {
+    char pad0[0x10];
+    unsigned int image;
+    unsigned char used;
+    unsigned char maskIndex;
+    char pad16[2];
+} Entry800104F4;
+
+extern char D_10000B8[];
 extern u32 D_8006DFE0;
 extern u32 D_8006DFE4;
 extern s32 D_8006E034;
 extern s32 D_8006E038;
-extern M2C_UNK D_800FDC30;
-extern M2C_UNK D_800FDD38;
+extern unsigned int D_800FDC30[];
+extern Entry800104F4 D_800FDD38[];
 
-void *func_800104F4(void *arg0, u32 arg1, s32 *arg2) {
-    s32 sp0;
-    s32 sp4;
-    s32 sp8;
-    s32 spC;
-    s32 sp10;
-    s32 sp14;
-    s32 sp18;
-    s32 sp1C;
-    s32 sp20;
-    s32 sp24;
-    s32 sp28;
-    s32 sp2C;
-    s32 sp30;
-    s32 sp34;
-    s32 sp38;
-    s32 sp3C;
-    s32 sp40;
-    s32 sp44;
-    s32 sp48;
-    s32 sp4C;
-    s32 sp50;
-    void *sp58;
-    u8 temp_t9;
-    void *temp_fp;
-    void *temp_fp_10;
-    void *temp_fp_11;
-    void *temp_fp_12;
-    void *temp_fp_13;
-    void *temp_fp_14;
-    void *temp_fp_15;
-    void *temp_fp_16;
-    void *temp_fp_17;
-    void *temp_fp_18;
-    void *temp_fp_19;
-    void *temp_fp_20;
-    void *temp_fp_21;
-    void *temp_fp_22;
-    void *temp_fp_2;
-    void *temp_fp_3;
-    void *temp_fp_4;
-    void *temp_fp_5;
-    void *temp_fp_6;
-    void *temp_fp_7;
-    void *temp_fp_8;
-    void *temp_fp_9;
-    void *temp_v0;
+Gfx *func_800104F4(Gfx *gfx, u32 index, s32 *loaded) {
+    Entry800104F4 *entry;
+    u8 mask;
 
-    if (arg1 >= (u32) D_8006DFE0) {
-        return arg0;
+    if (index >= D_8006DFE0) {
+        return gfx;
     }
-    temp_v0 = (arg1 * 0x18) + &D_800FDD38;
-    sp58 = temp_v0;
-    if (M2C_FIELD(temp_v0, u8 *, 0x14) == 0) {
-        *arg2 = 0;
-        return arg0;
+    entry = &D_800FDD38[index];
+    if (entry->used == 0) {
+        *loaded = 0;
+        return gfx;
     }
-    temp_t9 = M2C_FIELD(sp58, u8 *, 0x15);
-    sp0 = (s32) temp_t9;
-    if (temp_t9 < (u32) D_8006DFE4) {
-        temp_fp_2 = arg0 + 8;
-        temp_fp_3 = temp_fp_2 + 8;
-        sp4 = 0xD7000002;
-        temp_fp_4 = temp_fp_3 + 8;
-        sp8 = 0x80008000;
-        temp_fp_5 = temp_fp_4 + 8;
-        spC = 0xE3001801;
-        temp_fp_6 = temp_fp_5 + 8;
-        sp10 = 0xE3001A01;
-        temp_fp_7 = temp_fp_6 + 8;
-        sp14 = 0xE3001001;
-        sp18 = 0xE200001C;
-        temp_fp_8 = temp_fp_7 + 8;
-        sp1C = 0x504340;
-        sp20 = 0xFCFFFFFF;
-        temp_fp_9 = temp_fp_8 + 8;
-        temp_fp_10 = temp_fp_9 + 8;
-        sp24 = 0xFFFCF438;
-        temp_fp_11 = temp_fp_10 + 8;
-        temp_fp_12 = temp_fp_11 + 8;
-        sp28 = 0x07080200;
-        temp_fp_13 = temp_fp_12 + 8;
-        temp_fp_14 = temp_fp_13 + 8;
-        sp2C = 0x073FF100;
-        sp30 = 0xF5101000;
-        temp_fp_15 = temp_fp_14 + 8;
-        sp34 = 0x80200;
-        sp38 = 0x7C07C;
-        sp3C = 0xF5900100;
-        sp40 = 0x071FF200;
-        sp44 = 0xF5880900;
-        sp48 = 0x01080200;
-        sp4C = 0x0107C07C;
-        sp50 = 0xE3000000;
-        M2C_FIELD(arg0, s32 *, 0) = 0xDE000000;
-        M2C_FIELD(arg0, M2C_UNK **, 4) = &D_10000B8;
-        temp_fp_16 = temp_fp_15 + 8;
-        M2C_FIELD(arg0, s32 *, 8) = 0xD7000002;
-        M2C_FIELD(temp_fp_2, s32 *, 4) = 0x80008000;
-        M2C_FIELD(temp_fp_2, s32 *, 8) = 0xE3001801;
-        M2C_FIELD(temp_fp_3, s32 *, 4) = 0x40;
-        M2C_FIELD(temp_fp_3, s32 *, 8) = 0xE3001A01;
-        M2C_FIELD(temp_fp_4, s32 *, 4) = 0x30;
-        temp_fp_17 = temp_fp_16 + 8;
-        M2C_FIELD(temp_fp_4, s32 *, 8) = 0xE3001001;
-        M2C_FIELD(temp_fp_5, s32 *, 4) = 0;
-        M2C_FIELD(temp_fp_5, s32 *, 8) = 0xE200001C;
-        temp_fp_18 = temp_fp_17 + 8;
-        M2C_FIELD(temp_fp_6, s32 *, 4) = 0x504340;
-        M2C_FIELD(temp_fp_6, s32 *, 8) = 0xFCFFFFFF;
-        M2C_FIELD(temp_fp_7, s32 *, 4) = 0xFFFCF438;
-        M2C_FIELD(temp_fp_7, s32 *, 8) = 0xFD100000;
-        temp_fp_19 = temp_fp_18 + 8;
-        sp50 = 0xE3000A01;
-        M2C_FIELD(temp_fp_8, s32 *, 4) = (s32) M2C_FIELD(sp58, s32 *, 0x10);
-        M2C_FIELD(temp_fp_8, s32 *, 8) = 0xF5100000;
-        M2C_FIELD(temp_fp_9, s32 *, 4) = 0x07080200;
-        M2C_FIELD(temp_fp_9, s32 *, 8) = 0xE6000000;
-        M2C_FIELD(temp_fp_10, s32 *, 4) = 0;
-        M2C_FIELD(temp_fp_10, s32 *, 8) = 0xF3000000;
-        M2C_FIELD(temp_fp_11, s32 *, 4) = 0x073FF100;
-        M2C_FIELD(temp_fp_11, s32 *, 8) = 0xE7000000;
-        M2C_FIELD(temp_fp_12, s32 *, 4) = 0;
-        temp_fp_20 = temp_fp_19 + 8;
-        M2C_FIELD(temp_fp_12, s32 *, 8) = 0xF5101000;
-        M2C_FIELD(temp_fp_13, s32 *, 4) = 0x80200;
-        M2C_FIELD(temp_fp_13, s32 *, 8) = 0xF2000000;
-        M2C_FIELD(temp_fp_14, s32 *, 4) = 0x7C07C;
-        M2C_FIELD(temp_fp_14, s32 *, 8) = 0xFD900000;
-        M2C_FIELD(temp_fp_15, s32 *, 4) = (s32) *((sp0 * 4) + &D_800FDC30);
-        temp_fp_21 = temp_fp_20 + 8;
-        M2C_FIELD(temp_fp_15, s32 *, 8) = 0xF5900100;
-        M2C_FIELD(temp_fp_16, s32 *, 4) = 0x07080200;
-        M2C_FIELD(temp_fp_16, s32 *, 8) = 0xE6000000;
-        M2C_FIELD(temp_fp_17, s32 *, 4) = 0;
-        M2C_FIELD(temp_fp_17, s32 *, 8) = 0xF3000000;
-        temp_fp_22 = temp_fp_21 + 8;
-        M2C_FIELD(temp_fp_18, s32 *, 4) = 0x071FF200;
-        M2C_FIELD(temp_fp_18, s32 *, 8) = 0xE7000000;
-        M2C_FIELD(temp_fp_19, s32 *, 4) = 0;
-        M2C_FIELD(temp_fp_19, s32 *, 8) = 0xF5880900;
-        temp_fp = temp_fp_22 + 8;
-        M2C_FIELD(temp_fp_20, s32 *, 4) = 0x01080200;
-        M2C_FIELD(temp_fp_20, s32 *, 8) = 0xF2000000;
-        M2C_FIELD(temp_fp_21, s32 *, 4) = 0x0107C07C;
-        M2C_FIELD(temp_fp_21, s32 *, 8) = 0xE3000A01;
-        M2C_FIELD(temp_fp_22, s32 *, 4) = 0x100000;
-        M2C_FIELD(temp_fp_22, s32 *, 8) = 0xE7000000;
-        M2C_FIELD(temp_fp, s32 *, 4) = 0;
+    mask = entry->maskIndex;
+    if (mask < D_8006DFE4) {
+        gSPDisplayList(gfx++, D_10000B8);
+        gSPTexture(gfx++, 0x8000, 0x8000, 0, 0, 1);
+        gSPSetOtherMode(gfx++, 0xE3, 6, 2, 0x40);
+        gSPSetOtherMode(gfx++, 0xE3, 4, 2, 0x30);
+        gSPSetOtherMode(gfx++, 0xE3, 14, 2, 0);
+        gSPSetOtherMode(gfx++, 0xE2, 3, 29, 0x504340);
+        gDPSetCombine(gfx++, 0xFFFFFF, 0xFFFCF438);
+        gDPSetTextureImage(gfx++, 0, 2, 1, entry->image);
+        gDPSetTile(gfx++, 0, 2, 0, 0, 7, 0, 2, 0, 0, 2, 0, 0);
+        gDPLoadSync(gfx++);
+        gDPLoadBlock(gfx++, 7, 0, 0, 1023, 256);
+        gDPPipeSync(gfx++);
+        gDPSetTile(gfx++, 0, 2, 8, 0, 0, 0, 2, 0, 0, 2, 0, 0);
+        gDPSetTileSize(gfx++, 0, 0, 0, 124, 124);
+        gDPSetTextureImage(gfx++, 4, 2, 1, D_800FDC30[mask]);
+        gDPSetTile(gfx++, 4, 2, 0, 0x100, 7, 0, 2, 0, 0, 2, 0, 0);
+        gDPLoadSync(gfx++);
+        gDPLoadBlock(gfx++, 7, 0, 0, 511, 512);
+        gDPPipeSync(gfx++);
+        gDPSetTile(gfx++, 4, 1, 4, 0x100, 1, 0, 2, 0, 0, 2, 0, 0);
+        gDPSetTileSize(gfx++, 1, 0, 0, 124, 124);
+        gSPSetOtherMode(gfx++, 0xE3, 20, 2, 0x100000);
+        gDPPipeSync(gfx++);
         D_8006E034 = 0;
         D_8006E038 = 0;
-        *arg2 = 1;
-        return temp_fp + 8;
+        *loaded = 1;
+        return gfx;
     }
-    *arg2 = 0;
-    return arg0;
+    *loaded = 0;
+    return gfx;
 }

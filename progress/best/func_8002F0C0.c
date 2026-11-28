@@ -16,6 +16,7 @@ void func_8002F0C0(void) {
     s32 x;
     s32 y;
     s32 i;
+    f32 limit;
     u8 **lines;
 
     x = (s32) sTextX;
@@ -35,8 +36,11 @@ void func_8002F0C0(void) {
         i++;
         y += 10;
     }
-    sScrollOffset -= 0.5;
-    if ((f32) y < 0.0f) {
+    do {
+        sScrollOffset -= 0.5;
+    } while (0);
+    limit = 0.0f;
+    if ((f32) y < limit) {
         D_800728AC = 0;
         D_8007282C = 0;
         D_80072828 = 1;

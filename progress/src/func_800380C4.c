@@ -26,5 +26,5 @@ void func_800380C4(void *arg0) {
     temp_v0_2 = temp_v0 + 1;
     M2C_FIELD(arg0, s32 *, 0x38) = temp_v0_2;
     M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 1);
-    M2C_FIELD(arg0, s16 *, 0x6A) = (s16) (M2C_FIELD(arg0, u16 *, 0x36) + ((temp_v0_2 >> 2) - (((temp_v0 + 1) / 132) * 0x21)));
+    M2C_FIELD(arg0, s16 *, 0x6A) = (s16) (M2C_FIELD(arg0, u16 *, 0x36) + ((temp_v0_2 >> 2) % 0x21));
 }

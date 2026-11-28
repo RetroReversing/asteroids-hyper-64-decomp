@@ -2022,6 +2022,22 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:d539c5496a0483916f6a8ef102ff1a2091a6cc1bd73658d973823cead4ba0dd1"
  },
  {
+  "function": "loadNumberedAssets",
+  "text": "Small-model attempt at func_80037440: 11 tries.\n  best 335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 513 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 540 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 773 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns kept as compiler trial 6c45af38f24a0f55cb6a (not applied).\n11 tries, no match. Best under the own profile was the saved C (300); the saved frame 0x68 and the lui hoisted out of the loop match when a base pointer local holds D_80005E10, but the addiu gets hoisted into the prologue and arg0/base swap s2/s3, and the goto loop shape with a base local scored 380 under own. Not kept. Open: why gcc keeps the addiu inside the loop in the target.",
+  "by": "manual-ca0fff12c837484d",
+  "created_at": 1795777019.2887821,
+  "score_before": 300,
+  "score_after": 300
+ },
+ {
+  "function": "loadNumberedAssets",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80037440: 11 tries.\n  best 335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 513 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 540 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 773 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns kept as compiler trial 6c45af38f24a0f55cb6a (not applied).\n11 tries, no match. Best under the own profile was the saved C (300); the saved frame 0x68 and the lui hoisted out of the loop match when a base pointer local holds D_80005E10, but the addiu gets hoisted into the prologue and arg0/base swap s2/s3, and the goto loop shape with a base local scored 380 under own. Not kept. Open: why gcc keeps the addiu inside the loop in the target.",
+  "by": "manual-ca0fff12c837484d",
+  "created_at": 1795777019.5646772,
+  "score_before": 300,
+  "score_after": 300
+ },
+ {
   "function": "updateFadingDebris",
   "text": "Small-model attempt at func_8003A790: 12 tries.\n  best 365 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 385 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 515 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 525 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 950 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nMatched nothing in 12 tries. Best stays the saved C at 365 (own profile). Tried: copying the decremented value into s0 (regalloc swaps arg0 and the temp, scores 495); signed temp (regalloc right, but gcc folds the compare into s0, 570); comparing the copied value; chained assignment. Not yet tried: the store before the compare in the delay slot of bnez, and a reordered lbu after the call.",
   "by": "manual-d3bcf9adfbf64d86",
@@ -3355,21 +3371,5 @@
   "created_at": 1795827228.614638,
   "score_before": 4357,
   "score_after": 4357
- },
- {
-  "function": "loadNumberedAssets",
-  "text": "Small-model attempt at func_80037440: 11 tries.\n  best 335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 513 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 540 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 773 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns kept as compiler trial 6c45af38f24a0f55cb6a (not applied).\n11 tries, no match. Best under the own profile was the saved C (300); the saved frame 0x68 and the lui hoisted out of the loop match when a base pointer local holds D_80005E10, but the addiu gets hoisted into the prologue and arg0/base swap s2/s3, and the goto loop shape with a base local scored 380 under own. Not kept. Open: why gcc keeps the addiu inside the loop in the target.",
-  "by": "manual-ca0fff12c837484d",
-  "created_at": 1795777019.2887821,
-  "score_before": 300,
-  "score_after": 300
- },
- {
-  "function": "loadNumberedAssets",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80037440: 11 tries.\n  best 335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 513 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 540 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 773 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns kept as compiler trial 6c45af38f24a0f55cb6a (not applied).\n11 tries, no match. Best under the own profile was the saved C (300); the saved frame 0x68 and the lui hoisted out of the loop match when a base pointer local holds D_80005E10, but the addiu gets hoisted into the prologue and arg0/base swap s2/s3, and the goto loop shape with a base local scored 380 under own. Not kept. Open: why gcc keeps the addiu inside the loop in the target.",
-  "by": "manual-ca0fff12c837484d",
-  "created_at": 1795777019.5646772,
-  "score_before": 300,
-  "score_after": 300
  }
 ]

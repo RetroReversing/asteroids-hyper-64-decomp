@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795827381.6939788,
- "revision": 2698,
+ "saved_at": 1795827524.8557382,
+ "revision": 2700,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5585,8 +5585,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "330608:2147811184": {
    "vram": 2147811184,
@@ -5893,7 +5892,7 @@
   },
   "307816:2147788392": {
    "vram": 2147788392,
-   "function": "func_8004A668",
+   "function": "updateDigitFrames",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5944,22 +5943,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "51056:2147531632": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "setViewportSize",
-   "vram": 2147531632
   }
  },
  "instructions": "",
@@ -6187,8 +6170,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80009510": "common_code_80009510.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -6573,8 +6555,8 @@
   },
   "func_800104F4": {
    "vram": 2147550452,
-   "best_score": 20089,
-   "best_by": "permuter-103079215183"
+   "best_score": 16291,
+   "best_by": "manual-d2333142a5ad4493"
   },
   "rumbleThreadMain": {
    "vram": 2147551488,
@@ -7023,8 +7005,8 @@
   },
   "decompressAsset": {
    "vram": 2147576816,
-   "best_score": 6538,
-   "best_by": "permuter-103079215275"
+   "matched_by": "manual-1c80005ec46f48f6",
+   "readable": true
   },
   "readBits": {
    "vram": 2147577476,
@@ -7638,7 +7620,7 @@
   },
   "func_8002F0C0": {
    "vram": 2147676352,
-   "best_score": 215,
+   "best_score": 20,
    "best_by": "manual-161966aa61d8466e"
   },
   "drawDotMeter": {
@@ -7708,7 +7690,7 @@
   },
   "func_80031E90": {
    "vram": 2147688080,
-   "best_score": 5715,
+   "best_score": 4725,
    "best_by": "manual-b12f2820ce13471d"
   },
   "testTriangleOverlap": {
@@ -8098,8 +8080,8 @@
   },
   "func_800380C4": {
    "vram": 2147713220,
-   "best_score": 780,
-   "best_by": "autopilot"
+   "matched_by": "manual-85a02bcda8ec430d",
+   "readable": false
   },
   "func_80038128": {
    "vram": 2147713320,
@@ -9681,10 +9663,10 @@
    "matched_by": "manual-8b73400422d74e2d",
    "readable": true
   },
-  "func_8004A668": {
+  "updateDigitFrames": {
    "vram": 2147788392,
    "matched_by": "manual-b41606563e634f6a",
-   "readable": false
+   "readable": true
   },
   "updateChildSpawnChain": {
    "vram": 2147788516,
@@ -10364,7 +10346,7 @@
   "guScale": {
    "vram": 2147851920,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "guPositionF": {
    "vram": 2147852048,
@@ -12208,7 +12190,7 @@
   "func_8004952C": "local_source_103079215791",
   "updateFlashParticle": "local_source_103079215795",
   "setSpawnRandomOffset": "local_source_103079215805",
-  "func_8004A668": "local_source_103079215812",
+  "updateDigitFrames": "local_source_103079215812",
   "updatePlayerHudEntry": "local_source_103079215815",
   "updateLevelMessageFade": "local_source_103079215819",
   "updateScaleFadeEntity": "local_source_103079215824",
@@ -16507,7 +16489,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004A668",
+   "name": "updateDigitFrames",
    "vram": 2147788392,
    "size": 124,
    "status": "open"
@@ -22413,6 +22395,12 @@
    "kind": "func"
   },
   {
+   "name": "updateDigitFrames",
+   "address": 2147788392,
+   "size": 124,
+   "kind": "func"
+  },
+  {
    "name": "updateChildSpawnChain",
    "address": 2147788516,
    "size": 432,
@@ -25817,6 +25805,11 @@
   {
    "address": 2147507568,
    "type": "Anim34514",
+   "source": "match"
+  },
+  {
+   "address": 2147507728,
+   "type": "char[]",
    "source": "match"
   },
   {
