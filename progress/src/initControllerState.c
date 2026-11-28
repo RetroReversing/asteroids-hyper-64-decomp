@@ -1,4 +1,4 @@
-void func_8001373C(void *);
+void loadSessionSnapshot(void *);
 void loadShellAsset(s32);
 void setSoundPage(s32);
 s32 initPakDevices(s32);
@@ -8,7 +8,7 @@ extern f32 sTextX, sScrollOffset;
 extern u8 D_800F9EB8, sRumbleReady;
 
 /* Resets controller-input state and the default stick/rumble settings, then probes the controller pak when no rumble pak is detected. */ void initControllerState(void) {
-    func_8001373C(D_800F9EC8);
+    loadSessionSnapshot(D_800F9EC8);
     D_8006DF3C = 1;
     D_8006DF24 = 0;
     sScrollActive = 1;

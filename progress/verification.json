@@ -9697,7 +9697,7 @@
    "unit": "code_8000F114",
    "mode": "rom"
   },
-  "func_80012EB0": {
+  "reallocSoundBankVoice": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -9707,10 +9707,10 @@
     "platform": "n64",
     "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
    },
-   "symbols_sha256": "fa0413f02ba2e9a74e74b80cf366537d7443a2c3ab74fd07715d3c26a3216d5f",
-   "recorded_at": 1795376411.13826,
-   "attempt_id": 103079221928,
-   "source_sha256": "4dc4ed2de35d79fb1b126a27b21a6a51925bbe13b2dbccf824f73ab81dd75cf9",
+   "symbols_sha256": "c492c5892901ae228bd62db4390877c6542c49f074533773127c3c3780725657",
+   "recorded_at": 1795834139.746081,
+   "attempt_id": 103079241191,
+   "source_sha256": "687638a6f10d1e62897629b4c6f6d28ef623f5a72d91737b8b6c788184d0d65f",
    "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
    "context_version": 1,
    "compiler": {
@@ -9729,7 +9729,7 @@
    },
    "compiler_identity": {
     "toolchain": "sn-n64-281",
-    "registry_sha256": "57f297602fcbfb6e5625d354d7dbbee2ff638179b0df961ecf1cbb521b5cb1ef",
+    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
     "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
     "executables": {
      "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
@@ -9752,7 +9752,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -9761,34 +9761,8 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
-     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "6a9f09d881d6098341dc853dae4782fe57100c35c36c886a33acf5155fe79f6d",
+    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
     "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
    },
    "target_sha256": "dcf2e16a2b0882550205bfbe84bd765f91ef0484979a66e1c9d090808b45a349",
@@ -10304,7 +10278,7 @@
    "unit": "code_8000F114",
    "mode": "rom"
   },
-  "func_8001373C": {
+  "loadSessionSnapshot": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -20926,6 +20900,80 @@
    "target_sha256": "0d041f910dea39a288d8c355f7bb3dc89c21690d8d8607b40ed2c62424d3fb02",
    "relocations_sha256": "14d33d05925744104ae2fa3224a5f620a1b40273efcb17f2d986ce64481d2a5e",
    "vram": 2147672400,
+   "unit": "code_8002D944",
+   "mode": "rom"
+  },
+  "drawHighScoreTable": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
+   },
+   "symbols_sha256": "a0cfebadba3bb8f824b565612ea21d4498b44ea8f126bcd48b2f7be3e57fa5e8",
+   "recorded_at": 1795834265.784106,
+   "attempt_id": 103079241195,
+   "source_sha256": "b203f3131170bcce45d5ed7e08b7dc236dae25732479b9e0c3f9a829d8a929a7",
+   "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "0ea6c882e4b792561a45bb41397349a0471bdc70e19107b8da836d8dc0a4e8e6",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe",
+     "game_code": "NAHE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "6e5c8025b7e3a1d9d7f4ff28649445738a7860cda3d92fcd1666eba052f09b47",
+    "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
+   },
+   "target_sha256": "dffd44f1d507ed022b05d80c1989507b2452e4a92965efe5243ad3eaccbd50e9",
+   "relocations_sha256": "5a560dd478f448b5742c9798596b09d937ef6e70149babfafc08ee1b15e35f3a",
+   "vram": 2147673064,
    "unit": "code_8002D944",
    "mode": "rom"
   },
@@ -90754,7 +90802,7 @@
   "b4a886a865b1782f4e0304d033d320c92135e166a3e9d64675e6e2edd1544194": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern M2C_UNK D_800F90F0;\n\nvoid func_80012C58(void) {\n    M2C_UNK *var_v0;\n    s32 var_v1;\n\n    var_v1 = 0;\n    var_v0 = &D_800F90F0;\n    __repair_rows: {\n        M2C_FIELD(var_v0, s32 *, 0) = 0;\n        M2C_FIELD(var_v0, s32 *, 4) = 0;\n        M2C_FIELD(var_v0, s32 *, 8) = 0;\n        M2C_FIELD(var_v0, s8 *, 0xC) = 0;\n        M2C_FIELD(var_v0, s8 *, 0xD) = 0;\n        var_v1 += 1;\n        var_v0 += 4;\n    }\nif (var_v1 == 0) goto __repair_rows;\n}\n",
   "c654afa109faf359294ac93e46e6b5699701d35060d046d2e90200938db6a7f3": "typedef struct { u8 *addr; s32 size; } Entry;\ntypedef struct { s32 a; s32 b; s32 c; s32 d; } Slot;\ns32 func_80012070();\ns32 memSet();\ns32 func_80065A54();\nextern s32 D_800F90E0;\nextern Slot sSlotLoadAddrs[];\nextern u8 D_B03EA380[];\nextern u8 D_B03FE810[];\nextern u8 D_B03FEFA0[];\n\n/* Copies the primary, secondary and tertiary asset blocks for one slot into 16-byte aligned RAM after the current heap base, and records their load addresses. */ void loadSlotAssets(s16 slotId) {\n    Entry primary[19];\n    Entry secondary[19];\n    Entry tertiary[19];\n    s32 nextAddr = D_800F90E0;\n    s32 size;\n\n    memSet(primary, 0, sizeof(primary));\n    primary[17].addr = D_B03FE810;\n    primary[17].size = 0x788;\n    memSet(secondary, 0, sizeof(secondary));\n    secondary[17].addr = D_B03FEFA0;\n    secondary[17].size = 0x599;\n    memSet(tertiary, 0, sizeof(tertiary));\n    tertiary[17].addr = D_B03EA380;\n    tertiary[17].size = 0x14482;\n\n    if (primary[slotId].addr != 0) {\n        sSlotLoadAddrs[slotId].a = (u32) (nextAddr + 0xF) / 16 * 16;\n        size = (u32) (primary[slotId].size + 0xF) / 16 * 16;\n        func_80012070(primary[slotId].addr, sSlotLoadAddrs[slotId].a, size);\n        nextAddr += size;\n        sSlotLoadAddrs[slotId].b = (u32) (nextAddr + 0xF) / 16 * 16;\n        func_80012070(secondary[slotId].addr, sSlotLoadAddrs[slotId].b, (u32) (secondary[slotId].size + 0xF) / 16 * 16);\n        func_80065A54(sSlotLoadAddrs[slotId].a, tertiary[slotId].addr);\n    }\n}\n",
   "0c5ebe99049deebf5edc1c35e8944aef5faf506fdd7fe7e0dc313addd2a01453": "typedef struct { s32 handle; s32 unk4; s32 voice; u8 playing; u8 paused; u8 pad[2]; } Sound12FD8;\nextern Sound12FD8 D_800F9280[];\nextern s32 D_8006DF60;\nvoid func_80065CB4(s32);\ns32 func_80065410(s32);\n\n/* Restarts a sound effect slot: stops its current voice, pauses it if playing, and allocates a fresh voice. Some ids still play while the global mute flag (D_8006DF60) is set. */ void retriggerSoundEffect(s16 soundId) {\n    if (soundId < 0xA3) {\n        if (D_8006DF60 != 0) {\n            switch (soundId) {\n            case 1:\n            case 6:\n            case 10:\n            case 12:\n            case 13:\n            case 24:\n            case 29:\n            case 36:\n            case 37:\n            case 39:\n            case 53:\n                break;\n            default:\n                return;\n            }\n        }\n        if (D_800F9280[soundId].handle != 0 && (D_800F9280[soundId].playing == 0 || D_800F9280[soundId].paused == 0)) {\n            if (D_800F9280[soundId].playing != 0) {\n                D_800F9280[soundId].paused = 1;\n            }\n            func_80065CB4(D_800F9280[soundId].unk4);\n            D_800F9280[soundId].voice = func_80065410(0);\n        }\n    }\n}\n",
-  "4dc4ed2de35d79fb1b126a27b21a6a51925bbe13b2dbccf824f73ab81dd75cf9": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80065410(M2C_UNK);                         /* extern */\nM2C_UNK func_80065CB4(s32);                         /* extern */\nextern s32 D_8006DF60;\nextern M2C_UNK D_800F9230;\n\nvoid func_80012EB0(s16 arg0) {\n    M2C_UNK *__base_D_800F9230;\n    void *temp_s0;\n\n    if ((arg0 < 5) && (D_8006DF60 == 0)) {\n        __base_D_800F9230 = &D_800F9230;\n        temp_s0 = (void *) (((arg0 * 0x10)) + (s32) __base_D_800F9230);\n        if (M2C_FIELD(temp_s0, s32 *, 0) != 0) {\n            func_80065CB4(M2C_FIELD(temp_s0, s32 *, 4));\n            M2C_FIELD(temp_s0, s32 *, 8) = func_80065410(0);\n        }\n    }\n}\n",
+  "687638a6f10d1e62897629b4c6f6d28ef623f5a72d91737b8b6c788184d0d65f": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 allocSoundBankVoice(M2C_UNK);                         /* extern */\nM2C_UNK func_80065CB4(s32);                         /* extern */\nextern s32 D_8006DF60;\nextern M2C_UNK gAudioBanks;\n\n/* For a sound bank index below 5 (when no pause is set), frees the bank's current voice and allocates a new one into its voice slot. */ void reallocSoundBankVoice(s16 bankIndex) {\n    M2C_UNK *__base_D_800F9230;\n    void *bank;\n\n    if ((bankIndex < 5) && (D_8006DF60 == 0)) {\n        __base_D_800F9230 = &gAudioBanks;\n        bank = (void *) (((bankIndex * 0x10)) + (s32) __base_D_800F9230);\n        if (M2C_FIELD(bank, s32 *, 0) != 0) {\n            func_80065CB4(M2C_FIELD(bank, s32 *, 4));\n            M2C_FIELD(bank, s32 *, 8) = allocSoundBankVoice(0);\n        }\n    }\n}\n",
   "c32b377711cccbb3861ae95f485fed572a62f83a07f63c963dc24080763d53ac": "typedef struct { s32 handle; s32 unk4; s32 voice; u8 playing; u8 paused; u8 pad[2]; } Sound12F1C;\nextern Sound12F1C sSoundSlots[];\nextern s32 D_8006DF60;\nvoid stopOwnerVoices(s32, s32);\n\n/* Stops a sound effect's voice when it is playing; during restricted mode only a fixed set of sound ids may be stopped. */ void stopSound(s16 soundId) {\n    if (soundId < 0xA3) {\n        if (D_8006DF60 != 0) {\n            switch (soundId) {\n            case 1:\n            case 6:\n            case 10:\n            case 12:\n            case 13:\n            case 24:\n            case 29:\n            case 36:\n            case 37:\n            case 39:\n            case 53:\n                break;\n            default:\n                return;\n            }\n        }\n        if (sSoundSlots[soundId].handle != 0) {\n            if (sSoundSlots[soundId].playing != 0 && sSoundSlots[soundId].paused != 0) {\n                sSoundSlots[soundId].paused = 0;\n            }\n            stopOwnerVoices(sSoundSlots[soundId].voice, 0);\n        }\n    }\n}\n",
   "8740171e9dc97b9b87d61aca47010a685f4b79618b4cb1328154c38fcbd7a417": "typedef struct { s32 handle; s32 unk4; s32 voice; u8 playing; u8 paused; u8 pad[2]; } Sound12FD8;\nextern Sound12FD8 D_800F9280[];\nextern s32 D_8006DF60;\nvoid func_80065800(s32, s32);\n\n/* Sets the voice volume of a paused sound effect to 0 when muted or 0x80 otherwise. Some ids are exempt while the global flag (D_8006DF60) is set. */ void setSoundEffectMuted(s16 soundId, s32 muted) {\n    if (soundId < 0xA3) {\n        if (D_8006DF60 != 0) {\n            switch (soundId) {\n            case 1:\n            case 6:\n            case 10:\n            case 12:\n            case 13:\n            case 24:\n            case 29:\n            case 36:\n            case 37:\n            case 39:\n            case 53:\n                break;\n            default:\n                return;\n            }\n        }\n        if (D_800F9280[soundId].handle != 0 && D_800F9280[soundId].playing != 0 && D_800F9280[soundId].paused != 0) {\n            if (muted != 0) {\n                func_80065800(D_800F9280[soundId].voice, 0);\n            } else {\n                func_80065800(D_800F9280[soundId].voice, 0x80);\n            }\n        }\n    }\n}\n",
   "3b5bd2415e0d1e765438fb671dad343f86a3d9dab10a09fe899eec5a363cb443": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_800655A8(M2C_UNK, M2C_UNK);            /* extern */\ns32 func_80065674(M2C_UNK);                         /* extern */\n\nvoid func_80013098(void) {\n    func_800655A8(1, 0);\n    do {\n\n    } while (func_80065674(1) != 0);\n}\n",
@@ -90883,6 +90931,7 @@
   "54d0b5b99c80ac0effd42311cb09147c4adbcbef06ca722d1e362aeb89400cbd": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern u8 D_8007281B;\n\nu8 func_80027E44(void) {\n    return D_8007281B;\n}\n",
   "f507cc2faac6e909d36a54d998e962fa4bc2132d5a924db00aee57a931539410": "typedef struct { s8 r, g, b; } Rgb3;\nextern Rgb3 D_800038E4;\nvoid func_80022BD4(s32, s32, s32, f32, Rgb3 *, s32);\nextern s32 D_8007282C;\nextern s32 D_800728EC[];\nextern u8 D_800F9F58[];\nextern u8 D_800F9F60[];\nextern u8 D_800F9F68[];\nextern u8 D_800F9F70[];\n\n/* Draws eight icons down one column, picking each icon's sprite from the table for the current mode. */ void drawMenuIconColumn(void) {\n    Rgb3 shade;\n    u32 row;\n    u8 spriteIndex;\n\n    row = 0;\n    shade = D_800038E4;\n    for (; row < 8; row++) {\n        spriteIndex = 0;\n        if (D_8007282C == 5) {\n            spriteIndex = D_800F9F58[row];\n        } else if (D_8007282C == 6) {\n            spriteIndex = D_800F9F60[row];\n        } else if (D_8007282C == 0x13) {\n            spriteIndex = D_800F9F68[row];\n        } else if (D_8007282C == 0x14) {\n            spriteIndex = D_800F9F70[row];\n        }\n        func_80022BD4(D_800728EC[spriteIndex], 0xA7, 0x3C + row * 10, 1.0f, &shade, 0);\n    }\n}\n",
   "d8442a41a2609b93309aabdafc2ab5c2212f01cec60ae122cc9225c40e8c9f6c": "typedef struct { s8 r, g, b; } Rgb3;\ntypedef struct { s32 id[4]; } IconSet;\ntypedef struct { u32 w0; u32 w1; } GfxCmd;\n\n#define CMD(pkt, a, b) { GfxCmd *_g = (GfxCmd *)(pkt); _g->w0 = (a); _g->w1 = (b); }\n#define SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))\n#define gDPSetPrimColor(pkt, m, l, r, g, b, a) CMD(pkt, SHIFTL(0xFA, 24, 8) | SHIFTL(m, 8, 8) | SHIFTL(l, 0, 8), SHIFTL(r, 24, 8) | SHIFTL(g, 16, 8) | SHIFTL(b, 8, 8) | SHIFTL(a, 0, 8))\n#define gDPFillRectangle(pkt, ulx, uly, lrx, lry) CMD(pkt, SHIFTL(0xF6, 24, 8) | SHIFTL((lrx), 14, 10) | SHIFTL((lry), 2, 10), SHIFTL((ulx), 14, 10) | SHIFTL((uly), 2, 10))\n\nextern Rgb3 D_800038E4;\nextern IconSet D_80004278;\nextern s32 D_8007282C;\nextern u8 D_80072818;\nextern u8 D_800729B4[][4];\nextern GfxCmd *gDisplayListPtr;\nvoid func_80022BD4(s32, s32, s32, f32, Rgb3 *, s32);\n\n/* Draws the icon-and-meter panel when the panel state is 3: four tinted icons, then four bars filled to the stored values; ends with a pipe sync. */ /* Draws the icon-and-meter panel when the panel state is 3: four tinted icons, then four bars filled to the stored values; ends by returning to cycle mode. */ void drawIconMeterPanel(void) {\n    Rgb3 iconTint = D_800038E4;\n    IconSet iconIds = D_80004278;\n    u16 i;\n\n    if (D_8007282C == 3) {\n        for (i = 0; i < 4; i++) {\n            func_80022BD4(iconIds.id[i], 0x3C, i * 25 + 0x5A, 1.0f, &iconTint, 0);\n        }\n        CMD(gDisplayListPtr++, 0xE3000A01, 0);\n        CMD(gDisplayListPtr++, 0xFCFFFFFF, 0xFFFDF6FB);\n        CMD(gDisplayListPtr++, 0xE200001C, 0x0F0A4000);\n        for (i = 0; i < 4; i++) {\n            u32 filledWidth;\n            u16 emptyWidth;\n\n            gDPSetPrimColor(gDisplayListPtr++, 0, 0, 0xFF, 0, 0, 0xFF);\n            filledWidth = D_800729B4[D_80072818][i] >> 1;\n            gDPFillRectangle(gDisplayListPtr++, 60, i * 25 + 100, filledWidth + 60, i * 25 + 110);\n            emptyWidth = 50 - filledWidth;\n            filledWidth += 60;\n            if (emptyWidth != 0) {\n                gDPSetPrimColor(gDisplayListPtr++, 0x20, 0, 0, 0x20, 0, 0);\n                gDPFillRectangle(gDisplayListPtr++, filledWidth, i * 25 + 100, emptyWidth + filledWidth, i * 25 + 110);\n            }\n        }\n    }\n    CMD(gDisplayListPtr++, 0xE7000000, 0);\n}\n",
+  "b203f3131170bcce45d5ed7e08b7dc236dae25732479b9e0c3f9a829d8a929a7": "typedef struct { u32 w0; u32 w1; } HsGfx;\ntypedef struct { s8 r, g, b; } HsColor;\ntypedef struct { f32 x, y, z; } HsVec;\n\n#define HSCMD(pkt, a, b) { HsGfx *_g = (HsGfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }\n\nextern HsGfx *gDisplayListPtr;\nextern HsColor D_800038E4;\nextern u8 D_80004050[];\nextern u8 D_80004288[];\nextern HsVec D_800038E8;\nextern s32 D_8006DF60;\nextern s32 D_80072834;\nextern s32 sNewScoreRank;\nextern u8 sHighScoreNamesMain[][4];\nextern u32 sHighScoresMain[];\nextern u8 sHighScoreNamesAlt[][4];\nextern u32 sHighScoresAlt[];\n\nvoid *memSet(void *, s32, u32);\nvoid sprintf();\nvoid drawTextString();\nvoid buildPositionMatrix();\nvoid loadModelViewMatrix();\nvoid func_80022BD4(u8 *, s32, s32, f32, HsColor *, s32);\nvoid drawFontString(u8 *, s32, s32, f32, HsColor *, s32, s32);\n\n/* Draws the ten high score rows (rank, score, and name), highlighting the new score row when one was just set; the attract-mode version uses the alternate table. */ void drawHighScoreTable(void) {\n    u32 i = 0;\n    s32 x = 0x5C;\n    s32 y = 0x50;\n    u8 text[0x20];\n    HsColor color = D_800038E4;\n    HsVec pos;\n    HsVec rot;\n    HsVec scale;\n\n    memSet(&pos, 0, sizeof(pos));\n    memSet(&rot, 0, sizeof(rot));\n    scale = D_800038E8;\n    if (D_8006DF60 != 0) {\n        HSCMD(gDisplayListPtr++, 0xD9C0F9FB, 0);\n        HSCMD(gDisplayListPtr++, 0xFCFFFFFF, 0xFFFDF6FB);\n        HSCMD(gDisplayListPtr++, 0xE200001C, 0x00507248);\n        HSCMD(gDisplayListPtr++, 0xFA000000, 0x505050FF);\n        HSCMD(gDisplayListPtr++, 0xE7000000, 0);\n        pos.z = -200.0f;\n        buildPositionMatrix(&rot, &pos, &scale);\n        loadModelViewMatrix(0);\n        x = -0x5A;\n        y = 0x32;\n        HSCMD(gDisplayListPtr++, 0xFA000000, 0x505050FF);\n        HSCMD(gDisplayListPtr++, 0xE7000000, 0);\n        for (i = 0; i < 10; i++) {\n            if (D_80072834 != 0 && i == sNewScoreRank) {\n                HSCMD(gDisplayListPtr++, 0xFA000000, -1);\n                HSCMD(gDisplayListPtr++, 0xE7000000, 0);\n            } else {\n                HSCMD(gDisplayListPtr++, 0xFA000000, 0x505050FF);\n                HSCMD(gDisplayListPtr++, 0xE7000000, 0);\n            }\n            sprintf(text, D_80004050, i + 1);\n            pos.x = x;\n            pos.y = y;\n            drawTextString(0, text, &pos);\n            sprintf(text, D_80004288, sHighScoresAlt[i]);\n            pos.x = x + 0x28;\n            pos.y = y;\n            drawTextString(0, text, &pos);\n            pos.x = x + 0x96;\n            pos.y = y;\n            drawTextString(0, sHighScoreNamesAlt[i], &pos);\n            y -= 0x14;\n        }\n    } else {\n        f32 size = 1.0f;\n\n        for (i = 0; i < 10; i++) {\n            sprintf(text, D_80004050, i + 1);\n            func_80022BD4(text, x, y, size, &color, 0);\n            sprintf(text, D_80004288, sHighScoresMain[i]);\n            func_80022BD4(text, x + 0x28, y, size, &color, 0);\n            if (D_80072834 != 0 && i == sNewScoreRank) {\n                drawFontString(sHighScoreNamesMain[i], x + 0x80, y, size, &color, 1, 0);\n            } else {\n                func_80022BD4(sHighScoreNamesMain[i], x + 0x80, y, 1.0f, &color, 0);\n            }\n            y += 0xA;\n        }\n    }\n}\n",
   "e10f20828b01abce1a41c473d095a8fdef84dc2643c84b94356efbc77a800c5e": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns8 func_8002E850();                                 /* extern */\nextern s32 D_80072834;\nextern s32 D_80072838;\nextern s8 D_8007283C;\n\ns32 func_8002E7FC(void) {\n    D_80072838 = 0;\n    D_8007283C = 0;\n    if (func_8002E850() != -1) {\n        D_80072834 = 1;\n    } else {\n        D_80072834 = 0;\n    }\n    return 0;\n}\n",
   "dd2dc2e6e1527c03abeb8091baa162d9a4eea50eba61c4b8a27506a91fbeb33f": "typedef char Name[4];\nextern s32 D_8006DF60;\nextern s32 sNewScoreRank;\nextern Name sHighScoreNamesMain[];\nextern s32 sHighScoresMain[];\nextern Name sHighScoreNamesAlt[];\nextern s32 sHighScoresAlt[];\ns32 sprintf(char *, const char *, ...);\nchar *strcpy(char *, const char *);\n\n/* Inserts a score into the top-10 table (the alt table when D_8006DF60 is set), shifting lower\n * entries down and giving the new entry the name \"A\". Returns its rank, or -1 if it did not\n * make the table. */\ns8 insertHighScore(s32 score) {\n    u16 j;\n    s8 rank = -1;\n    u32 i = 0;\n\n    if (D_8006DF60 != 0) {\n        for (; i < 10; i++) {\n            if (sHighScoresAlt[i] < score) {\n                for (j = 9; i < j; j--) {\n                    sHighScoresAlt[j] = sHighScoresAlt[j - 1];\n                    sprintf(sHighScoreNamesAlt[j], \"%s\", sHighScoreNamesAlt[j - 1]);\n                }\n                rank = i;\n                sNewScoreRank = i;\n                sHighScoresAlt[i] = score;\n                strcpy(sHighScoreNamesAlt[i], \"A  \");\n                i = 11;\n            }\n        }\n    } else {\n        for (; i < 10; i++) {\n            if (sHighScoresMain[i] < score) {\n                for (j = 9; i < j; j--) {\n                    sHighScoresMain[j] = sHighScoresMain[j - 1];\n                    sprintf(sHighScoreNamesMain[j], \"%s\", sHighScoreNamesMain[j - 1]);\n                }\n                rank = i;\n                sNewScoreRank = i;\n                sHighScoresMain[i] = score;\n                strcpy(sHighScoreNamesMain[i], \"A  \");\n                i = 11;\n            }\n        }\n    }\n    return rank;\n}",
   "13d2018913d351d7afa86be614d01610139ee115eaf54695b8b2bb9f6af72312": "typedef struct { u8 r, g, b; } ColorRgb;\nvoid func_80022BD4(u8 *, s32, s32, f32, ColorRgb *, s32);\ns32 strCompare(u8 *, u8 *);\n\nextern ColorRgb D_800038E4;\nextern u8 D_80003E20;\nextern s32 D_8006DF14;\nextern s32 sScrollActive;\nextern f32 sTextX;\nextern f32 sScrollOffset;\nextern u8 *D_800757A0[];\nextern u8 *D_80075824[];\nextern u8 *D_800758D4[];\nextern u8 *D_80075950[];\nextern u8 *D_800759EC[];\nextern u8 *D_80075AD4[];\n\n/* Draws one page of scrolling text, one line every 10 pixels from the scroll position, and stops the scroll (sScrollActive = 0, state 2) once the last line rises above the limit. */ void drawScrollingTextPage(s32 pageIndex) {\n    f32 scrollY = sScrollOffset;\n    ColorRgb textColour = D_800038E4;\n    s32 lineY = scrollY;\n    s32 textX = sTextX;\n    f32 scrollLimit = 0.0f;\n    u8 **pageLines = NULL;\n    s32 lineIndex = 0;\n\n    if (pageIndex == 0) {\n        pageLines = D_800757A0;\n        scrollLimit = 30.0f;\n    } else if (pageIndex == 1) {\n        pageLines = D_80075824;\n        scrollLimit = 30.0f;\n    } else if (pageIndex == 2) {\n        pageLines = D_800759EC;\n        scrollLimit = 30.0f;\n    } else if (pageIndex == 3) {\n        pageLines = D_800758D4;\n        scrollLimit = 30.0f;\n    } else if (pageIndex == 4) {\n        pageLines = D_80075950;\n        scrollLimit = 30.0f;\n    } else if (pageIndex == 5) {\n        pageLines = D_80075AD4;\n        scrollLimit = 30.0f;\n    }\n    while (strCompare(&D_80003E20, pageLines[lineIndex]) != 0) {\n        if (lineY > 40 && lineY < 190) {\n            func_80022BD4(pageLines[lineIndex], textX, lineY, 1.0f, &textColour, 0);\n        }\n        lineIndex++;\n        lineY += 10;\n    }\n    sScrollOffset -= 0.5;\n    if (lineY < scrollLimit) {\n        D_8006DF14 = 2;\n        sScrollActive = 0;\n    }\n}\n",

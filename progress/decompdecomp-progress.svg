@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title desc">
-<title id="title">1,093 / 1,139 functions matched (96.0%)</title>
+<title id="title">1,094 / 1,139 functions matched (96.0%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="340" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">n64</text>
-<text x="20" y="59" font-size="16">1,093 / 1,139 functions matched (96.0%)</text>
+<text x="20" y="59" font-size="16">1,094 / 1,139 functions matched (96.0%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="767.691" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="768.393" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 1,093</text>
+<text x="36" y="118" font-size="13">Matched: 1,094</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 46</text>
+<text x="236" y="118" font-size="13">Attempt: 45</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 0</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -392,7 +392,7 @@
 <g><title>retriggerSoundEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80012EB0: {&#x27;matched&#x27;: 1}</title>
+<g><title>reallocSoundBankVoice: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>stopSound: {&#x27;matched&#x27;: 1}</title>
@@ -416,7 +416,7 @@
 <g><title>func_80013258: {&#x27;attempt&#x27;: 1}</title>
 <rect x="540.000" y="170" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8001373C: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadSessionSnapshot: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawMessageLog: {&#x27;matched&#x27;: 1}</title>
@@ -845,8 +845,8 @@
 <g><title>drawIconMeterPanel: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002E3E8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="380.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>drawHighScoreTable: {&#x27;matched&#x27;: 1}</title>
+<rect x="380.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8002E7FC: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="190" width="8.000" height="8" fill="#238636"/>

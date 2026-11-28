@@ -35,7 +35,7 @@ M2C_UNK func_80027A58(M2C_UNK);                     /* extern */
 M2C_UNK func_80027E54();                            /* extern */
 M2C_UNK func_8002D944(s32);                         /* extern */
 M2C_UNK drawIconMeterPanel();                            /* extern */
-M2C_UNK func_8002E3E8();                            /* extern */
+M2C_UNK drawHighScoreTable();                            /* extern */
 M2C_UNK drawScrollingTextPage(s32);                         /* extern */
 M2C_UNK func_8002EE48();                            /* extern */
 M2C_UNK drawCreditsScroll(M2C_UNK *);                   /* extern */
@@ -839,7 +839,7 @@ block_187:
                         drawIconMeterPanel();
                     } else if (D_8007282C == 7) {
                         if (D_8006DF60 == 0) {
-                            func_8002E3E8();
+                            drawHighScoreTable();
                         }
                         if (D_80072834 != 0) {
                             if (D_8006DF60 != 0) {
@@ -936,7 +936,7 @@ block_205:
                         drawFontString(&D_80003F54, 0x1B, 0xCD, temp_fs0_29, &sp40, temp_s1, temp_s1);
                     }
                     if (D_8006DF60 != 0) {
-                        func_8002E3E8();
+                        drawHighScoreTable();
                     }
                     temp_s1_2 = D_8006DEF0;
                     if ((temp_s1_2 == 1) && ((u32) (D_8007282C - 0xC) < 2U)) {

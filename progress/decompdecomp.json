@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795834020.745781,
- "revision": 2793,
+ "saved_at": 1795834314.57365,
+ "revision": 2797,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -2356,7 +2356,7 @@
   },
   "80560:2147561136": {
    "vram": 2147561136,
-   "function": "func_80012EB0",
+   "function": "reallocSoundBankVoice",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -4436,7 +4436,7 @@
   },
   "82748:2147563324": {
    "vram": 2147563324,
-   "function": "func_8001373C",
+   "function": "loadSessionSnapshot",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -4672,8 +4672,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "64788:2147545364": {
    "vram": 2147545364,
@@ -6812,10 +6811,10 @@
    "matched_by": "manual-77661ae8e6dd4aae",
    "readable": true
   },
-  "func_80012EB0": {
+  "reallocSoundBankVoice": {
    "vram": 2147561136,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "stopSound": {
    "vram": 2147561244,
@@ -6852,7 +6851,7 @@
    "best_score": 24200,
    "best_by": "autopilot"
   },
-  "func_8001373C": {
+  "loadSessionSnapshot": {
    "vram": 2147563324,
    "matched_by": "manual-f1bf5358057f457d",
    "readable": false
@@ -7562,10 +7561,10 @@
    "matched_by": "manual-eb7093e3031b4722",
    "readable": true
   },
-  "func_8002E3E8": {
+  "drawHighScoreTable": {
    "vram": 2147673064,
-   "best_score": 15175,
-   "best_by": "permuter-103079215385"
+   "matched_by": "manual-fda4980dccc74b06",
+   "readable": true
   },
   "func_8002E7FC": {
    "vram": 2147674108,
@@ -12088,7 +12087,7 @@
   "heapAlloc": "local_source_103079215212",
   "func_80011F4C": "local_source_103079215216",
   "requestSlotLoad": "local_source_103079215235",
-  "func_8001373C": "local_source_103079215239",
+  "loadSessionSnapshot": "local_source_103079215239",
   "resetParticleBuffers": "local_source_103079215252",
   "drawTextString": "local_source_103079215255",
   "updateActorVelocity": "local_source_103079215263",
@@ -13052,7 +13051,7 @@
    "status": "open"
   },
   {
-   "name": "func_80012EB0",
+   "name": "reallocSoundBankVoice",
    "vram": 2147561136,
    "size": 108,
    "status": "open"
@@ -13100,7 +13099,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001373C",
+   "name": "loadSessionSnapshot",
    "vram": 2147563324,
    "size": 108,
    "status": "open"
@@ -13970,7 +13969,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002E3E8",
+   "name": "drawHighScoreTable",
    "vram": 2147673064,
    "size": 1044,
    "status": "open"
@@ -20302,6 +20301,12 @@
    "kind": "func"
   },
   {
+   "name": "reallocSoundBankVoice",
+   "address": 2147561136,
+   "size": 108,
+   "kind": "func"
+  },
+  {
    "name": "stopSound",
    "address": 2147561244,
    "size": 188,
@@ -20323,6 +20328,12 @@
    "name": "loadRequestedSlot",
    "address": 2147561920,
    "size": 152,
+   "kind": "func"
+  },
+  {
+   "name": "loadSessionSnapshot",
+   "address": 2147563324,
+   "size": 108,
    "kind": "func"
   },
   {
@@ -20791,6 +20802,12 @@
    "name": "drawIconMeterPanel",
    "address": 2147672400,
    "size": 664,
+   "kind": "func"
+  },
+  {
+   "name": "drawHighScoreTable",
+   "address": 2147673064,
+   "size": 1044,
    "kind": "func"
   },
   {
@@ -26412,7 +26429,7 @@
   },
   {
    "address": 2147933968,
-   "type": "GfxCmd *",
+   "type": "HsGfx *",
    "source": "match"
   },
   {
@@ -26682,22 +26699,22 @@
   },
   {
    "address": 2147953120,
-   "type": "Name[]",
+   "type": "u8[][4]",
    "source": "match"
   },
   {
    "address": 2147953160,
-   "type": "s32[]",
+   "type": "u32[]",
    "source": "match"
   },
   {
    "address": 2147953200,
-   "type": "Name[]",
+   "type": "u8[][4]",
    "source": "match"
   },
   {
    "address": 2147953240,
-   "type": "s32[]",
+   "type": "u32[]",
    "source": "match"
   },
   {
@@ -27232,7 +27249,7 @@
   },
   {
    "address": 2148504112,
-   "type": "SlotLoad[]",
+   "type": "M2C_UNK",
    "source": "match"
   },
   {

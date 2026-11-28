@@ -1,4 +1,4 @@
-void func_80012EB0(s32);
+void reallocSoundBankVoice(s32);
 void func_80013168(void);
 void setAllSoundsMutedAlt(s32);
 void func_80017238(void);
@@ -63,7 +63,7 @@ extern u8 D_80075D3C[];
             return;
         }
         if (up != 0) {
-            func_80012EB0(0);
+            reallocSoundBankVoice(0);
             if (D_80075D50 != 0) {
                 D_80075D50 = ((D_80075D50 - 1) ^ 1) + 1;
             } else if (D_80075D54 != 0) {
@@ -78,7 +78,7 @@ extern u8 D_80075D3C[];
                 }
             }
         } else if (down != 0) {
-            func_80012EB0(0);
+            reallocSoundBankVoice(0);
             if (D_80075D50 != 0) {
                 D_80075D50 = ((D_80075D50 - 1) ^ 1) + 1;
             } else if (D_80075D54 != 0) {
@@ -91,7 +91,7 @@ extern u8 D_80075D3C[];
         if (D_8007288C != 0) {
             if (left != 0) {
                 if (D_80075D5C == 1) {
-                    func_80012EB0(3);
+                    reallocSoundBankVoice(3);
                     D_80075D60 -= 1;
                     if (D_80075D60 <= 0) {
                         D_80075D60 = itemCount - 1;
@@ -100,12 +100,12 @@ extern u8 D_80075D3C[];
                         }
                     }
                 } else if (D_80075D5C == 4) {
-                    func_80012EB0(3);
+                    reallocSoundBankVoice(3);
                     D_80078DA0 ^= 1;
                 }
             } else if (right != 0) {
                 if (D_80075D5C == 1) {
-                    func_80012EB0(3);
+                    reallocSoundBankVoice(3);
                     D_80075D60 += 1;
                     if ((u32) D_80075D60 >= itemCount) {
                         D_80075D60 = 1;
@@ -116,13 +116,13 @@ extern u8 D_80075D3C[];
                         }
                     }
                 } else if (D_80075D5C == 4) {
-                    func_80012EB0(3);
+                    reallocSoundBankVoice(3);
                     D_80078DA0 ^= 1;
                 }
             }
         }
         if (confirmPressed != 0 || startPressed != 0) {
-            func_80012EB0(1);
+            reallocSoundBankVoice(1);
             switch (D_80075D5C) {
             case 0:
                 if (D_8006DF38 != 0 && D_8006DF60 == 0) {
