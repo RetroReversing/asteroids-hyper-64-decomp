@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795831221.0895731,
- "revision": 2762,
+ "saved_at": 1795831639.224504,
+ "revision": 2765,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5956,22 +5956,6 @@
     "-mhard-float",
     "-mfp64"
    ]
-  },
-  "323948:2147804524": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "dispatchTimedEffectState",
-   "vram": 2147804524
   }
  },
  "instructions": "",
@@ -6205,8 +6189,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80036BD0": "common_code_80036BD0.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -9559,10 +9542,10 @@
    "matched_by": "permuter-103079215782",
    "readable": true
   },
-  "func_800485C8": {
+  "updateSoundEntities": {
    "vram": 2147780040,
-   "best_score": 7210,
-   "best_by": "permuter-103079215783"
+   "matched_by": "manual-2e427899fa244daa",
+   "readable": true
   },
   "func_80048A6C": {
    "vram": 2147781228,
@@ -16363,7 +16346,7 @@
    "status": "open"
   },
   {
-   "name": "func_800485C8",
+   "name": "updateSoundEntities",
    "vram": 2147780040,
    "size": 1188,
    "status": "open"
@@ -22449,6 +22432,12 @@
    "kind": "func"
   },
   {
+   "name": "updateSoundEntities",
+   "address": 2147780040,
+   "size": 1188,
+   "kind": "func"
+  },
+  {
    "name": "allocEntity",
    "address": 2147782576,
    "size": 156,
@@ -25139,13 +25128,13 @@
   {
    "name": "sFirstEmitter",
    "address": 2147966528,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
    "name": "sSecondEmitter",
    "address": 2147966532,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -26532,6 +26521,16 @@
    "source": "match"
   },
   {
+   "address": 2147966528,
+   "type": "Entity *",
+   "source": "match"
+  },
+  {
+   "address": 2147966532,
+   "type": "Entity *",
+   "source": "match"
+  },
+  {
    "address": 2147966536,
    "type": "ScaleKey[]",
    "source": "match"
@@ -26553,7 +26552,7 @@
   },
   {
    "address": 2147966912,
-   "type": "M2C_UNK *",
+   "type": "Entity *",
    "source": "match"
   },
   {

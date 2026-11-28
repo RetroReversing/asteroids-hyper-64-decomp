@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK applyVelocity(void);                         /* extern */
 M2C_UNK releaseEntity(void *);                      /* extern */
 
-/* Advances the entity's age, darkens its shade byte over time, moves it, and releases it once it is old enough. */ void updateAgingEntity(void *entity) {
+/* Advances the entity's age, updates its shade byte, moves it, and releases it once it is old enough. */ /* Advances the entity's age, darkens its shade byte over time, moves it, and releases it once it is old enough. */ void updateAgingEntity(void *entity) {
     s32 age;
 
     age = M2C_FIELD(entity, s32 *, 0x34);

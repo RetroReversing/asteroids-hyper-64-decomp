@@ -25,7 +25,7 @@ M2C_UNK func_80023D88();                            /* extern */
 M2C_UNK func_80024724();                            /* extern */
 M2C_UNK drawParticles();                            /* extern */
 M2C_UNK func_80037708();                            /* extern */
-M2C_UNK func_800485C8(s32);                         /* extern */
+M2C_UNK updateSoundEntities(s32);                         /* extern */
 M2C_UNK func_80048A6C(s32);                         /* extern */
 void *allocEntity();                              /* extern */
 M2C_UNK collectParticleDrawList();                            /* extern */
@@ -253,7 +253,7 @@ block_58:
 block_71:
         func_8001D9BC();
         func_80037708();
-        func_800485C8((*__repair_home0));
+        updateSoundEntities((*__repair_home0));
         drawParticles();
         func_80024724();
         sp10 = M2C_FIELD(&D_80007704, s8 *, 0);
