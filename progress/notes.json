@@ -3259,14 +3259,6 @@
   "score_after": 890
  },
  {
-  "function": "func_80015380",
-  "text": "Profile probe: this saved C scores 860 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 1550 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-103079215253",
-  "created_at": 1795820173.593981,
-  "score_before": 1550,
-  "score_after": 860
- },
- {
   "function": "heapAlloc",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1125 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), the saved C scores 1400 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-103079215212",
@@ -3324,14 +3316,6 @@
   "score_after": 26788
  },
  {
-  "function": "func_80015380",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2265 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (another optimisation level of its compiler), 2930 under its own settings (the saved C: 860); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-103079215253",
-  "created_at": 1795822889.419383,
-  "score_before": 860,
-  "score_after": 2265
- },
- {
   "function": "heapAlloc",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1280 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2030 under its own settings (the saved C: 1155); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-103079215212",
@@ -3346,5 +3330,21 @@
   "created_at": 1795824047.3790028,
   "score_before": 2120,
   "score_after": 740
+ },
+ {
+  "function": "func_80015380",
+  "text": "Profile probe: this saved C scores 860 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (its single-precision values use even FP registers only, where -mfp64 allocates odd ones), 1550 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-103079215253",
+  "created_at": 1795820173.593981,
+  "score_before": 1550,
+  "score_after": 860
+ },
+ {
+  "function": "func_80015380",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2265 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32 (another optimisation level of its compiler), 2930 under its own settings (the saved C: 860); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-103079215253",
+  "created_at": 1795822889.419383,
+  "score_before": 860,
+  "score_after": 2265
  }
 ]
