@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000F114();                            /* extern */
+M2C_UNK resetObjectPools();                            /* extern */
 M2C_UNK func_80013168();                            /* extern */
 M2C_UNK func_80017238();                            /* extern */
 M2C_UNK func_800219F8(M2C_UNK);                     /* extern */
@@ -50,7 +50,7 @@ extern s32 playerScores;
     func_800219F8(1);
     D_8006DF34 = 0;
     D_80075D60 = 1;
-    func_8000F114();
+    resetObjectPools();
     if (hadScores != 0) {
         func_8002E7FC(playerScores);
     }

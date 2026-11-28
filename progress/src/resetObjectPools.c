@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000F8C0(s32);                         /* extern */
+M2C_UNK resetPoolUsage(s32);                         /* extern */
 extern s32 D_8006DE8C;
 extern s32 D_8006DE98;
 extern s32 D_8006DFD8;
@@ -25,7 +25,7 @@ extern s32 sType8Count;
 extern s32 D_8006E004;
 extern s32 D_8006E008;
 
-void func_8000F114(void) {
+/* Resets the object pool state: clears usage counters and sets the pool start and end addresses from the base buffer, then resets the pool usage. */ void resetObjectPools(void) {
     D_8006DFE0 = 0;
     D_8006DFE4 = 0;
     sSlotCount = 0;
@@ -35,5 +35,5 @@ void func_8000F114(void) {
     D_8006DFDC = D_8006DE98;
     D_8006E004 = D_8006DE8C;
     D_8006E008 = D_8006DE8C + 0x1960;
-    func_8000F8C0(D_8006DE98);
+    resetPoolUsage(D_8006DE98);
 }

@@ -18,7 +18,7 @@ extern s32 D_8006E000;
 extern s32 D_8006E034;
 extern s32 D_8006E038;
 
-void func_8000F8C0(void) {
+void resetPoolUsage(void) {
     D_8006E034 = 0;
     D_8006E038 = 0;
     sSlotBytes = 0;

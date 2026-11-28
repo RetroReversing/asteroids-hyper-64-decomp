@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000F114(void); /* matched callee */
+void resetObjectPools(void); /* matched callee */
 void func_8001A3D4(void); /* matched callee */
 u8 func_80027DE8(void); /* matched callee */
 u8 func_80027E24(void); /* matched callee */
@@ -101,7 +101,7 @@ extern u8 sTwoPlayerMode;
     D_8007FA34 = 0;
     gEarthCriticalFlag = 0;
     gEarthHitsWarningFlag = 0;
-    func_8000F114();
+    resetObjectPools();
     func_8001A3D4();
     M2C_FIELD(&sBannerEntity, s32 *, 0) = 0;
     M2C_FIELD(&sBannerEntity, s32 *, 4) = 0;

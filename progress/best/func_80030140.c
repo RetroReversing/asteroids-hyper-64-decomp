@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void drawFontString(u8 *, s32, s32, s32, s32, s32, s32); /* matched callee */
 s32 drawTextString(s32, u8 *, f32 *); /* matched callee */
-void func_8000F114(void); /* matched callee */
+void resetObjectPools(void); /* matched callee */
 s32 func_80021BC0(void); /* matched callee */
 void func_80023340(u8 *, s32, s32, s32, s32, s32); /* matched callee */
 s32 func_8002E7FC(void); /* matched callee */
@@ -232,7 +232,7 @@ block_14:
             func_800219F8(1, &D_8006DF38);
             D_8006DF34 = 0;
             D_80075D60 = 1;
-            func_8000F114();
+            resetObjectPools();
             func_8002E7FC();
             return;
         }

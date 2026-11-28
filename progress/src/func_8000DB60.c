@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000F8C0();                            /* extern */
+M2C_UNK resetPoolUsage();                            /* extern */
 M2C_UNK func_80030140();                            /* extern */
 
 void func_8000DB60(void) {
     func_80030140();
-    func_8000F8C0();
+    resetPoolUsage();
 }

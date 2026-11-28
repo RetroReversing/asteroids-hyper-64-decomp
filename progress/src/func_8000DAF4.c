@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000F8C0(void); /* matched callee */
+void resetPoolUsage(void); /* matched callee */
 void func_8001A3F8(void); /* matched callee */
 void func_8001D990(void); /* matched callee */
 M2C_UNK func_8000FCB4();                            /* extern */
@@ -35,5 +35,5 @@ void func_8000DAF4(void) {
         func_8001A3F8();
         D_8006DFC4 = 0;
     }
-    func_8000F8C0();
+    resetPoolUsage();
 }

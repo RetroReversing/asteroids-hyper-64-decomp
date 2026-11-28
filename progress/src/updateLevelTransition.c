@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 u16 ** readControllerPorts();
-void func_8000F8C0(void); /* matched callee */
+void resetPoolUsage(void); /* matched callee */
 void func_8000FCB4(void); /* matched callee */
 void initAllRumblePaks(void); /* matched callee */
 void func_80013168(void); /* matched callee */
@@ -147,6 +147,6 @@ extern M2C_UNK D_B02D2B10;
     func_8001E440(1, 0);
     func_8001D990();
     func_80048040(D_8006DF34);
-    func_8000F8C0();
+    resetPoolUsage();
 }
 

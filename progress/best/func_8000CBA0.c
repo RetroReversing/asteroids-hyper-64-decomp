@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void func_8000DAF4(void); /* matched callee */
 void func_8000DB60(void); /* matched callee */
-void func_8000F114(void); /* matched callee */
+void resetObjectPools(void); /* matched callee */
 void func_800119A0(void); /* matched callee */
 void func_800119E8(void); /* matched callee */
 void func_80011A30(void); /* matched callee */
@@ -448,7 +448,7 @@ block_136:
                     D_8006DF28 = 1;
                     func_800219F8(1);
                     D_8006DF34 = 0;
-                    func_8000F114();
+                    resetObjectPools();
                     if (D_80072800 == 0) {
                         if ((D_8006DF38 == 0) || (D_8006DF2C == 1)) {
                             func_8002ED44();

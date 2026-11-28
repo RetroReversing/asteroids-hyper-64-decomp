@@ -1,4 +1,4 @@
-void func_8000F114(void);
+void resetObjectPools(void);
 void loadShellAsset(s32);
 s32 initPakDevices(s32);
 void checkPakSpaceForSave(s32);
@@ -10,7 +10,7 @@ extern u8 D_800F9EB8, sRumbleReady;
 /* Resets the default system globals, then initializes the controller pak and rumble state; the result picks which flags to set. */ void initSystemDefaults(void) {
     s32 pakResult;
 
-    func_8000F114();
+    resetObjectPools();
     sScrollActive = 1;
     D_8007282C = 0;
     D_80072828 = 1;

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795824969.2795331,
- "revision": 2641,
+ "saved_at": 1795825148.035651,
+ "revision": 2644,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -1606,7 +1606,7 @@
   },
   "66752:2147547328": {
    "vram": 2147547328,
-   "function": "func_8000F8C0",
+   "function": "resetPoolUsage",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -4676,7 +4676,7 @@
   },
   "64788:2147545364": {
    "vram": 2147545364,
-   "function": "func_8000F114",
+   "function": "resetObjectPools",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5929,22 +5929,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "322660:2147803236": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "updateFadingFollower",
-   "vram": 2147803236
   }
  },
  "instructions": "",
@@ -6168,8 +6152,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80036BD0": "common_code_80036BD0.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -6482,10 +6465,10 @@
    "best_score": 54657,
    "best_by": "autopilot"
   },
-  "func_8000F114": {
+  "resetObjectPools": {
    "vram": 2147545364,
    "matched_by": "manual-9766213473b44a1b",
-   "readable": false
+   "readable": true
   },
   "func_8000F190": {
    "vram": 2147545488,
@@ -6502,7 +6485,7 @@
    "matched_by": "manual-1c04f2c1bb444ecb",
    "readable": false
   },
-  "func_8000F8C0": {
+  "resetPoolUsage": {
    "vram": 2147547328,
    "matched_by": "autopilot",
    "readable": false
@@ -6889,8 +6872,8 @@
   },
   "func_80015030": {
    "vram": 2147569712,
-   "best_score": 7797,
-   "best_by": "autopilot"
+   "best_score": 570,
+   "best_by": "manual-9585ced76d7d4ca8"
   },
   "func_80015310": {
    "vram": 2147570448,
@@ -12051,7 +12034,7 @@
   "saveModelLoadState": "local_source_103079215165",
   "restoreModelLoadState": "local_source_103079215166",
   "func_8000E0F8": "local_source_103079215167",
-  "func_8000F114": "local_source_103079215169",
+  "resetObjectPools": "local_source_103079215169",
   "tickRumbleTimer": "local_source_103079215188",
   "initAllRumblePaks": "local_source_103079215189",
   "func_800119E8": "local_source_103079215199",
@@ -12638,7 +12621,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000F114",
+   "name": "resetObjectPools",
    "vram": 2147545364,
    "size": 124,
    "status": "open"
@@ -12662,7 +12645,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000F8C0",
+   "name": "resetPoolUsage",
    "vram": 2147547328,
    "size": 44,
    "status": "open"
@@ -20041,6 +20024,18 @@
    "name": "loadNamedAsset",
    "address": 2147541340,
    "size": 4024,
+   "kind": "func"
+  },
+  {
+   "name": "resetObjectPools",
+   "address": 2147545364,
+   "size": 124,
+   "kind": "func"
+  },
+  {
+   "name": "resetPoolUsage",
+   "address": 2147547328,
+   "size": 44,
    "kind": "func"
   },
   {

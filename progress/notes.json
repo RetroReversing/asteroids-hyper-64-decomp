@@ -1947,6 +1947,22 @@
   "score_after": 295
  },
  {
+  "function": "updateFadingFollower",
+  "text": "Small-model attempt at func_8004E064: 12 tries.\n  best 210 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 505 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 600 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 720 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 210 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 26a836f37e20ae6f09f7 (not applied).\n12 tries, no match. Best own-profile score 505 (try 7: the increment of 0x34 moved first in the saved C). Remaining diffs: the target loads 0x34 before 0x3C and reloads the global pointer (lui after the sb stores) for each halfword copy; the compiler keeps the lui earlier and the halfword copies swap order, which costs points under own. Twin profile best 250 (attempt 4: halfword order swapped).",
+  "by": "manual-436f7c65a3f64d94",
+  "created_at": 1795776439.019823,
+  "score_before": 275,
+  "score_after": 275
+ },
+ {
+  "function": "updateFadingFollower",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8004E064: 12 tries.\n  best 210 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 505 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 600 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 720 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 210 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 26a836f37e20ae6f09f7 (not applied).\n12 tries, no match. Best own-profile score 505 (try 7: the increment of 0x34 moved first in the saved C). Remaining diffs: the target loads 0x34 before 0x3C and reloads the global pointer (lui after the sb stores) for each halfword copy; the compiler keeps the lui earlier and the halfword copies swap order, which costs points under own. Twin profile best 250 (attempt 4: halfword order swapped).",
+  "by": "manual-436f7c65a3f64d94",
+  "created_at": 1795776441.761937,
+  "score_before": 275,
+  "score_after": 275
+ },
+ {
   "function": "initEmitterHead",
   "text": "Small-model attempt at func_80038754: 12 tries.\n  best 240 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 525 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 525 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 685 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 1000 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 240 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 237d9e3c155c7791a402 (not applied).\nfunc_80038754 (59 insns, gcc-2.7.2-kmc -O2). Best own score 525 (saved C, unchanged). Tried: hoisting the D_80075E30 load to the top (655/665/795 own), swapping the D99/B33 halfword stores (1193), in-place add without the wide_sum temp, assigning the call result inside the if, a block-scoped masked local for the 0x34 store. Left: the target keeps the call result in a1 and the constant 1 in a0 (ours uses a0 for the result), frame is 0x20 with s1 saved, and the first lhu sits before the li v0,3 stores.",
   "by": "manual-02684882c8014c11",
@@ -3330,21 +3346,5 @@
   "created_at": 1795824047.3790028,
   "score_before": 2120,
   "score_after": 740
- },
- {
-  "function": "updateFadingFollower",
-  "text": "Small-model attempt at func_8004E064: 12 tries.\n  best 210 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 505 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 600 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 720 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 210 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 26a836f37e20ae6f09f7 (not applied).\n12 tries, no match. Best own-profile score 505 (try 7: the increment of 0x34 moved first in the saved C). Remaining diffs: the target loads 0x34 before 0x3C and reloads the global pointer (lui after the sb stores) for each halfword copy; the compiler keeps the lui earlier and the halfword copies swap order, which costs points under own. Twin profile best 250 (attempt 4: halfword order swapped).",
-  "by": "manual-436f7c65a3f64d94",
-  "created_at": 1795776439.019823,
-  "score_before": 275,
-  "score_after": 275
- },
- {
-  "function": "updateFadingFollower",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8004E064: 12 tries.\n  best 210 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 505 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 600 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 720 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 210 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 26a836f37e20ae6f09f7 (not applied).\n12 tries, no match. Best own-profile score 505 (try 7: the increment of 0x34 moved first in the saved C). Remaining diffs: the target loads 0x34 before 0x3C and reloads the global pointer (lui after the sb stores) for each halfword copy; the compiler keeps the lui earlier and the halfword copies swap order, which costs points under own. Twin profile best 250 (attempt 4: halfword order swapped).",
-  "by": "manual-436f7c65a3f64d94",
-  "created_at": 1795776441.761937,
-  "score_before": 275,
-  "score_after": 275
  }
 ]

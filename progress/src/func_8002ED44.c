@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000F114();                            /* extern */
+M2C_UNK resetObjectPools();                            /* extern */
 M2C_UNK loadShellAsset(M2C_UNK);                     /* extern */
 extern s32 D_8006DF14;
 extern s32 D_8007281C;
@@ -21,7 +21,7 @@ extern s32 D_8007282C;
 extern s32 D_80072890;
 
 void func_8002ED44(void) {
-    func_8000F114();
+    resetObjectPools();
     D_8007282C = 0;
     D_80072828 = 1;
     loadShellAsset(3);
