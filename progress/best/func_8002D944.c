@@ -30,7 +30,7 @@ extern M2C_UNK D_800038E4;
 extern M2C_UNK D_800038E8;
 extern M2C_UNK D_800039A4;
 extern M2C_UNK D_800039E8;
-extern M2C_UNK D_80003E20;
+extern M2C_UNK sCreditsEndText;
 extern M2C_UNK D_80004224;
 extern M2C_UNK D_80004230;
 extern f32 D_80004248;
@@ -128,7 +128,7 @@ void func_8002D944(void *arg0) {
         if (D_80072834 == 0) {
             var_s0 = (0 * 8 * 8) + arg0;
 loop_11:
-            if (strCompare(var_s0, &D_80003E20) != 0) {
+            if (strCompare(var_s0, &sCreditsEndText) != 0) {
                 if (D_8007282C == 7) {
                     if ((D_80072834 == 0) || (var_s2 != 1)) {
                         goto block_16;
@@ -172,7 +172,7 @@ loop_24:
         var_a0 = var_s0_2;
 loop_25:
 loop_26:
-        if (strCompare(var_a0, &D_80003E20) != 0) {
+        if (strCompare(var_a0, &sCreditsEndText) != 0) {
             var_v0 = D_8007282C - 0xC;
             if ((D_8007282C == 7) && (var_v0 = D_8007282C - 0xC, (D_80072834 != 0))) {
                 if (var_s2 == 1) {

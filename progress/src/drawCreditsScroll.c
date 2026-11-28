@@ -3,15 +3,15 @@ s32 strCompare(u8 *, u8 *);
 void drawFontString(u8 *, s32, s32, f32, u8 *, s32, s32);
 void func_80023340(u8 *, s32, s32, f32, u8 *, s32);
 void loadShellAsset(s32);
-extern u8 D_80003E20[];
+extern u8 sCreditsEndText[];
 extern s32 D_80072828;
 extern s32 D_8007282C;
 extern f32 sTextX;
 extern f32 sScrollOffset;
 extern s32 D_800728AC;
-extern u8 *D_80075B40[];
+extern u8 *sCreditLines[];
 
-void func_8002F0C0(void) {
+void drawCreditsScroll(void) {
     u8 color[3] = { 0xFF, 0xFF, 0xFF };
     s32 x;
     s32 y;
@@ -22,8 +22,8 @@ void func_8002F0C0(void) {
     x = (s32) sTextX;
     y = (s32) sScrollOffset;
     i = 0;
-    lines = D_80075B40;
-    while (strCompare(D_80003E20, lines[i]) != 0) {
+    lines = sCreditLines;
+    while (strCompare(sCreditsEndText, lines[i]) != 0) {
         if (y >= 0x1F && y < 0xD2) {
                 if (i == 0) {
                     func_80023340(lines[0], x, y - 5, 1.0f, color, 1);
@@ -36,10 +36,12 @@ void func_8002F0C0(void) {
         i++;
         y += 10;
     }
+    sScrollOffset -= 0.5;
     do {
-        sScrollOffset -= 0.5;
+        do {
+            limit = 0.0f;
+        } while (0);
     } while (0);
-    limit = 0.0f;
     if ((f32) y < limit) {
         D_800728AC = 0;
         D_8007282C = 0;

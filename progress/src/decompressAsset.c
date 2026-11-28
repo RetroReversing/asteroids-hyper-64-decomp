@@ -2,78 +2,78 @@ s32 readBits();
 s32 readVarLength();
 s32 readLzDistance();
 
-s32 decompressAsset(u8 *src, u8 *dst) {
-    u8 *in;
-    s32 bits;
-    s32 count;
-    u32 size;
-    u8 *end;
-    u8 *back;
-    s32 len;
-    s32 dist;
-    s32 byte;
-    u32 total;
-    u8 **inp;
-    s32 *bitsp;
-    s32 *countp;
+/* LZ-style decompressor for packed assets: reads a 12-byte header for the output size, then copies literals and back-references driven by a bit stream until the output is full. */ s32 decompressAsset(u8 *compressed, u8 *output) {
+    u8 *inPtr;
+    s32 bitBuffer;
+    s32 bitCount;
+    u32 header;
+    u8 *outEnd;
+    u8 *copySrc;
+    s32 copyLen;
+    s32 copyDist;
+    s32 lengthCode;
+    u32 lowSize;
+    u8 **inPtrRef;
+    s32 *bitBufferRef;
+    s32 *bitCountRef;
 
-    bits = 0;
-    count = 0;
-    size = *(u32 *)(src + 4);
-    in = src + 0xC;
-    total = ((size & 0xFF) << 8) + ((size & 0xFF00) >> 8);
-    total <<= 16;
-    size >>= 16;
-    end = dst + (total + (((size & 0xFF) << 8) + (size >> 8)));
-    inp = &in;
-    readBits(inp, &bits, &count, 2);
-    if (dst < end) {
-        bitsp = &bits;
-        countp = &count;
+    bitBuffer = 0;
+    bitCount = 0;
+    header = *(u32 *)(compressed + 4);
+    inPtr = compressed + 0xC;
+    lowSize = ((header & 0xFF) << 8) + ((header & 0xFF00) >> 8);
+    lowSize <<= 16;
+    header >>= 16;
+    outEnd = output + (lowSize + (((header & 0xFF) << 8) + (header >> 8)));
+    inPtrRef = &inPtr;
+    readBits(inPtrRef, &bitBuffer, &bitCount, 2);
+    if (output < outEnd) {
+        bitBufferRef = &bitBuffer;
+        bitCountRef = &bitCount;
         do { } while (0);
     loop:
-        if (readBits(inp, bitsp, countp, 1) == 0) {
-            *dst++ = *in++;
+        if (readBits(inPtrRef, bitBufferRef, bitCountRef, 1) == 0) {
+            *output++ = *inPtr++;
             goto loop;
         }
-        if (readBits(inp, bitsp, countp, 1) != 0) {
-            if (readBits(inp, bitsp, countp, 1) == 0) {
-                len = 2;
-                dist = *in++ + 1;
+        if (readBits(inPtrRef, bitBufferRef, bitCountRef, 1) != 0) {
+            if (readBits(inPtrRef, bitBufferRef, bitCountRef, 1) == 0) {
+                copyLen = 2;
+                copyDist = *inPtr++ + 1;
             } else {
-                byte = readBits(inp, bitsp, countp, 1);
-                len = 3;
-                if (byte != 0) {
-                    byte = *in;
-                    in++;
-                    len = byte + 8;
-                    if (byte == 0) {
+                lengthCode = readBits(inPtrRef, bitBufferRef, bitCountRef, 1);
+                copyLen = 3;
+                if (lengthCode != 0) {
+                    lengthCode = *inPtr;
+                    inPtr++;
+                    copyLen = lengthCode + 8;
+                    if (lengthCode == 0) {
                         goto end_block;
                     }
                 }
-                dist = readLzDistance(&in, &bits, &count);
+                copyDist = readLzDistance(&inPtr, &bitBuffer, &bitCount);
             }
-            back = dst - dist;
-            while (--len != -1) {
-                *dst++ = *back++;
-            }
-            goto loop;
-        }
-        len = readVarLength(inp, bitsp, countp);
-        if (len == 9) {
-            for (len = (readBits(inp, bitsp, countp, 4) << 2) + 11; len != -1; len--) {
-                *dst++ = *(*inp)++;
+            copySrc = output - copyDist;
+            while (--copyLen != -1) {
+                *output++ = *copySrc++;
             }
             goto loop;
         }
-        back = dst - readLzDistance(inp, bitsp, countp);
-        while (--len != -1) {
-            *dst++ = *back++;
+        copyLen = readVarLength(inPtrRef, bitBufferRef, bitCountRef);
+        if (copyLen == 9) {
+            for (copyLen = (readBits(inPtrRef, bitBufferRef, bitCountRef, 4) << 2) + 11; copyLen != -1; copyLen--) {
+                *output++ = *(*inPtrRef)++;
+            }
+            goto loop;
+        }
+        copySrc = output - readLzDistance(inPtrRef, bitBufferRef, bitCountRef);
+        while (--copyLen != -1) {
+            *output++ = *copySrc++;
         }
         goto loop;
     end_block:
-        readBits(&in, &bits, &count, 1);
-        if (dst < end) {
+        readBits(&inPtr, &bitBuffer, &bitCount, 1);
+        if (output < outEnd) {
             goto loop;
         }
     }

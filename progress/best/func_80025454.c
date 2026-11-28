@@ -38,7 +38,7 @@ M2C_UNK drawIconMeterPanel();                            /* extern */
 M2C_UNK func_8002E3E8();                            /* extern */
 M2C_UNK drawScrollingTextPage(s32);                         /* extern */
 M2C_UNK func_8002EE48();                            /* extern */
-M2C_UNK func_8002F0C0(M2C_UNK *);                   /* extern */
+M2C_UNK drawCreditsScroll(M2C_UNK *);                   /* extern */
 M2C_UNK func_8002F300(M2C_UNK, M2C_UNK, s16);       /* extern */
 M2C_UNK func_8002F4C8();                            /* extern */
 s32 strCompare(s32, M2C_UNK *);                  /* extern */
@@ -112,7 +112,7 @@ extern M2C_UNK D_80003DC8;
 extern M2C_UNK D_80003DDC;
 extern M2C_UNK D_80003DF8;
 extern M2C_UNK D_80003E08;
-extern M2C_UNK D_80003E20;
+extern M2C_UNK sCreditsEndText;
 extern M2C_UNK D_80003E24;
 extern M2C_UNK D_80003E30;
 extern M2C_UNK D_80003E48;
@@ -674,7 +674,7 @@ block_118:
             var_s0 = *(s32 *)((D_8007282C * 4) + &D_800FA198);
 loop_122:
             var_s0 += 0x48;
-            if (strCompare(var_s0, &D_80003E20) != 0) {
+            if (strCompare(var_s0, &sCreditsEndText) != 0) {
                 D_80072830 += 1;
                 goto loop_122;
             }
@@ -737,7 +737,7 @@ loop_122:
                         goto block_187;
                     }
                 } else if (D_800728AC != 0) {
-                    func_8002F0C0(&D_80003E24);
+                    drawCreditsScroll(&D_80003E24);
                     if (D_800728AC != 0) {
                         goto block_187;
                     }

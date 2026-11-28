@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795827524.8557382,
- "revision": 2700,
+ "saved_at": 1795827616.8237498,
+ "revision": 2703,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5771,7 +5771,7 @@
   },
   "195776:2147676352": {
    "vram": 2147676352,
-   "function": "func_8002F0C0",
+   "function": "drawCreditsScroll",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5943,22 +5943,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "96240:2147576816": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "decompressAsset",
-   "vram": 2147576816
   }
  },
  "instructions": "",
@@ -6186,8 +6170,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_8000F114": "common_code_8000F114.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -7023,7 +7006,7 @@
   "decompressAsset": {
    "vram": 2147576816,
    "matched_by": "manual-1c80005ec46f48f6",
-   "readable": false
+   "readable": true
   },
   "readBits": {
    "vram": 2147577476,
@@ -7635,10 +7618,10 @@
    "matched_by": "manual-5366dda45b114f27",
    "readable": false
   },
-  "func_8002F0C0": {
+  "drawCreditsScroll": {
    "vram": 2147676352,
-   "best_score": 20,
-   "best_by": "manual-161966aa61d8466e"
+   "matched_by": "manual-161966aa61d8466e",
+   "readable": false
   },
   "drawDotMeter": {
    "vram": 2147676928,
@@ -10773,7 +10756,7 @@
   "__osContDataCrc": {
    "vram": 2147875916,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "__osPfsDeclearPage": {
    "vram": 2147876828,
@@ -14052,7 +14035,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002F0C0",
+   "name": "drawCreditsScroll",
    "vram": 2147676352,
    "size": 576,
    "status": "open"
@@ -19712,6 +19695,12 @@
    "kind": "data"
   },
   {
+   "name": "sCreditsEndText",
+   "address": 2147499552,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "sColorEnvelope",
    "address": 2147507508,
    "size": 0,
@@ -20717,6 +20706,12 @@
    "name": "initControllerState",
    "address": 2147675912,
    "size": 224,
+   "kind": "func"
+  },
+  {
+   "name": "drawCreditsScroll",
+   "address": 2147676352,
+   "size": 576,
    "kind": "func"
   },
   {
@@ -24832,6 +24827,12 @@
   {
    "name": "sHighScoresAlt",
    "address": 2147953240,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sCreditLines",
+   "address": 2147965760,
    "size": 0,
    "kind": "data"
   },

@@ -3,7 +3,7 @@ void func_80022BD4(u8 *, s32, s32, f32, ColorRgb *, s32);
 s32 strCompare(u8 *, u8 *);
 
 extern ColorRgb D_800038E4;
-extern u8 D_80003E20;
+extern u8 sCreditsEndText;
 extern s32 D_8006DF14;
 extern s32 sScrollActive;
 extern f32 sTextX;
@@ -43,7 +43,7 @@ extern u8 *D_80075AD4[];
         pageLines = D_80075AD4;
         scrollLimit = 30.0f;
     }
-    while (strCompare(&D_80003E20, pageLines[lineIndex]) != 0) {
+    while (strCompare(&sCreditsEndText, pageLines[lineIndex]) != 0) {
         if (lineY > 40 && lineY < 190) {
             func_80022BD4(pageLines[lineIndex], textX, lineY, 1.0f, &textColour, 0);
         }
