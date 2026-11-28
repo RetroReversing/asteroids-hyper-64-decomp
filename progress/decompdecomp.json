@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795841660.0095491,
- "revision": 2846,
+ "saved_at": 1795841717.3951192,
+ "revision": 2847,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -4882,8 +4882,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "211520:2147692096": {
    "vram": 2147692096,
@@ -5984,35 +5983,6 @@
     "-mhard-float",
     "-mfp32"
    ]
-  },
-  "318032:2147798608": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "updateFragmentFade",
-   "vram": 2147798608
-  },
-  "406208:2147886784": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "__osPfsSelectBank",
-   "vram": 2147886784
   }
  },
  "instructions": "",
@@ -6250,9 +6220,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80036BD0": "common_code_80036BD0.h",
-  "code_80051EDC_0632C0": "common_code_80051EDC_0632C0.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -11280,10 +11248,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80065CE8": {
+  "findVoiceChannelValue": {
    "vram": 2147900648,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "getAudioVoiceLevel": {
    "vram": 2147900748,
@@ -18687,7 +18655,7 @@
    "status": "open"
   },
   {
-   "name": "func_80065CE8",
+   "name": "findVoiceChannelValue",
    "vram": 2147900648,
    "size": 100,
    "status": "open"
@@ -24377,6 +24345,12 @@
    "kind": "func"
   },
   {
+   "name": "findVoiceChannelValue",
+   "address": 2147900648,
+   "size": 100,
+   "kind": "func"
+  },
+  {
    "name": "getAudioVoiceLevel",
    "address": 2147900748,
    "size": 120,
@@ -27623,7 +27597,7 @@
   },
   {
    "address": 2148522124,
-   "type": "AudioVoice *",
+   "type": "Ent *",
    "source": "match"
   },
   {
