@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795825467.3582,
- "revision": 2658,
+ "saved_at": 1795825564.270135,
+ "revision": 2659,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -5612,7 +5612,8 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ]
+   ],
+   "timeout": 20
   },
   "89984:2147570560": {
    "vram": 2147570560,
@@ -6175,7 +6176,8 @@
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
   "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80036BD0": "common_code_80036BD0.h"
+  "code_80036BD0": "common_code_80036BD0.h",
+  "code_8000F114": "common_code_8000F114.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -6935,8 +6937,8 @@
   },
   "func_800158A8": {
    "vram": 2147571880,
-   "best_score": 3088,
-   "best_by": "permuter-103079215259"
+   "matched_by": "manual-536fe41c5ff24ea3",
+   "readable": false
   },
   "initRespawnedObj": {
    "vram": 2147572464,
