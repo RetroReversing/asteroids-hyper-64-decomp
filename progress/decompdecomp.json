@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795832579.741795,
- "revision": 2775,
+ "saved_at": 1795832656.0707982,
+ "revision": 2777,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -4657,8 +4657,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "430564:2147911140": {
    "vram": 2147911140,
@@ -5960,22 +5959,6 @@
     "-mhard-float",
     "-mfp64"
    ]
-  },
-  "328548:2147809124": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "updatePlayerLinkedObj",
-   "vram": 2147809124
   }
  },
  "instructions": "",
@@ -6210,8 +6193,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80036BD0": "common_code_80036BD0.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -7144,12 +7126,12 @@
    "matched_by": "manual-31446ec9be854e85",
    "readable": true
   },
-  "func_800177EC": {
+  "isEntryReady": {
    "vram": 2147579884,
    "matched_by": "manual-766b2a4f0b1b4228",
-   "readable": false
+   "readable": true
   },
-  "func_8001785C": {
+  "isAltEntryReady": {
    "vram": 2147579996,
    "matched_by": "autopilot",
    "readable": false
@@ -13447,13 +13429,13 @@
    "status": "open"
   },
   {
-   "name": "func_800177EC",
+   "name": "isEntryReady",
    "vram": 2147579884,
    "size": 112,
    "status": "open"
   },
   {
-   "name": "func_8001785C",
+   "name": "isAltEntryReady",
    "vram": 2147579996,
    "size": 112,
    "status": "open"
@@ -20613,6 +20595,18 @@
    "kind": "func"
   },
   {
+   "name": "isEntryReady",
+   "address": 2147579884,
+   "size": 112,
+   "kind": "func"
+  },
+  {
+   "name": "isAltEntryReady",
+   "address": 2147579996,
+   "size": 112,
+   "kind": "func"
+  },
+  {
    "name": "isAltEntryFlagSet",
    "address": 2147580456,
    "size": 56,
@@ -24969,6 +24963,12 @@
    "kind": "data"
   },
   {
+   "name": "sAltEntryIndex",
+   "address": 2147936778,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "sAltCurrentEntry",
    "address": 2147936785,
    "size": 1,
@@ -25563,6 +25563,18 @@
    "kind": "data"
   },
   {
+   "name": "sAltEntryCooldownActive",
+   "address": 2148007068,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sEntryCooldownActive",
+   "address": 2148007072,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "sAltCooldownActive",
    "address": 2148007084,
    "size": 4,
@@ -25577,6 +25589,18 @@
   {
    "name": "sFireCooldownFrames",
    "address": 2148007108,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "sAltEntryCooldownTicks",
+   "address": 2148007116,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "sEntryCooldownTicks",
+   "address": 2148007120,
    "size": 4,
    "kind": "data"
   },
@@ -26416,7 +26440,7 @@
   },
   {
    "address": 2147934480,
-   "type": "ScreenPt *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -26900,6 +26924,11 @@
    "source": "match"
   },
   {
+   "address": 2148007072,
+   "type": "s32",
+   "source": "match"
+  },
+  {
    "address": 2148007084,
    "type": "s32",
    "source": "match"
@@ -26911,6 +26940,11 @@
   },
   {
    "address": 2148007108,
+   "type": "u32",
+   "source": "match"
+  },
+  {
+   "address": 2148007120,
    "type": "u32",
    "source": "match"
   },
@@ -26981,7 +27015,7 @@
   },
   {
    "address": 2148022960,
-   "type": "Vtx *",
+   "type": "s32",
    "source": "match"
   },
   {

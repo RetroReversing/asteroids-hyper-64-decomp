@@ -581,10 +581,10 @@
 <g><title>isCurrentEntryFlagSet: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800177EC: {&#x27;matched&#x27;: 1}</title>
+<g><title>isEntryReady: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001785C: {&#x27;matched&#x27;: 1}</title>
+<g><title>isAltEntryReady: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800178CC: {&#x27;matched&#x27;: 1}</title>

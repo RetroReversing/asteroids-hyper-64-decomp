@@ -29,8 +29,8 @@ s32 isChainInputP1();
 s32 func_80017660();
 s32 checkActionPressed();
 s32 func_80017764();
-s32 func_800177EC();
-s32 func_8001785C();
+s32 isEntryReady();
+s32 isAltEntryReady();
 s32 func_800178CC();
 s32 func_80017918();
 s32 func_80017950();
@@ -116,8 +116,8 @@ extern s32 D_8007FC2C;
 extern char D_8007FC68[];
 extern s32 D_8007FC90;
 extern s32 sActionPressPending;
-extern s32 D_8007FC9C;
-extern s32 D_8007FCA0;
+extern s32 sAltEntryCooldownActive;
+extern s32 sEntryCooldownActive;
 extern s32 D_8007FCA4;
 extern s32 D_8007FCA8;
 extern s32 D_8007FCB0;
@@ -537,7 +537,7 @@ block_119:
         var_s0 = checkFireInput() != 0;
     } else {
         if (temp_v1_8 == 1) {
-            var_v0_5 = func_800177EC();
+            var_v0_5 = isEntryReady();
             goto block_128;
         }
         if (temp_v1_8 == 2) {
@@ -814,8 +814,8 @@ block_232:
             D_8007FC90 = 0;
             sFireCooldownActive = 0;
             sActionPressPending = 0;
-            D_8007FC9C = 0;
-            D_8007FCA0 = 0;
+            sAltEntryCooldownActive = 0;
+            sEntryCooldownActive = 0;
             D_8007FCA4 = 0;
             D_8007FCA8 = 0;
             sAltCooldownActive = 0;
@@ -1083,7 +1083,7 @@ block_340:
                 }
             }
         } else if (temp_v1_25 == 1) {
-            if (func_8001785C() != 0) {
+            if (isAltEntryReady() != 0) {
                 sp2C = 1;
                 if (D_8007FB30 == 0) {
                     D_8007FB30 = 1;

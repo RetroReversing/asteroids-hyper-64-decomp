@@ -33,8 +33,8 @@ extern u16 D_8007FAD0;
 extern s32 D_8007FC90;
 extern s32 sFireCooldownActive;
 extern s32 sActionPressPending;
-extern s32 D_8007FC9C;
-extern s32 D_8007FCA0;
+extern s32 sAltEntryCooldownActive;
+extern s32 sEntryCooldownActive;
 extern s32 D_8007FCA4;
 extern s32 D_8007FCA8;
 extern s32 D_8007FCB0;
@@ -43,8 +43,8 @@ extern s32 D_8007FCBC;
 extern s32 D_8007FCC0;
 extern s32 sFireCooldownFrames;
 extern s32 D_8007FCC8;
-extern s32 D_8007FCCC;
-extern s32 D_8007FCD0;
+extern s32 sAltEntryCooldownTicks;
+extern s32 sEntryCooldownTicks;
 extern s32 D_8007FCD4;
 extern s32 D_8007FCD8;
 extern s32 D_8007FCE0;
@@ -177,17 +177,17 @@ loop_19:
                             } else if (temp_v1_3 == 1) {
                                 temp_v0_3 = M2C_FIELD(var_s0, s32 *, 0x5C);
                                 if (temp_v0_3 == 0x13A) {
-                                    if (D_8007FC9C != 1) {
+                                    if (sAltEntryCooldownActive != 1) {
                                         var_s6 = 1;
                                     }
-                                    D_8007FC9C = 1;
-                                    D_8007FCCC = 0;
+                                    sAltEntryCooldownActive = 1;
+                                    sAltEntryCooldownTicks = 0;
                                 } else if (temp_v0_3 == 0x13B) {
-                                    if (D_8007FCA0 != 1) {
+                                    if (sEntryCooldownActive != 1) {
                                         var_s7 = 1;
                                     }
-                                    D_8007FCA0 = 1;
-                                    D_8007FCD0 = 0;
+                                    sEntryCooldownActive = 1;
+                                    sEntryCooldownTicks = 0;
                                 } else if (temp_v0_3 == 0x13C) {
                                     D_8007FCA4 = 1;
                                     D_8007FCD4 = 0;

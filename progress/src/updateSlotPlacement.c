@@ -25,14 +25,14 @@ void updateSlotIndicator(Obj *);
 void updateExitingActor(Obj *);
 extern s32 D_8007280C, D_80072804, D_80072808, D_8007FC88, D_8006DFA0, sSoundPage, D_8006DF60;
 extern u8 D_8006DFA8, sTwoPlayerMode;
-extern s32 D_8007FC90, sFireCooldownActive, sActionPressPending, D_8007FC9C, D_8007FCA0, D_8007FCA4, D_8007FCA8, sAltCooldownActive, D_8007FCB0, D_8007FCB4, sCooldownActive, D_8007FCBC, sRegenPhase0, sRegenPhase1, sRegenPhase2, sRegenPhase3, D_8007FC84;
+extern s32 D_8007FC90, sFireCooldownActive, sActionPressPending, sAltEntryCooldownActive, sEntryCooldownActive, D_8007FCA4, D_8007FCA8, sAltCooldownActive, D_8007FCB0, D_8007FCB4, sCooldownActive, D_8007FCBC, sRegenPhase0, sRegenPhase1, sRegenPhase2, sRegenPhase3, D_8007FC84;
 
 /* Per-frame update for state 0: clears the frame counters, places the object at its player slot's screen position, and sets its colour and scale. */ void updateSlotPlacement(Obj *obj) {
     D_8007FC90 = 0;
     sFireCooldownActive = 0;
     sActionPressPending = 0;
-    D_8007FC9C = 0;
-    D_8007FCA0 = 0;
+    sAltEntryCooldownActive = 0;
+    sEntryCooldownActive = 0;
     D_8007FCA4 = 0;
     D_8007FCA8 = 0;
     sAltCooldownActive = 0;

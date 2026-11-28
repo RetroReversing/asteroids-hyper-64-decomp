@@ -1,5 +1,5 @@
-/* adapted from similar verified C in func_8001785C in Asteroids Hyper 64 (matched), with its names changed by decompdecomp */
-/* identical to func_800177EC (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in isAltEntryReady in Asteroids Hyper 64 (matched), with its names changed by decompdecomp */
+/* identical to isEntryReady (matched), with its names changed by decompdecomp */
 extern s32 sStateCounter;
 extern u8 sAltEntryFlags[];
 extern u8 D_8006EA12;

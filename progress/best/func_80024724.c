@@ -46,8 +46,8 @@ extern u8 sTwoPlayerMode;
 extern s32 D_8007FC90;
 extern s32 sFireCooldownActive;
 extern s32 sActionPressPending;
-extern s32 D_8007FC9C;
-extern s32 D_8007FCA0;
+extern s32 sAltEntryCooldownActive;
+extern s32 sEntryCooldownActive;
 extern s32 D_8007FCA4;
 extern s32 D_8007FCA8;
 extern s32 sAltCooldownActive;
@@ -198,12 +198,12 @@ block_20:
                 sp30 = M2C_FIELD(&D_800037B4, s8 *, 8);
                 drawFontString(&sp28, 0x19, 0x3C, 0x3FA66666, sp20, 0, 0);
             }
-            if (D_8007FC9C != 0) {
+            if (sAltEntryCooldownActive != 0) {
                 sp28 = M2C_FIELD(&D_800037A4, s32 *, 0);
                 sp2C = M2C_FIELD(&D_800037A4, s16 *, 4);
                 drawFontString(&sp28, 0xFF, 0x28, 0x3FA66666, sp20, 0, 0);
             }
-            if (D_8007FCA0 != 0) {
+            if (sEntryCooldownActive != 0) {
                 sp28 = M2C_FIELD(&D_800037AC, s32 *, 0);
                 sp2C = M2C_FIELD(&D_800037AC, s16 *, 4);
                 sp2E = M2C_FIELD(&D_800037AC, s8 *, 6);
