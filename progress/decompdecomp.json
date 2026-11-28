@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795830591.128335,
- "revision": 2751,
+ "saved_at": 1795830690.145995,
+ "revision": 2755,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -3421,7 +3421,7 @@
   },
   "316996:2147797572": {
    "vram": 2147797572,
-   "function": "func_8004CA44",
+   "function": "updateFadingBeam",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5953,22 +5953,6 @@
     "-mhard-float",
     "-mfp64"
    ]
-  },
-  "311164:2147791740": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "dispatchEffectState",
-   "vram": 2147791740
   }
  },
  "instructions": "",
@@ -6201,8 +6185,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80036BD0": "common_code_80036BD0.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -8037,8 +8020,8 @@
   },
   "func_800374BC": {
    "vram": 2147710140,
-   "best_score": 460,
-   "best_by": "permuter-103079215478"
+   "matched_by": "manual-1c93e64d02724474",
+   "readable": false
   },
   "loadPsdSet": {
    "vram": 2147710200,
@@ -9865,15 +9848,15 @@
    "matched_by": "manual-0487968f4e174595",
    "readable": true
   },
-  "func_8004CA44": {
+  "updateFadingBeam": {
    "vram": 2147797572,
    "matched_by": "manual-b1418eb023f74990",
    "readable": false
   },
-  "func_8004CAAC": {
+  "dispatchBeamState": {
    "vram": 2147797676,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "initSpawnedEntity": {
    "vram": 2147797792,
@@ -9940,15 +9923,15 @@
    "matched_by": "manual-1e361b08a83d43c5",
    "readable": true
   },
-  "func_8004DB10": {
+  "noopEffectState": {
    "vram": 2147801872,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8004DB18": {
+  "dispatchImpactState": {
    "vram": 2147801880,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "startFragmentBurst": {
    "vram": 2147801996,
@@ -12234,7 +12217,7 @@
   "updateFlashingEntity": "local_source_103079215834",
   "updateFadeWithCollision": "local_source_103079215838",
   "updateFadeWithStep": "local_source_103079215839",
-  "func_8004CA44": "local_source_103079215846",
+  "updateFadingBeam": "local_source_103079215846",
   "dispatchFragmentMode": "local_source_103079215853",
   "updateFlashingEffect": "local_source_103079215857",
   "initLinkedPartPair": "local_source_103079215859",
@@ -16730,13 +16713,13 @@
    "status": "open"
   },
   {
-   "name": "func_8004CA44",
+   "name": "updateFadingBeam",
    "vram": 2147797572,
    "size": 104,
    "status": "open"
   },
   {
-   "name": "func_8004CAAC",
+   "name": "dispatchBeamState",
    "vram": 2147797676,
    "size": 116,
    "status": "open"
@@ -16820,13 +16803,13 @@
    "status": "open"
   },
   {
-   "name": "func_8004DB10",
+   "name": "noopEffectState",
    "vram": 2147801872,
    "size": 8,
    "status": "open"
   },
   {
-   "name": "func_8004DB18",
+   "name": "dispatchImpactState",
    "vram": 2147801880,
    "size": 116,
    "status": "open"
@@ -22732,6 +22715,18 @@
    "kind": "func"
   },
   {
+   "name": "updateFadingBeam",
+   "address": 2147797572,
+   "size": 104,
+   "kind": "func"
+  },
+  {
+   "name": "dispatchBeamState",
+   "address": 2147797676,
+   "size": 116,
+   "kind": "func"
+  },
+  {
    "name": "initSpawnedEntity",
    "address": 2147797792,
    "size": 208,
@@ -22801,6 +22796,18 @@
    "name": "updateImpactEffect",
    "address": 2147801068,
    "size": 804,
+   "kind": "func"
+  },
+  {
+   "name": "noopEffectState",
+   "address": 2147801872,
+   "size": 8,
+   "kind": "func"
+  },
+  {
+   "name": "dispatchImpactState",
+   "address": 2147801880,
+   "size": 116,
    "kind": "func"
   },
   {

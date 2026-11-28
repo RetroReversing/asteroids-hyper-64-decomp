@@ -1,7 +1,7 @@
 s32 releaseEntity();
 extern void *gActorTarget;
 
-void func_8004CA44(void *arg0) {
+void updateFadingBeam(void *arg0) {
     s32 temp_v1;
     s8 temp_v0;
 
