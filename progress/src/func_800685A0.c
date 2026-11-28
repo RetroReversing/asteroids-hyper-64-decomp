@@ -3,14 +3,14 @@
 /* identical to func_80098D14 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in seqCmdDelayFxPreset in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 extern s32 D_800FD8B0;
-void func_8006CE94();
+void playSynFx();
 
 /* Sequence command: reads a preset index byte from the stream and applies that delay FX preset when D_800FD8B0 is 1. Returns the advanced cursor. */ u8 *func_800685A0(s32 ignored, u8 *cursor) {
     u8 presetIndex;
 
     presetIndex = *cursor++;
     if (D_800FD8B0 == 1) {
-        func_8006CE94(presetIndex);
+        playSynFx(presetIndex);
     }
     return cursor;
 }

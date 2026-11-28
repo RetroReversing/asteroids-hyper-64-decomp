@@ -16,7 +16,7 @@ extern s32 gAudioVoiceCount;
 extern void *gAudioVoices;
 
 typedef struct { int value; } __repair_field_0;
-void func_80067C28(s32 arg0, s32 arg1, s32 arg2) {
+void updateVoiceFlags(s32 arg0, s32 arg1, s32 arg2) {
     s32 *__base_D_800FD884;
     u8 __repair_frame[8];
     s32 var_a3;

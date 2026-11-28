@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795824724.546845,
- "revision": 2638,
+ "saved_at": 1795824969.2795331,
+ "revision": 2641,
  "title": "Asteroids Hyper 64",
  "platform": "n64",
  "game": {
@@ -1448,7 +1448,7 @@
   },
   "428072:2147908648": {
    "vram": 2147908648,
-   "function": "func_80067C28",
+   "function": "updateVoiceFlags",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G8",
@@ -5929,22 +5929,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "231592:2147712168": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "updateKeyframeEntity",
-   "vram": 2147712168
   }
  },
  "instructions": "",
@@ -6168,8 +6152,7 @@
   "local_source_103079216250": "common_local_source_103079216250.h",
   "local_source_103079216284": "common_local_source_103079216284.h",
   "local_source_103079216303": "common_local_source_103079216303.h",
-  "local_source_103079216336": "common_local_source_103079216336.h",
-  "code_80036BD0": "common_code_80036BD0.h"
+  "local_source_103079216336": "common_local_source_103079216336.h"
  },
  "functions": {
   "disableInterrupts": {
@@ -6399,8 +6382,8 @@
   },
   "func_8000BE04": {
    "vram": 2147532292,
-   "best_score": 17051,
-   "best_by": "permuter-103079215151"
+   "best_score": 16720,
+   "best_by": "autopilot"
   },
   "setScreenMode": {
    "vram": 2147533836,
@@ -9927,10 +9910,10 @@
    "matched_by": "manual-9063ddf599a04403",
    "readable": true
   },
-  "func_8004E064": {
+  "updateFadingFollower": {
    "vram": 2147803236,
    "matched_by": "manual-e21a4897867d4190",
-   "readable": false
+   "readable": true
   },
   "func_8004E0E4": {
    "vram": 2147803364,
@@ -11217,10 +11200,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80065E34": {
+  "processAudioEvent": {
    "vram": 2147900980,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "enqueueAudioEvent": {
    "vram": 2147901108,
@@ -11337,7 +11320,7 @@
    "matched_by": "manual-b861f1e5ad8d4d69",
    "readable": true
   },
-  "func_80067C28": {
+  "updateVoiceFlags": {
    "vram": 2147908648,
    "matched_by": "autopilot",
    "readable": false
@@ -11902,7 +11885,7 @@
    "matched_by": "permuter-103079216306",
    "readable": false
   },
-  "func_8006CE94": {
+  "playSynFx": {
    "vram": 2147929748,
    "matched_by": "permuter-103079216307",
    "readable": false
@@ -16802,7 +16785,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004E064",
+   "name": "updateFadingFollower",
    "vram": 2147803236,
    "size": 128,
    "status": "open"
@@ -18614,7 +18597,7 @@
    "status": "open"
   },
   {
-   "name": "func_80065E34",
+   "name": "processAudioEvent",
    "vram": 2147900980,
    "size": 128,
    "status": "open"
@@ -18758,7 +18741,7 @@
    "status": "open"
   },
   {
-   "name": "func_80067C28",
+   "name": "updateVoiceFlags",
    "vram": 2147908648,
    "size": 84,
    "status": "open"
@@ -19448,7 +19431,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006CE94",
+   "name": "playSynFx",
    "vram": 2147929748,
    "size": 92,
    "status": "open"
@@ -22492,6 +22475,12 @@
    "kind": "func"
   },
   {
+   "name": "updateFadingFollower",
+   "address": 2147803236,
+   "size": 128,
+   "kind": "func"
+  },
+  {
    "name": "initPulseObject",
    "address": 2147803480,
    "size": 132,
@@ -23674,6 +23663,12 @@
    "kind": "func"
   },
   {
+   "name": "processAudioEvent",
+   "address": 2147900980,
+   "size": 128,
+   "kind": "func"
+  },
+  {
    "name": "enqueueAudioEvent",
    "address": 2147901108,
    "size": 152,
@@ -23785,6 +23780,12 @@
    "name": "startSeqBank",
    "address": 2147908028,
    "size": 620,
+   "kind": "func"
+  },
+  {
+   "name": "updateVoiceFlags",
+   "address": 2147908648,
+   "size": 84,
    "kind": "func"
   },
   {
@@ -24169,6 +24170,12 @@
    "name": "loadSynFxParams",
    "address": 2147928852,
    "size": 736,
+   "kind": "func"
+  },
+  {
+   "name": "playSynFx",
+   "address": 2147929748,
+   "size": 92,
    "kind": "func"
   },
   {

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK startFragmentBurst();                            /* extern */
 M2C_UNK updateLaserBeam();                            /* extern */
-M2C_UNK func_8004E064();                            /* extern */
+M2C_UNK updateFadingFollower();                            /* extern */
 
 void func_8004E0E4(void *arg0) {
     u8 temp_v1;
@@ -28,7 +28,7 @@ void func_8004E0E4(void *arg0) {
         updateLaserBeam();
         return;
     case 2:
-        func_8004E064();
+        updateFadingFollower();
         return;
     }
 }

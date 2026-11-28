@@ -1947,7 +1947,7 @@
   "score_after": 295
  },
  {
-  "function": "func_8004E064",
+  "function": "updateFadingFollower",
   "text": "Small-model attempt at func_8004E064: 12 tries.\n  best 210 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 505 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 600 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 720 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 210 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 26a836f37e20ae6f09f7 (not applied).\n12 tries, no match. Best own-profile score 505 (try 7: the increment of 0x34 moved first in the saved C). Remaining diffs: the target loads 0x34 before 0x3C and reloads the global pointer (lui after the sb stores) for each halfword copy; the compiler keeps the lui earlier and the halfword copies swap order, which costs points under own. Twin profile best 250 (attempt 4: halfword order swapped).",
   "by": "manual-436f7c65a3f64d94",
   "created_at": 1795776439.019823,
@@ -1955,7 +1955,7 @@
   "score_after": 275
  },
  {
-  "function": "func_8004E064",
+  "function": "updateFadingFollower",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8004E064: 12 tries.\n  best 210 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 505 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 600 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  best 720 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nNear-miss 210 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 26a836f37e20ae6f09f7 (not applied).\n12 tries, no match. Best own-profile score 505 (try 7: the increment of 0x34 moved first in the saved C). Remaining diffs: the target loads 0x34 before 0x3C and reloads the global pointer (lui after the sb stores) for each halfword copy; the compiler keeps the lui earlier and the halfword copies swap order, which costs points under own. Twin profile best 250 (attempt 4: halfword order swapped).",
   "by": "manual-436f7c65a3f64d94",
   "created_at": 1795776441.761937,

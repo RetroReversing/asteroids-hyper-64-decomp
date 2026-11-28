@@ -2279,7 +2279,7 @@
 <g><title>updateLaserBeam: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004E064: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateFadingFollower: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004E0E4: {&#x27;matched&#x27;: 1}</title>
@@ -3182,7 +3182,7 @@
 <g><title>func_80065DD0: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80065E34: {&#x27;matched&#x27;: 1}</title>
+<g><title>processAudioEvent: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>enqueueAudioEvent: {&#x27;matched&#x27;: 1}</title>
@@ -3254,7 +3254,7 @@
 <g><title>startSeqBank: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80067C28: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateVoiceFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80067C7C: {&#x27;matched&#x27;: 1}</title>
@@ -3599,7 +3599,7 @@
 <g><title>func_8006CE50: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006CE94: {&#x27;matched&#x27;: 1}</title>
+<g><title>playSynFx: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initDmaPool: {&#x27;matched&#x27;: 1}</title>

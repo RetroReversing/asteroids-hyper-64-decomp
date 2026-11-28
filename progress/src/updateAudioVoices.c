@@ -1,5 +1,5 @@
 s32 alSynStopVoice(s32 *, s32);
-s32 func_80065E34(s32);
+s32 processAudioEvent(s32);
 s32 stepChannelSequence(s32 *, s32);
 s32 restartChannelVoice(s32 *, s32);
 s32 updateVoiceVolumePan(s32 *, s32);
@@ -38,7 +38,7 @@ inline static int inline_fn(int arg0)
   {
     do
     {
-      func_80065E34(gAudioEventQueue + (gAudioEventHead * 8));
+      processAudioEvent(gAudioEventQueue + (gAudioEventHead * 8));
       nextEventHead = gAudioEventHead + 1;
       gAudioEventHead = nextEventHead;
       if (nextEventHead == gAudioEventCapacity)
