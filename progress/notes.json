@@ -2780,14 +2780,6 @@
   "score_after": 0
  },
  {
-  "function": "func_80058D60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed by accident while repairing func_8006D1AC; not worked on.",
-  "by": "claude-haiku-34",
-  "created_at": 1795791494.5799592,
-  "score_before": 310,
-  "score_after": 310
- },
- {
   "function": "dmaCacheGet",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried make_readable and polish; both need a descriptive name first. rename_symbol to dmaCacheGet and dmaBlockGet is rejected (\"compiles but no longer matches\"). Root cause is the earlier global rename regression (D_800FD920/D_800FD924 -> dmaCacheUsed/dmaCacheFree), so this function cannot be made readable until those globals are restored.\n\n[Released without compiling it once; notes not checked by a compile.] Still blocked by the global rename regression (see previous release). claim_readable returned this same function again, so I stopped rather than loop.",
   "by": "claude-haiku-34",
@@ -3422,5 +3414,13 @@
   "score_before": 28245,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:d0cd54b97379e0f1e4abc82a524d8b721006fcfa9ed68768e0ba2f7417461b63"
+ },
+ {
+  "function": "func_80058D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed by accident while repairing func_8006D1AC; not worked on.",
+  "by": "claude-haiku-34",
+  "created_at": 1795791494.5799592,
+  "score_before": 310,
+  "score_after": 310
  }
 ]
