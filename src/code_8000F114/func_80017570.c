@@ -1,17 +1,17 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 extern s32 sStateCounter;
 extern s32 D_8006DFA0;
-extern u16 D_8006DFAC;
+extern u16 sPadIndex;
 extern u8 D_8006E080[];
 extern u8 D_8006EA04;
 extern s32 D_80072800;
-extern u32 D_800F1100[];
+extern u32 sPadButtons[];
 
 static inline s32 held(s32 mask) {
-    return (D_800F1100[D_8006DFAC] & mask) != 0;
+    return (sPadButtons[sPadIndex] & mask) != 0;
 }
-s32 func_80017570(void) {
+/* Returns nonzero while the alternate action button (R) is held for the current player, using pad input or the per-player flag array as isActionHeld does; returns 0 when D_80072800 is set. */ s32 func_80017570(void) {
     if (D_80072800 != 0) {
         return 0;
     }
@@ -20,3 +20,4 @@ s32 func_80017570(void) {
     }
     return sStateCounter > 0 ? D_8006E080[D_8006EA04] != 0 : 0;
 }
+

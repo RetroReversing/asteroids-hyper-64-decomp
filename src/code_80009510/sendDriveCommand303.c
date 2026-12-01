@@ -1,15 +1,15 @@
-#include "common.h"
-
-extern s32 D_8006DE24;
-extern u8 D_80084D80[];
-extern u8 D_80084F50[];
-s32 func_8000A6B4(void);
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
+extern s32 sServiceState;
+extern u8 sServiceMsgQueue[];
+extern u8 sServiceReplyQueue[];
+s32 nameLengthWithNul(void);
 void osSendMesg(void *, void *, s32);
 void osRecvMesg(void *, void *, s32);
-s32 func_80009510(void);
-void func_80009C5C(u32, s32, s32);
+s32 disableInterrupts(void);
+void storeBytes(u32, s32, s32);
 s32 func_8000A7BC(s32, s32, s32, s32);
-void func_80009544(s32);
+void restoreInterrupts(s32);
 
 typedef struct {
     s32 src;
@@ -30,8 +30,8 @@ s32 sendDriveCommand303(s32 src, s32 dst) {
     s32 handle;
     s32 savedMask;
 
-    handle = func_8000A6B4();
-    if (D_8006DE24 == 2) {
+    handle = nameLengthWithNul();
+    if (sServiceState == 2) {
         msg.src = src;
         msg.handle = handle;
         msg.type = 1;
@@ -39,20 +39,20 @@ s32 sendDriveCommand303(s32 src, s32 dst) {
         msg.handle2 = handle;
         msg.dst = dst;
         msg.unk18 = 0;
-        msg.reply = D_80084F50;
-        osSendMesg(D_80084D80, &msg, 1);
-        osRecvMesg(D_80084F50, &result, 1);
+        msg.reply = sServiceReplyQueue;
+        osSendMesg(sServiceMsgQueue, &msg, 1);
+        osRecvMesg(sServiceReplyQueue, &result, 1);
         if (result & 0x8000) {
             result |= 0xFFFF0000;
         }
     } else {
-        savedMask = func_80009510();
-        func_80009C5C(0xB1FF0000, src, handle);
+        savedMask = disableInterrupts();
+        storeBytes(0xB1FF0000, src, handle);
         result = func_8000A7BC(0x303, handle, dst, 0);
         if (result & 0x8000) {
             result |= 0xFFFF0000;
         }
-        func_80009544(savedMask);
+        restoreInterrupts(savedMask);
     }
     return result;
 }

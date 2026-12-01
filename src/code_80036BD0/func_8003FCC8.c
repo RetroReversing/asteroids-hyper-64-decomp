@@ -1,5 +1,5 @@
-#include "common_local_source_103079215605.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,30 +21,31 @@ extern u32 D_80075E20;
 extern M2C_UNK sEnemyCounts;
 extern u32 sLevelIndex;
 
-void func_8003FCC8(void *arg0) {
-    u16 temp_v1;
+/* Counts down an enemy's respawn delay on levels below 14, then reactivates it at the screen edge or with a random heading once the enemy-count limits allow, and plays the respawn sound. */ void func_8003FCC8(void *enemy) {
+    u16 respawnTimer;
 
     if ((u32) sLevelIndex < 0xEU) {
-        temp_v1 = M2C_FIELD(arg0, u16 *, 0x68);
-        if (temp_v1 < (u16) M2C_FIELD(arg0, u16 *, 0x66)) {
-            M2C_FIELD(arg0, u16 *, 0x68) = (u16) (temp_v1 + 1);
+        respawnTimer = M2C_FIELD(enemy, u16 *, 0x68);
+        if (respawnTimer < (u16) M2C_FIELD(enemy, u16 *, 0x66)) {
+            M2C_FIELD(enemy, u16 *, 0x68) = (u16) (respawnTimer + 1);
             return;
         }
-        if ((u8) M2C_FIELD(&sEnemyCounts, u8 *, 0) <= (u8) M2C_FIELD(arg0, u8 *, 0x7C) && (u8) M2C_FIELD(&sEnemyCounts, u8 *, 1) <= (u8) M2C_FIELD(arg0, u8 *, 0x7D) && (u8) M2C_FIELD(&sEnemyCounts, u8 *, 2) <= (u8) M2C_FIELD(arg0, u8 *, 0x7E) && (u32) D_80075E20 <= (u8) M2C_FIELD(arg0, u8 *, 0x7D)) {
-            M2C_FIELD(arg0, s16 *, 0x6A) = 0x29;
-            M2C_FIELD(arg0, s8 *, 0x78) = 1;
-            if (M2C_FIELD(arg0, s32 *, 0x5C) == 0) {
-                M2C_FIELD(arg0, s16 *, 0) = -0x4E20;
-                M2C_FIELD(arg0, s32 *, 0x20) = 0x1000;
+        if ((u8) M2C_FIELD(&sEnemyCounts, u8 *, 0) <= (u8) M2C_FIELD(enemy, u8 *, 0x7C) && (u8) M2C_FIELD(&sEnemyCounts, u8 *, 1) <= (u8) M2C_FIELD(enemy, u8 *, 0x7D) && (u8) M2C_FIELD(&sEnemyCounts, u8 *, 2) <= (u8) M2C_FIELD(enemy, u8 *, 0x7E) && (u32) D_80075E20 <= (u8) M2C_FIELD(enemy, u8 *, 0x7D)) {
+            M2C_FIELD(enemy, s16 *, 0x6A) = 0x29;
+            M2C_FIELD(enemy, s8 *, 0x78) = 1;
+            if (M2C_FIELD(enemy, s32 *, 0x5C) == 0) {
+                M2C_FIELD(enemy, s16 *, 0) = -0x4E20;
+                M2C_FIELD(enemy, s32 *, 0x20) = 0x1000;
             } else {
-                setRandomHeadingVelocity(arg0, &sEnemyCounts);
-                respawnOnOpenEdge(arg0);
-                M2C_FIELD(arg0, s32 *, 0x38) = (s32) M2C_FIELD(arg0, s16 *, 0);
+                setRandomHeadingVelocity(enemy, &sEnemyCounts);
+                respawnOnOpenEdge(enemy);
+                M2C_FIELD(enemy, s32 *, 0x38) = (s32) M2C_FIELD(enemy, s16 *, 0);
             }
-            if (M2C_FIELD(arg0, s32 *, 0x38) == 0) {
-                M2C_FIELD(arg0, s32 *, 0x38) = 0x40;
+            if (M2C_FIELD(enemy, s32 *, 0x38) == 0) {
+                M2C_FIELD(enemy, s32 *, 0x38) = 0x40;
             }
             playSoundEffect(0x2C);
         }
     }
 }
+

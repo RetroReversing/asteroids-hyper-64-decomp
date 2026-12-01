@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 s16 angleSin(s16);
 s32 angleCos(s16);
 s32 vectorToAngle(s32, s32);
@@ -43,3 +43,4 @@ typedef struct {
     distance >>= 12;
     obj->y = distance;
 }
+

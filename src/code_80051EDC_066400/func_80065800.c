@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to func_800877F0 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007D550 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80095FB0 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
@@ -47,3 +47,4 @@ extern E8D72C *gAudioVoices;
     }
     return matchCount;
 }
+

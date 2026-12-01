@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct { u8 b[42]; } Anim3430C;
 extern Anim3430C sColorEnvelope;
 
@@ -22,3 +22,4 @@ extern Anim3430C sColorEnvelope;
         entity[0x71] = brightness;
     }
 }
+

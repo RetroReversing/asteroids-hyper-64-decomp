@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80034EA0(void *);                      /* extern */
+M2C_UNK spawnDebrisSpark(void *);                      /* extern */
 M2C_UNK applyVelocity();                            /* extern */
 
 void func_8003504C(void *arg0) {
     applyVelocity();
-    func_80034EA0(arg0);
+    spawnDebrisSpark(arg0);
     if (M2C_FIELD(arg0, s16 *, 0) >= 0x55F1) {
         M2C_FIELD(arg0, s16 *, 0x10) = 0xCCC;
         M2C_FIELD(arg0, s16 *, 0xE) = 0xCCC;
@@ -29,3 +29,4 @@ void func_8003504C(void *arg0) {
         M2C_FIELD(arg0, s8 *, 0x78) = 1;
     }
 }
+

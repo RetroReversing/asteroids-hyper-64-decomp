@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,40 +22,41 @@ void *allocEntity();                              /* extern */
 M2C_UNK releaseEntity(void *);                      /* extern */
 s32 nextRandom();                                /* extern */
 
-void updateEdgeSpawnFragment(void *arg0) {
-    s32 var_s0;
-    s8 temp_v0_2;
-    void *temp_v0;
+/* Moves an edge-spawned fragment each frame; when its trigger flag is set it plays a sound and spawns a child, otherwise it releases the fragment once it leaves the world bounds. */ void updateEdgeSpawnFragment(void *fragment) {
+    s32 outOfBounds;
+    s8 shade;
+    void *child;
 
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, const s32 *, 0x1C) + 0x51);
+    M2C_FIELD(fragment, s32 *, 0x1C) = (s32) (M2C_FIELD(fragment, const s32 *, 0x1C) + 0x51);
     applyVelocity();
-    if (M2C_FIELD(arg0, const u8 *, 0x76) != 0) {
+    if (M2C_FIELD(fragment, const u8 *, 0x76) != 0) {
         playSoundEffect(0x84);
-        temp_v0 = allocEntity();
-        if (temp_v0 != NULL) {
-            u16 temp_v1;
-            M2C_FIELD(temp_v0, u16 *, 0) = (u16) M2C_FIELD(arg0, const u16 *, 0);
-            temp_v1 = (u16) M2C_FIELD(arg0, const u16 *, 2);
-            M2C_FIELD(temp_v0, s32 *, 0x80) = 0x25A;
-            M2C_FIELD(temp_v0, u16 *, 2) = temp_v1;
-            M2C_FIELD(temp_v0, s32 *, 0x38) = (s32) ((nextRandom() & 1) * 0x10);
-            M2C_FIELD(temp_v0, s16 *, 0x6A) = 0xFE;
-            M2C_FIELD(temp_v0, s32 *, 0x34) = 0;
-            M2C_FIELD(temp_v0, u8 *, 0x77) = (u8) M2C_FIELD(temp_v0, const u8 *, 0x3B);
-            temp_v0_2 = (nextRandom() >> 0xA) + 0x40;
-            M2C_FIELD(temp_v0, s8 *, 0x73) = temp_v0_2;
-            M2C_FIELD(temp_v0, s8 *, 0x72) = temp_v0_2;
-            M2C_FIELD(temp_v0, s8 *, 0x71) = temp_v0_2;
-            M2C_FIELD(temp_v0, s8 *, 0x74) = 2;
+        child = allocEntity();
+        if (child != NULL) {
+            u16 posY;
+            M2C_FIELD(child, u16 *, 0) = (u16) M2C_FIELD(fragment, const u16 *, 0);
+            posY = (u16) M2C_FIELD(fragment, const u16 *, 2);
+            M2C_FIELD(child, s32 *, 0x80) = 0x25A;
+            M2C_FIELD(child, u16 *, 2) = posY;
+            M2C_FIELD(child, s32 *, 0x38) = (s32) ((nextRandom() & 1) * 0x10);
+            M2C_FIELD(child, s16 *, 0x6A) = 0xFE;
+            M2C_FIELD(child, s32 *, 0x34) = 0;
+            M2C_FIELD(child, u8 *, 0x77) = (u8) M2C_FIELD(child, const u8 *, 0x3B);
+            shade = (nextRandom() >> 0xA) + 0x40;
+            M2C_FIELD(child, s8 *, 0x73) = shade;
+            M2C_FIELD(child, s8 *, 0x72) = shade;
+            M2C_FIELD(child, s8 *, 0x71) = shade;
+            M2C_FIELD(child, s8 *, 0x74) = 2;
         }
         goto block_7;
     }
-    var_s0 = 0;
-    if ((absS32((s16) M2C_FIELD(arg0, const u16 *, 0)) >= 0x4E21) || (absS32((s16) M2C_FIELD(arg0, const u16 *, 2)) >= 0x4E21)) {
-        var_s0 = 1;
+    outOfBounds = 0;
+    if ((absS32((s16) M2C_FIELD(fragment, const u16 *, 0)) >= 0x4E21) || (absS32((s16) M2C_FIELD(fragment, const u16 *, 2)) >= 0x4E21)) {
+        outOfBounds = 1;
     }
-    if (var_s0 != 0) {
+    if (outOfBounds != 0) {
 block_7:
-        releaseEntity(arg0);
+        releaseEntity(fragment);
     }
 }
+

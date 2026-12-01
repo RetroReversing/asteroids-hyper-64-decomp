@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,14 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80081FB0;
+extern void *sRunningThread;
 
 s32 func_800628C0(void *arg0) {
     void *var_a0;
 
     var_a0 = arg0;
     if (var_a0 == NULL) {
-        var_a0 = D_80081FB0;
+        var_a0 = sRunningThread;
     }
     return M2C_FIELD(var_a0, s32 *, 4);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* Partial candidate from function #98784249633 in project #23; rechecked locally. */
 /* adapted from similar verified C in seqHandleChannelCommand in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct {
@@ -23,32 +23,33 @@ typedef struct {
     s16 hB0;
 } Obj;
 
-s32 func_80067814(s32, s32, s32, s32, s32);
+s32 allocSeqSlotVoice(s32, s32, s32, s32, s32);
 extern s32 gAudioVoiceCount;
 extern Rec *gAudioVoices;
 
-/* Reads a variable-length value from the sequence script, evaluates it, and copies the sequence's i44/i7C fields into any voice channel whose id matches the result. Returns the advanced script pointer. */ u8 *func_80068484(Obj *seq, u8 *script) {
-    s32 value;
-    s32 channelId;
-    s32 voiceIdx;
+/* Reads a slot index from the sequence script, allocates a voice for it, and copies the sequence's i44/i7C into every channel with that voice id. */ /* Reads a variable-length value from the sequence script, evaluates it, and copies the sequence's i44/i7C fields into any voice channel whose id matches the result. Returns the advanced script pointer. */ u8 *func_80068484(Obj *seqObj, u8 *scriptPos) {
+    s32 slotIndex;
+    s32 voiceId;
+    s32 i;
     s32 unusedCount;
-    Rec *channel;
+    Rec *voice;
 
-    value = *script++;
-    if (value >= 0x80) {
-        value = ((value & 0x7F) << 8) + *script++;
+    slotIndex = *scriptPos++;
+    if (slotIndex >= 0x80) {
+        slotIndex = ((slotIndex & 0x7F) << 8) + *scriptPos++;
     }
-    seq->depth48++;
-    channelId = func_80067814(seq->i78, value, seq->h9E, seq->hB0, seq->depth48);
-    seq->depth48--;
-    if (channelId != 0) {
-        channel = gAudioVoices;
-        for (voiceIdx = 0; voiceIdx < gAudioVoiceCount; voiceIdx++, channel++) {
-            if (channel->i44 == channelId) {
-                channel->i44 = seq->i44;
-                channel->i7C = seq->i7C;
+    seqObj->depth48++;
+    voiceId = allocSeqSlotVoice(seqObj->i78, slotIndex, seqObj->h9E, seqObj->hB0, seqObj->depth48);
+    seqObj->depth48--;
+    if (voiceId != 0) {
+        voice = gAudioVoices;
+        for (i = 0; i < gAudioVoiceCount; i++, voice++) {
+            if (voice->i44 == voiceId) {
+                voice->i44 = seqObj->i44;
+                voice->i7C = seqObj->i7C;
             }
         }
     }
-    return script;
+    return scriptPos;
 }
+

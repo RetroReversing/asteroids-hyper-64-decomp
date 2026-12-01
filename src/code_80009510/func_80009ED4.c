@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80300CF4 in All Star Baseball 99 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8000C394 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
 /* identical to piFillBytes in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -17,28 +17,28 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 void storeWord(u8 *, u32);
-void func_80009B74(u8 *, u8);
+void storeByteAt(u8 *, u8);
 
 /* Fills n bytes at dst with value c. Unaligned head and tail bytes go through
- * func_80009B74; the aligned middle is written a word at a time with storeWord. */
-void func_80009ED4(u8 *dst, u8 value, u32 count) {
-    u32 word;
+ * storeByteAt; the aligned middle is written a word at a time with storeWord. */
+/* Fills remaining bytes at dest with fillByte: unaligned head and tail bytes go through storeByteAt, the aligned middle a word at a time via storeWord. */ void func_80009ED4(u8 *dest, u8 fillByte, u32 remaining) {
+    u32 fillWord;
 
-    while (count != 0 && ((u32) dst & 3) != 0) {
-        func_80009B74(dst++, value & 0xFF);
-        count--;
+    while (remaining != 0 && ((u32) dest & 3) != 0) {
+        storeByteAt(dest++, fillByte & 0xFF);
+        remaining--;
     }
-    if (count >= 4) {
-        {u32 t = value & 0xFF;
-        word = (t << 24) | (t << 16) | (t << 8) | t;}
+    if (remaining >= 4) {
+        {u32 byteValue = fillByte & 0xFF;
+        fillWord = (byteValue << 24) | (byteValue << 16) | (byteValue << 8) | byteValue;}
         do {
-            storeWord(dst, word);
-            count -= 4;
-            dst += 4;
-        } while (count >= 4);
+            storeWord(dest, fillWord);
+            remaining -= 4;
+            dest += 4;
+        } while (remaining >= 4);
     }
-    while (count != 0) {
-        func_80009B74(dst++, value & 0xFF);
-        count--;
+    while (remaining != 0) {
+        storeByteAt(dest++, fillByte & 0xFF);
+        remaining--;
     }
 }

@@ -1,5 +1,5 @@
-#include "common_local_source_103079215263.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,16 +18,17 @@ M2C_UNK updateWarningBeep(void *);                      /* extern */
 s16 angleSin(s16);                        /* extern */
 s16 angleCos(s16);                             /* extern */
 M2C_UNK applyVelocity(void *, s32);                 /* extern */
-M2C_UNK func_8004FD00(void *);                      /* extern */
+M2C_UNK wrapActorAngles(void *);                      /* extern */
 
-void func_80015D04(void *arg0) {
-    s32 temp_lo;
+/* Derives the actor's x/z velocity from its heading and speed, then applies motion, wraps angles, and updates the warning beep. */ void func_80015D04(void *actor) {
+    s32 moveSpeed;
     
-    temp_lo = angleCos(M2C_FIELD(arg0, s16 *, 0x1E)) * M2C_FIELD(arg0, s32 *, 0x34);
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) (temp_lo >> 0xB);
-    temp_lo = angleSin(M2C_FIELD(arg0, s16 *, 0x1E)) * M2C_FIELD(arg0, s32 *, 0x34);
-    M2C_FIELD(arg0, s32 *, 0x24) = (s32) ((s32) -temp_lo >> 0xB);
-    applyVelocity(arg0, temp_lo);
-    func_8004FD00(arg0);
-    updateWarningBeep(arg0);
+    moveSpeed = angleCos(M2C_FIELD(actor, s16 *, 0x1E)) * M2C_FIELD(actor, s32 *, 0x34);
+    M2C_FIELD(actor, s32 *, 0x20) = (s32) (moveSpeed >> 0xB);
+    moveSpeed = angleSin(M2C_FIELD(actor, s16 *, 0x1E)) * M2C_FIELD(actor, s32 *, 0x34);
+    M2C_FIELD(actor, s32 *, 0x24) = (s32) ((s32) -moveSpeed >> 0xB);
+    applyVelocity(actor, moveSpeed);
+    wrapActorAngles(actor);
+    updateWarningBeep(actor);
 }
+

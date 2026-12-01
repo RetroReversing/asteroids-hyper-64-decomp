@@ -1,29 +1,30 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct { u8 type; s32 data; } Slot;
-extern u32 D_8006DFE8;
-extern s32 D_8006DFEC;
-extern u32 D_8006DFF0;
-extern s32 D_8006DFF8;
+extern u32 sSlotCount;
+extern s32 sType4Count;
+extern u32 sType8Count;
+extern s32 sSlotBytes;
 extern Slot D_800FF8E0[];
 
-u32 func_8000F8EC(s32 data, s32 type) {
-    u32 index;
+/* Appends a load slot (kind and value) to sAssetSlots, counting 4- and 8-kind slots and their byte totals. Returns the slot index, or 0 when full. */ u32 func_8000F8EC(s32 data, s32 type) {
+    u32 slotIndex;
 
-    if (D_8006DFE8 >= 0x100) {
+    if (sSlotCount >= 0x100) {
         return 0;
     }
-    D_800FF8E0[D_8006DFE8].type = type;
-    D_800FF8E0[D_8006DFE8].data = data;
-    index = D_8006DFE8++;
+    D_800FF8E0[sSlotCount].type = type;
+    D_800FF8E0[sSlotCount].data = data;
+    slotIndex = sSlotCount++;
     if (type == 4) {
-        D_8006DFF8 += 0x20;
-        D_8006DFEC++;
+        sSlotBytes += 0x20;
+        sType4Count++;
     } else if (type == 8) {
-        D_8006DFF8 += 0x200;
-        if (++D_8006DFF0 >= 0x54) {
+        sSlotBytes += 0x200;
+        if (++sType8Count >= 0x54) {
             return 0;
         }
     }
-    return index;
+    return slotIndex;
 }
+

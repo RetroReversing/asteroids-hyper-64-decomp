@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to osVirtualToPhysical in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osVirtualToPhysical in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osVirtualToPhysical in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -19,3 +19,4 @@ s32 osVirtualToPhysical(s32 vaddr)
   }
   return vaddr & 0x1FFFFFFF;
 }
+

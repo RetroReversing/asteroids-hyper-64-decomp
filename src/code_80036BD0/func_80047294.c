@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,34 +15,35 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_800374BC();                            /* extern */
-M2C_UNK func_80046950();                            /* extern */
+M2C_UNK setSoundPageMatrices();                            /* extern */
 M2C_UNK hiscore_refresh_all();                            /* extern */
-M2C_UNK func_80047134();                            /* extern */
+M2C_UNK loadBootAssets();                            /* extern */
 M2C_UNK func_8004723C();                            /* extern */
-M2C_UNK func_80048490();                            /* extern */
+M2C_UNK resetEffectPools();                            /* extern */
 M2C_UNK startPageSounds();                            /* extern */
 extern s32 D_8006DF60;
 extern s32 D_800728E4;
 extern s32 sSoundVolumes;
 extern u8 D_80078DD4;
-extern s32 D_80078DE4;
+extern s32 sParticleState;
 extern s32 D_80078E9C;
 
-void func_80047294(void) {
+/* Restarts the audio state for a new page: resets volumes and boot assets when the page flag is set, then starts the page sounds and matrices. */ void func_80047294(void) {
     func_8004723C();
     if (D_80078DD4 != 0) {
         sSoundVolumes = 0;
         if (D_8006DF60 == 0) {
             if (D_800728E4 == 0) {
                 func_800374BC();
-                func_80047134();
+                loadBootAssets();
                 hiscore_refresh_all();
             }
         }
         D_80078E9C = 0;
     }
-    func_80048490();
+    resetEffectPools();
     startPageSounds();
-    func_80046950();
-    D_80078DE4 = 1;
+    setSoundPageMatrices();
+    sParticleState = 1;
 }
+

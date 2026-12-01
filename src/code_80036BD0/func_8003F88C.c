@@ -1,5 +1,5 @@
-#include "common_local_source_103079215601.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,36 +17,36 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8003F88C(void *arg0) {
-    s32 temp_v1;
-    s8 temp_v1_2;
-    void *var_a1;
+/* Advances a chain segment's timer and frame, bounces it between two frame limits, and copies shade and heading from the chain's root entity. */ void func_8003F88C(void *segment) {
+    s32 phase;
+    s8 shade;
+    void *root;
 
-    if (M2C_FIELD(arg0, s32 *, 0x3C) == 0) {
-        M2C_FIELD(arg0, s32 *, 0x3C) = 1;
+    if (M2C_FIELD(segment, s32 *, 0x3C) == 0) {
+        M2C_FIELD(segment, s32 *, 0x3C) = 1;
     }
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x34) + M2C_FIELD(arg0, s32 *, 0x3C);
-    M2C_FIELD(arg0, s32 *, 0x34) = temp_v1;
-    M2C_FIELD(arg0, u16 *, 0x6A) = (u16) (M2C_FIELD(arg0, u16 *, 0x3A) + (temp_v1 >> 2));
-    if ((M2C_FIELD(arg0, s32 *, 0x38) + 4) < (s32) M2C_FIELD(arg0, u16 *, 0x6A)) {
-        M2C_FIELD(arg0, s32 *, 0x34) = 0x13;
-        M2C_FIELD(arg0, s32 *, 0x3C) = -1;
-        M2C_FIELD(arg0, u16 *, 0x6A) = (u16) (M2C_FIELD(arg0, u16 *, 0x3A) + 5);
+    phase = M2C_FIELD(segment, s32 *, 0x34) + M2C_FIELD(segment, s32 *, 0x3C);
+    M2C_FIELD(segment, s32 *, 0x34) = phase;
+    M2C_FIELD(segment, u16 *, 0x6A) = (u16) (M2C_FIELD(segment, u16 *, 0x3A) + (phase >> 2));
+    if ((M2C_FIELD(segment, s32 *, 0x38) + 4) < (s32) M2C_FIELD(segment, u16 *, 0x6A)) {
+        M2C_FIELD(segment, s32 *, 0x34) = 0x13;
+        M2C_FIELD(segment, s32 *, 0x3C) = -1;
+        M2C_FIELD(segment, u16 *, 0x6A) = (u16) (M2C_FIELD(segment, u16 *, 0x3A) + 5);
     }
-    if ((s32) M2C_FIELD(arg0, u16 *, 0x6A) < M2C_FIELD(arg0, s32 *, 0x38)) {
-        M2C_FIELD(arg0, s32 *, 0x34) = 0;
-        M2C_FIELD(arg0, s32 *, 0x3C) = 1;
-        M2C_FIELD(arg0, u16 *, 0x6A) = (u16) M2C_FIELD(arg0, u16 *, 0x3A);
+    if ((s32) M2C_FIELD(segment, u16 *, 0x6A) < M2C_FIELD(segment, s32 *, 0x38)) {
+        M2C_FIELD(segment, s32 *, 0x34) = 0;
+        M2C_FIELD(segment, s32 *, 0x3C) = 1;
+        M2C_FIELD(segment, u16 *, 0x6A) = (u16) M2C_FIELD(segment, u16 *, 0x3A);
     }
-    var_a1 = arg0;
-    if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
+    root = segment;
+    if (M2C_FIELD(segment, s32 *, 0x4C) != 0) {
         do {
-            var_a1 = M2C_FIELD(var_a1, M2C_UNK **, 0x4C);
-        } while (M2C_FIELD(var_a1, s32 *, 0x4C) != 0);
+            root = M2C_FIELD(root, M2C_UNK **, 0x4C);
+        } while (M2C_FIELD(root, s32 *, 0x4C) != 0);
     }
-    temp_v1_2 = -0x80 - (M2C_FIELD(var_a1, u8 *, 0x7B) * 0x10);
-    M2C_FIELD(arg0, s8 *, 0x73) = temp_v1_2;
-    M2C_FIELD(arg0, s8 *, 0x72) = temp_v1_2;
-    M2C_FIELD(arg0, s8 *, 0x71) = temp_v1_2;
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) M2C_FIELD(var_a1, s32 *, 0x1C);
+    shade = -0x80 - (M2C_FIELD(root, u8 *, 0x7B) * 0x10);
+    M2C_FIELD(segment, s8 *, 0x73) = shade;
+    M2C_FIELD(segment, s8 *, 0x72) = shade;
+    M2C_FIELD(segment, s8 *, 0x71) = shade;
+    M2C_FIELD(segment, s32 *, 0x1C) = (s32) M2C_FIELD(root, s32 *, 0x1C);
 }

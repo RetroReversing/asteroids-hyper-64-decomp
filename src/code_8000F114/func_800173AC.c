@@ -1,37 +1,37 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 extern s32 sStateCounter;
 extern s32 D_8006DFA0;
-extern u16 D_8006DFAC;
+extern u16 sPadIndex;
 extern u8 D_8006E080[];
 extern u8 D_8006EA03;
 extern u8 D_80071750;
-extern s32 D_8007FC94;
-extern u32 D_8007FCC4;
+extern s32 sFireCooldownActive;
+extern u32 sFireCooldownFrames;
 extern u32 sCooldownLimit;
-extern u32 D_800F1100[];
+extern u32 sPadButtons[];
 
 static inline s32 held(s32 mask) {
-    return (D_800F1100[D_8006DFAC] & mask) != 0;
+    return (sPadButtons[sPadIndex] & mask) != 0;
 }
-s32 func_800173AC(void) {
+/* Returns 1 when the fire button should shoot this frame; during a post-shot cooldown it returns 0 and counts the cooldown down. */ s32 func_800173AC(void) {
     if (sStateCounter <= 0) {
         return 0;
     }
     if (D_8006DFA0 != 0) {
-        if (D_8007FC94 != 0) {
-            D_8007FCC4++;
-            if (D_8007FCC4 >= sCooldownLimit) {
-                D_8007FC94 = 0;
+        if (sFireCooldownActive != 0) {
+            sFireCooldownFrames++;
+            if (sFireCooldownFrames >= sCooldownLimit) {
+                sFireCooldownActive = 0;
             }
             return 0;
         }
         return held(4);
     }
-    if (D_8007FC94 != 0) {
-        D_8007FCC4++;
-        if (D_8007FCC4 >= sCooldownLimit) {
-            D_8007FC94 = 0;
+    if (sFireCooldownActive != 0) {
+        sFireCooldownFrames++;
+        if (sFireCooldownFrames >= sCooldownLimit) {
+            sFireCooldownActive = 0;
         }
         return 0;
     }
@@ -42,3 +42,4 @@ s32 func_800173AC(void) {
     D_80071750 = 0;
     return 0;
 }
+

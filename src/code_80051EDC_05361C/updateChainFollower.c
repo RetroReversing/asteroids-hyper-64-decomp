@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -68,3 +68,4 @@ void updateSpinEffect(void *); /* matched callee */
         M2C_FIELD(obj, u16 *, 0x6A) = 0xFFFFU;
     }
 }
+

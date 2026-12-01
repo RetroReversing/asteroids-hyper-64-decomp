@@ -1,5 +1,5 @@
-#include "common_local_source_103079215791.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -13,10 +13,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8007F88C;
+extern void *sParticleCursor;
 
 void func_8004952C(void) {
-    void *p = D_8007F88C;
+    void *p = sParticleCursor;
     M2C_FIELD(p, u16 *, 0) = (u16) (M2C_FIELD(p, u16 *, 0) + ((s32) M2C_FIELD(p, s32 *, 8) >> 8));
     M2C_FIELD(p, u16 *, 2) = (u16) (M2C_FIELD(p, u16 *, 2) + ((s32) M2C_FIELD(p, s32 *, 0xC) >> 8));
 }
+

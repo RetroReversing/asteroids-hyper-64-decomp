@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,27 +14,28 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80049B38();                            /* extern */
-M2C_UNK func_80049D44();                            /* extern */
-M2C_UNK func_80049F7C();                            /* extern */
-M2C_UNK func_8004A310();                            /* extern */
+M2C_UNK updateSpawnPoint();                            /* extern */
+M2C_UNK updateExplosionSpark();                            /* extern */
+M2C_UNK updateKillScore();                            /* extern */
+M2C_UNK explodeEntity();                            /* extern */
 
-void func_8004A3C0(void *arg0) {
-    u8 temp_v1;
+/* Runs the update for an explosion-chain entity's current state (byte at +0x78): 0 spawns, 1 sparks, 2 scores the kill, 3 explodes. */ void func_8004A3C0(void *entity) {
+    u8 state;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    state = M2C_FIELD(entity, u8 *, 0x78);
+    switch (state) {                              /* irregular */
     case 0:
-        func_80049B38();
+        updateSpawnPoint();
         return;
     case 1:
-        func_80049D44();
+        updateExplosionSpark();
         return;
     case 2:
-        func_80049F7C();
+        updateKillScore();
         return;
     case 3:
-        func_8004A310();
+        explodeEntity();
         return;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_103079215321.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,3 +19,4 @@ extern s32 D_8006EA28;
 s32 func_80019FCC(void) {
     return D_8006EA28;
 }
+

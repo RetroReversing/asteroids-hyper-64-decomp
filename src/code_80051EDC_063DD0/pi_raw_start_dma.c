@@ -1,9 +1,9 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to func_80091FA0 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to pi_raw_start_dma in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to pi_raw_start_dma in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-extern s32 D_80000308;
+extern s32 osRomBase;
 extern s32 osVirtualToPhysical(void *);
 
 #define PI_DRAM_ADDR_REG (*(vu32 *)0xA4600000)
@@ -16,23 +16,24 @@ extern s32 osVirtualToPhysical(void *);
  * RAM address (physical) and the cart address (ROM base | cartAddr, 28 bits),
  * then the length minus one. direction 0 writes to the cart, 1 reads from it;
  * any other value returns -1. */
-s32 pi_raw_start_dma(s32 direction, s32 cartAddr, void *ramAddr, s32 length)
+/* Starts a raw cartridge DMA on the PI for a RAM buffer of length bytes; returns -1 for an invalid direction. */ s32 pi_raw_start_dma(s32 direction, s32 cartAddr, void *ramAddr, s32 length)
 {
-    vu32 *lenReg;
+    vu32 *lengthReg;
 
     while (PI_STATUS_REG & 3) {}
     PI_DRAM_ADDR_REG = osVirtualToPhysical(ramAddr);
-    PI_CART_ADDR_REG = (D_80000308 | cartAddr) & 0x1fffffff;
+    PI_CART_ADDR_REG = (osRomBase | cartAddr) & 0x1fffffff;
     switch (direction) {
     case 0:
-        lenReg = (vu32 *)PI_WR_LEN_REG;
+        lengthReg = (vu32 *)PI_WR_LEN_REG;
         break;
     case 1:
-        lenReg = (vu32 *)PI_RD_LEN_REG;
+        lengthReg = (vu32 *)PI_RD_LEN_REG;
         break;
     default:
         return -1;
     }
-    *lenReg = length - 1;
+    *lengthReg = length - 1;
     return 0;
 }
+

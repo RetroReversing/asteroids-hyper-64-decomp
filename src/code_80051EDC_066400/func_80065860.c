@@ -1,24 +1,24 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to func_80087850 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007D5B0 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80096010 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in setVoiceChannelsByOwner in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
-typedef struct E8D790 {
+typedef struct AudioVoice {
     u8 pad0[0x44];
-    s32 f44;
+    s32 ownerId;
     u8 pad48[0xB0 - 0x48];
-    s16 fB0;
+    s16 volume;
     u8 padB2[0xBE - 0xB2];
-    u8 fBE;
+    u8 dirty;
     u8 padBF[0x13C - 0xBF];
-} E8D790;
+} AudioVoice;
 extern s32 gAudioVoiceCount;
-extern E8D790 *gAudioVoices;
+extern AudioVoice *gAudioVoices;
 
-/* Sets the value of every voice channel owned by ownerId and marks those channels dirty. Returns how many channels matched. */
-s32 func_80065860(s32 ownerId, s16 value) {
-    E8D790 *channel;
+/* Sets the volume of every audio voice owned by ownerId and marks those voices dirty. Returns how many voices matched. */
+s32 func_80065860(s32 ownerId, s16 volume) {
+    AudioVoice *voice;
     s32 i;
     s32 count;
 
@@ -27,13 +27,14 @@ s32 func_80065860(s32 ownerId, s16 value) {
     }
     i = 0;
     count = 0;
-    channel = gAudioVoices;
-    for (; i < gAudioVoiceCount; i++, channel++) {
-        if (channel->f44 == ownerId) {
+    voice = gAudioVoices;
+    for (; i < gAudioVoiceCount; i++, voice++) {
+        if (voice->ownerId == ownerId) {
             count++;
-            channel->fB0 = value;
-            channel->fBE = 0xFF;
+            voice->volume = volume;
+            voice->dirty = 0xFF;
         }
     }
     return count;
 }
+

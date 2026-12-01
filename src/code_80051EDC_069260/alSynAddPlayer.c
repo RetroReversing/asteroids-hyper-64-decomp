@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to alSynAddPlayer in Shadowman (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynAddPlayer in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 func_8005EB60(s32);
@@ -14,3 +14,4 @@ void alSynAddPlayer(void *arg0, void *arg1) {
     *(void **)((char *)arg0 + 0) = arg1;
     func_8005EB60(temp_v0);
 }
+

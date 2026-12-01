@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to func_800BA790 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008C188 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003F4D0 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -23,3 +23,4 @@ extern M2C_UNK D_800FAE80;
 void func_8005B590(void) {
     osSendMesg(&D_800FAE80, 0, 0);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 u16 lookupActorValue(void *);
 s32 nextRandom(void);
 s16 angleSin(s16);
@@ -36,3 +36,4 @@ s16 vectorToAngle(s16, s16);
     *(s32 *)(debris + 0x24) = (angleSin(angle) * speed) >> 10;
     *(s16 *)(debris + 0xC) = *(s16 *)(debris + 0xE) = *(s16 *)(debris + 0x10) = 0xB33;
 }
+

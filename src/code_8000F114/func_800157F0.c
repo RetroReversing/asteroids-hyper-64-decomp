@@ -1,25 +1,26 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } GfxCmd;
 void guScale(void *, f32, f32, f32);
 void guMtxCatL(void *, void *, void *);
-extern u8 D_8006E908[];
-extern u8 D_8006E948[];
-extern s32 D_80071768;
-extern u8 *D_80091B98;
+extern u8 sModelViewMatrix[];
+extern u8 sViewMatrix[];
+extern s32 sSceneMatrixIndex;
+extern u8 *sSceneLights;
 
-GfxCmd *func_800157F0(GfxCmd *gdl, f32 *scale) {
-    void *m;
+/* Builds a scale matrix in the next scene matrix slot, emits a DL matrix-load command for it, and concatenates it with the view matrix. */ GfxCmd *func_800157F0(GfxCmd *gdl, f32 *scale) {
+    void *matrix;
 
-    guScale(D_80091B98 + ((D_80071768 << 6) + 0xB8), scale[0], scale[1], scale[2]);
+    guScale(sSceneLights + ((sSceneMatrixIndex << 6) + 0xB8), scale[0], scale[1], scale[2]);
     {
-        GfxCmd *_g = gdl++;
+        GfxCmd *cmd = gdl++;
 
-        _g->w0 = 0xDA380001;
-        m = D_80091B98 + ((D_80071768 << 6) + 0xB8);
-        _g->w1 = (u32) m + 0x80000000;
+        cmd->w0 = 0xDA380001;
+        matrix = sSceneLights + ((sSceneMatrixIndex << 6) + 0xB8);
+        cmd->w1 = (u32) matrix + 0x80000000;
     }
-    guMtxCatL(D_8006E948, m, D_8006E908);
-    D_80071768 += 1;
+    guMtxCatL(sViewMatrix, matrix, sModelViewMatrix);
+    sSceneMatrixIndex += 1;
     return gdl;
 }
+

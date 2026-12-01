@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to func_8007DA38 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80096498 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in findVoiceChannelValue in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
@@ -15,14 +15,14 @@ typedef struct {
 extern s32 gAudioVoiceCount;
 extern Ent *gAudioVoices;
 
-/* Returns the value of the voice channel with the given id (primary source, or fallback if primary is NULL), or 0 if none matches. */ s32 func_80065CE8(s32 id) {
-    s32 index;
+/* Returns the value of the voice channel with the given id, taken from its primary source or its fallback when the primary is NULL; returns 0 if no channel matches. */ /* Returns the value of the voice channel with the given id (primary source, or fallback if primary is NULL), or 0 if none matches. */ s32 func_80065CE8(s32 id) {
+    s32 i;
     Ent *channel;
     Inner *q;
 
     if (id != 0) {
         channel = gAudioVoices;
-        for (index = 0; index < gAudioVoiceCount; index++, channel++) {
+        for (i = 0; i < gAudioVoiceCount; i++, channel++) {
             if (channel->id == id) {
                 if (channel->a == NULL) {
                     return channel->b->val;
@@ -33,3 +33,4 @@ extern Ent *gAudioVoices;
     }
     return 0;
 }
+

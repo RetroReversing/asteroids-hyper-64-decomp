@@ -1,17 +1,17 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 extern s32 sStateCounter;
 extern s32 D_8006DF60;
 extern s32 D_8006DFA0;
-extern u16 D_8006DFAC;
+extern u16 sPadIndex;
 extern u8 D_8006E080[];
 extern u8 D_8006EA05;
-extern u32 D_800F1100[];
+extern u32 sPadButtons[];
 
 static inline s32 held(s32 mask) {
-    return (D_800F1100[D_8006DFAC] & mask) != 0;
+    return (sPadButtons[sPadIndex] & mask) != 0;
 }
-s32 func_800175EC(void) {
+/* Returns non-zero while player 1 is holding the bonus chain input; always 0 while the game state counter is idle or the chain lock is set. */ s32 func_800175EC(void) {
     if (sStateCounter <= 0 || D_8006DF60 != 0) {
         return 0;
     }
@@ -20,3 +20,4 @@ s32 func_800175EC(void) {
     }
     return D_8006E080[D_8006EA05] != 0;
 }
+

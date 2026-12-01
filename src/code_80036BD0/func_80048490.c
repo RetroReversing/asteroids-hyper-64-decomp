@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,13 +21,13 @@ extern s8 D_80075FA8;
 extern M2C_UNK *sEntityPool;
 extern M2C_UNK sSpriteSlotUsed;
 extern M2C_UNK sParticlePool;
-extern s32 D_8007FA38;
+extern s32 gActiveEffectCount;
 extern s32 D_8007FA3C;
 
-void func_80048490(void) {
+/* Clears the entity and particle pools and the effect counters when a new sound page starts. */ void func_80048490(void) {
     D_80075FA8 = 0;
     D_80075FA4 = 0;
-    D_8007FA38 = 0;
+    gActiveEffectCount = 0;
     D_8007FA3C = 0;
     M2C_FIELD(&sSpriteSlotUsed, s8 *, 0) = 0;
     M2C_FIELD(&sSpriteSlotUsed, s8 *, 1) = 0;
@@ -35,3 +35,4 @@ void func_80048490(void) {
     memSet(&sParticlePool, 0, 0x36B0);
     stopAllSounds();
 }
+

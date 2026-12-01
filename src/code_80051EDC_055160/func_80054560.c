@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,23 +14,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800545C8(void *);                      /* extern */
-M2C_UNK func_8005468C(void *);                      /* extern */
+M2C_UNK initDriftingActor(void *);                      /* extern */
+M2C_UNK updateScoringTarget(void *);                      /* extern */
 M2C_UNK func_800548A0(void *);                      /* extern */
 
-void func_80054560(void *arg0) {
-    u8 temp_v1;
+/* Runs the drifting actor's state step: mode 0 starts drift, mode 1 runs the scoring target update, and the flag at 0x80 triggers the follow-up. */ void func_80054560(void *actor) {
+    u8 mode;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    mode = M2C_FIELD(actor, u8 *, 0x78);
+    switch (mode) {                              /* irregular */
     case 0:
-        func_800545C8(arg0);
+        initDriftingActor(actor);
         break;
     case 1:
-        func_8005468C(arg0);
+        updateScoringTarget(actor);
         break;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x80) != 0) {
-        func_800548A0(arg0);
+    if (M2C_FIELD(actor, s32 *, 0x80) != 0) {
+        func_800548A0(actor);
     }
 }
+

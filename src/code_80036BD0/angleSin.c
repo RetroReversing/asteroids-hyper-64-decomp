@@ -1,5 +1,5 @@
-#include "common_local_source_103079215722.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,3 +21,4 @@ extern f64 D_80006C88;
 s16 angleSin(s16 arg0) {
     return (s16) (s32) (approxCos((f64) (f32) ((f64) (f32) arg0 * D_80006C80)) * D_80006C88);
 }
+

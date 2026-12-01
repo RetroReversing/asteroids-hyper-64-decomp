@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,32 +14,33 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80038754(void *);                      /* extern */
+M2C_UNK initEmitterHead(void *);                      /* extern */
 M2C_UNK updateEnemySpawner(void *);                      /* extern */
 M2C_UNK func_80038AE8(void *);                      /* extern */
 M2C_UNK func_80038B48(void *);                      /* extern */
 
-void func_80038B58(void *arg0) {
-    u8 temp_v0;
-    u8 temp_v1;
+/* Runs the emitter's update for its current state (0 init, 1 and 2 the two middle phases, 3 spawner update), then advances its countdown byte at 0x77 while it is nonzero. */ void func_80038B58(void *emitter) {
+    u8 timer;
+    u8 state;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    state = M2C_FIELD(emitter, u8 *, 0x78);
+    switch (state) {                              /* irregular */
     case 0:
-        func_80038754(arg0);
+        initEmitterHead(emitter);
         break;
     case 3:
-        updateEnemySpawner(arg0);
+        updateEnemySpawner(emitter);
         break;
     case 1:
-        func_80038AE8(arg0);
+        func_80038AE8(emitter);
         break;
     case 2:
-        func_80038B48(arg0);
+        func_80038B48(emitter);
         break;
     }
-    temp_v0 = M2C_FIELD(arg0, u8 *, 0x77);
-    if (temp_v0 != 0) {
-        M2C_FIELD(arg0, u8 *, 0x77) = (u8) (temp_v0 + 0x35);
+    timer = M2C_FIELD(emitter, u8 *, 0x77);
+    if (timer != 0) {
+        M2C_FIELD(emitter, u8 *, 0x77) = (u8) (timer + 0x35);
     }
 }
+

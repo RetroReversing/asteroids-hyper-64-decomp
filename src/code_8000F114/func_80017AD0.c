@@ -1,7 +1,7 @@
-#include "common.h"
-
-/* adapted from similar verified C in func_8001785C in Asteroids Hyper 64 (matched), with its names changed by decompdecomp */
-/* identical to func_800177EC (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
+/* adapted from similar verified C in isAltEntryReady in Asteroids Hyper 64 (matched), with its names changed by decompdecomp */
+/* identical to isEntryReady (matched), with its names changed by decompdecomp */
 extern s32 sStateCounter;
 extern u8 sAltEntryFlags[];
 extern u8 D_8006EA12;
@@ -22,3 +22,4 @@ s32 func_80017AD0(void) {
     }
     return sAltEntryFlags[D_8006EA12] != 0;
 }
+

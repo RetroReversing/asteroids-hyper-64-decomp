@@ -1,5 +1,5 @@
-#include "common_local_source_103079215469.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 s32 applyVelocity(void *);
 void *allocEntity(void);
 s32 releaseEntity(void *);
@@ -58,3 +58,4 @@ typedef struct
     releaseEntity(particle);
   }
 }
+

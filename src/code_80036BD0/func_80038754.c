@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 void *allocEntity(void);
 extern u16 sEmitterSerial;
 
@@ -22,40 +22,41 @@ typedef struct Ent {
     u8 f84;
 } Ent;
 
-void func_80038754(Ent *e) {
+/* Sets up an emitter entity with its serial and size, then allocates its child entities with their effect ids. */ void func_80038754(Ent *emitter) {
     u16 serial;
-    Ent *c;
+    Ent *child;
 
     serial = sEmitterSerial;
-    e->type = 3;
-    e->sub = 2;
-    e->sx = 0xCCC;
-    e->a75 = 0;
-    e->sy = 0xB33;
-    e->b = 0x80;
-    e->g = 0x80;
-    e->r = 0x80;
-    e->serial = serial;
-    e->id = serial;
-    c = allocEntity();
-    if (c != NULL) {
-        c->sx = 0xB33;
-        c->sy = 0xD99;
-        c->sx = 0xE66;
-        c->sy = 0x3666;
-        serial = e->serial + 0x21;
-        c->f80 = 0x3F2;
-        c->type = 1;
-        c->a75 = 0;
-        c->b = 0x40;
-        c->g = 0x40;
-        c->r = 0x40;
-        c->f84 = 1;
-        c->serial = serial;
+    emitter->type = 3;
+    emitter->sub = 2;
+    emitter->sx = 0xCCC;
+    emitter->a75 = 0;
+    emitter->sy = 0xB33;
+    emitter->b = 0x80;
+    emitter->g = 0x80;
+    emitter->r = 0x80;
+    emitter->serial = serial;
+    emitter->id = serial;
+    child = allocEntity();
+    if (child != NULL) {
+        child->sx = 0xB33;
+        child->sy = 0xD99;
+        child->sx = 0xE66;
+        child->sy = 0x3666;
+        serial = emitter->serial + 0x21;
+        child->f80 = 0x3F2;
+        child->type = 1;
+        child->a75 = 0;
+        child->b = 0x40;
+        child->g = 0x40;
+        child->r = 0x40;
+        child->f84 = 1;
+        child->serial = serial;
     }
-    c = allocEntity();
-    if (c != NULL) {
-        c->f80 = 0x3F6;
+    child = allocEntity();
+    if (child != NULL) {
+        child->f80 = 0x3F6;
     }
     allocEntity();
 }
+

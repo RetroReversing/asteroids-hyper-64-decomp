@@ -1,40 +1,41 @@
-#include "common.h"
-
-extern s32 D_80071FD0;
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
+extern s32 sSoundPageValue;
 extern s32 sSoundPage;
 
-void func_80021B1C(void) {
-    s32 page;
+/* Steps sSoundPage (1..6) to its next value in a fixed cycle and sets sSoundPageValue to match. */ void func_80021B1C(void) {
+    s32 currentPage;
     s32 v;
 
-    page = sSoundPage;
-    if (page == 1) {
+    currentPage = sSoundPage;
+    if (currentPage == 1) {
         sSoundPage = 6;
-        D_80071FD0 = 5;
+        sSoundPageValue = 5;
         return;
     }
-    if (page == 2) {
+    if (currentPage == 2) {
         sSoundPage = 1;
-        D_80071FD0 = 0;
+        sSoundPageValue = 0;
         return;
     }
-    if (page == 3) {
+    if (currentPage == 3) {
         sSoundPage = 2;
-        D_80071FD0 = 1;
+        sSoundPageValue = 1;
         return;
     }
-    if (page == 4) {
+    if (currentPage == 4) {
         sSoundPage = 3;
-        D_80071FD0 = 3;
+        sSoundPageValue = 3;
         return;
     }
-    if (page == 5) {
+    if (currentPage == 5) {
         sSoundPage = 4;
-        D_80071FD0 = 4;
+        sSoundPageValue = 4;
         return;
     }
-    if (page == 6) {
+    if (currentPage == 6) {
         sSoundPage = 5;
-        D_80071FD0 = 2;
+        sSoundPageValue = 2;
     }
 }
+

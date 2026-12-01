@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to func_80087664 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007D3C4 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80095E24 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
@@ -28,21 +28,22 @@ typedef struct E8D594 {
 extern s32 gAudioVoiceCount;
 extern E8D594 *gAudioVoices;
 
-/* Counts the voice channels that are in use and match the mask: bit 1 for channels whose f78 is set, bit 2 for the rest. */ s32 func_80065674(s32 mask) {
-    E8D594 *channel;
-    s32 index;
+/* Counts the in-use voices whose kind matches mask: bit 1 selects voices with a bank (f78 set), bit 2 selects the rest. */ /* Counts the in-use voices whose kind matches mask: bit 1 selects voices with a bank (f78 set), bit 2 selects the rest. */ /* Counts the voice channels that are in use and match the mask: bit 1 for channels whose f78 is set, bit 2 for the rest. */ s32 func_80065674(s32 mask) {
+    E8D594 *voice;
+    s32 voiceIndex;
     s32 count;
 
     count = 0;
-    index = 0;
-    channel = gAudioVoices;
-    for (; index < gAudioVoiceCount; index++, channel++) {
-        if (channel->f4 == 0) {
+    voiceIndex = 0;
+    voice = gAudioVoices;
+    for (; voiceIndex < gAudioVoiceCount; voiceIndex++, voice++) {
+        if (voice->f4 == 0) {
             continue;
         }
-        if (channel->f78 != 0 ? (mask & 1) : (mask & 2)) {
+        if (voice->f78 != 0 ? (mask & 1) : (mask & 2)) {
             count++;
         }
     }
     return count;
 }
+

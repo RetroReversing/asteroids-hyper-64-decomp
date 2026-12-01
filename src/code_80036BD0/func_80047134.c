@@ -1,26 +1,27 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct { char *p[139]; } Names47134;
-s32 func_80058D20(char *, char *);
-void func_8000E15C(char *, s32 *, s32);
-extern Names47134 D_800074D8;
-extern char D_800074D4[];
+s32 strCompare(char *, char *);
+void loadNamedAsset(char *, s32 *, s32);
+extern Names47134 sBootAssetNames;
+extern char sBootAssetEnd[];
 extern s32 D_8006DF60;
 extern u8 D_80075FCB, D_80078F04;
 
-void func_80047134(void) {
-    u16 i = 0;
-    Names47134 names = D_800074D8;
-    s32 handle;
+/* Loads each boot asset name until the END entry, then sets D_80078F04 from D_80075FCB. */ void func_80047134(void) {
+    u16 assetIndex = 0;
+    Names47134 bootNames = sBootAssetNames;
+    s32 loaded;
 
     if (D_8006DF60 == 0) {
-        while (func_80058D20(names.p[i], D_800074D4) != 0) {
-            if (i < 0x95) {
-                handle = 0;
-                func_8000E15C(names.p[i], &handle, 0);
+        while (strCompare(bootNames.p[assetIndex], sBootAssetEnd) != 0) {
+            if (assetIndex < 0x95) {
+                loaded = 0;
+                loadNamedAsset(bootNames.p[assetIndex], &loaded, 0);
             }
-            i++;
+            assetIndex++;
         }
     }
     D_80078F04 = D_80075FCB;
 }
+

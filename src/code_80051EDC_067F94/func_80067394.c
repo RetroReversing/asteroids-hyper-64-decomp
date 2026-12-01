@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,24 +14,25 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800FD8A4;
+extern s32 sRandomSeed;
 
-s32 func_80067394(s32 arg0) {
-    s32 temp_a1;
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 var_a2;
+/* Advances the sRandomSeed shift register eight steps, then returns a value in [0, max) scaled from the seed. */ s32 func_80067394(s32 max) {
+    s32 nextSeed;
+    s32 tapBits;
+    s32 feedback;
+    s32 step;
 
-    var_a2 = 0;
+    step = 0;
     do {
-        temp_a1 = D_800FD8A4 * 2;
-        temp_v0 = D_800FD8A4 & 0x48000000;
-        temp_v1 = (temp_v0 == 0x48000000) | (temp_v0 == 0x08000000);
-        D_800FD8A4 = temp_a1;
-        var_a2 += 1;
-        if (temp_v1 != 0) {
-            D_800FD8A4 = temp_a1 | 1;
+        nextSeed = sRandomSeed * 2;
+        tapBits = sRandomSeed & 0x48000000;
+        feedback = (tapBits == 0x48000000) | (tapBits == 0x08000000);
+        sRandomSeed = nextSeed;
+        step += 1;
+        if (feedback != 0) {
+            sRandomSeed = nextSeed | 1;
         }
-    } while (var_a2 < 8);
-    return (s32) ((f32) arg0 * (((f32) D_800FD8A4 / 65536.0f) / 65536.0f));
+    } while (step < 8);
+    return (s32) ((f32) max * (((f32) sRandomSeed / 65536.0f) / 65536.0f));
 }
+

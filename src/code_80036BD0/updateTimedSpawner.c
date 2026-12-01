@@ -1,5 +1,5 @@
-#include "common_local_source_103079215627.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 playSoundEffect(s16);
-void func_80040DE0(void *);
+void updateHeadingVelocity(void *);
 void spawnEffectFromEntity(void *);
-void func_8003DE64(void *, s32, s32, s32);
+void turnActorTowardTarget(void *, s32, s32, s32);
 s32 angleSin(s16);
 s32 angleCos(s16);
 void *allocEntity(void);
 extern s32 D_80075E20;
-extern s32 sActorUpdateParam;
+extern s32 gActorTarget;
 extern u8 sEnemyCounts[4];
 
 /* Per-frame update: emits an effect every 24 frames, and fires an aimed shot every 300 frames while any enemies are alive. */ void updateTimedSpawner(void *obj) {
@@ -29,8 +29,8 @@ extern u8 sEnemyCounts[4];
     s32 shotTimer;
     void *shot;
 
-    func_8003DE64(obj, 8, 0, sActorUpdateParam);
-    func_80040DE0(obj);
+    turnActorTowardTarget(obj, 8, 0, gActorTarget);
+    updateHeadingVelocity(obj);
     effectTimer = M2C_FIELD(obj, s32 *, 0x3C) + 1;
     M2C_FIELD(obj, s32 *, 0x3C) = effectTimer;
     if (effectTimer >= 0x18) {
@@ -53,3 +53,4 @@ extern u8 sEnemyCounts[4];
         M2C_FIELD(obj, s32 *, 0x40) = 0;
     }
 }
+

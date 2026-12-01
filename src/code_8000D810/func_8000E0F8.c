@@ -1,5 +1,5 @@
-#include "common_local_source_103079215167.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,21 +17,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000E0F8(u8 *arg0, void *arg1) {
-    u32 temp_lo;
-    u32 var_t0;
-    u8 *var_a3;
-    u8 temp_v0;
+/* Swaps the high and low nibble of each byte in the buffer when the asset format is 4 (for example, 4-bit texture data). The byte count is half the width times the height. */ void func_8000E0F8(u8 *buf, void *info) {
+    u32 byteCount;
+    u32 index;
+    u8 *cursor;
+    u8 value;
 
-    temp_lo = ((u8) M2C_FIELD(arg1, u8 *, 0xC) >> 1) * M2C_FIELD(arg1, u8 *, 0xD);
-    var_a3 = arg0;
-    var_t0 = 0;
-    if ((M2C_FIELD(arg1, u8 *, 0xE) == 4) && (var_t0 < temp_lo)) {
+    byteCount = ((u8) M2C_FIELD(info, u8 *, 0xC) >> 1) * M2C_FIELD(info, u8 *, 0xD);
+    cursor = buf;
+    index = 0;
+    if ((M2C_FIELD(info, u8 *, 0xE) == 4) && (index < byteCount)) {
         do {
-            temp_v0 = *var_a3;
-            var_t0 += 1;
-            *var_a3 = (temp_v0 >> 4) + ((temp_v0 * 0x10) & ~0xF);
-            var_a3 += 1;
-        } while (var_t0 < temp_lo);
+            value = *cursor;
+            index += 1;
+            *cursor = (value >> 4) + ((value * 0x10) & ~0xF);
+            cursor += 1;
+        } while (index < byteCount);
     }
 }

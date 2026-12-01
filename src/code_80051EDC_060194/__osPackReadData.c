@@ -1,9 +1,9 @@
-#include "common.h"
-
-/* identical to __osPackReadData in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPackReadData in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-extern char D_800F9BD0[];
-extern u8 D_800FAE1C;
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
+/* identical to packContReadData in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to packContReadData in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+extern char gContPifBuffer[];
+extern u8 gNumControllers;
 
 typedef struct {
     u8 b[6];
@@ -12,39 +12,40 @@ typedef struct {
 
 /* Clears the 15 slot words at the request buffer, then writes one 8-byte read-request
  * packet (0xFF, 1, 4, 1, 0xFFFF, 0xFF, 0xFF) for each controller and ends the list with 0xFE. */
-void __osPackReadData(void)
+/* Clears the PIF request buffer, then writes one 8-byte controller read-request packet per connected pad, ending the list with 0xFE. */ void __osPackReadData(void)
 {
-    Buf8 pat;
-    register s32 i;
-    s32 n;
-    s32 *slot;
-    u8 *dst;
+    Buf8 readPacket;
+    register s32 index;
+    s32 unused;
+    s32 *slotWord;
+    u8 *outPacket;
     u8 count;
 
-    dst = (u8 *)(D_800F9BD0 + 0x1250);
-    i = 0xE;
-    slot = (s32 *)(dst + 0x38);
+    outPacket = (u8 *)(gContPifBuffer + 0x1250);
+    index = 0xE;
+    slotWord = (s32 *)(outPacket + 0x38);
     do {
-        *slot = 0;
-        i -= 1;
-        slot -= 1;
-    } while (i >= 0);
+        *slotWord = 0;
+        index -= 1;
+        slotWord -= 1;
+    } while (index >= 0);
 
-    count = D_800FAE1C;
-    n = 0;
-    *(s32 *)(D_800F9BD0 + 0x128C) = 1;
+    count = gNumControllers;
+    unused = 0;
+    *(s32 *)(gContPifBuffer + 0x128C) = 1;
 
-    pat.b[0] = 0xFF;
-    pat.b[1] = 1;
-    pat.b[2] = 4;
-    *(u16 *)&pat.b[4] = 0xFFFF;
-    pat.b[3] = 1;
-    pat.tail[0] = -1;
-    pat.tail[1] = -1;
+    readPacket.b[0] = 0xFF;
+    readPacket.b[1] = 1;
+    readPacket.b[2] = 4;
+    *(u16 *)&readPacket.b[4] = 0xFFFF;
+    readPacket.b[3] = 1;
+    readPacket.tail[0] = -1;
+    readPacket.tail[1] = -1;
 
-    for (i = 0; i < D_800FAE1C; i++) {
-        *(Buf8 *)dst = pat;
-        dst += 8;
+    for (index = 0; index < gNumControllers; index++) {
+        *(Buf8 *)outPacket = readPacket;
+        outPacket += 8;
     }
-    *dst = 0xFE;
+    *outPacket = 0xFE;
 }
+

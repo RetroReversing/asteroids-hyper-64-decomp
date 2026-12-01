@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* Partial candidate from function #184683594999 in project #43; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,18 +16,18 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK MusSetMasterVolume(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_80065A54(s32, s32);                    /* extern */
-M2C_UNK func_80065C1C(s32);                         /* extern */
-M2C_UNK func_80065DD0(s32);                         /* extern */
+M2C_UNK MusPtrBankInitialize(s32, s32);                    /* extern */
+M2C_UNK relocateSoundBank(s32);                         /* extern */
+M2C_UNK __MusIntFifoOpen(s32);                         /* extern */
 M2C_UNK resetSeqChannel(s32);                         /* extern */
 M2C_UNK func_8006D570(s32);                         /* extern */
 M2C_UNK setupAudioSynthThread(void *, s32, M2C_UNK);        /* extern */
-M2C_UNK func_8006DCA0(s32, s32);                    /* extern */
-s32 func_8006DCEC(s32);                             /* extern */
+M2C_UNK __MusIntMemInit(s32, s32);                    /* extern */
+s32 __MusIntMemMalloc(s32);                             /* extern */
 M2C_UNK func_8006DD1C();                            /* extern */
 M2C_UNK alSynAddPlayer(M2C_UNK *, s32 *);            /* extern */
 M2C_UNK alSynAllocVoice(M2C_UNK *, s32, s16 *);       /* extern */
-extern s32 D_80000300;
+extern s32 osTvType;
 extern s32 D_800FD870;
 extern s32 *D_800FD874;
 extern M2C_UNK *D_800FD878;
@@ -37,16 +37,16 @@ extern s32 gAudioVoices;
 extern s32 gAudioDynVoices;
 extern s32 D_800FD894;
 extern s32 gAudioFrameUsec;
-extern s32 D_800FD8A0;
-extern s32 D_800FD8A4;
-extern s32 D_800FD8A8;
+extern s32 gVoiceSerial;
+extern s32 sRandomSeed;
+extern s32 sSoundBankData;
 extern s32 D_800FD8AC;
 extern s32 D_800FD8B4;
-extern s32 D_800FD8B8;
-extern s32 D_800FD8BC;
-extern s32 D_800FD8C0;
-extern s32 D_800FD8E0;
-extern s32 D_800FD960;
+extern s32 gFirstSoundBank;
+extern s32 sNextSoundBank;
+extern s32 gActorCmdCallback;
+extern s32 sDmaFlags;
+extern s32 s64ddPiHandle;
 extern M2C_UNK gAudioSynth;
 extern M2C_UNK updateAudioVoices;
 
@@ -66,43 +66,43 @@ void initAudioDriver(void *config) {
     s32 voiceOffset;
     s32 synVoiceOffset;
 
-    D_800FD960 = M2C_FIELD(config, const s32 *, 0x40);
-    D_800FD8E0 = M2C_FIELD(config, const s32 *, 0);
+    s64ddPiHandle = M2C_FIELD(config, const s32 *, 0x40);
+    sDmaFlags = M2C_FIELD(config, const s32 *, 0);
     gAudioVoiceCount = M2C_FIELD(config, const s32 *, 4) + 4;
-    if (D_80000300 == 0) {
+    if (osTvType == 0) {
         D_800FD894 = 0x32;
     } else {
         D_800FD894 = 0x3C;
     }
     gAudioFrameUsec = 0xF4240 / (s32) D_800FD894;
-    func_8006DCA0(M2C_FIELD(config, const s32 *, 0x10), M2C_FIELD(config, const s32 *, 0x14));
+    __MusIntMemInit(M2C_FIELD(config, const s32 *, 0x10), M2C_FIELD(config, const s32 *, 0x14));
     func_8006D570(M2C_FIELD(config, const s32 *, 8));
-    gAudioSynVoiceBase = func_8006DCEC((gAudioVoiceCount - 4) * 0x1C);
-    voiceBlock = func_8006DCEC(gAudioVoiceCount * 0x13C);
+    gAudioSynVoiceBase = __MusIntMemMalloc((gAudioVoiceCount - 4) * 0x1C);
+    voiceBlock = __MusIntMemMalloc(gAudioVoiceCount * 0x13C);
     gAudioVoices = voiceBlock;
     gAudioDynVoices = voiceBlock + 0x4F0;
-    func_80065DD0(M2C_FIELD(config, const s32 *, 0x24));
+    __MusIntFifoOpen(M2C_FIELD(config, const s32 *, 0x24));
     tableA = M2C_FIELD(config, const s32 *, 0x18);
-    D_800FD8A8 = 0;
+    sSoundBankData = 0;
     D_800FD8AC = 0;
     if (tableA != 0) {
         tableB = M2C_FIELD(config, const s32 *, 0x1C);
         if (tableB != 0) {
-            func_80065A54(tableA, tableB);
+            MusPtrBankInitialize(tableA, tableB);
         }
     }
     tableC = M2C_FIELD(config, const s32 *, 0x20);
-    D_800FD8BC = 0;
-    D_800FD8B8 = 0;
+    sNextSoundBank = 0;
+    gFirstSoundBank = 0;
     if (tableC != 0) {
-        func_80065C1C(tableC);
+        relocateSoundBank(tableC);
     }
-    D_800FD8C0 = 0;
+    gActorCmdCallback = 0;
     D_800FD8B4 = 2;
     setupAudioSynthThread(config, D_800FD894, 2);
     MusSetMasterVolume(3, 0x7FFF);
-    D_800FD8A0 = 1;
-    D_800FD8A4 = 0x12345678;
+    gVoiceSerial = 1;
+    sRandomSeed = 0x12345678;
     playerHandle = &D_800FD870;
     (*playerHandle) = 0;
     D_800FD878 = &updateAudioVoices;

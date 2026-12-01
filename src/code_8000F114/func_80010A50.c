@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800109E0();
+s32 startRumbleThread();
 extern s32 D_800F9040;
 extern s32 D_800F9050;
 
@@ -24,7 +24,7 @@ void func_80010A50(void) {
     u32 var_s0;
 
     var_s0 = 0;
-    func_800109E0();
+    startRumbleThread();
     var_a0 = &D_800F9040;
     var_v1 = &D_800F9050;
     do {
@@ -35,3 +35,4 @@ void func_80010A50(void) {
         var_v1 += 4;
     } while (var_s0 < 4U);
 }
+

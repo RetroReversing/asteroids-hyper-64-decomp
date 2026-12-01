@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,32 +17,33 @@ s32 playSoundEffect(s16);
 void applyVelocity(void *);
 void releaseEntity(void *);
 s32 findHitInKindRange(void *, M2C_UNK, M2C_UNK);
-M2C_UNK func_8004FD00(void *);
-extern void *sActorUpdateParam[];
+M2C_UNK wrapActorAngles(void *);
+extern void *gActorTarget[];
 
-void func_80042DD0(void *arg0) {
-    s32 temp_v0;
-    s8 temp_v1;
+/* Moves the actor, ages it and fades its tint, releases it after 0x12D frames, and on contact with the target copies its angles and sets its own +0x75 to the target's +0x75 plus one. */ /* Moves the actor, ages it and fades its tint, releases it after 0x12D frames, and on contact with the target copies its angles and bumps the target's hit count. */ void func_80042DD0(void *actor) {
+    s32 age;
+    s8 tint;
 
-    applyVelocity(arg0);
-    func_8004FD00(arg0);
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x34) + 1;
-    M2C_FIELD(arg0, s32 *, 0x34) = temp_v0;
-    temp_v1 = -0x38 - (temp_v0 >> 1);
-    M2C_FIELD(arg0, s8 *, 0x73) = temp_v1;
-    M2C_FIELD(arg0, s8 *, 0x72) = temp_v1;
-    M2C_FIELD(arg0, s8 *, 0x71) = temp_v1;
-    if (M2C_FIELD(arg0, s32 *, 0x34) >= 0x12D) {
-        releaseEntity(arg0);
+    applyVelocity(actor);
+    wrapActorAngles(actor);
+    age = M2C_FIELD(actor, s32 *, 0x34) + 1;
+    M2C_FIELD(actor, s32 *, 0x34) = age;
+    tint = -0x38 - (age >> 1);
+    M2C_FIELD(actor, s8 *, 0x73) = tint;
+    M2C_FIELD(actor, s8 *, 0x72) = tint;
+    M2C_FIELD(actor, s8 *, 0x71) = tint;
+    if (M2C_FIELD(actor, s32 *, 0x34) >= 0x12D) {
+        releaseEntity(actor);
     }
-    if (findHitInKindRange(arg0, 0xC8, 0xC8) != 0) {
+    if (findHitInKindRange(actor, 0xC8, 0xC8) != 0) {
         playSoundEffect(0x98);
-        M2C_FIELD(arg0, u16 *, 0) = (u16) M2C_FIELD(sActorUpdateParam[0], u16 *, 0);
-        M2C_FIELD(arg0, u16 *, 2) = (u16) M2C_FIELD(sActorUpdateParam[0], u16 *, 2);
-        temp_v1 = M2C_FIELD(sActorUpdateParam[0], u8 *, 0x75) + 1;
-        M2C_FIELD(arg0, s8 *, 0x78) = 0x63;
-        M2C_FIELD(arg0, s32 *, 0x34) = 0;
-        M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-        M2C_FIELD(arg0, s8 *, 0x75) = temp_v1;
+        M2C_FIELD(actor, u16 *, 0) = (u16) M2C_FIELD(gActorTarget[0], u16 *, 0);
+        M2C_FIELD(actor, u16 *, 2) = (u16) M2C_FIELD(gActorTarget[0], u16 *, 2);
+        tint = M2C_FIELD(gActorTarget[0], u8 *, 0x75) + 1;
+        M2C_FIELD(actor, s8 *, 0x78) = 0x63;
+        M2C_FIELD(actor, s32 *, 0x34) = 0;
+        M2C_FIELD(actor, s32 *, 0x3C) = 0;
+        M2C_FIELD(actor, s8 *, 0x75) = tint;
     }
 }
+

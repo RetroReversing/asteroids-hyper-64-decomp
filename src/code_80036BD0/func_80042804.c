@@ -1,5 +1,5 @@
-#include "common_local_source_103079215659.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -13,19 +13,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8004277C(void *); /* matched callee */
+void applyAltVelocityAndHit(void *); /* matched callee */
 s32 nextRandom(void); /* matched callee */
-void func_8003DE64(void *, s32, s32, void *);
+void turnActorTowardTarget(void *, s32, s32, void *);
 u32 func_80048314(s32, s32, s16);
 extern short sSpriteScreenPos;
-extern void *sActorUpdateParam;
+extern void *gActorTarget;
 
-void func_80042804(void *arg0) {
-    func_8003DE64(arg0, 0x11, 0, sActorUpdateParam);
-    if ((func_80048314(M2C_FIELD(&sSpriteScreenPos, s16 *, 0) - M2C_FIELD(arg0, s16 *, 0), M2C_FIELD(&sSpriteScreenPos, s16 *, 2) - M2C_FIELD(arg0, s16 *, 2), M2C_FIELD(&sSpriteScreenPos, s16 *, 0)) >= 0x1801U) || (M2C_FIELD(sActorUpdateParam, u16 *, 0x6A) == 0xFFFF)) {
-        func_8004277C(arg0);
+/* Turns actor toward its target. If the target is gone or too far from the sprite, resets the actor; otherwise sets its state to 3 and picks a random 0/1 value. */ void func_80042804(void *actor) {
+    turnActorTowardTarget(actor, 0x11, 0, gActorTarget);
+    if ((func_80048314(M2C_FIELD(&sSpriteScreenPos, s16 *, 0) - M2C_FIELD(actor, s16 *, 0), M2C_FIELD(&sSpriteScreenPos, s16 *, 2) - M2C_FIELD(actor, s16 *, 2), M2C_FIELD(&sSpriteScreenPos, s16 *, 0)) >= 0x1801U) || (M2C_FIELD(gActorTarget, u16 *, 0x6A) == 0xFFFF)) {
+        applyAltVelocityAndHit(actor);
         return;
     }
-    M2C_FIELD(arg0, s8 *, 0x78) = 3;
-    M2C_FIELD(arg0, s32 *, 0x34) = (s32) (nextRandom() & 1);
+    M2C_FIELD(actor, s8 *, 0x78) = 3;
+    M2C_FIELD(actor, s32 *, 0x34) = (s32) (nextRandom() & 1);
 }
+

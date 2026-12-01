@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,3 +25,4 @@ void osScAddClient(void *arg0, void *arg1, s32 arg2) {
     M2C_FIELD(arg0, void **, 0x260) = arg1;
     func_8005EB60(temp_v0);
 }
+

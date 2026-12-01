@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,45 +18,46 @@ s32 playSoundEffect(s16);
 s16 lookupActorIndex();
 void *allocEntity();
 
-void func_8004BF38(void *arg0) {
-    s16 temp_v0;
-    s16 temp_v0_3;
-    void *temp_v0_2;
-    void *temp_v0_4;
-    void *h;
+/* Resets a rotating beam and spawns its head and tail child entities, then plays the spawn sound. */ void func_8004BF38(void *beam) {
+    s16 actorIndex;
+    s16 headActorIndex;
+    void *headForTail;
+    void *tail;
+    void *head;
 
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    temp_v0 = lookupActorIndex();
-    M2C_FIELD(arg0, s16 *, 0x6A) = temp_v0;
-    M2C_FIELD(arg0, s32 *, 0x38) = (s32) (temp_v0 & 0xFFFF);
-    M2C_FIELD(arg0, s8 *, 0x7A) = 2;
-    M2C_FIELD(arg0, s8 *, 0x74) = 2;
-    M2C_FIELD(arg0, s8 *, 0x78) = 1;
-    M2C_FIELD(arg0, s8 *, 0x7F) = 1;
-    M2C_FIELD(arg0, s8 *, 0x75) = 0;
-    h = allocEntity();
-    temp_v0_2 = h;
-    if (h != NULL) {
-        s32 temp_v0_5 = M2C_FIELD(arg0, s32 *, 0x80);
-        M2C_FIELD(h, s8 *, 0x78) = 2;
-        M2C_FIELD(h, s32 *, 0x80) = temp_v0_5;
-        temp_v0_3 = M2C_FIELD(arg0, u16 *, 0x3A) + 7;
-        M2C_FIELD(h, M2C_UNK **, 0x4C) = arg0;
-        M2C_FIELD(h, s16 *, 0x6A) = temp_v0_3;
-        M2C_FIELD(h, s32 *, 0x38) = (s32) (temp_v0_3 & 0xFFFF);
-        M2C_FIELD(arg0, M2C_UNK **, 0x48) = h;
-        M2C_FIELD(h, s8 *, 0x74) = 2;
-        M2C_FIELD(h, s8 *, 0x7A) = 2;
+    M2C_FIELD(beam, s32 *, 0x44) = 0;
+    M2C_FIELD(beam, s32 *, 0x40) = 0;
+    M2C_FIELD(beam, s32 *, 0x3C) = 0;
+    M2C_FIELD(beam, s32 *, 0x38) = 0;
+    M2C_FIELD(beam, s32 *, 0x34) = 0;
+    actorIndex = lookupActorIndex();
+    M2C_FIELD(beam, s16 *, 0x6A) = actorIndex;
+    M2C_FIELD(beam, s32 *, 0x38) = (s32) (actorIndex & 0xFFFF);
+    M2C_FIELD(beam, s8 *, 0x7A) = 2;
+    M2C_FIELD(beam, s8 *, 0x74) = 2;
+    M2C_FIELD(beam, s8 *, 0x78) = 1;
+    M2C_FIELD(beam, s8 *, 0x7F) = 1;
+    M2C_FIELD(beam, s8 *, 0x75) = 0;
+    head = allocEntity();
+    headForTail = head;
+    if (head != NULL) {
+        s32 savedState = M2C_FIELD(beam, s32 *, 0x80);
+        M2C_FIELD(head, s8 *, 0x78) = 2;
+        M2C_FIELD(head, s32 *, 0x80) = savedState;
+        headActorIndex = M2C_FIELD(beam, u16 *, 0x3A) + 7;
+        M2C_FIELD(head, M2C_UNK **, 0x4C) = beam;
+        M2C_FIELD(head, s16 *, 0x6A) = headActorIndex;
+        M2C_FIELD(head, s32 *, 0x38) = (s32) (headActorIndex & 0xFFFF);
+        M2C_FIELD(beam, M2C_UNK **, 0x48) = head;
+        M2C_FIELD(head, s8 *, 0x74) = 2;
+        M2C_FIELD(head, s8 *, 0x7A) = 2;
     }
     playSoundEffect(0x5B);
-    temp_v0_4 = allocEntity();
-    if (temp_v0_4 != NULL) {
-        M2C_FIELD(temp_v0_4, s32 *, 0x80) = 1;
-        M2C_FIELD(temp_v0_4, M2C_UNK **, 0x4C) = temp_v0_2;
-        M2C_FIELD(temp_v0_2, M2C_UNK **, 0x48) = temp_v0_4;
+    tail = allocEntity();
+    if (tail != NULL) {
+        M2C_FIELD(tail, s32 *, 0x80) = 1;
+        M2C_FIELD(tail, M2C_UNK **, 0x4C) = headForTail;
+        M2C_FIELD(headForTail, M2C_UNK **, 0x48) = tail;
     }
 }
+

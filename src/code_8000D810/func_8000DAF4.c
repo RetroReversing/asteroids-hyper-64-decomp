@@ -1,5 +1,5 @@
-#include "common_local_source_103079215161.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,18 +17,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000F8C0(void); /* matched callee */
+void resetPoolUsage(void); /* matched callee */
 void func_8001A3F8(void); /* matched callee */
 void func_8001D990(void); /* matched callee */
 M2C_UNK func_8000FCB4();                            /* extern */
-M2C_UNK func_80015310();                            /* extern */
+M2C_UNK resetParticleBuffers();                            /* extern */
 M2C_UNK func_80025454();                            /* extern */
 extern s32 D_8006DF60;
 extern s32 D_8006DFC4;
 
-void func_8000DAF4(void) {
+/* Runs the end-of-frame cleanup: resets particle buffers when flagged, runs the per-frame draw and update hooks, and resets the pool usage. */ void func_8000DAF4(void) {
     if (D_8006DF60 != 0) {
-        func_80015310();
+        resetParticleBuffers();
     }
     func_8001D990();
     func_80025454();
@@ -37,5 +37,5 @@ void func_8000DAF4(void) {
         func_8001A3F8();
         D_8006DFC4 = 0;
     }
-    func_8000F8C0();
+    resetPoolUsage();
 }

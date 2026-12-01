@@ -1,5 +1,5 @@
-#include "common_local_source_103079215445.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -24,20 +24,20 @@ s32 angleCos(s16);                             /* extern */
 void *allocEntity();                              /* extern */
 extern M2C_UNK sSpriteScreenPos;
 
-void func_800340A8(void *arg0) {
-    void *temp_v0;
+/* Spawns a white spark entity at arg0's position with a velocity aimed away from the sprite screen position, and plays its sound. */ void func_800340A8(void *arg0) {
+    void *spark;
 
-    temp_v0 = allocEntity();
-    if (temp_v0 != NULL) {
+    spark = allocEntity();
+    if (spark != NULL) {
         playSoundEffect(0x5A);
-        M2C_FIELD(temp_v0, s32 *, 0x80) = 0x67;
-        M2C_FIELD(temp_v0, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0);
-        M2C_FIELD(temp_v0, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 2);
-        M2C_FIELD(temp_v0, s32 *, 0x1C) = (s32) (vectorToAngle((s16) M2C_FIELD(arg0, u16 *, 0) - M2C_FIELD(&sSpriteScreenPos, s16 *, 0), (s16) M2C_FIELD(arg0, u16 *, 2) - M2C_FIELD(&sSpriteScreenPos, s16 *, 2)) + 0xC00);
-        M2C_FIELD(temp_v0, s32 *, 0x20) = (s32) ((s32) (angleSin((s16) (M2C_FIELD(temp_v0, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xE);
-        M2C_FIELD(temp_v0, s32 *, 0x24) = (s32) ((s32) (angleCos((s16) (M2C_FIELD(temp_v0, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xE);
-        M2C_FIELD(temp_v0, u8 *, 0x73) = 0xFF;
-        M2C_FIELD(temp_v0, u8 *, 0x72) = 0xFF;
-        M2C_FIELD(temp_v0, u8 *, 0x71) = 0xFF;
+        M2C_FIELD(spark, s32 *, 0x80) = 0x67;
+        M2C_FIELD(spark, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0);
+        M2C_FIELD(spark, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 2);
+        M2C_FIELD(spark, s32 *, 0x1C) = (s32) (vectorToAngle((s16) M2C_FIELD(arg0, u16 *, 0) - M2C_FIELD(&sSpriteScreenPos, s16 *, 0), (s16) M2C_FIELD(arg0, u16 *, 2) - M2C_FIELD(&sSpriteScreenPos, s16 *, 2)) + 0xC00);
+        M2C_FIELD(spark, s32 *, 0x20) = (s32) ((s32) (angleSin((s16) (M2C_FIELD(spark, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xE);
+        M2C_FIELD(spark, s32 *, 0x24) = (s32) ((s32) (angleCos((s16) (M2C_FIELD(spark, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xE);
+        M2C_FIELD(spark, u8 *, 0x73) = 0xFF;
+        M2C_FIELD(spark, u8 *, 0x72) = 0xFF;
+        M2C_FIELD(spark, u8 *, 0x71) = 0xFF;
     }
 }

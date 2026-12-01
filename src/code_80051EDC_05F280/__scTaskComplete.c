@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,23 +22,24 @@ extern char D_80009110[];
 extern char D_80009114[];
 extern s32 D_8008227C;
 
-s32 __scTaskComplete(s32 arg0, void *arg1) {
+/* Marks a scheduler task as finished: if it is not still pending, it notifies the task's done queue, and once the video mode is the one that needs it, it swaps the framebuffer for display. */ s32 __scTaskComplete(s32 unused, void *task) {
 
-    if (!(M2C_FIELD(arg1, s32 *, 4) & 3)) {
-        if (M2C_FIELD(arg1, s32 *, 0x50) == 0) {
+    if (!(M2C_FIELD(task, s32 *, 4) & 3)) {
+        if (M2C_FIELD(task, s32 *, 0x50) == 0) {
             func_8005EC30(D_80009110, D_80009114, 0x178);
         }
-        osSendMesg(M2C_FIELD(arg1, s32 *, 0x50), M2C_FIELD(arg1, s32 *, 0x54), 1);
-        if (M2C_FIELD(arg1, s32 *, 0x10) == 1) {
-            if ((M2C_FIELD(arg1, s32 *, 8) & 0x60) == 0x60) {
+        osSendMesg(M2C_FIELD(task, s32 *, 0x50), M2C_FIELD(task, s32 *, 0x54), 1);
+        if (M2C_FIELD(task, s32 *, 0x10) == 1) {
+            if ((M2C_FIELD(task, s32 *, 8) & 0x60) == 0x60) {
                 if (D_8008227C != 0) {
                     osViBlack(0);
                     D_8008227C = 0;
                 }
-                osViSwapBuffer(M2C_FIELD(arg1, s32 *, 0xC));
+                osViSwapBuffer(M2C_FIELD(task, s32 *, 0xC));
             }
         }
         return 1;
     }
     return 0;
 }
+

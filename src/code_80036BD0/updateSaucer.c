@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct {
     s16 x, y, z;
     char pad6[0x12];
@@ -28,15 +28,15 @@ typedef struct {
 typedef struct { s16 x, y; } ScreenPos;
 
 void playSoundEffect(s16);
-s32 func_80027DA8(void);
+s32 getDifficultyLevel(void);
 void updateSaucerMotion(Obj *);
-void func_80044C40(Obj *);
+void spawnSaucerShot(Obj *);
 Obj *allocEntity(void);
 u16 lookupActorValue(Obj *);
-s16 func_8003DE64(Obj *, s32, s32, s32);
+s16 turnActorTowardTarget(Obj *, s32, s32, s32);
 u32 vectorLength(s32, s32);
 extern ScreenPos sSpriteScreenPos;
-extern s32 sActorUpdateParam;
+extern s32 gActorTarget;
 extern u8 sEnemyCounts[];
 
 /* Enemy saucer update: cycles its colour, tracks the player, and fires a shot every 300 frames until it has fired five. */ /* Enemy saucer update: cycles its colour, tracks the player, and fires a shot every 300 frames while fewer than five of its shots are alive. */ void updateSaucer(Obj *self) {
@@ -53,9 +53,9 @@ extern u8 sEnemyCounts[];
         return;
     }
     if (self->type == self->base || self->kind == 0x1A0) {
-        playerDist = func_8003DE64(self, 0x11, 0, sActorUpdateParam);
+        playerDist = turnActorTowardTarget(self, 0x11, 0, gActorTarget);
     } else {
-        playerDist = func_8003DE64(self, 0x22, 0x800, sActorUpdateParam);
+        playerDist = turnActorTowardTarget(self, 0x22, 0x800, gActorTarget);
     }
     updateSaucerMotion(self);
     if (self->unk78 == 1) {
@@ -66,7 +66,7 @@ extern u8 sEnemyCounts[];
             }
             if (self->unk3C >= 0x3C && playerDist < 0x32) {
                 if (self->kind != 0x1A0) {
-                    func_80044C40(self);
+                    spawnSaucerShot(self);
                 }
                 self->unk3C = 0;
                 self->unk40 = 0x3C;
@@ -97,7 +97,7 @@ extern u8 sEnemyCounts[];
                     shot->x = self->x;
                     shot->y = self->y;
                     sEnemyCounts[1]++;
-                    if (func_80027DA8() > 0) {
+                    if (getDifficultyLevel() > 0) {
                         shot->vx *= 2;
                         shot->vy *= 2;
                         shot->z += (s16) (shot->vz >> 8) * 50;
@@ -115,3 +115,4 @@ extern u8 sEnemyCounts[];
         }
     }
 }
+

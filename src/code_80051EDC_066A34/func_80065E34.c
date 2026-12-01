@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,22 +14,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80067C28(s32, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK func_8006CE94(s32);                         /* extern */
+M2C_UNK updateVoiceFlags(s32, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK playSynFx(s32);                         /* extern */
 
-void func_80065E34(void *arg0) {
-    u8 temp_v1;
+/* Handles one queued audio event: types 0 and 1 set or clear the voice's active bit, type 2 starts a synth effect. */ void func_80065E34(void *event) {
+    u8 eventType;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0);
-    switch (temp_v1) {                              /* irregular */
+    eventType = M2C_FIELD(event, u8 *, 0);
+    switch (eventType) {                              /* irregular */
     case 0:
-        func_80067C28(M2C_FIELD(arg0, s32 *, 4), -2, 1);
+        updateVoiceFlags(M2C_FIELD(event, s32 *, 4), -2, 1);
         return;
     case 1:
-        func_80067C28(M2C_FIELD(arg0, s32 *, 4), -2, 0);
+        updateVoiceFlags(M2C_FIELD(event, s32 *, 4), -2, 0);
         return;
     case 2:
-        func_8006CE94(M2C_FIELD(arg0, s32 *, 4));
+        playSynFx(M2C_FIELD(event, s32 *, 4));
         return;
     }
 }
+

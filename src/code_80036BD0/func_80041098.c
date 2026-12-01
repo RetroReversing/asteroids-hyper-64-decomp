@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,11 +17,12 @@ typedef s32 M2C_UNK32;
 s16 angleSin(s16);                             /* extern */
 s16 angleCos(s16);                             /* extern */
 M2C_UNK applyVelocity(void *);                      /* extern */
-M2C_UNK func_8004FD00(void *);                      /* extern */
+M2C_UNK wrapActorAngles(void *);                      /* extern */
 
-void func_80041098(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) (angleCos(M2C_FIELD(arg0, s16 *, 0x1E)) * 6);
-    M2C_FIELD(arg0, s32 *, 0x24) = (s32) ((s32) -(angleSin(M2C_FIELD(arg0, s16 *, 0x1E)) * 0x3000) >> 0xB);
-    applyVelocity(arg0);
-    func_8004FD00(arg0);
+/* Sets this entity's x and y velocity from its heading angle, moves it by that velocity, and wraps its angles. */ void func_80041098(void *entity) {
+    M2C_FIELD(entity, s32 *, 0x20) = (s32) (angleCos(M2C_FIELD(entity, s16 *, 0x1E)) * 6);
+    M2C_FIELD(entity, s32 *, 0x24) = (s32) ((s32) -(angleSin(M2C_FIELD(entity, s16 *, 0x1E)) * 0x3000) >> 0xB);
+    applyVelocity(entity);
+    wrapActorAngles(entity);
 }
+

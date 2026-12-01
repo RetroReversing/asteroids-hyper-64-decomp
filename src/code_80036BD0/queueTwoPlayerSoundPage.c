@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct { s32 key; u16 value; } Entry46458;
 typedef struct { s32 ids[30]; } Sounds46458;
 typedef struct { u16 a; u16 b; } Vol46458;
@@ -18,3 +18,4 @@ void queueSound(s32);
         queueSound(pageIds.ids[i]);
     }
 }
+

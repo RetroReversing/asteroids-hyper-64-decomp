@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to alAuxBusPull in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alAuxBusPull in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alAuxBusPull in V-RALLY (matched), with its names changed by decompdecomp */
@@ -4175,12 +4175,12 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
 void            _collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  
@@ -4197,24 +4197,22 @@ void            func_800978E0 (ALLowPass *lp);
 
 s32 alAuxBusParam(void *filter, s32 paramID, void *param);
 
-Acmd *alAuxBusPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
+/* Pulls one buffer of aux-bus output: writes the bus's two DMEM-copy commands, then runs every source filter's handler to add its samples. Returns the updated command pointer. */ Acmd *alAuxBusPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
                    Acmd *p)
 {
     Acmd        *ptr = p;
-    ALAuxBus     *m = (ALAuxBus *)filter;
-    ALFilter    **sources = m->sources;
+    ALAuxBus     *bus = (ALAuxBus *)filter;
+    ALFilter    **sources = bus->sources;
     s32         i;
 
-     
+    {   Acmd *_a = (Acmd *) ptr++ ;   _a->words.w0 = ((unsigned int) (((unsigned int)( 2  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   1728   ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;   _a->words.w1 = (unsigned int)(  outCount<<1 );   } ;
+    {   Acmd *_a = (Acmd *) ptr++ ;   _a->words.w0 = ((unsigned int) (((unsigned int)( 2  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   2048   ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;   _a->words.w1 = (unsigned int)(  outCount<<1 );   } ;
 
-
-    {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 2  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   1728   ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	_a->words.w1 = (unsigned int)(  outCount<<1 );	} ;
-    {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 2  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   2048   ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	_a->words.w1 = (unsigned int)(  outCount<<1 );	} ;
-
-    for (i = 0; i < m->sourceCount; i++) {
+    for (i = 0; i < bus->sourceCount; i++) {
         ptr = (sources[i]->handler)(sources[i], outp, outCount, sampleOffset,
                                     ptr);
     }
 
     return ptr;
 }
+

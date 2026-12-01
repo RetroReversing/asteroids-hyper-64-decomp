@@ -1,12 +1,12 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to osDestroyThread in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-s32 func_8006451C();
+s32 threadTail();
 s32 osDisableInt();
 s32 osRestoreInt();
 s32 __osDequeueThread();
-extern void *D_80081FAC;
-extern void *D_80081FB0;
+extern void *sActiveThreadList;
+extern void *sRunningThread;
 
 typedef struct OSThread
 {
@@ -20,41 +20,41 @@ typedef struct OSThread
 /* Removes a thread (the running thread when arg is NULL) from the thread list and the
  * run queue, then restores the interrupt level saved on entry. The running thread is
  * cleared when it is destroyed. */
-void osDestroyThread(void *thread)
+/* Removes a thread (the running thread when arg is NULL) from the thread list and run queue, then restores the saved interrupt level. */ void osDestroyThread(void *thread)
 {
   s32 savedIntLevel;
-  OSThread *cur;
+  OSThread *target;
   OSThread *prev;
   OSThread *walk;
 
-  cur = thread;
+  target = thread;
   savedIntLevel = osDisableInt();
   if (thread == NULL)
   {
-    cur = D_80081FB0;
+    target = sRunningThread;
   }
-  else if (((OSThread *)cur)->state != 1)
+  else if (((OSThread *)target)->state != 1)
   {
-    __osDequeueThread(((OSThread *)cur)->queue, cur);
+    __osDequeueThread(((OSThread *)target)->queue, target);
   }
 
-  if (D_80081FAC == cur)
+  if (sActiveThreadList == target)
   {
-    D_80081FAC = ((OSThread *)cur)->next;
+    sActiveThreadList = ((OSThread *)target)->next;
     goto done;
   }
   goto walk;
 unlink:
-  prev->next = ((OSThread *)cur)->next;
+  prev->next = ((OSThread *)target)->next;
   goto done;
 walk:
-  prev = D_80081FAC;
+  prev = sActiveThreadList;
   walk = prev->next;
   if (walk != NULL)
   {
     do
     {
-      if (walk == cur)
+      if (walk == target)
       {
         goto unlink;
       }
@@ -64,9 +64,10 @@ walk:
     while (walk != NULL);
   }
 done:
-  if (cur == D_80081FB0)
+  if (target == sRunningThread)
   {
-    func_8006451C();
+    threadTail();
   }
   osRestoreInt(savedIntLevel);
 }
+

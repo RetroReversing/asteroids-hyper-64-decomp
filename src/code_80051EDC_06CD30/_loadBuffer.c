@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to _loadBuffer in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _loadBuffer in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _loadBuffer in V-RALLY (matched), with its names changed by decompdecomp */
@@ -4335,12 +4335,12 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
 void            _collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  
@@ -7845,7 +7845,7 @@ extern u32		__osGetTLBLo1(s32);
 extern u32 		__osSiGetStatus(void);
 extern s32		__osSiRawWriteIo(u32, u32);
 extern s32		__osSiRawReadIo(u32, u32 *);
-extern s32		__osSiRawStartDma(s32, void *);
+extern s32		osSiRawStartDma(s32, void *);
 
 
 
@@ -8132,8 +8132,8 @@ extern ALGlobals *alGlobals;
 Acmd *loadFxOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p);
 Acmd *_loadBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
-Acmd *_filterBuffer(ALLowPass *lp, s32 buff, s32 count, Acmd *p);
-f32  _doModFunc(ALDelay *d, s32 count);
+Acmd *appendFilterCommands(ALLowPass *lp, s32 buff, s32 count, Acmd *p);
+f32  stepModulator(ALDelay *d, s32 count);
 
 static s32 L_INC[] = { 8192 /4 /128 , 8192 /4 /128 , 8192 /2 /128  };
 
@@ -8164,7 +8164,7 @@ Acmd *loadFxOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p);
 
 
 Acmd *_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
-Acmd *_filterBuffer(ALLowPass *lp, s32 buff, s32 count, Acmd *p);
+Acmd *appendFilterCommands(ALLowPass *lp, s32 buff, s32 count, Acmd *p);
 
 
  
@@ -8175,7 +8175,7 @@ Acmd *_filterBuffer(ALLowPass *lp, s32 buff, s32 count, Acmd *p);
 
 
 
-f32 _doModFunc(ALDelay *d, s32 count);
+f32 stepModulator(ALDelay *d, s32 count);
 
 
 
@@ -8214,3 +8214,4 @@ f32 _doModFunc(ALDelay *d, s32 count);
     return ptr;
 
 }
+

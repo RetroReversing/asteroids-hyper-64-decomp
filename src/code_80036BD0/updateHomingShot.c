@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,24 +15,24 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 playSoundEffect();
-s32 func_800390C0();
-s32 func_8003DE64();
+s32 setEntityFrameRange();
+s32 turnActorTowardTarget();
 s32 angleSin();
 s32 angleCos();
 s32 applyVelocity();
-s32 func_8004FD00();
-extern s32 sActorUpdateParam;
+s32 wrapActorAngles();
+extern s32 gActorTarget;
 
 /* Moves a homing shot: steers toward the current target and updates its velocity; when its owner goes inactive, it stops, plays the explosion sound, and goes to state 2. */ void updateHomingShot(void *arg0) {
     u16 ownerTag;
     void *owner;
 
-    func_8003DE64(arg0, 6, 0x800, sActorUpdateParam);
+    turnActorTowardTarget(arg0, 6, 0x800, gActorTarget);
     M2C_FIELD(arg0, s32 *, 0x20) = (s32) ((s32) -((s32) (angleCos(M2C_FIELD(arg0, s16 *, 0x1E)) << 0x10) >> 3) >> 0xB);
     M2C_FIELD(arg0, s32 *, 0x24) = (s32) ((s32) (angleSin(M2C_FIELD(arg0, s16 *, 0x1E)) << 0x10) >> 0xE);
     applyVelocity(arg0);
     if (M2C_FIELD(arg0, u16 *, 0x66) != 0) {
-        func_8004FD00(arg0);
+        wrapActorAngles(arg0);
     } else if (M2C_FIELD(arg0, s16 *, 0) >= -0x3FFF) {
         M2C_FIELD(arg0, u16 *, 0x66) = 1U;
     }
@@ -48,9 +48,10 @@ extern s32 sActorUpdateParam;
         M2C_FIELD(arg0, s32 *, 0x24) = (s32) ((s32) (angleSin(M2C_FIELD(arg0, s16 *, 0x1E)) << 0x10) >> 0xE);
         M2C_FIELD(arg0, s8 *, 0x78) = 2;
         playSoundEffect(0x12);
-        func_800390C0(arg0, 0);
+        setEntityFrameRange(arg0, 0);
         M2C_FIELD(arg0, s32 *, 0x30) = 0;
         M2C_FIELD(arg0, s32 *, 0x34) = 0;
         M2C_FIELD(arg0, s8 *, 0x7A) = 0;
     }
 }
+

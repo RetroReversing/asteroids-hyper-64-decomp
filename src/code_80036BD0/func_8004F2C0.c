@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,38 +14,39 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80046DA0(void *, M2C_UNK *);           /* extern */
-extern M2C_UNK D_80008940;
+M2C_UNK debugPrintStub(void *, M2C_UNK *);           /* extern */
+extern M2C_UNK sAutoShieldText;
 
-void func_8004F2C0(void *arg0) {
-    u16 temp_s1;
-    u16 temp_s2;
-    u16 temp_s3;
-    u8 temp_v0;
+/* Resets an auto-shield HUD label's position and flags, prints its "AUTO SHIELD" text, then restores the saved position and flags. */ void func_8004F2C0(void *label) {
+    u16 savedScale;
+    u16 savedY;
+    u16 savedX;
+    u8 savedFlags;
 
-    temp_s1 = M2C_FIELD(arg0, u16 *, 0xC);
-    temp_s3 = M2C_FIELD(arg0, u16 *, 0);
-    M2C_FIELD(arg0, u16 *, 0x10) = 0xC00U;
-    M2C_FIELD(arg0, u16 *, 0xE) = 0xC00U;
-    M2C_FIELD(arg0, u16 *, 0xC) = 0xC00U;
-    M2C_FIELD(arg0, u8 *, 0x72) = 0x80U;
-    temp_s2 = M2C_FIELD(arg0, u16 *, 2);
-    M2C_FIELD(arg0, u8 *, 0x73) = 0U;
-    M2C_FIELD(arg0, u8 *, 0x71) = 0U;
-    M2C_FIELD(arg0, s8 *, 0x7B) = 0;
-    if (M2C_FIELD(arg0, u8 *, 0x6E) == 0) {
-        M2C_FIELD(arg0, u16 *, 0) = 0xB8;
+    savedScale = M2C_FIELD(label, u16 *, 0xC);
+    savedX = M2C_FIELD(label, u16 *, 0);
+    M2C_FIELD(label, u16 *, 0x10) = 0xC00U;
+    M2C_FIELD(label, u16 *, 0xE) = 0xC00U;
+    M2C_FIELD(label, u16 *, 0xC) = 0xC00U;
+    M2C_FIELD(label, u8 *, 0x72) = 0x80U;
+    savedY = M2C_FIELD(label, u16 *, 2);
+    M2C_FIELD(label, u8 *, 0x73) = 0U;
+    M2C_FIELD(label, u8 *, 0x71) = 0U;
+    M2C_FIELD(label, s8 *, 0x7B) = 0;
+    if (M2C_FIELD(label, u8 *, 0x6E) == 0) {
+        M2C_FIELD(label, u16 *, 0) = 0xB8;
     } else {
-        M2C_FIELD(arg0, u16 *, 0) = 0x164;
+        M2C_FIELD(label, u16 *, 0) = 0x164;
     }
-    M2C_FIELD(arg0, u16 *, 2) = 0x1EU;
-    func_80046DA0(arg0, &D_80008940);
-    temp_v0 = M2C_FIELD(arg0, u8 *, 0x72);
-    M2C_FIELD(arg0, u16 *, 0x10) = temp_s1;
-    M2C_FIELD(arg0, u16 *, 0xE) = temp_s1;
-    M2C_FIELD(arg0, u16 *, 0xC) = temp_s1;
-    M2C_FIELD(arg0, u16 *, 0) = temp_s3;
-    M2C_FIELD(arg0, u16 *, 2) = temp_s2;
-    M2C_FIELD(arg0, u8 *, 0x73) = temp_v0;
-    M2C_FIELD(arg0, u8 *, 0x71) = temp_v0;
+    M2C_FIELD(label, u16 *, 2) = 0x1EU;
+    debugPrintStub(label, &sAutoShieldText);
+    savedFlags = M2C_FIELD(label, u8 *, 0x72);
+    M2C_FIELD(label, u16 *, 0x10) = savedScale;
+    M2C_FIELD(label, u16 *, 0xE) = savedScale;
+    M2C_FIELD(label, u16 *, 0xC) = savedScale;
+    M2C_FIELD(label, u16 *, 0) = savedX;
+    M2C_FIELD(label, u16 *, 2) = savedY;
+    M2C_FIELD(label, u8 *, 0x73) = savedFlags;
+    M2C_FIELD(label, u8 *, 0x71) = savedFlags;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to osViSetMode in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetMode in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 osDisableInt();
@@ -25,3 +25,4 @@ void osViSetMode(void *mode)
   *((s32 *) (ctx + 0xC)) = (s32) (*((s32 *) (((char *) (*modeSlot)) + 4)));
   osRestoreInt(savedInt, modePtr);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80078EC0 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8000C230 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
 /* identical to piWriteByte in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -20,10 +20,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK storeWord(s32, s32);                    /* extern */
 s32 readRomWord(s32);                             /* extern */
 
-void func_80009B74(s32 arg0, u8 arg1) {
-    s32 sh;
+/* Writes one byte into the aligned 32-bit word containing address, by read-modify-write of that word. */ void func_80009B74(s32 address, u8 value) {
+    s32 shift;
 
-    sh = (~arg0 & 3) * 8;
-    arg0 &= ~3;
-    storeWord(arg0, (readRomWord(arg0) & ~(0xFF << sh)) | (arg1 << sh));
+    shift = (~address & 3) * 8;
+    address &= ~3;
+    storeWord(address, (readRomWord(address) & ~(0xFF << shift)) | (value << shift));
 }
+

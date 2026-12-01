@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to func_8007FF3C in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009899C in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -22,3 +22,4 @@ void *func_80068228(void *arg0, u8 *arg1) {
     M2C_FIELD(arg0, u8 *, 0xCF) = (u8) *arg1++;
     return arg1;
 }
+

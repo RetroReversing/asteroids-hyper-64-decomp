@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,41 +19,43 @@ extern f32 m2c_fbits;
 #endif
 
 s32 playSoundEffect(s16); /* matched callee */
-s32 func_800170B4(s16); /* matched callee */
+s32 stopSoundEffect(s16); /* matched callee */
 extern s32 D_8006E9D0;
-extern s32 D_8006E9D8;
+extern s32 sSlideReverse;
 extern s32 D_8006E9E4;
 
-void func_8001688C(void *arg0) {
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 var_a0;
+/* Moves an object's slide position 12 units per call toward the end of its range (0..0x800); at an end it plays the slide sounds, sets the object's at-end flag and reverses direction. */ void func_8001688C(void *slide) {
+    s32 posReverse;
+    s32 posForward;
+    s32 atEnd;
 
-    var_a0 = 1;
-    if (D_8006E9D8 == 0) {
-        temp_v1 = M2C_FIELD(arg0, s32 *, 0x18);
-        if (temp_v1 < 0x800) {
-            M2C_FIELD(arg0, s32 *, 0x18) = (s32) (temp_v1 + 0xC);
+    atEnd = 1;
+    if (sSlideReverse == 0) {
+        posForward = M2C_FIELD(slide, s32 *, 0x18);
+        if (posForward < 0x800) {
+            M2C_FIELD(slide, s32 *, 0x18) = (s32) (posForward + 0xC);
             goto block_5;
         }
     } else {
-        temp_v0 = M2C_FIELD(arg0, s32 *, 0x18);
-        if (temp_v0 > 0) {
-            M2C_FIELD(arg0, s32 *, 0x18) = (s32) (temp_v0 - 0xC);
+        posReverse = M2C_FIELD(slide, s32 *, 0x18);
+        if (posReverse > 0) {
+            M2C_FIELD(slide, s32 *, 0x18) = (s32) (posReverse - 0xC);
 block_5:
-            var_a0 = 0;
+            atEnd = 0;
         }
     }
-    if (var_a0 != 0) {
+    if (atEnd != 0) {
         D_8006E9D0 = 0;
         D_8006E9E4 = 0;
         playSoundEffect(0x1B);
-        func_800170B4(0x96);
-        M2C_FIELD(arg0, s8 *, 0x78) = 1;
-        if (D_8006E9D8 == 0) {
-            D_8006E9D8 = 1;
+        stopSoundEffect(0x96);
+        M2C_FIELD(slide, s8 *, 0x78) = 1;
+        if (sSlideReverse == 0) {
+            sSlideReverse = 1;
         } else {
-            D_8006E9D8 = 0;
+            sSlideReverse = 0;
         }
     }
 }
+
+

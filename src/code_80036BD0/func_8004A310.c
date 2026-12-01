@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,23 +18,24 @@ void *allocEntity();                              /* extern */
 M2C_UNK releaseEntity(void *);                      /* extern */
 s32 nextRandom();                                /* extern */
 
-void func_8004A310(void *arg0) {
-    s32 temp_v1;
-    void *temp_v0;
+/* When the entity has no pending spawn, spawns a fragment (type 0x1F4) that keeps its variant or picks one at random, then releases the entity. */ void func_8004A310(void *entity) {
+    s32 variant;
+    void *fragment;
 
-    if (M2C_FIELD(arg0, s32 *, 0x40) == 0) {
-        temp_v0 = allocEntity();
-        if (temp_v0 != NULL) {
-            M2C_FIELD(temp_v0, s32 *, 0x80) = 0x1F4;
-            temp_v1 = M2C_FIELD(arg0, s32 *, 0x3C);
-            if (temp_v1 & 0x80) {
-                M2C_FIELD(temp_v0, s32 *, 0x3C) = temp_v1;
+    if (M2C_FIELD(entity, s32 *, 0x40) == 0) {
+        fragment = allocEntity();
+        if (fragment != NULL) {
+            M2C_FIELD(fragment, s32 *, 0x80) = 0x1F4;
+            variant = M2C_FIELD(entity, s32 *, 0x3C);
+            if (variant & 0x80) {
+                M2C_FIELD(fragment, s32 *, 0x3C) = variant;
             } else {
-                M2C_FIELD(temp_v0, s32 *, 0x3C) = (s32) (nextRandom() % 5);
+                M2C_FIELD(fragment, s32 *, 0x3C) = (s32) (nextRandom() % 5);
             }
-            M2C_FIELD(temp_v0, s32 *, 0x38) = (s32) M2C_FIELD(arg0, s32 *, 0x40);
-            M2C_FIELD(temp_v0, s32 *, 0x44) = (s32) M2C_FIELD(arg0, s32 *, 0x44);
+            M2C_FIELD(fragment, s32 *, 0x38) = (s32) M2C_FIELD(entity, s32 *, 0x40);
+            M2C_FIELD(fragment, s32 *, 0x44) = (s32) M2C_FIELD(entity, s32 *, 0x44);
         }
     }
-    releaseEntity(arg0);
+    releaseEntity(entity);
 }
+

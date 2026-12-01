@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct {
     u16 x;
     u16 y;
@@ -27,7 +27,7 @@ s16 angleSin(s16);
 s16 angleCos(s16);
 void updateHitState(void *);
 void applyVelocity(void);
-void func_8004FD00(void *);
+void wrapActorAngles(void *);
 
 /* Advances a spark burst emitter. When its frame counter reaches its limit, it
  * spawns a ring of five sparks at its position (if any counter is active), then
@@ -38,7 +38,7 @@ void updateSparkBurst(SparkBurst *burst) {
     SparkBurst *spark;
 
     applyVelocity();
-    func_8004FD00(burst);
+    wrapActorAngles(burst);
     burst->frame += 1;
     burst->angle += 0x20;
     if (burst->frame == burst->frameLimit) {

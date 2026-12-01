@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct {
     s16 x, y;
     char pad4[8];
@@ -20,21 +20,21 @@ typedef struct {
     u8 unk78;
 } Obj;
 void playSoundEffect(s16);
-void func_8000DB84(s32);
+void requestSoundPageSlot(s32);
 void func_800453E8(void);
 void updateEffectSprite(Obj *);
-void func_800533AC(Obj *);
-void func_800536B8(Obj *);
+void updateSlotIndicator(Obj *);
+void updateExitingActor(Obj *);
 extern s32 D_8007280C, D_80072804, D_80072808, D_8007FC88, D_8006DFA0, sSoundPage, D_8006DF60;
 extern u8 D_8006DFA8, sTwoPlayerMode;
-extern s32 D_8007FC90, D_8007FC94, D_8007FC98, D_8007FC9C, D_8007FCA0, D_8007FCA4, D_8007FCA8, sAltCooldownActive, D_8007FCB0, D_8007FCB4, sCooldownActive, D_8007FCBC, D_8007FB60, D_8007FB64, D_8007FB68, D_8007FB6C, D_8007FC84;
+extern s32 D_8007FC90, sFireCooldownActive, sActionPressPending, sAltEntryCooldownActive, sEntryCooldownActive, D_8007FCA4, D_8007FCA8, sAltCooldownActive, D_8007FCB0, D_8007FCB4, sCooldownActive, D_8007FCBC, sRegenPhase0, sRegenPhase1, sRegenPhase2, sRegenPhase3, D_8007FC84;
 
 /* Per-frame update for state 0: clears the frame counters, places the object at its player slot's screen position, and sets its colour and scale. */ void updateSlotPlacement(Obj *obj) {
     D_8007FC90 = 0;
-    D_8007FC94 = 0;
-    D_8007FC98 = 0;
-    D_8007FC9C = 0;
-    D_8007FCA0 = 0;
+    sFireCooldownActive = 0;
+    sActionPressPending = 0;
+    sAltEntryCooldownActive = 0;
+    sEntryCooldownActive = 0;
     D_8007FCA4 = 0;
     D_8007FCA8 = 0;
     sAltCooldownActive = 0;
@@ -42,10 +42,10 @@ extern s32 D_8007FC90, D_8007FC94, D_8007FC98, D_8007FC9C, D_8007FCA0, D_8007FCA
     D_8007FCB4 = 0;
     sCooldownActive = 0;
     D_8007FCBC = 0;
-    D_8007FB60 = 0;
-    D_8007FB64 = 0;
-    D_8007FB68 = 0;
-    D_8007FB6C = 0;
+    sRegenPhase0 = 0;
+    sRegenPhase1 = 0;
+    sRegenPhase2 = 0;
+    sRegenPhase3 = 0;
     D_8007FC84 = 0;
     if (obj->unk64 < 5 && obj->unk6C == 1) {
         obj->unk64++;
@@ -76,7 +76,7 @@ extern s32 D_8007FC90, D_8007FC94, D_8007FC98, D_8007FC9C, D_8007FCA0, D_8007FCA
     obj->unk74 = 2;
     obj->type = 0x10;
     if (D_8006DFA0 != 0 && D_8006DFA8 == 6) {
-        func_8000DB84(0);
+        requestSoundPageSlot(0);
     } else {
         playSoundEffect(5);
     }
@@ -120,8 +120,9 @@ extern s32 D_8007FC90, D_8007FC94, D_8007FC98, D_8007FC9C, D_8007FCA0, D_8007FCA
         obj->unk78 = 7;
     }
     if (D_8006DF60 != 0) {
-        func_800533AC(obj);
+        updateSlotIndicator(obj);
         updateEffectSprite(obj);
-        func_800536B8(obj);
+        updateExitingActor(obj);
     }
 }
+

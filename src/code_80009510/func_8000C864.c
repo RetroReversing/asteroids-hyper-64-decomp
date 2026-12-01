@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 s32 osMotorInit();
 s32 osPfsInitPak();
 s32 osPfsIsPlug();
@@ -8,75 +8,76 @@ extern char sPakReady[];
 extern char sPfsMessageQueue[];
 extern u8 sRumbleReady[];
 
-s32 func_8000C864(s32 arg0)
+/* Clears pak and rumble ready flags, then probes controller ports for controller paks and rumble paks; nonzero firstPortOnly probes port 0 only. */ /* Clears pak and rumble ready flags, then probes controller ports for controller paks and rumble paks; nonzero firstPortOnly probes port 0 only. */ s32 func_8000C864(s32 firstPortOnly)
 {
   u8 pluggedMask;
-  s32 channel;
-  s8 *flag;
-  u8 *flagAlt;
-  s32 initResult;
+  s32 port;
+  s8 *rumbleFlag;
+  u8 *pakFlag;
+  s32 result;
   s32 portResult;
 
-  channel = 0;
+  port = 0;
   pluggedMask = 0;
   do
   {
-    flag = channel + sRumbleReady;
-    flagAlt = channel + sPakReady;
-    channel += 1;
-    *flag = 0;
-    *flagAlt = 0;
+    rumbleFlag = port + sRumbleReady;
+    pakFlag = port + sPakReady;
+    port += 1;
+    *rumbleFlag = 0;
+    *pakFlag = 0;
   }
-  while (channel < 4);
-  if (arg0 == 0)
+  while (port < 4);
+  if (firstPortOnly == 0)
   {
     osPfsIsPlug(sPfsMessageQueue, &pluggedMask);
-    channel = 0;
+    port = 0;
     do
     {
-      if ((((s32) pluggedMask) >> channel) & 1)
+      if ((((s32) pluggedMask) >> port) & 1)
       {
-        portResult = osPfsInitPak(sPfsMessageQueue, ((char *) sPfsPaks) + (channel * 0x68), channel);
+        portResult = osPfsInitPak(sPfsMessageQueue, ((char *) sPfsPaks) + (port * 0x68), port);
         if (portResult == 0)
         {
-          sPakReady[channel] = 1;
+          sPakReady[port] = 1;
         }
-        else if (portResult == 0xB && osMotorInit(sPfsMessageQueue, ((char *) sPfsPaks) + (channel * 0x68), channel) == 0)
+        else if (portResult == 0xB && osMotorInit(sPfsMessageQueue, ((char *) sPfsPaks) + (port * 0x68), port) == 0)
         {
-          sRumbleReady[channel] = 1;
+          sRumbleReady[port] = 1;
         }
       }
-      channel += 1;
+      port += 1;
     }
-    while (channel < 4);
+    while (port < 4);
     return 0;
   }
   osPfsIsPlug(sPfsMessageQueue, &pluggedMask);
-  initResult = osPfsInitPak(sPfsMessageQueue, sPfsPaks, 0);
-  if (initResult == 0)
+  result = osPfsInitPak(sPfsMessageQueue, sPfsPaks, 0);
+  if (result == 0)
   {
     sPakReady[0] = 1;
-    initResult = 3;
+    result = 3;
   }
-  else if (initResult == 0xB)
+  else if (result == 0xB)
   {
-    initResult = osMotorInit(sPfsMessageQueue, sPfsPaks, 0);
-    if (initResult == 0)
+    result = osMotorInit(sPfsMessageQueue, sPfsPaks, 0);
+    if (result == 0)
     {
       sRumbleReady[0] = 1;
     }
     else
     {
-      initResult = 2;
+      result = 2;
     }
   }
-  else if (initResult == 1)
+  else if (result == 1)
   {
-    initResult = 0;
+    result = 0;
   }
-  else if (initResult == 4 || initResult == 0xA)
+  else if (result == 4 || result == 0xA)
   {
-    initResult = 2;
+    result = 2;
   }
-  return initResult;
+  return result;
 }
+

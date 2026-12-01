@@ -1,19 +1,20 @@
-#include "common_local_source_103079215674.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 s32 playSoundEffect();
 void *allocEntity();
 s32 nextRandom();
 extern char playerScores[];
-void func_8004345C(void *arg0)
+/* When the entity's flag is set, adds 600 points to its player, spawns a white spark at its position, and switches it to state 3 with a sound. */ void func_8004345C(void *arg0)
 {
     char *__base_D_8007F8FC;
-  register s32 *temp_v1;
-  s8 temp_v0_2;
-  void *temp_v0;
+  register s32 *scoreSlot;
+  s8 sparkShade;
+  void *spark;
   if ((*((u8 *) (((char *) arg0) + 0x76))) != 0)
   {
  do { __base_D_8007F8FC = playerScores;
- temp_v1 = ((*((u8 *) (((char *) arg0) + 0x6E))) * 4) + __base_D_8007F8FC; *temp_v1 += 0x258; temp_v0 = allocEntity(); if (temp_v0 != NULL) { *((u16 *) (((char *) temp_v0) + 0)) = (u16) (*((u16 *) (((char *) arg0) + 0))); *((u16 *) (((char *) temp_v0) + 2)) = (u16) (*((u16 *) (((char *) arg0) + 2))); *((s32 *) (((char *) temp_v0) + 0x80)) = 0x25A; *((s32 *) (((char *) temp_v0) + 0x38)) = (s32) ((nextRandom() & 1) * 0x10); *((s16 *) (((char *) temp_v0) + 0x6A)) = 0xFE; *((s32 *) (((char *) temp_v0) + 0x34)) = 0; *((u8 *) (((char *) temp_v0) + 0x77)) = (u8) (*((u8 *) (((char *) temp_v0) + 0x3B))); *((u16 *) (((char *) temp_v0) + 0)) = (u16) (*((u16 *) (((char *) arg0) + 0))); *((u16 *) (((char *) temp_v0) + 2)) = (u16) (*((u16 *) (((char *) arg0) + 2))); temp_v0_2 = (nextRandom() >> 0xA) + 0x40; *((s8 *) (((char *) temp_v0) + 0x73)) = temp_v0_2; *((s8 *) (((char *) temp_v0) + 0x72)) = temp_v0_2; *((s8 *) (((char *) temp_v0) + 0x71)) = temp_v0_2; *((s8 *) (((char *) temp_v0) + 0x74)) = 2; } *((s8 *) (((char *) arg0) + 0x78)) = 3; } while (0);
+ scoreSlot = ((*((u8 *) (((char *) arg0) + 0x6E))) * 4) + __base_D_8007F8FC; *scoreSlot += 0x258; spark = allocEntity(); if (spark != NULL) { *((u16 *) (((char *) spark) + 0)) = (u16) (*((u16 *) (((char *) arg0) + 0))); *((u16 *) (((char *) spark) + 2)) = (u16) (*((u16 *) (((char *) arg0) + 2))); *((s32 *) (((char *) spark) + 0x80)) = 0x25A; *((s32 *) (((char *) spark) + 0x38)) = (s32) ((nextRandom() & 1) * 0x10); *((s16 *) (((char *) spark) + 0x6A)) = 0xFE; *((s32 *) (((char *) spark) + 0x34)) = 0; *((u8 *) (((char *) spark) + 0x77)) = (u8) (*((u8 *) (((char *) spark) + 0x3B))); *((u16 *) (((char *) spark) + 0)) = (u16) (*((u16 *) (((char *) arg0) + 0))); *((u16 *) (((char *) spark) + 2)) = (u16) (*((u16 *) (((char *) arg0) + 2))); sparkShade = (nextRandom() >> 0xA) + 0x40; *((s8 *) (((char *) spark) + 0x73)) = sparkShade; *((s8 *) (((char *) spark) + 0x72)) = sparkShade; *((s8 *) (((char *) spark) + 0x71)) = sparkShade; *((s8 *) (((char *) spark) + 0x74)) = 2; } *((s8 *) (((char *) arg0) + 0x78)) = 3; } while (0);
     playSoundEffect(0xF);
   }
 }
+

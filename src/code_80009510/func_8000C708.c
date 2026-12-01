@@ -1,37 +1,38 @@
-#include "common.h"
-
-extern u16 D_800F0EB0[];
-extern u16 *D_800F0EC0[];
-extern s32 D_800F0F10[];
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
+extern u16 sPortButtons[];
+extern u16 *sPadData[];
+extern s32 sPadConnected[];
 extern s32 sPfsMessageQueue;
-extern s32 D_800F10E0;
+extern s32 sContReadData;
 s32 osContStartReadData(void *);
 s32 osRecvMesg(void *, s32, s32);
 void osContGetReadData(void *);
-u16 **func_8000C708(void) {
+/* Reads the controllers and copies the first button word of each connected port into sPortButtons; returns the per-port pad data pointers. */ u16 **func_8000C708(void) {
     s32 i;
-    u16 t;
+    u16 buttons;
     u16 v;
-    u16 *q;
-    u16 *d;
-    u16 **s;
-    s32 *p;
+    u16 *padData;
+    u16 *dst;
+    u16 **src;
+    s32 *connected;
     osContStartReadData(&sPfsMessageQueue);
     osRecvMesg(&sPfsMessageQueue, 0, 1);
-    osContGetReadData(&D_800F10E0);
+    osContGetReadData(&sContReadData);
     i = 0;
-    d = D_800F0EB0;
-    s = D_800F0EC0;
-    p = D_800F0F10;
+    dst = sPortButtons;
+    src = sPadData;
+    connected = sPadConnected;
     for (; i < 4; i++) {
-        if (*p != 0) {
-            q = *s;
-            t = *q;
-            if (p && s && q) { *d = t; } else { *d = t; }
+        if (*connected != 0) {
+            padData = *src;
+            buttons = *padData;
+            if (connected && src && padData) { *dst = buttons; } else { *dst = buttons; }
         }
-        d++;
-        s++;
-        p++;
+        dst++;
+        src++;
+        connected++;
     }
-    return D_800F0EC0;
+    return sPadData;
 }
+

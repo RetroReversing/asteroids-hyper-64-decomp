@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 u16 lookupSoundPageOverride();                                /* extern */
 void *allocEntity();                              /* extern */
 s32 releaseEntity(void *);                      /* extern */
@@ -49,3 +49,4 @@ extern s32 D_8007FA3C;
     }
     D_8007FA3C = 1;
 }
+

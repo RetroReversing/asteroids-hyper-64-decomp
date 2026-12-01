@@ -1,5 +1,5 @@
-#include "common_local_source_103079215839.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,21 +18,21 @@ extern f32 m2c_fbits;
 #endif
 
 void releaseEntity(void *); /* matched callee */
-void func_8004BE34(void *arg0) {
-    s8 temp_v0_2;
-    u16 temp_v0;
+/* Steps a fading entity's scale and colour fade each tick and releases it once its tick counter passes 0x80. */ void func_8004BE34(void *entity) {
+    s8 fadeLevel;
+    u16 scale;
 
-    M2C_FIELD(arg0, s32 *, 0x34) = (s32) (M2C_FIELD(arg0, s32 *, 0x34) + 1);
-    M2C_FIELD(arg0, s32 *, 0x3C) = (s32) (M2C_FIELD(arg0, s32 *, 0x3C) + 0xF00);
-    temp_v0 = M2C_FIELD(arg0, u16 *, 0x10) + M2C_FIELD(arg0, u16 *, 0x46);
-    M2C_FIELD(arg0, u16 *, 0x10) = temp_v0;
-    M2C_FIELD(arg0, u16 *, 0xE) = temp_v0;
-    M2C_FIELD(arg0, u16 *, 0xC) = temp_v0;
-    temp_v0_2 = -0x80 - ((s32) M2C_FIELD(arg0, s32 *, 0x3C) >> 0xC);
-    M2C_FIELD(arg0, s8 *, 0x73) = temp_v0_2;
-    M2C_FIELD(arg0, s8 *, 0x72) = temp_v0_2;
-    M2C_FIELD(arg0, s8 *, 0x71) = temp_v0_2;
-    if (M2C_FIELD(arg0, s32 *, 0x34) >= 0x81) {
-        releaseEntity(arg0);
+    M2C_FIELD(entity, s32 *, 0x34) = (s32) (M2C_FIELD(entity, s32 *, 0x34) + 1);
+    M2C_FIELD(entity, s32 *, 0x3C) = (s32) (M2C_FIELD(entity, s32 *, 0x3C) + 0xF00);
+    scale = M2C_FIELD(entity, u16 *, 0x10) + M2C_FIELD(entity, u16 *, 0x46);
+    M2C_FIELD(entity, u16 *, 0x10) = scale;
+    M2C_FIELD(entity, u16 *, 0xE) = scale;
+    M2C_FIELD(entity, u16 *, 0xC) = scale;
+    fadeLevel = -0x80 - ((s32) M2C_FIELD(entity, s32 *, 0x3C) >> 0xC);
+    M2C_FIELD(entity, s8 *, 0x73) = fadeLevel;
+    M2C_FIELD(entity, s8 *, 0x72) = fadeLevel;
+    M2C_FIELD(entity, s8 *, 0x71) = fadeLevel;
+    if (M2C_FIELD(entity, s32 *, 0x34) >= 0x81) {
+        releaseEntity(entity);
     }
 }

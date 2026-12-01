@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct {
     s16 volumeX;
     s16 volumeY;
@@ -13,8 +13,8 @@ typedef struct {
 } AudioVoice;
 extern volatile AudioVoice *volatile gAudioVoice;
 extern u16 gSoundIdBase;
-extern u8 D_80078578[];
-void func_800118A8(void);
+extern u8 sModelHandles[];
+void setSceneLighting(void);
 void func_8001A620(void *, void *, s32, s32, s32);
 
 /* Starts one positioned sound on the shared audio voice. */
@@ -42,13 +42,13 @@ static inline void startQuadrantVoice(u32 mode, s32 advance, s16 posX, s16 posY)
         gAudioVoice->sound = gSoundIdBase + 1;
     }
     if (mode < 8) {
-        func_8001A620(gAudioVoice, D_80078578, 0, 0, 1);
+        func_8001A620(gAudioVoice, sModelHandles, 0, 0, 1);
     }
 }
 
 /* Resets the sound system, then plays one sound in each of the four corners of the screen. */
 void playQuadrantSounds(s32 leftLowSound, s32 rightLowSound, s32 leftHighSound, s32 rightHighSound) {
-    func_800118A8();
+    setSceneLighting();
     startQuadrantVoice(leftLowSound, 0x10, -0x1E66, -0xB33);
     startQuadrantVoice(rightLowSound, 0, 0x2000, -0xB33);
     startQuadrantVoice(leftHighSound, 0, -0x1E66, 0x14CC);

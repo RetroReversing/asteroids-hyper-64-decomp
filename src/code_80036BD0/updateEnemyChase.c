@@ -1,12 +1,12 @@
-#include "common_local_source_103079215642.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 s32 playSoundEffect();
-s16 func_8003DE64();
-s32 func_80041960();
-s32 func_800419E8();
+s16 turnActorTowardTarget();
+s32 setVelocityFromAngle();
+s32 spawnEnemyShot();
 u32 func_80048314();
 extern s16 sSpriteScreenPos[];
-extern s32 sActorUpdateParam;
+extern s32 gActorTarget;
 /* Runs the enemy's chase state: steers toward the player, pauses to attack when close, and advances to its next state on a timer. */ void updateEnemyChase(void *enemy)
 {
   s32 moveSpeed;
@@ -17,15 +17,15 @@ extern s32 sActorUpdateParam;
   {
     moveSpeed = 0x11;
     moveBias = 0;
-    moveResult = func_8003DE64(enemy, moveSpeed, moveBias, sActorUpdateParam);
+    moveResult = turnActorTowardTarget(enemy, moveSpeed, moveBias, gActorTarget);
   }
   else
   {
     moveSpeed = 0x22;
     moveBias = 0x800;
-    moveResult = func_8003DE64(enemy, moveSpeed, moveBias, sActorUpdateParam);
+    moveResult = turnActorTowardTarget(enemy, moveSpeed, moveBias, gActorTarget);
   }
-  func_80041960(enemy);
+  setVelocityFromAngle(enemy);
   if ((*((u8 *) (((s8 *) enemy) + 0x78))) == 1)
   {
     *((s32 *) (((s8 *) enemy) + 0x3C)) = (s32) ((*((s32 *) (((s8 *) enemy) + 0x3C))) + 1);
@@ -42,7 +42,7 @@ extern s32 sActorUpdateParam;
         if (moveResult < 0x32)
         {
           playSoundEffect(0x1F);
-          func_800419E8(enemy);
+          spawnEnemyShot(enemy);
           *((s32 *) (((s8 *) enemy) + 0x3C)) = 0;
         }
       }
@@ -67,3 +67,4 @@ extern s32 sActorUpdateParam;
     }
   }
 }
+

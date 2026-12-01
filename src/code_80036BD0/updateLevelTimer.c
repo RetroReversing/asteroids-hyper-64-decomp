@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[0x6A]; u16 unk6A; u8 pad6C[0x14]; s32 unk80; } ActorParam;
 s32 playSoundEffect();
 u16 lookupSoundPageOverride();
@@ -8,14 +8,14 @@ extern u32 sLevelIndex;
 extern s32 D_8007FA40[];
 extern s32 D_8007FA90;
 extern u8 sTwoPlayerMode;
-extern void *sActorUpdateParam;
+extern void *gActorTarget;
 
 /* Counts down the level's time limit for the single-player timer actor; at zero it plays a sound and reconfigures the actor. */ void updateLevelTimer(void *self) {
     ActorParam *param;
     u16 nextPage;
     s32 framesLeft;
 
-    param = sActorUpdateParam;
+    param = gActorTarget;
     if (param == NULL || sTwoPlayerMode != 0 || param->unk6A == 0xFFFF || D_80075F60 != 0 || sLevelIndex < 2 || param->unk80 != 0xC8) {
         D_8007FA90 = 0;
         return;
@@ -47,3 +47,4 @@ extern void *sActorUpdateParam;
             *(s32 *)((u8 *)self + 0x24) = -0x2000;
         }
 }
+

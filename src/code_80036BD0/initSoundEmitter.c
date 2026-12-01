@@ -1,5 +1,5 @@
-#include "common_local_source_103079215495.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 void *allocEntity();
 extern u16 sEmitterSerial;
 extern void *sFirstEmitter;
@@ -72,3 +72,4 @@ void initSoundEmitter(void *entity)
   }
   *((u16 *) (((char *) entity) + 0x6A)) = 0xFFFFU;
 }
+

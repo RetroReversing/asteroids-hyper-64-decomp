@@ -1,5 +1,5 @@
-#include "common_local_source_103079215503.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,30 +17,30 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 D_80075E1C;
+extern u16 gEarthHitCount;
 
-void func_800385CC(void *arg0) {
-    s32 temp_a0;
-    s32 temp_v1_2;
-    s32 var_v0;
-    u32 temp_v1;
+/* Ages the emitter by one step: its level at +0x34 moves by its rate at +0x3C, clamped to 0x30 and a maximum set by the global; a clamp flips the direction at +0x3C, and the volume byte at +0x71 follows the level. */ void func_800385CC(void *emitter) {
+    s32 level;
+    s32 maxLevel;
+    s32 direction;
+    u32 step;
 
-    temp_v1 = (u16) D_80075E1C >> 1;
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) + 1);
-    temp_v1_2 = (temp_v1 * 0xA) + 0x30;
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0x34) + (M2C_FIELD(arg0, s32 *, 0x3C) * temp_v1);
-    M2C_FIELD(arg0, s32 *, 0x34) = temp_a0;
-    if (temp_v1_2 < temp_a0) {
-        var_v0 = -1;
-        M2C_FIELD(arg0, s32 *, 0x34) = temp_v1_2;
+    step = (u16) gEarthHitCount >> 1;
+    M2C_FIELD(emitter, s32 *, 0x18) = (s32) (M2C_FIELD(emitter, s32 *, 0x18) + 1);
+    maxLevel = (step * 0xA) + 0x30;
+    level = M2C_FIELD(emitter, s32 *, 0x34) + (M2C_FIELD(emitter, s32 *, 0x3C) * step);
+    M2C_FIELD(emitter, s32 *, 0x34) = level;
+    if (maxLevel < level) {
+        direction = -1;
+        M2C_FIELD(emitter, s32 *, 0x34) = maxLevel;
         goto block_4;
     }
-    if (temp_a0 < 0x30) {
-        M2C_FIELD(arg0, s32 *, 0x34) = 0x30;
-        var_v0 = 1;
+    if (level < 0x30) {
+        M2C_FIELD(emitter, s32 *, 0x34) = 0x30;
+        direction = 1;
 block_4:
-        M2C_FIELD(arg0, s32 *, 0x3C) = var_v0;
+        M2C_FIELD(emitter, s32 *, 0x3C) = direction;
     }
-    M2C_FIELD(arg0, s8 *, 0x71) = (s8) ((s32) M2C_FIELD(arg0, s32 *, 0x34) >> 1);
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) + 2);
+    M2C_FIELD(emitter, s8 *, 0x71) = (s8) ((s32) M2C_FIELD(emitter, s32 *, 0x34) >> 1);
+    M2C_FIELD(emitter, s32 *, 0x18) = (s32) (M2C_FIELD(emitter, s32 *, 0x18) + 2);
 }

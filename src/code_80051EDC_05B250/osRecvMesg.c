@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to osRecvMesg in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef void *OSMesg;
 typedef s32 OSPri;
@@ -21,7 +21,7 @@ typedef struct OSMesgQueue_s {
     OSMesg *msg;
 } OSMesgQueue;
 
-extern OSThread *D_80081FB0;
+extern OSThread *sRunningThread;
 extern u32 osDisableInt(void);
 extern void osRestoreInt(u32);
 extern void func_800643BC(OSThread **);
@@ -39,7 +39,7 @@ s32 osRecvMesg(OSMesgQueue *queue, OSMesg *outMsg, s32 blockIfEmpty) {
             osRestoreInt(savedInt);
             return -1;
         } else {
-            D_80081FB0->state = (1 << 3);
+            sRunningThread->state = (1 << 3);
             func_800643BC(&queue->mtqueue);
         }
     }

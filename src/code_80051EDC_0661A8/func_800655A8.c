@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to fadeVoiceChannels in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -30,7 +30,7 @@ extern s32 gAudioVoiceCount;
 extern VoiceChannel *gAudioVoices;
 
 /* Starts a fade on every active voice channel whose type matches typeMask: looping channels use bit 0, one-shot channels use bit 1. A channel that is already playing is stopped instead of fading. */
-void func_800655A8(s32 typeMask, s32 fadeFrames) {
+/* Starts a fade on each active voice channel whose type matches typeMask; a channel already playing is stopped instead. */ void func_800655A8(s32 typeMask, s32 fadeFrames) {
     VoiceChannel *channel;
     s32 i;
     s32 time;
@@ -56,3 +56,4 @@ void func_800655A8(s32 typeMask, s32 fadeFrames) {
         }
     }
 }
+

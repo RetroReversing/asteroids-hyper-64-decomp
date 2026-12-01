@@ -1,7 +1,7 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 s32 playSoundEffect(s32);
-s32 func_8003F00C(void *);
+s32 steerToFollowTarget(void *);
 s32 angleSin(s16);
 s32 angleCos(s16);
 u32 func_80048314(s32, s32);
@@ -20,7 +20,7 @@ s32 nextRandom();
  { if ((*(u8 *)((char *)voice + 0x76)) != 0) { playSoundEffect(0x21); *(u8 *)((char *)voice + 0x76) = 0U; } }
   if ((*(s32 *)((char *)voice + 0x34)) == 0)
   {
-    func_8003F00C(voice);
+    steerToFollowTarget(voice);
     applyVelocity(voice);
     storage_p_pointer = *(void **)((char *)voice + 0x58);
     temp_s0 = (*((u16 *) (((char *) storage_p_pointer) + 0))) + angleSin((s16) ((*((u16 *) (((char *) storage_p_pointer) + 0x1E))) + 0x400));
@@ -65,3 +65,4 @@ s32 nextRandom();
     releaseEntity(voice);
   }
 }
+

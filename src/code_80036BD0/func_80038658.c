@@ -1,5 +1,5 @@
-#include "common_local_source_103079215504.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,29 +17,29 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 D_80075E1C;
+extern u16 gEarthHitCount;
 
-void func_80038658(void *arg0) {
-    s32 temp_a1;
-    s32 temp_v1_2;
-    s32 var_v0;
-    u32 temp_v1;
+/* Moves the emitter position by its velocity scaled by the earth hit steps, bouncing it back between 0x30 and a limit that grows with the hits. */ void func_80038658(void *emitter) {
+    s32 newPos;
+    s32 limitPos;
+    s32 direction;
+    u32 hitSteps;
 
-    temp_v1 = (u16) D_80075E1C >> 1;
-    temp_a1 = M2C_FIELD(arg0, s32 *, 0x34) + (M2C_FIELD(arg0, s32 *, 0x3C) * temp_v1);
-    temp_v1_2 = (temp_v1 * 0xA) + 0x30;
-    M2C_FIELD(arg0, s32 *, 0x34) = temp_a1;
-    if (temp_v1_2 < temp_a1) {
-        var_v0 = -1;
-        M2C_FIELD(arg0, s32 *, 0x34) = temp_v1_2;
+    hitSteps = (u16) gEarthHitCount >> 1;
+    newPos = M2C_FIELD(emitter, s32 *, 0x34) + (M2C_FIELD(emitter, s32 *, 0x3C) * hitSteps);
+    limitPos = (hitSteps * 0xA) + 0x30;
+    M2C_FIELD(emitter, s32 *, 0x34) = newPos;
+    if (limitPos < newPos) {
+        direction = -1;
+        M2C_FIELD(emitter, s32 *, 0x34) = limitPos;
         goto block_4;
     }
-    if (temp_a1 < 0x30) {
-        M2C_FIELD(arg0, s32 *, 0x34) = 0x30;
-        var_v0 = 1;
+    if (newPos < 0x30) {
+        M2C_FIELD(emitter, s32 *, 0x34) = 0x30;
+        direction = 1;
 block_4:
-        M2C_FIELD(arg0, s32 *, 0x3C) = var_v0;
+        M2C_FIELD(emitter, s32 *, 0x3C) = direction;
     }
-    M2C_FIELD(arg0, u8 *, 0x71) = (u8) M2C_FIELD(arg0, u8 *, 0x37);
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) + 2);
+    M2C_FIELD(emitter, u8 *, 0x71) = (u8) M2C_FIELD(emitter, u8 *, 0x37);
+    M2C_FIELD(emitter, s32 *, 0x18) = (s32) (M2C_FIELD(emitter, s32 *, 0x18) + 2);
 }

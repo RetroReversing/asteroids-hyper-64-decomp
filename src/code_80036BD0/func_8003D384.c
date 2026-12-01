@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct Entity {
     s16 x;
     s16 y;
@@ -10,37 +10,39 @@ typedef struct Entity {
     u8 pad84[4];
 } Entity;
 extern s16 *sEntityPool;
-void *func_8003D384(void *arg0, s32 arg1, s32 arg2, u32 arg3)
+
+/* Returns the pool entity nearest to self whose type is in [minType, maxType], skipping
+ * self and type 0xC9 (and 0x12F for a 0x66 self). Only entities within radius count. NULL if none. */
+Entity *func_8003D384(Entity *self, s32 minType, s32 maxType, u32 radius)
 {
-    Entity *self = arg0;
     Entity *ent = (Entity *) sEntityPool;
-    u16 closest = 0;
-    u8 found = 0;
-    u16 i;
-    u32 dist;
+    u16 nearestIndex = 0;
+    u8 hasNearest = 0;
+    u16 index;
+    u32 distSq;
     s32 dx;
     s32 dy;
 
-    arg3 *= arg3;
-    arg3 >>= 12;
-    for (i = 0; i < 100; i++, ent++) {
-        if (ent->type >= arg1 && arg2 >= ent->type && ent != self && ent->unk6A != 0xFFFF &&
+    radius *= radius;
+    radius >>= 12;
+    for (index = 0; index < 100; index++, ent++) {
+        if (ent->type >= minType && maxType >= ent->type && ent != self && ent->unk6A != 0xFFFF &&
             ent->type != 0xC9 && (self->type != 0x66 || ent->type != 0x12F)) {
-            dist = self->x - ent->x;
-            dist *= dist;
-            dist >>= 12;
+            distSq = self->x - ent->x;
+            distSq *= distSq;
+            distSq >>= 12;
             dy = self->y - ent->y;
             dy *= dy;
-            dist += (u32) dy >> 12;
-            if (dist < arg3) {
-                closest = i;
-                arg3 = dist;
-                found = 1;
+            distSq += (u32) dy >> 12;
+            if (distSq < radius) {
+                nearestIndex = index;
+                radius = distSq;
+                hasNearest = 1;
             }
         }
     }
-    if (found) {
-        return (Entity *) sEntityPool + closest;
+    if (hasNearest) {
+        return (Entity *) sEntityPool + nearestIndex;
     }
     return NULL;
 }

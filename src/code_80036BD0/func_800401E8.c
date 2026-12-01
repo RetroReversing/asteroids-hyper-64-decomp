@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,9 +16,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK updateHitState(void *);                      /* extern */
 M2C_UNK applyVelocity(void *);                      /* extern */
-M2C_UNK func_8004FD00(void *);                      /* extern */
+M2C_UNK wrapActorAngles(void *);                      /* extern */
 
-void func_800401E8(void *arg0) {
+/* Grows the entity by a fixed step each tick; once it reaches full size it clamps the size, sets the growth rate to its final value and moves to phase 6, then moves and updates the hit state. */ void func_800401E8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) + 0x14);
     M2C_FIELD(arg0, s32 *, 0x20) = (s32) (M2C_FIELD(arg0, s32 *, 0x20) + 0x147);
     if (M2C_FIELD(arg0, s32 *, 0x14) >= 0x400) {
@@ -28,6 +28,7 @@ void func_800401E8(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x34) = 0;
     }
     applyVelocity(arg0);
-    func_8004FD00(arg0);
+    wrapActorAngles(arg0);
     updateHitState(arg0);
 }
+

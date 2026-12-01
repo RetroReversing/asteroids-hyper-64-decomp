@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to rspStartTask in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80039820 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 typedef struct RspTask {
@@ -29,7 +29,7 @@ void osWritebackDCache(void *, s32);
 void func_8005EF60(s32);
 s32 rsp_set_pc_if_halted(u32);
 s32 __osSpRawStartDma(s32, u32, void *, u32);
-s32 func_8005EF40(void);
+s32 __osSpDeviceBusy(void);
 
 /* Copies an RSP task into the global work block, converts its pointers to physical addresses and boots the RSP. */ /* Copies the RSP task into the global work block, converts its pointers to physical addresses and boots the RSP. */ void rspStartTask(RspTask *srcTask) {
     RspTask *task;
@@ -72,7 +72,8 @@ s32 func_8005EF40(void);
     do {
     } while (__osSpRawStartDma(1, 0x04000FC0, task, 0x40) == -1);
     do {
-    } while (func_8005EF40() != 0);
+    } while (__osSpDeviceBusy() != 0);
     do {
     } while (__osSpRawStartDma(1, 0x04001000, (void *)task->boot, task->bootSize) == -1);
 }
+

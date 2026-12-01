@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to osJamMesg in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osJamMesg in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef void *OSMesg;
@@ -22,7 +22,7 @@ typedef struct OSMesgQueue_s {
     OSMesg *msg;
 } OSMesgQueue;
 
-extern OSThread *D_80081FB0;
+extern OSThread *sRunningThread;
 extern u32 osDisableInt(void);
 extern void osRestoreInt(u32);
 extern void func_800643BC(OSThread **);
@@ -37,7 +37,7 @@ extern void osStartThread(OSThread *);
 
     while (mq->validCount >= mq->msgCount) {
         if (flag == 1) {
-            D_80081FB0->state = (1 << 3);
+            sRunningThread->state = (1 << 3);
             func_800643BC(&mq->fullqueue);
         } else {
             osRestoreInt(savedInterruptMask);
@@ -56,3 +56,4 @@ extern void osStartThread(OSThread *);
     osRestoreInt(savedInterruptMask);
     return 0;
 }
+

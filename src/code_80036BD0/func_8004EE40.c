@@ -1,5 +1,5 @@
-#include "common_local_source_103079215888.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -23,31 +23,31 @@ extern s32 D_8007FAB8;
 extern s32 D_8007FAC0;
 extern s32 D_8007FAC8;
 
-void func_8004EE40(void *arg0) {
-    u8 temp_v1;
-    void *temp_v0;
+/* Spawns a linked child entity for parent (child type 2, flagged active) and records it in the per-slot table. */ void func_8004EE40(void *parent) {
+    u8 slot;
+    void *child;
 
-    temp_v0 = allocEntity();
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, s32 *, 0x80) = 1;
-        M2C_FIELD(temp_v0, M2C_UNK **, 0x4C) = arg0;
-        M2C_FIELD(arg0, M2C_UNK **, 0x48) = temp_v0;
-        M2C_FIELD(temp_v0, s8 *, 0x74) = 2;
-        M2C_FIELD(temp_v0, s8 *, 0x7F) = 1;
-        M2C_FIELD(temp_v0, s8 *, 0x7A) = 2;
-        temp_v1 = M2C_FIELD(arg0, u8 *, 0x6E);
-        if (temp_v1 == 0) {
+    child = allocEntity();
+    if (child != NULL) {
+        M2C_FIELD(child, s32 *, 0x80) = 1;
+        M2C_FIELD(child, M2C_UNK **, 0x4C) = parent;
+        M2C_FIELD(parent, M2C_UNK **, 0x48) = child;
+        M2C_FIELD(child, s8 *, 0x74) = 2;
+        M2C_FIELD(child, s8 *, 0x7F) = 1;
+        M2C_FIELD(child, s8 *, 0x7A) = 2;
+        slot = M2C_FIELD(parent, u8 *, 0x6E);
+        if (slot == 0) {
             D_8007FAB0 = 1;
-        } else if (temp_v1 == 1) {
+        } else if (slot == 1) {
             D_8007FAB8 = 1;
-        } else if (temp_v1 == 2) {
+        } else if (slot == 2) {
             D_8007FAC0 = 1;
-        } else if (temp_v1 == 3) {
+        } else if (slot == 3) {
             D_8007FAC8 = 1;
         }
     }
-    M2C_FIELD(arg0, s8 *, 0x7F) = 1;
-    M2C_FIELD(arg0, s8 *, 0x78) = 3;
-    M2C_FIELD(arg0, s8 *, 0x74) = 2;
-    M2C_FIELD(arg0, s8 *, 0x7A) = 2;
+    M2C_FIELD(parent, s8 *, 0x7F) = 1;
+    M2C_FIELD(parent, s8 *, 0x78) = 3;
+    M2C_FIELD(parent, s8 *, 0x74) = 2;
+    M2C_FIELD(parent, s8 *, 0x7A) = 2;
 }

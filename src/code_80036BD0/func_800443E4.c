@@ -1,5 +1,5 @@
-#include "common_local_source_103079215689.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,20 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003DE64();
-s32 func_8004435C();
-extern s32 sActorUpdateParam;
+s32 turnActorTowardTarget();
+s32 moveActorAndAwardHit();
+extern s32 gActorTarget;
 
-void func_800443E4(void *arg0) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-    int temp;
+/* Turns the actor toward its target, moves it, advances its tick, and sets its frame to the base frame plus a five-step cycle. */ void func_800443E4(void *actor) {
+    s32 tick;
+    s32 nextTick;
+    int frame;
 
-    func_8003DE64(arg0, 4, 0, sActorUpdateParam);
-    func_8004435C(arg0);
-    temp_v0 = (*(s32 *)((s8 *)arg0 + 0x34));
-    temp_v0_2 = temp_v0 + 1;
-    (*(volatile s32 *)((s8 *)arg0 + 0x34)) = temp_v0_2;
-    temp = (*(volatile u16 *)((s8 *)arg0 + 0x3A)) + ((temp_v0_2 >> 2) % 5);
-    (*(s16 *)((s8 *)arg0 + 0x6A)) = (s16) temp;
+    turnActorTowardTarget(actor, 4, 0, gActorTarget);
+    moveActorAndAwardHit(actor);
+    tick = (*(s32 *)((s8 *)actor + 0x34));
+    nextTick = tick + 1;
+    (*(volatile s32 *)((s8 *)actor + 0x34)) = nextTick;
+    frame = (*(volatile u16 *)((s8 *)actor + 0x3A)) + ((nextTick >> 2) % 5);
+    (*(s16 *)((s8 *)actor + 0x6A)) = (s16) frame;
 }
+

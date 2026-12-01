@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to osViSetSpecialFeatures in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetSpecialFeatures in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef struct OSMesgQueue_s OSMesgQueue;
@@ -99,3 +99,4 @@ void osRestoreInt(u32);
 
     osRestoreInt(savedInt);
 }
+

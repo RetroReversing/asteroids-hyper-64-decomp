@@ -1,44 +1,46 @@
-#include "common.h"
-
-s32 func_8000F9A8(u16 *arg0, s32 arg1, s32 *arg2)
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
+/* Converts a 16-entry (4-bit) or 256-entry (8-bit) palette of big-endian RGBA5551 colours: it rearranges the channel bits and sets the alpha bit on every non-black entry. */ s32 func_8000F9A8(u16 *palette, s32 indexBits, s32 *outResult)
 {
-  char *var_a1;
-  short temp_a0;
-  u16 temp_v1;
-  u32 temp_v0;
-  u32 var_a2;
-  u32 var_a3;
+  char *entry;
+  short color;
+  u16 raw;
+  u32 swapped;
+  u32 i;
+  u32 entryCount;
   u32 temp_a2;
   u32 temp_a3;
-  var_a3 = 0;
-  *arg2 = 0;
-  if (arg1 == 4)
+  entryCount = 0;
+  *outResult = 0;
+  if (indexBits == 4)
   {
-    var_a3 = 0x10;
+    entryCount = 0x10;
   }
   else
-    if (arg1 == 8)
+    if (indexBits == 8)
   {
-    var_a3 = 0x100;
+    entryCount = 0x100;
   }
-  var_a1 = arg0;
-  var_a2 = 0;
-  if (var_a3 != 0)
+  entry = palette;
+  i = 0;
+  if (entryCount != 0)
   {
     do
     {
-      temp_v1 = *((u16 *) var_a1);
-      temp_v0 = ((temp_v1 & 0xFF) << 8) + (temp_v1 >> 8);
-      temp_a0 = (temp_v0 >> 9) & 0x3E; temp_a2 = (temp_v0 * 2) & 0x7C0; temp_a3 = (temp_v0 & 0x1F) << 0xB; temp_a0 += temp_a2; temp_a0 += temp_a3;
-      *((u16 *) var_a1) = temp_a0;
-      if ((temp_a0 << 0x10) != 0)
+      raw = *((u16 *) entry);
+      swapped = ((raw & 0xFF) << 8) + (raw >> 8);
+      color = (swapped >> 9) & 0x3E; temp_a2 = (swapped * 2) & 0x7C0; temp_a3 = (swapped & 0x1F) << 0xB; color += temp_a2; color += temp_a3;
+      *((u16 *) entry) = color;
+      if ((color << 0x10) != 0)
       {
-        *((u16 *) var_a1) = temp_a0 + 1;
+        *((u16 *) entry) = color + 1;
       }
-      var_a2 += 1;
-      var_a1 += 2;
+      i += 1;
+      entry += 2;
     }
-    while (var_a2 < var_a3);
+    while (i < entryCount);
   }
   return 0;
 }
+
+

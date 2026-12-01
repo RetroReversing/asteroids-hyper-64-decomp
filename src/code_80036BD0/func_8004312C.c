@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,21 +18,22 @@ void *allocEntity();                              /* extern */
 M2C_UNK releaseEntity(void *);                      /* extern */
 M2C_UNK func_80052C20(M2C_UNK);                     /* extern */
 
-void func_8004312C(void *arg0) {
-    void *temp_v0;
+/* Releases an entity; if its 0x6C flag is clear, first clones its state into a newly allocated replacement entity. */ void func_8004312C(void *entity) {
+    void *replacement;
 
-    if (M2C_FIELD(arg0, u8 *, 0x6C) == 0) {
-        temp_v0 = allocEntity();
-        if (temp_v0 != NULL) {
-            M2C_FIELD(temp_v0, s32 *, 0x80) = (s32) M2C_FIELD(arg0, s32 *, 0x80);
-            M2C_FIELD(temp_v0, u16 *, 0x66) = (u16) M2C_FIELD(arg0, u16 *, 0x66);
-            M2C_FIELD(temp_v0, u8 *, 0x7C) = (u8) M2C_FIELD(arg0, u8 *, 0x7C);
-            M2C_FIELD(temp_v0, u8 *, 0x7D) = (u8) M2C_FIELD(arg0, u8 *, 0x7D);
-            M2C_FIELD(temp_v0, u8 *, 0x7E) = (u8) M2C_FIELD(arg0, u8 *, 0x7E);
-            M2C_FIELD(temp_v0, s32 *, 0x5C) = (s32) M2C_FIELD(arg0, s32 *, 0x5C);
-            M2C_FIELD(temp_v0, u8 *, 0x6C) = (u8) M2C_FIELD(arg0, u8 *, 0x6C);
+    if (M2C_FIELD(entity, u8 *, 0x6C) == 0) {
+        replacement = allocEntity();
+        if (replacement != NULL) {
+            M2C_FIELD(replacement, s32 *, 0x80) = (s32) M2C_FIELD(entity, s32 *, 0x80);
+            M2C_FIELD(replacement, u16 *, 0x66) = (u16) M2C_FIELD(entity, u16 *, 0x66);
+            M2C_FIELD(replacement, u8 *, 0x7C) = (u8) M2C_FIELD(entity, u8 *, 0x7C);
+            M2C_FIELD(replacement, u8 *, 0x7D) = (u8) M2C_FIELD(entity, u8 *, 0x7D);
+            M2C_FIELD(replacement, u8 *, 0x7E) = (u8) M2C_FIELD(entity, u8 *, 0x7E);
+            M2C_FIELD(replacement, s32 *, 0x5C) = (s32) M2C_FIELD(entity, s32 *, 0x5C);
+            M2C_FIELD(replacement, u8 *, 0x6C) = (u8) M2C_FIELD(entity, u8 *, 0x6C);
         }
     }
     func_80052C20(3);
-    releaseEntity(arg0);
+    releaseEntity(entity);
 }
+

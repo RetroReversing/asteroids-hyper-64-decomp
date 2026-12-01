@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 s16 lookupSoundPageValue(void *);                          /* extern */
 M2C_UNK respawnOnOpenEdge(void *);                      /* extern */
-s32 func_8003E3AC(void *);                          /* extern */
+s32 randomTargetSpread(void *);                          /* extern */
 s32 angleSin(s16);                             /* extern */
 s32 angleCos(s16);                             /* extern */
 s16 vectorToAngle(s16, s16);                        /* extern */
@@ -43,7 +43,7 @@ s32 nextRandom();                                /* extern */
     M2C_FIELD(actor, s32 *, 0x38) = 0;
     M2C_FIELD(actor, s32 *, 0x34) = 0;
     respawnOnOpenEdge(actor);
-    spawnFlags = func_8003E3AC(actor);
+    spawnFlags = randomTargetSpread(actor);
     if (spawnFlags == 0) {
         spawnFlags = 0x3000;
     }
@@ -92,3 +92,4 @@ s32 nextRandom();                                /* extern */
         }
     }
 }
+

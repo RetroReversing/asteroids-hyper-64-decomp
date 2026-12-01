@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 void *allocEntity(void);
 extern u16 sEmitterSerial;
 
@@ -22,37 +22,38 @@ typedef struct Ent {
     s32 f80;
 } Ent;
 
-void func_8003791C(Ent *e) {
+/* Initialises an emitter spark entity with a new serial and spawns a child entity that shares its link. */ void func_8003791C(Ent *spark) {
     u16 serial;
-    Ent *c;
-    s32 link;
+    Ent *child;
+    s32 parentLink;
 
-    e->sx = 0x2800;
-    e->sy = 0x2800;
-    e->sz = 0x2800;
+    spark->sx = 0x2800;
+    spark->sy = 0x2800;
+    spark->sz = 0x2800;
     serial = sEmitterSerial;
-    e->type = 1;
-    e->a75 = 0;
-    e->b = 0x40;
-    e->g = 0x40;
-    e->r = 0x40;
+    spark->type = 1;
+    spark->a75 = 0;
+    spark->b = 0x40;
+    spark->g = 0x40;
+    spark->r = 0x40;
     serial++;
-    e->serial = serial;
-    e->id = serial;
-    c = allocEntity();
-    if (c != NULL) {
-        link = e->f80;
-        c->type = 4;
-        c->sub = 2;
-        c->a74 = 2;
-        c->a75 = 0;
-        c->sx = 0x2800;
-        c->sy = 0x2800;
-        c->sz = 0x2800;
-        c->b = 0;
-        c->g = 0;
-        c->r = 0;
-        c->serial = 9;
-        c->f80 = link;
+    spark->serial = serial;
+    spark->id = serial;
+    child = allocEntity();
+    if (child != NULL) {
+        parentLink = spark->f80;
+        child->type = 4;
+        child->sub = 2;
+        child->a74 = 2;
+        child->a75 = 0;
+        child->sx = 0x2800;
+        child->sy = 0x2800;
+        child->sz = 0x2800;
+        child->b = 0;
+        child->g = 0;
+        child->r = 0;
+        child->serial = 9;
+        child->f80 = parentLink;
     }
 }
+

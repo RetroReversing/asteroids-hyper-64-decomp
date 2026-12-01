@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad00[0x20];
     s32 unk20;
@@ -24,26 +24,27 @@ typedef struct {
     u8 unk73;
 } Actor43060;
 
-extern struct { ActorParam43060 *p; } sActorUpdateParam;
+extern struct { ActorParam43060 *p; } gActorTarget;
 extern void releaseEntity();
 
-void func_80043060(Actor43060 *arg0) {
-    arg0->unk34++;
-    arg0->unk3C++;
-    if (arg0->unk6A < arg0->unk38 + 5) {
-        arg0->unk6A = arg0->unk38 + (arg0->unk3C >> 2);
+/* Advances an entity's timers; when the shared actor parameter's flag is set, it either holds the entity briefly or releases it. */ void func_80043060(Actor43060 *entity) {
+    entity->unk34++;
+    entity->unk3C++;
+    if (entity->unk6A < entity->unk38 + 5) {
+        entity->unk6A = entity->unk38 + (entity->unk3C >> 2);
     }
-    if (sActorUpdateParam.p->unk72 == 0x80) {
-        if (arg0->unk34 < 0x80) {
-            sActorUpdateParam.p->unk73 = ~arg0->unk34;
-            arg0->unk71 = arg0->unk72 = arg0->unk73 = sActorUpdateParam.p->unk73 + 0x80;
-            sActorUpdateParam.p->unk20 = 0;
-            sActorUpdateParam.p->unk24 = 0;
-            sActorUpdateParam.p->unk6C = 1;
+    if (gActorTarget.p->unk72 == 0x80) {
+        if (entity->unk34 < 0x80) {
+            gActorTarget.p->unk73 = ~entity->unk34;
+            entity->unk71 = entity->unk72 = entity->unk73 = gActorTarget.p->unk73 + 0x80;
+            gActorTarget.p->unk20 = 0;
+            gActorTarget.p->unk24 = 0;
+            gActorTarget.p->unk6C = 1;
             return;
         }
-        sActorUpdateParam.p->unk73 = sActorUpdateParam.p->unk72;
-        sActorUpdateParam.p->unk6C = 0;
+        gActorTarget.p->unk73 = gActorTarget.p->unk72;
+        gActorTarget.p->unk6C = 0;
     }
-    releaseEntity(arg0);
+    releaseEntity(entity);
 }
+

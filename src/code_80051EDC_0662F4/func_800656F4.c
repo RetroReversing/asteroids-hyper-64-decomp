@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to func_800876E4 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007D444 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80095EA4 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
@@ -21,34 +21,34 @@ extern E8D618 *gAudioVoices;
  * (f10 == -1): if it has the flag bit 1 set it is stopped and cleared, else it
  * is given the level v (arg1, or 1 when arg1 is 0). Returns the number of
  * channels touched. A zero owner matches nothing. */
-s32 func_800656F4(s32 owner, s32 arg1) {
+/* Stops or updates every idle audio voice owned by owner; returns how many voices were touched. */ s32 func_800656F4(s32 owner, s32 newStatus) {
     E8D618 *channel;
-    s32 i;
-    s32 count;
-    s32 level;
+    s32 voiceIdx;
+    s32 touched;
+    s32 volume;
 
     if (owner == 0) {
         return 0;
     }
-    level = arg1;
-    if (arg1 == 0) {
-        level = 1;
+    volume = newStatus;
+    if (newStatus == 0) {
+        volume = 1;
     }
-    i = 0;
-    count = 0;
+    voiceIdx = 0;
+    touched = 0;
     channel = gAudioVoices;
-    for (; i < gAudioVoiceCount; i++, channel++) {
+    for (; voiceIdx < gAudioVoiceCount; voiceIdx++, channel++) {
         if (channel->f44 == owner && channel->f10 == -1) {
             if (channel->flags & 1) {
                 channel->f1C = 1;
                 channel->f10 = 0;
                 channel->flags &= ~1;
             } else {
-                channel->f1C = level;
-                channel->f10 = arg1;
+                channel->f1C = volume;
+                channel->f10 = newStatus;
             }
-            count++;
+            touched++;
         }
     }
-    return count;
+    return touched;
 }

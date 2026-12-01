@@ -1,54 +1,55 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to alEnvmixerParam in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alEnvmixerParam in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-s32 alEnvmixerParam(char *arg0, s32 arg1, s32 *arg2)
+/* Sets one parameter on an envmixer: stores the value, or forwards the command to the attached handler. */ s32 alEnvmixerParam(char *envmixer, s32 paramId, s32 *value)
 {
-    char *temp_v1 = arg0;
-    s32 *temp_a0;
-    s32 *temp_v0;
+    char *cursor = envmixer;
+    s32 *target;
+    s32 *slot;
     s32 (*var_v0)(s32 *, s32);
 
-    switch (arg1) {
+    switch (paramId) {
     case 1:
-        *(s32 **)arg0 = arg2;
+        *(s32 **)envmixer = value;
         break;
     case 3:
-        temp_v0 = *(s32 **)(arg0 + 0x40);
-        if (temp_v0 != NULL) {
-            *temp_v0 = (s32)arg2;
+        slot = *(s32 **)(envmixer + 0x40);
+        if (slot != NULL) {
+            *slot = (s32)value;
         } else {
-            *(s32 **)(arg0 + 0x3C) = arg2;
+            *(s32 **)(envmixer + 0x3C) = value;
         }
-        *(s32 **)(temp_v1 + 0x40) = arg2;
+        *(s32 **)(cursor + 0x40) = value;
         break;
     case 4:
-        temp_v1 = *(char **)arg0;
-        *(s32 *)(arg0 + 0x38) = 1;
-        *(s32 *)(arg0 + 0x48) = 0;
-        *(s16 *)(arg0 + 0x1A) = 1;
-        if (temp_v1 != NULL) {
-            temp_a0 = (s32 *)temp_v1;
-            var_v0 = *(s32 (**)(s32 *, s32))((char *)temp_a0 + 8);
-            var_v0(temp_a0, 4);
+        cursor = *(char **)envmixer;
+        *(s32 *)(envmixer + 0x38) = 1;
+        *(s32 *)(envmixer + 0x48) = 0;
+        *(s16 *)(envmixer + 0x1A) = 1;
+        if (cursor != NULL) {
+            target = (s32 *)cursor;
+            var_v0 = *(s32 (**)(s32 *, s32))((char *)target + 8);
+            var_v0(target, 4);
         }
         break;
     case 9:
-        temp_v1 = *(char **)arg0;
-        *(s32 *)(arg0 + 0x48) = 1;
-        if (temp_v1 != NULL) {
-            temp_a0 = (s32 *)temp_v1;
-            var_v0 = *(s32 (**)(s32 *, s32))((char *)temp_a0 + 8);
-            var_v0(temp_a0, 9);
+        cursor = *(char **)envmixer;
+        *(s32 *)(envmixer + 0x48) = 1;
+        if (cursor != NULL) {
+            target = (s32 *)cursor;
+            var_v0 = *(s32 (**)(s32 *, s32))((char *)target + 8);
+            var_v0(target, 9);
         }
         break;
     default:
-        temp_a0 = *(s32 **)arg0;
-        if (temp_a0 != NULL) {
-            var_v0 = *(s32 (**)(s32 *, s32))((char *)temp_a0 + 8);
-            var_v0(temp_a0, arg1);
+        target = *(s32 **)envmixer;
+        if (target != NULL) {
+            var_v0 = *(s32 (**)(s32 *, s32))((char *)target + 8);
+            var_v0(target, paramId);
         }
         break;
     }
     return 0;
 }
+

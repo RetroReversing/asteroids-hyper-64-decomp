@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct { u8 b[0x18]; } OSMesgQueueX;
 typedef struct { u8 b[0x18]; } OSIoMesgX;
 typedef struct { u8 pad[0x20]; u32 offset; u32 size; } AssetEntry;
@@ -11,7 +11,7 @@ s32 osRecvMesg(void *, void *, s32);
 s32 readAssetCount(u32);
 AssetEntry *findAssetEntry(u32, s32);
 void decompressAsset(u32, u32);
-void func_8001E440(s32, s32);
+void drawBackgroundTiles(s32, s32);
 extern u32 D_8006DE88;
 extern s32 sAssetIndexLoaded;
 extern s32 sAssetCount;
@@ -71,6 +71,7 @@ void loadRomAsset(s32 assetName) {
         osRecvMesg(&q, 0, 1);
         dst = ALIGN16(dst);
         decompressAsset(loadBuf, dst);
-        func_8001E440(0, 0);
+        drawBackgroundTiles(0, 0);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct Obj {
     u16 x;
     u16 y;
@@ -57,38 +57,38 @@ typedef struct Particle {
 Obj *findHitInKindRange();
 Obj *allocEntity();
 s32 applyVelocity();
-s32 func_8004FD00();
-s32 func_800170B4();
+s32 wrapActorAngles();
+s32 stopSoundEffect();
 s32 playSoundEffect();
 s32 nextRandom();
 s16 angleCos();
 s16 angleSin();
-s32 func_80017570();
+s32 isAltActionHeld();
 s32 func_800178CC();
 s32 func_80017B40();
 s32 func_80017DC4();
 s32 func_80052C20();
 s32 lookupActorIndex();
 extern Particle sParticlePool[];
-extern Obj *sActorUpdateParam[];
+extern Obj *gActorTarget[];
 
 extern u32 sTypeSizeTable[];
 extern s32 sSoundPage;
 s32 releaseEntity();
 
-void func_8004C5F0(Obj *obj) {
-    Obj *hit;
-    Obj *e;
-    Particle *p;
-    s16 i;
-    u16 k;
-    u16 j;
-    s32 radius;
-    s32 dx;
-    s32 dy;
+/* Growing beam: ramps its radius, sweeps the tip around the parent, sparks on hit, and releases itself after 0x21 frames. */ void func_8004C5F0(Obj *obj) {
+    Obj *target;
+    Obj *burstEntity;
+    Particle *particle;
+    s16 step;
+    u16 spawned;
+    u16 poolIndex;
+    s32 tipRadius;
+    s32 tipDx;
+    s32 tipDy;
     u16 x;
     u16 y;
-    s32 base;
+    s32 burstAngle;
 
     obj->unk34++;
     obj->unk3C += 0x6E00;
@@ -96,84 +96,85 @@ void func_8004C5F0(Obj *obj) {
     obj->unkC = obj->unkE = obj->unk10 += 0x51;
     if (obj->unk48 != NULL && obj->unk48->unk48 != NULL) {
         obj->unk48->unk48->unk6A = 2;
-        radius = (u32) (sTypeSizeTable[obj->unk6A] / 6 * obj->unkC) >> 12;
-        dx = (angleCos(obj->u1C.half.angle) * radius) >> 12;
-        dy = (angleSin(obj->u1C.half.angle) * radius) >> 12;
-        i = 0;
+        tipRadius = (u32) (sTypeSizeTable[obj->unk6A] / 6 * obj->unkC) >> 12;
+        tipDx = (angleCos(obj->u1C.half.angle) * tipRadius) >> 12;
+        tipDy = (angleSin(obj->u1C.half.angle) * tipRadius) >> 12;
+        step = 0;
         while (1) {
-            if (i >= 6) {
+            if (step >= 6) {
                 break;
             }
-            obj->unk48->unk48->x += dx;
-            obj->unk48->unk48->y -= dy;
-            hit = findHitInKindRange(obj->unk48->unk48, 0x12C, 0x1F3);
-            if (hit != NULL) {
-                i = 5;
-                hit->unk76 = 1;
-                if (hit->unk64 == 0) {
+            obj->unk48->unk48->x += tipDx;
+            obj->unk48->unk48->y -= tipDy;
+            target = findHitInKindRange(obj->unk48->unk48, 0x12C, 0x1F3);
+            if (target != NULL) {
+                step = 5;
+                target->unk76 = 1;
+                if (target->unk64 == 0) {
                     playSoundEffect(0x56);
-                    e = allocEntity();
-                    if (e != NULL) {
-                        e->unk80 = 0x25A;
-                        e->unk6A = 0xFE;
-                        e->x = hit->x;
-                        e->y = hit->y;
-                        if (hit->unk80 != 0x12C || hit->unk34 != 0 || sSoundPage != 1) {
-                            e->unk20 = hit->unk20;
-                            e->unk24 = hit->unk24;
+                    burstEntity = allocEntity();
+                    if (burstEntity != NULL) {
+                        burstEntity->unk80 = 0x25A;
+                        burstEntity->unk6A = 0xFE;
+                        burstEntity->x = target->x;
+                        burstEntity->y = target->y;
+                        if (target->unk80 != 0x12C || target->unk34 != 0 || sSoundPage != 1) {
+                            burstEntity->unk20 = target->unk20;
+                            burstEntity->unk24 = target->unk24;
                         }
-                        e->unk71 = e->unk72 = e->unk73 = (nextRandom() >> 10) + 0x40;
-                        e->unk74 = 2;
-                        e->unk38 = (nextRandom() & 2) << 4;
-                        e->unk77 = e->unk38;
-                        e->unk3C = 1;
+                        burstEntity->unk71 = burstEntity->unk72 = burstEntity->unk73 = (nextRandom() >> 10) + 0x40;
+                        burstEntity->unk74 = 2;
+                        burstEntity->unk38 = (nextRandom() & 2) << 4;
+                        burstEntity->unk77 = burstEntity->unk38;
+                        burstEntity->unk3C = 1;
                     }
-                    p = sParticlePool;
-                    j = 0;
-                    k = 0;
-                    base = (u16) obj->u1C.half.angle + 0xC00;
+                    particle = sParticlePool;
+                    poolIndex = 0;
+                    spawned = 0;
+                    burstAngle = (u16) obj->u1C.half.angle + 0xC00;
                     x = obj->unk48->unk48->x;
                     y = obj->unk48->unk48->y;
                     while (1) {
-                        if (k >= 10) {
+                        if (spawned >= 10) {
                             break;
                         }
-                        while (p->active != 0) {
-                            p++;
-                            j++;
-                            if (j >= 501) {
-                                k = 501;
+                        while (particle->active != 0) {
+                            particle++;
+                            poolIndex++;
+                            if (poolIndex >= 501) {
+                                spawned = 501;
                                 break;
                             }
                         }
-                        if (k < 500) {
-                            s16 angle = base - (nextRandom() >> 4);
+                        if (spawned < 500) {
+                            s16 angle = burstAngle - (nextRandom() >> 4);
                             u16 speed = (nextRandom() >> 2) + 0x800;
                             u8 shade = (nextRandom() >> 8) + 0x40;
-                            p->active = 7;
-                            p->vx = (angleCos(angle) * speed) >> 9;
-                            p->vy = -((angleSin(angle) * speed) >> 9);
-                            p->x = x;
-                            p->y = y;
-                            p->r = p->g = p->b = shade;
+                            particle->active = 7;
+                            particle->vx = (angleCos(angle) * speed) >> 9;
+                            particle->vy = -((angleSin(angle) * speed) >> 9);
+                            particle->x = x;
+                            particle->y = y;
+                            particle->r = particle->g = particle->b = shade;
                         }
-                        k++;
+                        spawned++;
                     }
                 }
             }
-            i++;
+            step++;
         }
         obj->unk48->unk48->unk6A = 0xFFFF;
     }
     applyVelocity(obj);
     obj->unk6A = *(u16 *) ((u8 *) &obj->unk38 + 2) + (obj->unk34 >> 1) % 7;
-    if (sActorUpdateParam[0]->unk6A != 0xFFFF) {
-        obj->x = sActorUpdateParam[0]->x;
-        obj->y = sActorUpdateParam[0]->y;
-        obj->u1C.word = sActorUpdateParam[0]->u1C.word;
+    if (gActorTarget[0]->unk6A != 0xFFFF) {
+        obj->x = gActorTarget[0]->x;
+        obj->y = gActorTarget[0]->y;
+        obj->u1C.word = gActorTarget[0]->u1C.word;
     }
     if (obj->unk34 >= 0x21) {
-        func_800170B4(0x55);
+        stopSoundEffect(0x55);
         releaseEntity(obj);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,17 +19,18 @@ s16 angleCos(s16);                             /* extern */
 M2C_UNK func_80048204(void *, M2C_UNK);             /* extern */
 s32 vectorToAngle(s32, s32, s16);                   /* extern */
 extern M2C_UNK sSpriteScreenPos;
-extern void *sActorUpdateParam;
+extern void *gActorTarget;
 
-void func_80040690(void *arg0) {
-    s16 temp_a2;
-    s16 temp_s0;
+/* Adds one step of acceleration toward gActorTarget to the object's velocity fields at 0x20 and 0x24. */ /* Adds one step of acceleration toward gActorTarget to the object's velocity, then runs the per-frame move at 0x10000. */ void func_80040690(void *obj) {
+    s16 objX;
+    s16 angle;
 
-    if (M2C_FIELD(sActorUpdateParam, u16 *, 0x6A) != 0xFFFF) {
-        temp_a2 = M2C_FIELD(arg0, s16 *, 0);
-        temp_s0 = vectorToAngle(temp_a2 - M2C_FIELD(&sSpriteScreenPos, s16 *, 0), M2C_FIELD(arg0, s16 *, 2) - M2C_FIELD(&sSpriteScreenPos, s16 *, 2), temp_a2) + 0x400;
-        M2C_FIELD(arg0, s32 *, 0x20) = (s32) (M2C_FIELD(arg0, s32 *, 0x20) - angleCos(temp_s0));
-        M2C_FIELD(arg0, s32 *, 0x24) = (s32) (M2C_FIELD(arg0, s32 *, 0x24) + angleSin(temp_s0));
-        func_80048204(arg0, 0x10000);
+    if (M2C_FIELD(gActorTarget, u16 *, 0x6A) != 0xFFFF) {
+        objX = M2C_FIELD(obj, s16 *, 0);
+        angle = vectorToAngle(objX - M2C_FIELD(&sSpriteScreenPos, s16 *, 0), M2C_FIELD(obj, s16 *, 2) - M2C_FIELD(&sSpriteScreenPos, s16 *, 2), objX) + 0x400;
+        M2C_FIELD(obj, s32 *, 0x20) = (s32) (M2C_FIELD(obj, s32 *, 0x20) - angleCos(angle));
+        M2C_FIELD(obj, s32 *, 0x24) = (s32) (M2C_FIELD(obj, s32 *, 0x24) + angleSin(angle));
+        func_80048204(obj, 0x10000);
     }
 }
+

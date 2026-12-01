@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,12 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800655A8(M2C_UNK, M2C_UNK);            /* extern */
-s32 func_80065674(M2C_UNK);                         /* extern */
+M2C_UNK fadeVoiceChannels(M2C_UNK, M2C_UNK);            /* extern */
+s32 countVoicesMatchingMask(M2C_UNK);                         /* extern */
 
 void func_80013098(void) {
-    func_800655A8(1, 0);
+    fadeVoiceChannels(1, 0);
     do {
 
-    } while (func_80065674(1) != 0);
+    } while (countVoicesMatchingMask(1) != 0);
 }
+

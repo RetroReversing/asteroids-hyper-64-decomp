@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,18 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s8 func_8002E850();                                 /* extern */
+s8 insertHighScore();                                 /* extern */
 extern s32 D_80072834;
-extern s32 D_80072838;
+extern s32 sNewScoreRank;
 extern s8 D_8007283C;
 
 s32 func_8002E7FC(void) {
-    D_80072838 = 0;
+    sNewScoreRank = 0;
     D_8007283C = 0;
-    if (func_8002E850() != -1) {
+    if (insertHighScore() != -1) {
         D_80072834 = 1;
     } else {
         D_80072834 = 0;
     }
     return 0;
 }
+

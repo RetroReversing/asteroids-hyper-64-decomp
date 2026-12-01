@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,14 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800170B4(M2C_UNK);                     /* extern */
+M2C_UNK stopSoundEffect(M2C_UNK);                     /* extern */
 M2C_UNK releaseEntity(void *);                      /* extern */
 M2C_UNK func_80052C20(M2C_UNK);                     /* extern */
 
 void func_80040334(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x3C) == 0) {
-        func_800170B4(0x2C);
+        stopSoundEffect(0x2C);
     }
     func_80052C20(3);
     releaseEntity(arg0);
 }
+

@@ -1,21 +1,22 @@
-#include "common_local_source_103079215846.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 s32 releaseEntity();
-extern void *sActorUpdateParam;
+extern void *gActorTarget;
 
-void func_8004CA44(void *arg0) {
-    s32 temp_v1;
-    s8 temp_v0;
+/* Ages a fading beam segment: advances its phase, sets its brightness from the phase, copies the target's anchor, and releases the segment after 0x21 frames. */ void func_8004CA44(void *beam) {
+    s32 phase;
+    s8 brightness;
 
-    temp_v1 = (*(s32 *)((char *)(arg0) + 0x3C)) + 0x6E00;
-    (*(s32 *)((char *)(arg0) + 0x34)) = (s32) ((*(s32 *)((char *)(arg0) + 0x34)) + 1);
-    (*(s32 *)((char *)(arg0) + 0x3C)) = temp_v1;
-    temp_v0 = -0x1C - (temp_v1 >> 0xC);
-    (*(s8 *)((char *)(arg0) + 0x73)) = temp_v0;
-    (*(s8 *)((char *)(arg0) + 0x72)) = temp_v0;
-    (*(s8 *)((char *)(arg0) + 0x71)) = temp_v0;
-    (*(s32 *)((char *)(arg0) + 0x1C)) = (s32) (*(s32 *)((char *)sActorUpdateParam + 0x1C));
-    if ((*(s32 *)((char *)(arg0) + 0x34)) >= 0x21) {
+    phase = (*(s32 *)((char *)(beam) + 0x3C)) + 0x6E00;
+    (*(s32 *)((char *)(beam) + 0x34)) = (s32) ((*(s32 *)((char *)(beam) + 0x34)) + 1);
+    (*(s32 *)((char *)(beam) + 0x3C)) = phase;
+    brightness = -0x1C - (phase >> 0xC);
+    (*(s8 *)((char *)(beam) + 0x73)) = brightness;
+    (*(s8 *)((char *)(beam) + 0x72)) = brightness;
+    (*(s8 *)((char *)(beam) + 0x71)) = brightness;
+    (*(s32 *)((char *)(beam) + 0x1C)) = (s32) (*(s32 *)((char *)gActorTarget + 0x1C));
+    if ((*(s32 *)((char *)(beam) + 0x34)) >= 0x21) {
         releaseEntity();
     }
 }
+

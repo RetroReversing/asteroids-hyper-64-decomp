@@ -1,29 +1,30 @@
-#include "common.h"
-
-void func_800329E0(void *);
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
+void applyScaledVelocity(void *);
 s32 absS32(s16);
 void applyVelocity(void *);
 void releaseEntity(void *);
 extern u32 sTypeSizeTable[];
-void func_800350A8(void *arg0)
+/* Moves the actor, then releases it if it has left the play area (limits scaled by its type size); otherwise runs its per-frame update. */ void func_800350A8(void *actor)
 {
-  s16 hi;
-  s16 lo;
-  s32 out;
-  u32 temp;
-  applyVelocity(arg0);
-  out = 0;
-  temp = sTypeSizeTable[*((u16 *) (((char *) arg0) + 0x6A))] >> 1;
-  lo = temp + 0x3000;
-  hi = temp + 0x4000;
-  if (absS32(*((s16 *) (((char *) arg0) + 0))) > hi || absS32(*((s16 *) (((char *) arg0) + 2))) > lo)
+  s16 xLimit;
+  s16 zLimit;
+  s32 outOfBounds;
+  u32 halfSize;
+  applyVelocity(actor);
+  outOfBounds = 0;
+  halfSize = sTypeSizeTable[*((u16 *) (((char *) actor) + 0x6A))] >> 1;
+  zLimit = halfSize + 0x3000;
+  xLimit = halfSize + 0x4000;
+  if (absS32(*((s16 *) (((char *) actor) + 0))) > xLimit || absS32(*((s16 *) (((char *) actor) + 2))) > zLimit)
   {
-    out = 1;
+    outOfBounds = 1;
   }
-  if (out != 0)
+  if (outOfBounds != 0)
   {
-    releaseEntity(arg0);
+    releaseEntity(actor);
     return;
   }
-  func_800329E0(arg0);
+  applyScaledVelocity(actor);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,20 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006DD6C(s32, s32, M2C_UNK);           /* extern */
+M2C_UNK moveBytes(s32, s32, M2C_UNK);           /* extern */
 extern s32 gAudioEventHead;
 extern s32 gAudioEventTail;
 extern s32 gAudioEventCapacity;
 extern s32 gAudioEventQueue;
 
-s32 func_80065EB4(s32 arg0) {
-    s32 temp_hi;
+/* Copies one 8-byte audio event into the ring buffer at the tail and advances the tail; returns 0 without queuing if the buffer is full, 1 on success. */ s32 func_80065EB4(s32 eventData) {
+    s32 nextTail;
 
-    temp_hi = (s32) (gAudioEventTail + 1) % (s32) gAudioEventCapacity;
-    if (temp_hi == gAudioEventHead) {
+    nextTail = (s32) (gAudioEventTail + 1) % (s32) gAudioEventCapacity;
+    if (nextTail == gAudioEventHead) {
         return 0;
     }
-    func_8006DD6C(gAudioEventQueue + (gAudioEventTail * 8), arg0, 8);
-    gAudioEventTail = temp_hi;
+    moveBytes(gAudioEventQueue + (gAudioEventTail * 8), eventData, 8);
+    gAudioEventTail = nextTail;
     return 1;
 }
+

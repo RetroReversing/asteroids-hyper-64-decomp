@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,21 +14,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80065410(M2C_UNK);                         /* extern */
+s32 allocSoundBankVoice(M2C_UNK);                         /* extern */
 M2C_UNK func_80065CB4(s32);                         /* extern */
 extern s32 D_8006DF60;
-extern M2C_UNK D_800F9230;
+extern M2C_UNK gAudioBanks;
 
-void func_80012EB0(s16 arg0) {
+/* For a sound bank index below 5 (when no pause is set), frees the bank's current voice and allocates a new one into its voice slot. */ void func_80012EB0(s16 bankIndex) {
     M2C_UNK *__base_D_800F9230;
-    void *temp_s0;
+    void *bank;
 
-    if ((arg0 < 5) && (D_8006DF60 == 0)) {
-        __base_D_800F9230 = &D_800F9230;
-        temp_s0 = (void *) (((arg0 * 0x10)) + (s32) __base_D_800F9230);
-        if (M2C_FIELD(temp_s0, s32 *, 0) != 0) {
-            func_80065CB4(M2C_FIELD(temp_s0, s32 *, 4));
-            M2C_FIELD(temp_s0, s32 *, 8) = func_80065410(0);
+    if ((bankIndex < 5) && (D_8006DF60 == 0)) {
+        __base_D_800F9230 = &gAudioBanks;
+        bank = (void *) (((bankIndex * 0x10)) + (s32) __base_D_800F9230);
+        if (M2C_FIELD(bank, s32 *, 0) != 0) {
+            func_80065CB4(M2C_FIELD(bank, s32 *, 4));
+            M2C_FIELD(bank, s32 *, 8) = allocSoundBankVoice(0);
         }
     }
 }
+

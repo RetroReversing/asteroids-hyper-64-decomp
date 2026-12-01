@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct Obj {
     u8 pad0[0x14];
     s32 unk14;
@@ -23,8 +23,8 @@ typedef struct Obj {
     u8 unk7B;
 } Obj;
 s32 playSoundEffect();
-s32 func_800170B4();
-s32 func_800175EC();
+s32 stopSoundEffect();
+s32 isChainInputP1();
 s32 func_80017918();
 s32 func_80017B8C();
 s32 func_80017E10();
@@ -32,12 +32,12 @@ u8 func_80027DE8();
 u8 func_80027E24();
 u8 func_80027E34();
 u8 func_80027E44();
-s32 func_8004EB10();
+s32 handleEntityCollisions();
 extern s32 D_8007FAA0;
 extern s32 D_8007FAA4;
 extern s32 D_8007FAA8;
 extern s32 D_8007FAAC;
-extern u16 D_8007FAD8[];
+extern u16 sSpawnLockTable[];
 extern u32 D_8007FAE4[];
 extern u8 sTwoPlayerMode;
 
@@ -48,7 +48,7 @@ void updateBonusChain(Obj *head) {
     s32 otherCount = 0;
     u8 levelIndex = 0;
 
-    D_8007FAD8[head->unk6E] = 1;
+    sSpawnLockTable[head->unk6E] = 1;
     if (head->unk6E == 0) {
         levelIndex = func_80027DE8();
     } else if (head->unk6E == 1) {
@@ -65,8 +65,8 @@ void updateBonusChain(Obj *head) {
     D_8007FAAC = 0;
     otherCount = count;
     if (head->unk6E == 0) {
-        count = func_800175EC();
-        D_8007FAA0 = func_800175EC();
+        count = isChainInputP1();
+        D_8007FAA0 = isChainInputP1();
     } else if (head->unk6E == 1) {
         count = func_80017918();
         D_8007FAA4 = func_80017918();
@@ -79,15 +79,15 @@ void updateBonusChain(Obj *head) {
     }
     if ((count == 0 && otherCount == 0) || D_8007FAE4[levelIndex] < head->unk7B) {
         if (!sTwoPlayerMode || head->unk6E == 0) {
-            func_800170B4(7);
+            stopSoundEffect(7);
         } else if (head->unk6E == 1) {
-            func_800170B4(0x9C);
+            stopSoundEffect(0x9C);
         } else if (head->unk6E == 2) {
-            func_800170B4(0x9F);
+            stopSoundEffect(0x9F);
         } else if (head->unk6E == 3) {
-            func_800170B4(0xA2);
+            stopSoundEffect(0xA2);
         }
-        D_8007FAD8[head->unk6E] = 0;
+        sSpawnLockTable[head->unk6E] = 0;
         head->unk78 = 0x63;
         for (node = head; node != NULL; node = node->next) {
             node->unk6A = 0xFFFF;
@@ -104,10 +104,11 @@ void updateBonusChain(Obj *head) {
         head->unk18 += 0x14;
         head->unk14 += 0xC;
         head->unk1C += 0xC;
-        func_8004EB10(head, 0x12C, 0x1F3);
+        handleEntityCollisions(head, 0x12C, 0x1F3);
         if (D_8007FAE4[levelIndex] < head->unk7B) {
             playSoundEffect(8);
         }
         head->unk6A = 0x12;
     }
 }
+

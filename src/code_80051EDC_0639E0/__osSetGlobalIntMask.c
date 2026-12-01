@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to __osSetGlobalIntMask in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osSetGlobalIntMask in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -27,3 +27,4 @@ extern s32 D_800834C0;
     D_800834C0 |= mask;
     osRestoreInt(saved);
 }
+

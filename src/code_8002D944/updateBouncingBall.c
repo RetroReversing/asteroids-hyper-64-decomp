@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -10,7 +10,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void playSoundEffect(s32);
-void func_80034EA0(void *);
+void spawnDebrisSpark(void *);
 void applyVelocity(void *);
 extern u32 sTypeSizeTable[];
 
@@ -35,7 +35,7 @@ typedef struct {
     s16 rightBound;
     s16 leftBound;
     applyVelocity(obj);
-    func_80034EA0(obj);
+    spawnDebrisSpark(obj);
     x = obj->x;
     wallOffset = ((sTypeSizeTable[obj->angle] >> 1) << 11) >> 12;
     leftBound = wallOffset + 0xC000;
@@ -66,3 +66,4 @@ typedef struct {
         obj->state = 1;
     }
 }
+

@@ -1,34 +1,34 @@
-#include "common_local_source_103079215662.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 s32 updateEdgeSpawnWait(void *);
-s32 func_80042804(void *);
-s32 func_800428A4(void *);
+s32 updateSpriteChase(void *);
+s32 stopSoundCopyAndRelease(void *);
 s32 updateWindJet(void *);
 inline static s16 inline_fn(void *arg0)
 {
   return *((s16 *) (((char *) arg0) + 0x64));
 }
 
-void func_80042A40(void *arg0)
+/* Runs the state handler for an edge entity, counts down its cooldown, and when its flag is set shifts its x position and that of its linked entity. */ void func_80042A40(void *arg0)
 {
-  s32 temp_v0;
-  s32 temp_v0_2;
-  s32 temp_v1;
-  void *temp_v1_2;
-  temp_v1 = *((u8 *) (((char *) arg0) + 0x78));
+  s32 prevX;
+  s32 nextX;
+  s32 state;
+  void *linked;
+  state = *((u8 *) (((char *) arg0) + 0x78));
   *((s32 *) (((char *) arg0) + 0x1C)) = (s32) (*((s32 *) (((char *) arg0) + 0x40)));
-  switch (temp_v1)
+  switch (state)
   {
     case 0:
       updateEdgeSpawnWait(arg0);
       break;
 
     case 2:
-      func_800428A4(arg0);
+      stopSoundCopyAndRelease(arg0);
       break;
 
     case 1:
-      func_80042804(arg0);
+      updateSpriteChase(arg0);
       break;
 
     case 3:
@@ -38,23 +38,25 @@ void func_80042A40(void *arg0)
   }
 
   {
-    s16 temp_h = *((s16 *) (((char *) arg0) + 0x64));
-    u16 temp_hu = *((u16 *) (((char *) arg0) + 0x64));
-    if (temp_h > 0)
+    s16 cooldown = *((s16 *) (((char *) arg0) + 0x64));
+    u16 cooldownU = *((u16 *) (((char *) arg0) + 0x64));
+    if (cooldown > 0)
     {
-      *((s16 *) (((char *) arg0) + 0x64)) = (s16) (temp_hu - 1);
+      *((s16 *) (((char *) arg0) + 0x64)) = (s16) (cooldownU - 1);
     }
   }
   if ((*((s32 *) (((char *) arg0) + 0x80))) != 0)
   {
-    temp_v0 = *((s32 *) (((char *) arg0) + 0x1C));
-    temp_v1_2 = *((void **) (((char *) arg0) + 0x48));
-    *((s32 *) (((char *) arg0) + 0x40)) = temp_v0;
-    temp_v0_2 = temp_v0 + 0x800;
-    *((s32 *) (((char *) arg0) + 0x1C)) = temp_v0_2;
-    if (temp_v1_2 != NULL)
+    prevX = *((s32 *) (((char *) arg0) + 0x1C));
+    linked = *((void **) (((char *) arg0) + 0x48));
+    *((s32 *) (((char *) arg0) + 0x40)) = prevX;
+    nextX = prevX + 0x800;
+    *((s32 *) (((char *) arg0) + 0x1C)) = nextX;
+    if (linked != NULL)
     {
-      *((s32 *) (((char *) temp_v1_2) + 0x1C)) = temp_v0_2;
+      *((s32 *) (((char *) linked) + 0x1C)) = nextX;
     }
   }
 }
+
+

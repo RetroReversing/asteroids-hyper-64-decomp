@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to guMtxCatF in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxCatF in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* identical to guMtxCatF in V-RALLY (matched), with its names changed by decompdecomp */
@@ -3427,24 +3427,25 @@ extern float	__libm_qnan_f;
 
 void guMtxXFMF(float mf[4][4], float x, float y, float z, float *ox, float *oy, float *oz);
 
-void guMtxCatF(float mf[4][4], float nf[4][4], float res[4][4])
+/* Multiplies two 4x4 float matrices (lhs * rhs) into dst. The product goes through a temporary, so dst may alias an input. */ void guMtxCatF(float lhs[4][4], float rhs[4][4], float dst[4][4])
 {
-    int	i, j, k;
-    float	temp[4][4];
+    int row, col, inner;
+    float product[4][4];
 
-    for (i=0; i<4; i++) {
-        for (j=0; j<4; j++) {
-        temp[i][j] = 0.0;
-        for (k=0; k<4; k++) {
-            temp[i][j] += mf[i][k] * nf[k][j];
+    for (row=0; row<4; row++) {
+        for (col=0; col<4; col++) {
+        product[row][col] = 0.0;
+        for (inner=0; inner<4; inner++) {
+            product[row][col] += lhs[row][inner] * rhs[inner][col];
         }
         }
     }
 
      
-    for (i=0; i<4; i++) {
-        for (j=0; j<4; j++) {
-        res[i][j] = temp[i][j];
+    for (row=0; row<4; row++) {
+        for (col=0; col<4; col++) {
+        dst[row][col] = product[row][col];
         }
     }
 }
+

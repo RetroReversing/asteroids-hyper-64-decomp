@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 void releaseEntity();
-s32 func_80010DC0();
+s32 stopControllerRumble();
 extern s32 D_8006DF60;
 extern char sSpriteSlotUsed[];
 extern char sSpriteScreenPos[];
@@ -65,7 +65,7 @@ typedef struct { u16 x, y, z; } P3;
                 M2C_FIELD(temp_v1_3, u16 *, 0xE) = 0x1400U;
                 M2C_FIELD(temp_v1_3, u16 *, 0xC) = 0x1400U;
                 M2C_FIELD(effect, s8 *, 0x78) = 7;
-                func_80010DC0(M2C_FIELD(effect, u8 *, 0x6E));
+                stopControllerRumble(M2C_FIELD(effect, u8 *, 0x6E));
                 M2C_FIELD(effect, s32 *, 0x34) = 0;
                 *(M2C_FIELD(effect, u8 *, 0x6E) + sSpriteSlotUsed) = 0;
                 M2C_FIELD(M2C_FIELD(effect, s32 **, 0x48), s32 *, 0x80) = 0xC8;
@@ -109,7 +109,7 @@ typedef struct { u16 x, y, z; } P3;
                 M2C_FIELD(temp_v1_8, u16 *, 0xE) = 0x400U;
                 M2C_FIELD(temp_v1_8, u16 *, 0xC) = 0x400U;
                 M2C_FIELD(effect, s8 *, 0x78) = 7;
-                func_80010DC0(M2C_FIELD(M2C_FIELD(effect, s32 **, 0x48), u8 *, 0x6E), velX);
+                stopControllerRumble(M2C_FIELD(M2C_FIELD(effect, s32 **, 0x48), u8 *, 0x6E), velX);
                 M2C_FIELD(effect, s32 *, 0x34) = 0;
                 releaseEntity(M2C_FIELD(effect, s32 **, 0x48));
                 return;
@@ -122,3 +122,5 @@ block_20:
         ((P3 *)sSpriteScreenPos)[M2C_FIELD(temp_a1_3, u8 *, 0x6E)].y = M2C_FIELD(temp_a1_3, u16 *, 8);
     }
 }
+
+

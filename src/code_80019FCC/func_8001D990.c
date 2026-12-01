@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,15 +15,16 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 D_80071754;
-extern s32 D_80071758;
-extern s32 D_80071760;
-extern s32 D_80071768;
-extern s32 D_80071774;
+extern s32 sParticleVtxCount;
+extern s32 sRenderStateMask;
+extern s32 sSceneMatrixIndex;
+extern s32 sSpritesThisFrame;
 
 void func_8001D990(void) {
-    D_80071768 = 0;
-    D_80071758 = 0;
-    D_80071760 = 0;
+    sSceneMatrixIndex = 0;
+    sParticleVtxCount = 0;
+    sRenderStateMask = 0;
     D_80071754 = 0;
-    D_80071774 = 0;
+    sSpritesThisFrame = 0;
 }
+

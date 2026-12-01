@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,9 +21,9 @@ extern f32 m2c_fbits;
 void releaseEntity(void *); /* matched callee */
 extern M2C_UNK D_8007FA80;
 extern s32 D_8007FC90;
-extern s32 D_8007FC94;
-extern s32 D_8007FC9C;
-extern s32 D_8007FCA0;
+extern s32 sFireCooldownActive;
+extern s32 sAltEntryCooldownActive;
+extern s32 sEntryCooldownActive;
 extern s32 D_8007FCA8;
 extern s32 sAltCooldownActive;
 extern s32 D_8007FCB4;
@@ -53,7 +53,7 @@ extern s32 sCooldownActive;
             goto block_19;
         }
         if (slotIndex == 1) {
-            cooldownFlag = D_8007FC9C;
+            cooldownFlag = sAltEntryCooldownActive;
             goto block_19;
         }
         if (slotIndex == 2) {
@@ -67,11 +67,11 @@ extern s32 sCooldownActive;
     } else {
         slotIndexAlt = M2C_FIELD(entity, u8 *, 0x6E);
         if (slotIndexAlt == 0) {
-            cooldownFlag = D_8007FC94;
+            cooldownFlag = sFireCooldownActive;
             goto block_19;
         }
         if (slotIndexAlt == 1) {
-            cooldownFlag = D_8007FCA0;
+            cooldownFlag = sEntryCooldownActive;
             goto block_19;
         }
         if (slotIndexAlt == 2) {
@@ -87,3 +87,4 @@ block_19:
         }
     }
 }
+

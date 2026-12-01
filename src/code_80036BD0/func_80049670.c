@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,17 +15,18 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8004952C();                            /* extern */
-M2C_UNK func_80049560(void);                     /* extern */
-extern void *D_8007F88C;
+M2C_UNK clearParticle(void);                     /* extern */
+extern void *sParticleCursor;
 
-void func_80049670(void) {
-    void **__base_D_8007F88C;
-    __base_D_8007F88C = &D_8007F88C;
-    M2C_FIELD(D_8007F88C, u8 *, 0x14) = (u8) (M2C_FIELD(D_8007F88C, u8 *, 0x14) - 2);
-    M2C_FIELD(D_8007F88C, u8 *, 0x15) = (u8) (M2C_FIELD(D_8007F88C, u8 *, 0x15) - 2);
-    M2C_FIELD(D_8007F88C, u8 *, 0x16) = (u8) (M2C_FIELD(D_8007F88C, u8 *, 0x16) - 2);
-    if ((u8) M2C_FIELD(D_8007F88C, u8 *, 0x14) < 2U) {
-        func_80049560();
+/* Fades the current particle's three color bytes (0x14-0x16) by 2 each step, clears it once the first byte falls below 2, then runs the particle update. */ void func_80049670(void) {
+    void **particleCursorRef;
+    particleCursorRef = &sParticleCursor;
+    M2C_FIELD(sParticleCursor, u8 *, 0x14) = (u8) (M2C_FIELD(sParticleCursor, u8 *, 0x14) - 2);
+    M2C_FIELD(sParticleCursor, u8 *, 0x15) = (u8) (M2C_FIELD(sParticleCursor, u8 *, 0x15) - 2);
+    M2C_FIELD(sParticleCursor, u8 *, 0x16) = (u8) (M2C_FIELD(sParticleCursor, u8 *, 0x16) - 2);
+    if ((u8) M2C_FIELD(sParticleCursor, u8 *, 0x14) < 2U) {
+        clearParticle();
     }
     func_8004952C();
 }
+

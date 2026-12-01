@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,26 +17,27 @@ typedef s32 M2C_UNK32;
 s32 lookupSoundPageOverride();                                /* extern */
 M2C_UNK releaseEntity(void *);                      /* extern */
 
-void func_80037FD4(void *arg0) {
+/* Advances a sound entity's playback by one step, recomputes its position and gain, and releases the entity once it has played 32 blocks. */ void func_80037FD4(void *entity) {
     s32 temp_a0;
     s32 var_v0;
     s8 temp_v0;
 
-    M2C_FIELD(arg0, s32 *, 0x34) = (s32) (M2C_FIELD(arg0, s32 *, 0x34) + 1);
-    if (M2C_FIELD(arg0, s32 *, 0x38) == 0) {
-        M2C_FIELD(arg0, s32 *, 0x38) = (s32) (lookupSoundPageOverride() & 0xFFFF);
+    M2C_FIELD(entity, s32 *, 0x34) = (s32) (M2C_FIELD(entity, s32 *, 0x34) + 1);
+    if (M2C_FIELD(entity, s32 *, 0x38) == 0) {
+        M2C_FIELD(entity, s32 *, 0x38) = (s32) (lookupSoundPageOverride() & 0xFFFF);
     }
-    temp_a0 = (s32) M2C_FIELD(arg0, s32 *, 0x34) >> 2;
+    temp_a0 = (s32) M2C_FIELD(entity, s32 *, 0x34) >> 2;
     var_v0 = temp_a0;
     if (temp_a0 < 0) {
         var_v0 = temp_a0 + 0x1F;
     }
-    M2C_FIELD(arg0, s16 *, 0x6A) = (s16) (M2C_FIELD(arg0, u16 *, 0x3A) + (temp_a0 - ((var_v0 >> 5) << 5)));
-    temp_v0 = -0x80 - ((M2C_FIELD(arg0, u8 *, 0x6B) - M2C_FIELD(arg0, u8 *, 0x3B)) * 4);
-    M2C_FIELD(arg0, s8 *, 0x73) = temp_v0;
-    M2C_FIELD(arg0, s8 *, 0x72) = temp_v0;
-    M2C_FIELD(arg0, s8 *, 0x71) = temp_v0;
-    if (((s32) M2C_FIELD(arg0, s32 *, 0x34) >> 2) >= 0x20) {
-        releaseEntity(arg0);
+    M2C_FIELD(entity, s16 *, 0x6A) = (s16) (M2C_FIELD(entity, u16 *, 0x3A) + (temp_a0 - ((var_v0 >> 5) << 5)));
+    temp_v0 = -0x80 - ((M2C_FIELD(entity, u8 *, 0x6B) - M2C_FIELD(entity, u8 *, 0x3B)) * 4);
+    M2C_FIELD(entity, s8 *, 0x73) = temp_v0;
+    M2C_FIELD(entity, s8 *, 0x72) = temp_v0;
+    M2C_FIELD(entity, s8 *, 0x71) = temp_v0;
+    if (((s32) M2C_FIELD(entity, s32 *, 0x34) >> 2) >= 0x20) {
+        releaseEntity(entity);
     }
 }
+

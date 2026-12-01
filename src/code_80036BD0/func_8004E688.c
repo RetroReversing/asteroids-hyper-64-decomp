@@ -1,6 +1,6 @@
-#include "common_local_source_103079215879.h"
-
-s32 func_80010DC0(u8);                          /* extern */
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
+s32 stopControllerRumble(u8);                          /* extern */
 s32 releaseEntity(void *);                      /* extern */
 extern u8 D_8006DF60;
 
@@ -8,19 +8,19 @@ typedef struct { s32 v; } Field_s32;
 typedef struct { u16 v; } Field_u16;
 typedef struct { u8 v; } Field_u8;
 
-void func_8004E688(void *arg0) {
+/* Fades the effect's colour and position each frame; while rumble is enabled it counts pulses (4 per step, 16 steps), otherwise it stops the pak rumble and releases itself once its timer runs out. */ void func_8004E688(void *arg0) {
     u8 temp_v1;
     u8 temp_v0;
     u8 temp_v0_2;
-    s32 temp_v1_2;
+    s32 age;
 
     ((Field_s32 *)((char *)arg0 + 0x34))->v = ((Field_s32 *)((char *)arg0 + 0x34))->v + 1;
     temp_v1 = ((Field_u8 *)((char *)arg0 + 0x71))->v - 6;
     ((Field_u8 *)((char *)arg0 + 0x71))->v = temp_v1;
     temp_v0 = ((Field_u8 *)((char *)arg0 + 0x72))->v - 6;
     ((Field_u8 *)((char *)arg0 + 0x72))->v = temp_v0;
-    temp_v1_2 = ((Field_s32 *)((char *)arg0 + 0x34))->v;
-    ((Field_u16 *)((char *)arg0 + 0x6A))->v = ((Field_u16 *)((char *)arg0 + 0x3A))->v + (temp_v1_2 >> 1);
+    age = ((Field_s32 *)((char *)arg0 + 0x34))->v;
+    ((Field_u16 *)((char *)arg0 + 0x6A))->v = ((Field_u16 *)((char *)arg0 + 0x3A))->v + (age >> 1);
     ((Field_u8 *)((char *)arg0 + 0x73))->v = ((Field_u8 *)((char *)arg0 + 0x73))->v - 6;
 
     if (*(s32 *)&D_8006DF60 != 0) {
@@ -36,7 +36,8 @@ void func_8004E688(void *arg0) {
             releaseEntity(arg0);
         }
     } else if (((Field_s32 *)((char *)arg0 + 0x38))->v + 0x14 < (s32)((Field_u16 *)((char *)arg0 + 0x6A))->v) {
-        func_80010DC0(((Field_u8 *)((char *)arg0 + 0x6E))->v);
+        stopControllerRumble(((Field_u8 *)((char *)arg0 + 0x6E))->v);
         releaseEntity(arg0);
     }
 }
+

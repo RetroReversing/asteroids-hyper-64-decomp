@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8006DFF8;
+extern s32 sSlotBytes;
 extern s32 D_8006DFFC;
 extern s32 D_8006E000;
 extern s32 D_8006E034;
@@ -23,7 +23,8 @@ extern s32 D_8006E038;
 void func_8000F8C0(void) {
     D_8006E034 = 0;
     D_8006E038 = 0;
-    D_8006DFF8 = 0;
+    sSlotBytes = 0;
     D_8006DFFC = 0;
     D_8006E000 = 0;
 }
+

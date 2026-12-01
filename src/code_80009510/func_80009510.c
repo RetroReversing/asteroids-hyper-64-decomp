@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,13 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80057E64();                                /* extern */
-M2C_UNK func_80057E70(s32);                         /* extern */
+s32 getCop0Status();                                /* extern */
+M2C_UNK setCop0Status(s32);                         /* extern */
 
 s32 func_80009510(void) {
     s32 temp_v0;
 
-    temp_v0 = func_80057E64();
-    func_80057E70(temp_v0 & ~1);
+    temp_v0 = getCop0Status();
+    setCop0Status(temp_v0 & ~1);
     return temp_v0 & 1;
 }
+

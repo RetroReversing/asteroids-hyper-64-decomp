@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct Voice {
     u8 pad0[0x3C];
     s32 f3C;
@@ -22,7 +22,7 @@ typedef struct Voice {
 } Voice;
 
 void initEdgeParticlePosition(Voice *);
-void func_800332EC(void);
+void spawnLevelObjects(void);
 Voice *allocEntity(void);
 void func_80058E20(s32);
 extern s32 D_8006DF60;
@@ -74,6 +74,7 @@ extern s32 sLevelIndex;
             }
         }
     } else {
-        func_800332EC();
+        spawnLevelObjects();
     }
 }
+

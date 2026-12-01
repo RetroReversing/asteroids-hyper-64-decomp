@@ -1,20 +1,21 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct { char name[0x28]; } AssetEntry;
 typedef struct { u32 magic; u32 count; AssetEntry entries[1]; } AssetDir;
-s32 func_80058D20(u8 *, u8 *);
-void *findAssetEntry(AssetDir *dir, u8 *name) {
-    u32 n;
-    u16 t; u32 lo;
-    AssetEntry *e;
-    n = dir->count;
-    e = dir->entries;
-    lo = ((((n & 0xFF) << 8) + ((n & 0xFF00) >> 8)) << 16); t = n >> 16; n = lo + (((t & 0xFF) << 8) + (t >> 8));
-    while (n--) {
-        if (func_80058D20(name, (u8 *)e) == 0) {
-            return e;
+s32 strCompare(u8 *, u8 *);
+/* Returns the entry in an asset directory whose name matches, or NULL. The entry count is stored with its bytes swapped, so it is decoded before the scan. */ void *findAssetEntry(AssetDir *dir, u8 *name) {
+    u32 remaining;
+    u16 countHigh; u32 countLow;
+    AssetEntry *entry;
+    remaining = dir->count;
+    entry = dir->entries;
+    countLow = ((((remaining & 0xFF) << 8) + ((remaining & 0xFF00) >> 8)) << 16); countHigh = remaining >> 16; remaining = countLow + (((countHigh & 0xFF) << 8) + (countHigh >> 8));
+    while (remaining--) {
+        if (strCompare(name, (u8 *)entry) == 0) {
+            return entry;
         }
-        e++;
+        entry++;
     }
     return NULL;
 }
+

@@ -1,7 +1,7 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to func_800B226C in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __allocParam in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to allocParam in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -31,3 +31,4 @@ M2C_UNK *__allocParam(void) {
     }
     return var_v1;
 }
+

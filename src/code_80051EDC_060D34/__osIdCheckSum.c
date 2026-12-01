@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to __osIdCheckSum in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osIdCheckSum in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osIdCheckSum in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -34,3 +34,4 @@ typedef s32 M2C_UNK32;
     } while ((u32) p < end);
     return 0;
 }
+

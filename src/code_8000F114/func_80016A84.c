@@ -1,5 +1,5 @@
-#include "common_local_source_103079215273.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,33 +16,34 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK releaseEntity(void *);                      /* extern */
 
-void func_80016A84(void *arg0) {
+/* Advances the entity's frame counter (0x86) and cycle counter (0x6E) and updates its position at 0x6A; when the cycle wraps, it resets the counters and releases the entity. */ void func_80016A84(void *entity) {
     u16 __repair_narrow_0;
   s32 wide_sum;
-    s32 temp_v0;
-    u8 temp_v0_2;
-    u8 temp_copy;
-    u8 temp_b;
+    s32 frameCount;
+    u8 cycleCount;
+    u8 savedAlpha;
+    u8 savedBeta;
 
-    temp_v0 = M2C_FIELD(arg0, u8 *, 0x86) + 1;
-    M2C_FIELD(arg0, u8 *, 0x86) = temp_v0;
-    __repair_narrow_0 = (u16) (M2C_FIELD(arg0, u16 *, 0x3A) + M2C_FIELD(arg0, u8 *, 0x6E));
-    M2C_FIELD(arg0, u16 *, 0x6A) = __repair_narrow_0;
-    if ((u32) (temp_v0 & 0xFF) >= 3U) {
-        M2C_FIELD(arg0, u8 *, 0x86) = 0U;
-        temp_v0_2 = M2C_FIELD(arg0, u8 *, 0x6E) + 1;
-        M2C_FIELD(arg0, u8 *, 0x6E) = temp_v0_2;
-        if ((u32) (temp_v0_2 & 0xFF) >= 4U) {
-            M2C_FIELD(arg0, u8 *, 0x6E) = 0U;
-            M2C_FIELD(arg0, u16 *, 0x6A) = (u16) M2C_FIELD(arg0, u16 *, 0x3A);
-            releaseEntity(arg0);
+    frameCount = M2C_FIELD(entity, u8 *, 0x86) + 1;
+    M2C_FIELD(entity, u8 *, 0x86) = frameCount;
+    __repair_narrow_0 = (u16) (M2C_FIELD(entity, u16 *, 0x3A) + M2C_FIELD(entity, u8 *, 0x6E));
+    M2C_FIELD(entity, u16 *, 0x6A) = __repair_narrow_0;
+    if ((u32) (frameCount & 0xFF) >= 3U) {
+        M2C_FIELD(entity, u8 *, 0x86) = 0U;
+        cycleCount = M2C_FIELD(entity, u8 *, 0x6E) + 1;
+        M2C_FIELD(entity, u8 *, 0x6E) = cycleCount;
+        if ((u32) (cycleCount & 0xFF) >= 4U) {
+            M2C_FIELD(entity, u8 *, 0x6E) = 0U;
+            M2C_FIELD(entity, u16 *, 0x6A) = (u16) M2C_FIELD(entity, u16 *, 0x3A);
+            releaseEntity(entity);
         }
-        temp_copy = M2C_FIELD(arg0, u8 *, 0x73);
-        M2C_FIELD(arg0, u8 *, 0x71) -= 0x32;
+        savedAlpha = M2C_FIELD(entity, u8 *, 0x73);
+        M2C_FIELD(entity, u8 *, 0x71) -= 0x32;
         do {
-        temp_b = M2C_FIELD(arg0, u8 *, 0x72);
-        M2C_FIELD(arg0, u8 *, 0x73) = (u8) (temp_copy - 0x32);
+        savedBeta = M2C_FIELD(entity, u8 *, 0x72);
+        M2C_FIELD(entity, u8 *, 0x73) = (u8) (savedAlpha - 0x32);
         } while (0);
-        M2C_FIELD(arg0, u8 *, 0x72) = (u8) (temp_b - 0x32);
+        M2C_FIELD(entity, u8 *, 0x72) = (u8) (savedBeta - 0x32);
     }
 }
+

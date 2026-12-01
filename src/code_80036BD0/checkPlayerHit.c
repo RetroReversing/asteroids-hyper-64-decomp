@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct Actor {
     s16 x;
     s16 y;
@@ -18,19 +18,19 @@ typedef struct Actor {
 } Actor;
 
 s32 func_80031390(void *, void *, void *, void *);
-s16 func_80031E90(void *, void *, void *, void *, s32);
-s32 func_8003A9D0(void *, void *);
-u32 func_80046C6C(s32);
+s16 buildModelTriangles(void *, void *, void *, void *, s32);
+s32 checkGroupCollision(void *, void *);
+u32 fixedSqrt(s32);
 extern s32 D_8006DF60;
 extern s16 D_80075FAA;
 extern s32 D_80075FDC;
 extern s32 D_8007693C;
 extern s32 D_8007855C;
-extern s32 D_80078578;
+extern s32 sModelHandles;
 extern s32 sTypeSizeTable[];
-extern Actor *sActorUpdateParam;
+extern Actor *gActorTarget;
 
-/* Tests actor against the player (sActorUpdateParam). On a hit the actor is recorded
+/* Tests actor against the player (gActorTarget). On a hit the actor is recorded
  * as the player's target and the player is returned; otherwise returns NULL. */
 Actor *checkPlayerHit(Actor *actor) {
     Actor *player;
@@ -41,7 +41,7 @@ Actor *checkPlayerHit(Actor *actor) {
     s32 dx;
     s32 dy;
 
-    player = sActorUpdateParam;
+    player = gActorTarget;
     do { result = NULL; } while (0);
     if (player != NULL) {
     if (player->model == 0xFFFF) {
@@ -61,8 +61,8 @@ Actor *checkPlayerHit(Actor *actor) {
     if (D_8006DF60 != 0 && actor->type == 0x67) {
         radius = 0x3C;
     }
-    func_80031390(actor, &D_80075FDC, &D_80078578, &D_8007855C);
-    D_80075FAA = func_80031E90(actor, &D_80075FDC, &D_8007693C, &D_80078578, 0);
+    func_80031390(actor, &D_80075FDC, &sModelHandles, &D_8007855C);
+    D_80075FAA = buildModelTriangles(actor, &D_80075FDC, &D_8007693C, &sModelHandles, 0);
     playerRadius = (u32) (sTypeSizeTable[player->model] * player->scale) >> 12;
     if (D_8006DF60 != 0 && player->type == 0xC8) {
         playerRadius = 0x96;
@@ -71,8 +71,8 @@ Actor *checkPlayerHit(Actor *actor) {
     dx *= dx;
     dy = actor->y - player->y;
     dy *= dy;
-    if (func_80046C6C(((u32) dx >> 12) + ((u32) dy >> 12)) < radius + playerRadius) {
-        if ((D_8006DF60 != 0 && player->type == 0xC8) || (func_8003A9D0(actor, player) & 0xFF)) {
+    if (fixedSqrt(((u32) dx >> 12) + ((u32) dy >> 12)) < radius + playerRadius) {
+        if ((D_8006DF60 != 0 && player->type == 0xC8) || (checkGroupCollision(actor, player) & 0xFF)) {
             player->target = actor;
             state = actor->angle;
             result = player;

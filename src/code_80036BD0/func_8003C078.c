@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,9 +16,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8003BDE4();                            /* extern */
 M2C_UNK func_8003BDFC();                            /* extern */
-M2C_UNK func_8003BE44();                            /* extern */
-M2C_UNK func_8003BF38();                            /* extern */
+M2C_UNK updateProximityTrigger();                            /* extern */
+M2C_UNK updateFadingSpark();                            /* extern */
 
+/* Runs one frame of a spark entity, chosen by its state byte at +0x78. */
 void func_8003C078(void *arg0) {
     u8 temp_v1;
 
@@ -28,13 +29,14 @@ void func_8003C078(void *arg0) {
         func_8003BDE4();
         return;
     case 2:
-        func_8003BE44();
+        updateProximityTrigger();
         return;
     case 1:
         func_8003BDFC();
         return;
     case 3:
-        func_8003BF38();
+        updateFadingSpark();
         return;
     }
 }
+

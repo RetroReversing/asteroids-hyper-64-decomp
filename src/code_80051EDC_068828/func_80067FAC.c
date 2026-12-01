@@ -1,7 +1,7 @@
-#include "common.h"
-
-extern f64 D_800092F8;
-extern f64 D_80009300;
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
+extern f64 kTwoPi;
+extern f64 kSpinRateScale;
 
 typedef struct {
     u8 pad_0[0x20];
@@ -14,16 +14,17 @@ typedef struct {
     f32 fDC;
 } Obj8C630;
 
-u8 *func_80067FAC(Obj8C630 *effect, u8 *cursor) {
-    f64 seg;
-    f64 rate;
+/* Reads an effect's spin parameters from a byte script and returns the position after them. */ u8 *func_80067FAC(Obj8C630 *effect, u8 *script) {
+    f64 angleStep;
+    f64 spinRate;
 
-    effect->fB6 = *cursor++;
-    effect->fD5 = *cursor;
-    seg = D_800092F8 / (f64)(f32)effect->fD5;
-    cursor++;
-    rate = (f64)-(f32)*cursor / D_80009300;
-    effect->fDC = (f32)seg;
-    effect->f20 = (f32)rate;
-    return cursor + 1;
+    effect->fB6 = *script++;
+    effect->fD5 = *script;
+    angleStep = kTwoPi / (f64)(f32)effect->fD5;
+    script++;
+    spinRate = (f64)-(f32)*script / kSpinRateScale;
+    effect->fDC = (f32)angleStep;
+    effect->f20 = (f32)spinRate;
+    return script + 1;
 }
+

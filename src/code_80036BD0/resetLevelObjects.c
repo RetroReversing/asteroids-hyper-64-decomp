@@ -1,5 +1,5 @@
-#include "common_local_source_103079215754.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 s32 stopAllSounds();
 s32 releaseEntity(void *);
 s32 memSet(s32 *, s32, s32);
@@ -9,7 +9,7 @@ extern s8 D_80075FA8;
 extern void *sEntityPool;
 extern s32 sEnemyCounts;
 extern s32 sParticlePool;
-extern s8 D_8007FA31;
+extern s8 sSpawnLock;
 /* Releases pooled entities whose kind is in [minKind, maxKind] except three persistent kinds, then clears the particle pool, enemy counts and stops all sounds. */ void resetLevelObjects(s32 minKind, s32 maxKind)
 {
   int kind;
@@ -36,6 +36,8 @@ extern s8 D_8007FA31;
   *((s8 *) (((char *) (&sEnemyCounts)) + 3)) = 0;
   D_80075EDC = 0;
   D_80075FA8 = 0;
-  D_8007FA31 = 0;
+  sSpawnLock = 0;
   stopAllSounds();
 }
+
+

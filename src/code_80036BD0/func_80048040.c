@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,10 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80047A24();                            /* extern */
+M2C_UNK beginPlayerChase();                            /* extern */
 extern s32 D_80078DD0;
 
 void func_80048040(s32 arg0) {
     D_80078DD0 = arg0;
-    func_80047A24();
+    beginPlayerChase();
 }
+

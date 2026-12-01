@@ -1,5 +1,5 @@
-#include "common_local_source_103079215838.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,24 +17,25 @@ typedef s32 M2C_UNK32;
 M2C_UNK checkEntityCollisions(void *, s32, s32);            /* extern */
 M2C_UNK releaseEntity(void *);                      /* extern */
 
-void func_8004BDAC(void *arg0) {
-    s32 temp_v1;
-    s8 temp_v0_2;
-    u16 temp_v0;
+/* Advances a fading entity: ages it, grows its scale and darkens its colour from the timer, checks collisions, and releases it once its age passes 0x80. */ void func_8004BDAC(void *entity) {
+    s32 fadeTimer;
+    s8 shade;
+    u16 scale;
 
-    M2C_FIELD(arg0, s32 *, 0x34) = (s32) (M2C_FIELD(arg0, s32 *, 0x34) + 1);
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x3C) + 0xF00;
-    M2C_FIELD(arg0, s32 *, 0x3C) = temp_v1;
-    temp_v0 = M2C_FIELD(arg0, u16 *, 0x10) + 0x80;
-    M2C_FIELD(arg0, u16 *, 0x10) = temp_v0;
-    M2C_FIELD(arg0, u16 *, 0xE) = temp_v0;
-    M2C_FIELD(arg0, u16 *, 0xC) = temp_v0;
-    temp_v0_2 = -0x80 - (temp_v1 >> 0xC);
-    M2C_FIELD(arg0, s8 *, 0x73) = (-0x80 - (temp_v1 >> 0xC));
-    M2C_FIELD(arg0, s8 *, 0x72) = (-0x80 - (temp_v1 >> 0xC));
-    M2C_FIELD(arg0, s8 *, 0x71) = (-0x80 - (temp_v1 >> 0xC));
-    checkEntityCollisions(arg0, 0x12C, 0x1F3);
-    if (M2C_FIELD(arg0, s32 *, 0x34) >= 0x81) {
-        releaseEntity(arg0);
+    M2C_FIELD(entity, s32 *, 0x34) = (s32) (M2C_FIELD(entity, s32 *, 0x34) + 1);
+    fadeTimer = M2C_FIELD(entity, s32 *, 0x3C) + 0xF00;
+    M2C_FIELD(entity, s32 *, 0x3C) = fadeTimer;
+    scale = M2C_FIELD(entity, u16 *, 0x10) + 0x80;
+    M2C_FIELD(entity, u16 *, 0x10) = scale;
+    M2C_FIELD(entity, u16 *, 0xE) = scale;
+    M2C_FIELD(entity, u16 *, 0xC) = scale;
+    shade = -0x80 - (fadeTimer >> 0xC);
+    M2C_FIELD(entity, s8 *, 0x73) = (-0x80 - (fadeTimer >> 0xC));
+    M2C_FIELD(entity, s8 *, 0x72) = (-0x80 - (fadeTimer >> 0xC));
+    M2C_FIELD(entity, s8 *, 0x71) = (-0x80 - (fadeTimer >> 0xC));
+    checkEntityCollisions(entity, 0x12C, 0x1F3);
+    if (M2C_FIELD(entity, s32 *, 0x34) >= 0x81) {
+        releaseEntity(entity);
     }
 }
+

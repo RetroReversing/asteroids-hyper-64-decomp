@@ -1,15 +1,15 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 void playSoundEffect(s32);
-s32 func_80027DA8(void);
+s32 getDifficultyLevel(void);
 s32 absS32(s32);
 void applyVelocity(void *);
 void releaseEntity(void *);
-void func_8004FD00(void *);
+void wrapActorAngles(void *);
 void func_80052C20(s32);
-extern u16 D_80075E14[];
+extern u16 sScoreTable[];
 extern u8 sEnemyCounts[];
-extern s32 D_80078EAC;
+extern s32 sActorUpdateTag;
 extern s32 playerScores[];
 typedef struct {
     s16 x;
@@ -39,11 +39,11 @@ typedef struct {
     u8 unk85;
 } Ent5468C;
 
-void func_8005468C(Ent5468C *e)
+/* Scoring target: awards points per hit from sScoreTable, releases itself when its hits are used up, and is removed when it leaves the play area. */ void func_8005468C(Ent5468C *e)
 {
-    u32 max;
+    u32 maxHits;
     s32 i;
-    s32 out;
+    s32 outOfBounds;
 
     if (e->unk3C != 0x4D2 && e->unk6C == 0) {
         e->unkC = e->unkE = e->unk10 = 0xB33;
@@ -53,21 +53,21 @@ void func_8005468C(Ent5468C *e)
     }
     if (e->unk76 != 0) {
         e->unk76 = 0;
-        playerScores[e->unk6E] += D_80075E14[e->unk34];
+        playerScores[e->unk6E] += sScoreTable[e->unk34];
         if (e->unk34 < 3) {
             e->unk34++;
             e->unk6A++;
             playSoundEffect(0x7E);
         } else {
             e->unk85++;
-            max = 3;
-            if (func_80027DA8() == 0) {
-                max = 2;
+            maxHits = 3;
+            if (getDifficultyLevel() == 0) {
+                maxHits = 2;
             }
-            if (e->unk85 < max) {
+            if (e->unk85 < maxHits) {
                 playSoundEffect(0x7E);
             }
-            if (e->unk85 == max) {
+            if (e->unk85 == maxHits) {
                 playSoundEffect(6);
                 sEnemyCounts[0]--;
                 func_80052C20(3);
@@ -75,17 +75,17 @@ void func_8005468C(Ent5468C *e)
             }
         }
     }
-    if (e->unk79 != D_80078EAC) {
+    if (e->unk79 != sActorUpdateTag) {
         for (i = 0; i < (e->unk34 + 1) * 2; i++) {
             applyVelocity(e);
         }
     }
     if (e->unk70 != 0) {
-        out = 0;
+        outOfBounds = 0;
         if (absS32(e->x) >= 0x4E21 || absS32(e->y >= 0x3E81) != 0) {
-            out = 1;
+            outOfBounds = 1;
         }
-        if (out != 0) {
+        if (outOfBounds != 0) {
             sEnemyCounts[1]--;
             func_80052C20(3);
             releaseEntity(e);
@@ -93,6 +93,7 @@ void func_8005468C(Ent5468C *e)
         }
     }
     if (e->unk3C != 0x4D2 && e->unk70 == 0) {
-        func_8004FD00(e);
+        wrapActorAngles(e);
     }
 }
+

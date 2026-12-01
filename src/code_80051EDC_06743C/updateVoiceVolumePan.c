@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* adapted from similar verified C in updateChannelVolumePan in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 void alSynSetPan(void *synth, void *voice, s32 pan);
 void alSynSetVol(void *synth, void *voice, s16 vol, s32 t);
@@ -39,3 +39,4 @@ extern u8 gAudioSynth[];
         alSynSetPan(gAudioSynth, gAudioSynVoiceBase + voiceIndex * 0x1C, volume);
     }
 }
+

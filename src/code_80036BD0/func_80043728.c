@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003DE64();
-s32 func_80043538();
-extern s32 sActorUpdateParam;
+s32 turnActorTowardTarget();
+s32 moveActorAlongHeading();
+extern s32 gActorTarget;
 
 void func_80043728(void *arg0) {
     s32 temp_v0;
 
-    func_8003DE64(arg0, 0x11, 0x800, sActorUpdateParam);
-    func_80043538(arg0);
+    turnActorTowardTarget(arg0, 0x11, 0x800, gActorTarget);
+    moveActorAlongHeading(arg0);
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x34) + 1;
     M2C_FIELD(arg0, s32 *, 0x34) = temp_v0;
     if (temp_v0 >= 0x79) {
@@ -30,3 +30,4 @@ void func_80043728(void *arg0) {
         M2C_FIELD(arg0, s8 *, 0x78) = 1;
     }
 }
+

@@ -1,6 +1,5 @@
-#include "common.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,43 +13,65 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+typedef struct LabelEnt {
+    u8 pad00[0x38];
+    s32 flag38;
+    u8 pad3C[4];
+    s32 flag40;
+    u8 pad44[4];
+    struct LabelEnt *link;
+    struct LabelEnt *owner;
+    u8 pad50[0x1A];
+    s16 soundPage;
+    u8 pad6C[8];
+    s8 x74;
+    s8 x75;
+    u8 pad76[2];
+    s8 state;
+    u8 pad79;
+    s8 x7A;
+    u8 pad7B[5];
+    s32 id;
+} LabelEnt;
+
 s16 lookupSoundPageOverride(void *);
 void *allocEntity();
 
-void func_80037BB8(void *arg0) {
-    void *temp_v0;
-    
+/* Links this entity to a pair of label entities (ids 0x3EC and 0x3ED) the first time it runs, then sets it to state 3. */
+void func_80037BB8(LabelEnt *self) {
+    LabelEnt *label;
 
-    M2C_FIELD(arg0, s16 *, 0x6A) = lookupSoundPageOverride(arg0);
-    if (M2C_FIELD(arg0, void **, 0x48) == NULL) {
-        if (M2C_FIELD(arg0, s32 *, 0x4C) == 0) {
-            temp_v0 = allocEntity();
-            if (temp_v0 != NULL) {
-                M2C_FIELD(temp_v0, s32 *, 0x80) = 0x3EC;
-                M2C_FIELD(temp_v0, void **, 0x4C) = arg0;
-                M2C_FIELD(arg0, void **, 0x48) = temp_v0;
-                M2C_FIELD(temp_v0, s8 *, 0x78) = 3;
-                M2C_FIELD(temp_v0, s16 *, 0x6A) = (s16) (lookupSoundPageOverride(temp_v0) + 1);
-                M2C_FIELD(temp_v0, s8 *, 0x74) = 2;
-                M2C_FIELD(temp_v0, s8 *, 0x7A) = 2;
-                M2C_FIELD(temp_v0, s32 *, 0x38) = 1;
-                M2C_FIELD(temp_v0, s32 *, 0x40) = 1;
-                M2C_FIELD(temp_v0, s8 *, 0x75) = 0;
-                M2C_FIELD(temp_v0, s8 *, 0x78) = 3;
+    self->soundPage = lookupSoundPageOverride(self);
+    if (self->link == NULL) {
+        if (self->owner == NULL) {
+            label = allocEntity();
+            if (label != NULL) {
+                label->id = 0x3EC;
+                label->owner = self;
+                self->link = label;
+                label->state = 3;
+                label->soundPage = (s16) (lookupSoundPageOverride(label) + 1);
+                label->x74 = 2;
+                label->x7A = 2;
+                label->flag38 = 1;
+                label->flag40 = 1;
+                label->x75 = 0;
+                label->state = 3;
             }
-            temp_v0 = allocEntity();
-            if (temp_v0 != NULL) {
-                M2C_FIELD(temp_v0, s32 *, 0x80) = 0x3ED;
-                M2C_FIELD(temp_v0, s8 *, 0x74) = 2;
-                M2C_FIELD(temp_v0, s8 *, 0x7A) = 2;
-                M2C_FIELD(temp_v0, s8 *, 0x75) = 0;
+            label = allocEntity();
+            if (label != NULL) {
+                label->id = 0x3ED;
+                label->x74 = 2;
+                label->x7A = 2;
+                label->x75 = 0;
             }
         }
     }
-    M2C_FIELD(arg0, s8 *, 0x78) = 3;
-    M2C_FIELD(arg0, s8 *, 0x74) = 2;
-    M2C_FIELD(arg0, s8 *, 0x7A) = 2;
-    M2C_FIELD(arg0, s32 *, 0x38) = 1;
-    M2C_FIELD(arg0, s32 *, 0x40) = 1;
-    M2C_FIELD(arg0, s8 *, 0x75) = 0;
+    self->state = 3;
+    self->x74 = 2;
+    self->x7A = 2;
+    self->flag38 = 1;
+    self->flag40 = 1;
+    self->x75 = 0;
 }
+

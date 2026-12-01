@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* adapted from similar verified C in osCreateScheduler in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #64424513041 in project #15; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -56,3 +56,4 @@ typedef struct { short field_0; unsigned char pad_2[30]; short field_20; unsigne
     osCreateThread(thread, 4, &__scMain, sched, stackTop, priority);
     osStartThread(thread);
 }
+

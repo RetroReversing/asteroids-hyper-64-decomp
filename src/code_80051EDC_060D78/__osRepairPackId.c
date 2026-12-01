@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to __osRepairPackId in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in __osRepairPackId in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef struct S_osPfsInitPak_arg1
@@ -188,3 +188,4 @@ static inline static u16 inline_fn(u16 *arg0)
 
   return 0;
 }
+

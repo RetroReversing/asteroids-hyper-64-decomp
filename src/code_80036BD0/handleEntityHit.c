@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct Ent {
     u16 x, y;
     char pad4[8];
@@ -27,11 +27,11 @@ Ent *allocEntity(void);
 s16 angleCos(s16);
 s16 angleSin(s16);
 s32 nextRandom(void);
-u32 func_80046C6C(u32);
+u32 fixedSqrt(u32);
 extern Particle sParticlePool[];
 extern s32 sTypeSizeTable[];
-extern Ent *sActorUpdateParam;
-extern u16 D_8007FAD0;
+extern Ent *gActorTarget;
+extern u16 gPlayerSpawnClear;
 extern s32 D_8006DF60;
 
 /* Checks self against the current update target for an overlap; on a hit spawns a spark entity and a particle burst, and marks the target as hit by self. */ void handleEntityHit(Ent *self) {
@@ -50,9 +50,9 @@ extern s32 D_8006DF60;
     u8 *q;
 
     if (self->type != 0xFFFF) {
-        other = sActorUpdateParam;
+        other = gActorTarget;
         if (other != NULL && other->type != 0xFFFF) {
-            if (other->unk78 != 0 && other->unk78 != 4 && other->unk78 != 2 && D_8007FAD0 == 0) {
+            if (other->unk78 != 0 && other->unk78 != 4 && other->unk78 != 2 && gPlayerSpawnClear == 0) {
                 radius = (u32) (sTypeSizeTable[self->type] * self->scale) >> 12;
                 if (D_8006DF60 != 0 && self->kind == 0x67) {
                     radius = 0x46;
@@ -68,7 +68,7 @@ extern s32 D_8006DF60;
                 dy = (s16) self->y - (s16) other->y;
                 dx *= dx;
                 dy *= dy;
-                if (func_80046C6C(((u32) dx >> 12) + ((u32) dy >> 12)) < radius + otherRadius) {
+                if (fixedSqrt(((u32) dx >> 12) + ((u32) dy >> 12)) < radius + otherRadius) {
                     if (self->kind != 0x401 && self->kind != 0x3F7 && self->kind != 0x3FA && self->kind != 0x1C2) {
                         e = allocEntity();
                         if (e != NULL) {
@@ -120,3 +120,4 @@ extern s32 D_8006DF60;
         }
     }
 }
+

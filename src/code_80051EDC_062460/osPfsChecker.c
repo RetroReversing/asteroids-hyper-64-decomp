@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to osPfsChecker in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPfsChecker in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef struct OSMesgQueue_s OSMesgQueue;
@@ -68,7 +68,7 @@ typedef struct {
 
 extern s32 pfsInitInodeCache(OSPfs *pfs, __OSInodeCache *cache);
 extern s32 pfsCountInodePageCopies(OSPfs *pfs, __OSInodeUnit fpage, __OSInodeCache *cache);
-extern s32 __osCheckId(OSPfs *pfs);
+extern s32 pfsCheckId(OSPfs *pfs);
 extern s32 __osGetId(OSPfs *pfs);
 extern s32 __osContRamRead(OSMesgQueue *mq, int channel, u16 address, u8 *buffer);
 extern s32 __osContRamWrite(OSMesgQueue *mq, int channel, u16 address, u8 *buffer, int force);
@@ -92,7 +92,7 @@ extern void bzero(void *, int);
     s32 expected_chain;
     int keep_count;
 
-    ret = __osCheckId(pfs);
+    ret = pfsCheckId(pfs);
     if (ret == 2) {
         ret = __osGetId(pfs);
     }
@@ -202,3 +202,4 @@ extern void bzero(void *, int);
 
     return 0;
 }
+

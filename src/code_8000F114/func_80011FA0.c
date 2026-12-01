@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct {
     s32 control_flag;
     s32 channels;
@@ -21,37 +21,38 @@ typedef struct {
 } musConfig;
 
 void func_8001212C(void);
-void func_80012A0C(void);
+void loadAudioBanks(void);
 void func_80012C58(void);
 void initAudioDriver(void *);
 extern u32 D_8006DE94;
-extern u32 D_8006E0C0;
-extern u32 D_8006E0C4;
-extern s32 D_8008F678;
+extern u32 sAudioHeapStart;
+extern u32 sAudioHeapEnd;
+extern s32 sAudioSched;
 
-void func_80011FA0(void) {
-    musConfig c;
+/* Fills in the audio driver config, reserves the audio heap after the end of loaded data, then initialises the driver and its subsystems. */ void func_80011FA0(void) {
+    musConfig config;
 
-    c.control_flag = 0;
-    c.channels = 0x12;
-    c.sched = &D_8008F678;
-    c.thread_priority = 0xC;
-    D_8006E0C0 = ((D_8006DE94 + 0xF) >> 4) << 4;
-    D_8006E0C4 = D_8006E0C0 + 0x493E0;
-    c.heap = (u8 *)D_8006E0C0;
-    c.heap_length = 0x493E0;
-    c.ptr = 0;
-    c.wbk = 0;
-    c.default_fxbank = 0;
-    c.fifo_length = 0x40;
-    c.syn_output_rate = 0x5622;
-    c.syn_updates = 0x100;
-    c.syn_rsp_cmds = 0x1000;
-    c.syn_retraceCount = 2;
-    c.syn_num_dma_bufs = 0x18;
-    c.syn_dma_buf_size = 0x700;
-    initAudioDriver(&c);
+    config.control_flag = 0;
+    config.channels = 0x12;
+    config.sched = &sAudioSched;
+    config.thread_priority = 0xC;
+    sAudioHeapStart = ((D_8006DE94 + 0xF) >> 4) << 4;
+    sAudioHeapEnd = sAudioHeapStart + 0x493E0;
+    config.heap = (u8 *)sAudioHeapStart;
+    config.heap_length = 0x493E0;
+    config.ptr = 0;
+    config.wbk = 0;
+    config.default_fxbank = 0;
+    config.fifo_length = 0x40;
+    config.syn_output_rate = 0x5622;
+    config.syn_updates = 0x100;
+    config.syn_rsp_cmds = 0x1000;
+    config.syn_retraceCount = 2;
+    config.syn_num_dma_bufs = 0x18;
+    config.syn_dma_buf_size = 0x700;
+    initAudioDriver(&config);
     func_8001212C();
-    func_80012A0C();
+    loadAudioBanks();
     func_80012C58();
 }
+

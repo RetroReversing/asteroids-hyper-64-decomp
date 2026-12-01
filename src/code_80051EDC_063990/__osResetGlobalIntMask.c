@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to __osResetGlobalIntMask in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osResetGlobalIntMask in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 osDisableInt();
@@ -15,3 +15,4 @@ void __osResetGlobalIntMask(s32 mask) {
     D_800834C0 &= ~mask | 0x401;
     osRestoreInt(saved);
 }
+

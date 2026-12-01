@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,27 +14,28 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004A450();                            /* extern */
-M2C_UNK func_8004A894();                            /* extern */
-M2C_UNK func_8004A9B8();                            /* extern */
-M2C_UNK func_8004A9EC();                            /* extern */
+M2C_UNK initPlayerHud();                            /* extern */
+M2C_UNK updatePlayerScoreDisplay();                            /* extern */
+M2C_UNK updatePlayerHudEntry();                            /* extern */
+M2C_UNK idlePlayerHudState();                            /* extern */
 
-void func_8004A9F4(void *arg0) {
-    u8 temp_v1;
+/* Runs the update for a player HUD element's current state (byte at +0x78): 0 initialises, 1 updates the score display, 2 updates its entry, 3 is idle. */ void func_8004A9F4(void *hud) {
+    u8 state;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    state = M2C_FIELD(hud, u8 *, 0x78);
+    switch (state) {                              /* irregular */
     case 0:
-        func_8004A450();
+        initPlayerHud();
         return;
     case 1:
-        func_8004A894();
+        updatePlayerScoreDisplay();
         return;
     case 2:
-        func_8004A9B8();
+        updatePlayerHudEntry();
         return;
     case 3:
-        func_8004A9EC();
+        idlePlayerHudState();
         return;
     }
 }
+

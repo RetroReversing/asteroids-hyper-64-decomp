@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,11 +19,12 @@ M2C_UNK alSynStopVoice(M2C_UNK *, s32);             /* extern */
 extern s32 gAudioSynVoiceBase;
 extern M2C_UNK gAudioSynth;
 
-void func_800667B0(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, u8 *, 0xC9) != 0) {
-        alSynStopVoice(&gAudioSynth, gAudioSynVoiceBase + (arg1 * 0x1C));
+/* Restarts a channel's synth voice: stops it if playing, marks it playing, then starts it on the pending sample and clears that sample. */ void func_800667B0(void *chan, s32 voiceIdx) {
+    if (M2C_FIELD(chan, u8 *, 0xC9) != 0) {
+        alSynStopVoice(&gAudioSynth, gAudioSynVoiceBase + (voiceIdx * 0x1C));
     }
-    M2C_FIELD(arg0, u8 *, 0xC9) = 1U;
-    alSynStartVoice(&gAudioSynth, gAudioSynVoiceBase + (arg1 * 0x1C), M2C_FIELD(arg0, s32 *, 8));
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(chan, u8 *, 0xC9) = 1U;
+    alSynStartVoice(&gAudioSynth, gAudioSynVoiceBase + (voiceIdx * 0x1C), M2C_FIELD(chan, s32 *, 8));
+    M2C_FIELD(chan, s32 *, 8) = 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to alAudioFrame in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in alAudioFrame in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* identical to alAudioFrame in V-RALLY (matched), with its names changed by decompdecomp */
@@ -4171,12 +4171,12 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
 void            _collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  
@@ -4217,7 +4217,7 @@ void alSynNew(ALSynth *drvr, ALSynConfig *c);
 
 
 
-ALParam *__allocParam();
+ALParam *allocParam();
 void __freeParam(ALParam *param);
 void _collectPVoices(ALSynth *drvr);
 void _freePVoice(ALSynth *drvr, PVoice *pvoice);
@@ -4227,7 +4227,7 @@ void _freePVoice(ALSynth *drvr, PVoice *pvoice);
 
 
 s32 _timeToSamplesNoRound(ALSynth *synth, s32 micros);
-s32 _timeToSamples(ALSynth *synth, s32 micros);
+s32 timeToSamples(ALSynth *synth, s32 micros);
 static s32 __nextSampleTime(ALSynth *drvr, ALPlayer **client);
 
 
@@ -4316,3 +4316,4 @@ static s32 __nextSampleTime(ALSynth *drvr, ALPlayer **client);
 
     return cmdEnd;
 }
+

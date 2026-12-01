@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK updateLevelTimer();                            /* extern */
-M2C_UNK func_8004B928();                            /* extern */
+M2C_UNK updateFlashingEntity();                            /* extern */
 
 void func_8004B9F0(void *arg0) {
     u8 temp_v1;
@@ -26,7 +26,8 @@ void func_8004B9F0(void *arg0) {
         updateLevelTimer();
         return;
     case 1:
-        func_8004B928();
+        updateFlashingEntity();
         return;
     }
 }
+

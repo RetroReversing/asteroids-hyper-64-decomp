@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,14 +17,15 @@ typedef s32 M2C_UNK32;
 M2C_UNK applyVelocity(void);                         /* extern */
 M2C_UNK releaseEntity(void *);                      /* extern */
 
-void func_80052B94(void *arg0) {
-    s32 temp_v0;
+/* Advances the entity's age, updates its shade byte, moves it, and releases it once it is old enough. */ /* Advances the entity's age, darkens its shade byte over time, moves it, and releases it once it is old enough. */ void func_80052B94(void *entity) {
+    s32 age;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x34);
-    M2C_FIELD(arg0, s32 *, 0x34) = (s32) (temp_v0 + 1);
-    M2C_FIELD(arg0, u8 *, 0x77) = (u8) (M2C_FIELD(arg0, u8 *, 0x3B) + ((temp_v0 + 1) / 3));
+    age = M2C_FIELD(entity, s32 *, 0x34);
+    M2C_FIELD(entity, s32 *, 0x34) = (s32) (age + 1);
+    M2C_FIELD(entity, u8 *, 0x77) = (u8) (M2C_FIELD(entity, u8 *, 0x3B) + ((age + 1) / 3));
     applyVelocity();
-    if ((M2C_FIELD(arg0, s32 *, 0x38) + 0x1D) < (s32) M2C_FIELD(arg0, u8 *, 0x77)) {
-        releaseEntity(arg0);
+    if ((M2C_FIELD(entity, s32 *, 0x38) + 0x1D) < (s32) M2C_FIELD(entity, u8 *, 0x77)) {
+        releaseEntity(entity);
     }
 }
+

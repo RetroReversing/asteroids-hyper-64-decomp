@@ -1,27 +1,28 @@
-#include "common.h"
-
-s32 func_8001A040();
-s32 func_8001A420();
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
+s32 loadModelAssetByName();
+s32 getModelRadius();
 extern s32 D_8006DF60;
 extern s32 sSoundVolumes;
-extern s32 D_80078578[];
+extern s32 sModelHandles[];
 extern s32 sTypeSizeTable[];
 
-void func_800480C8(void *name) {
-    s32 handle;
+/* Loads the named model into the next slot and records its handle and radius; if the load is disabled, the slot is left empty. */ void func_800480C8(void *modelName) {
+    s32 modelHandle;
 
     if (D_8006DF60 != 0) {
-        D_80078578[sSoundVolumes] = 0;
+        sModelHandles[sSoundVolumes] = 0;
         sTypeSizeTable[sSoundVolumes] = 0;
         sSoundVolumes++;
         return;
     }
-    handle = func_8001A040(name, sSoundVolumes);
-    D_80078578[sSoundVolumes] = handle;
-    if (handle != 0) {
-        sTypeSizeTable[sSoundVolumes] = func_8001A420(sSoundVolumes, handle);
+    modelHandle = loadModelAssetByName(modelName, sSoundVolumes);
+    sModelHandles[sSoundVolumes] = modelHandle;
+    if (modelHandle != 0) {
+        sTypeSizeTable[sSoundVolumes] = getModelRadius(sSoundVolumes, modelHandle);
     } else {
         sTypeSizeTable[sSoundVolumes] = 0;
     }
     sSoundVolumes++;
 }
+

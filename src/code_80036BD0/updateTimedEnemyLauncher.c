@@ -1,5 +1,5 @@
-#include "common_local_source_103079215608.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 playSoundEffect();
-s32 func_8003FABC();
+s32 updateOrbitingActor();
 s32 updateHitState();
 s32 angleSin();
 s32 angleCos();
 s16 vectorToAngle();
 s32 applyVelocity();
 void *allocEntity();
-s32 func_8004FD00();
+s32 wrapActorAngles();
 extern s32 D_80075E20;
 extern s32 D_80075F60;
 extern u8 sEnemyCounts;
@@ -33,10 +33,10 @@ typedef struct { unsigned char pad[52]; int value; } __repair_field_34;
     void *spawned;
     s32 totalEnemies;
 
-    func_8003FABC();
+    updateOrbitingActor();
     (*(s32 *)((s8 *)launcher + 0x1C)) = (s32) (vectorToAngle((*(s32 *)((s8 *)launcher + 0x20)), (*(s32 *)((s8 *)launcher + 0x24))) + 0x400);
     applyVelocity(launcher);
-    func_8004FD00(launcher);
+    wrapActorAngles(launcher);
     tickCount = ((__repair_field_34 *)launcher)->value + 1;
     ((__repair_field_34 *)launcher)->value = tickCount;
     if (tickCount == (*(s32 *)((s8 *)launcher + 0x38))) {
@@ -57,3 +57,4 @@ typedef struct { unsigned char pad[52]; int value; } __repair_field_34;
     }
     updateHitState(launcher);
 }
+

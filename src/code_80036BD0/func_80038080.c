@@ -1,5 +1,5 @@
-#include "common_local_source_103079215492.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 extern volatile unsigned short sEmitterSerial;
 void func_80038080(void *arg0)
 {
@@ -16,3 +16,4 @@ void func_80038080(void *arg0)
   *((u16 *) (((char *) arg0) + 0x6A)) = held_D_80075E30;
   *((s32 *) (((char *) arg0) + 0x34)) = (s32) (held_D_80075E30 & 0xFFFF);
 }
+

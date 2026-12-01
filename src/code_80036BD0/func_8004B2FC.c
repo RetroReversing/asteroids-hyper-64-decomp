@@ -1,5 +1,5 @@
-#include "common_local_source_103079215824.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,25 +18,25 @@ extern f32 m2c_fbits;
 #endif
 
 void releaseEntity(void *); /* matched callee */
-void func_8004B2FC(void *arg0) {
-    s32 temp_v1;
-    s8 temp_v0_2;
-    u16 temp_v0;
-    void *temp_a0;
+/* Per-frame update: ages the entity, grows its scale, fades its alpha over a phase, and releases it once its parent is too far behind. */ void func_8004B2FC(void *entity) {
+    s32 phase;
+    s8 alpha;
+    u16 scale;
+    void *parent;
 
-    temp_a0 = M2C_FIELD(arg0, M2C_UNK **, 0x4C);
-    M2C_FIELD(arg0, s32 *, 0x34) = (s32) (M2C_FIELD(arg0, s32 *, 0x34) + 1);
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x3C) + 0x1745;
-    M2C_FIELD(arg0, s32 *, 0x3C) = temp_v1;
-    temp_v0 = M2C_FIELD(arg0, u16 *, 0x10) + 0x51;
-    M2C_FIELD(arg0, u16 *, 0x10) = temp_v0;
-    M2C_FIELD(arg0, u16 *, 0xE) = temp_v0;
-    M2C_FIELD(arg0, u16 *, 0xC) = temp_v0;
-    temp_v0_2 = 0x60 - (temp_v1 >> 0xC);
-    M2C_FIELD(arg0, s8 *, 0x73) = temp_v0_2;
-    M2C_FIELD(arg0, s8 *, 0x72) = temp_v0_2;
-    M2C_FIELD(arg0, s8 *, 0x71) = temp_v0_2;
-    if ((M2C_FIELD(temp_a0, s32 *, 0x38) + 0x20) < (s32) M2C_FIELD(temp_a0, u16 *, 0x6A)) {
-        releaseEntity(arg0);
+    parent = M2C_FIELD(entity, M2C_UNK **, 0x4C);
+    M2C_FIELD(entity, s32 *, 0x34) = (s32) (M2C_FIELD(entity, s32 *, 0x34) + 1);
+    phase = M2C_FIELD(entity, s32 *, 0x3C) + 0x1745;
+    M2C_FIELD(entity, s32 *, 0x3C) = phase;
+    scale = M2C_FIELD(entity, u16 *, 0x10) + 0x51;
+    M2C_FIELD(entity, u16 *, 0x10) = scale;
+    M2C_FIELD(entity, u16 *, 0xE) = scale;
+    M2C_FIELD(entity, u16 *, 0xC) = scale;
+    alpha = 0x60 - (phase >> 0xC);
+    M2C_FIELD(entity, s8 *, 0x73) = alpha;
+    M2C_FIELD(entity, s8 *, 0x72) = alpha;
+    M2C_FIELD(entity, s8 *, 0x71) = alpha;
+    if ((M2C_FIELD(parent, s32 *, 0x38) + 0x20) < (s32) M2C_FIELD(parent, u16 *, 0x6A)) {
+        releaseEntity(entity);
     }
 }

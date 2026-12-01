@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to osStartThread in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef s32 OSPri;
 typedef s32 OSId;
@@ -17,14 +17,14 @@ typedef struct OSThread_s {
     u8                    context[0x1A0];
 } OSThread;
 
-extern OSThread *D_80081FB0;
+extern OSThread *sRunningThread;
 extern OSThread *D_80081FA8;
 u32 osDisableInt(void);
 void osRestoreInt(u32);
 void func_800643BC(OSThread **);
 void __osEnqueueThread(OSThread **, OSThread *);
 OSThread *__osPopThread(OSThread **);
-void func_8006451C(void);
+void threadTail(void);
 
 /* Makes a thread runnable. A stopped thread goes straight onto the run queue; a
    thread that is waiting on a queue is moved to the run queue. If the running
@@ -50,12 +50,13 @@ void osStartThread(OSThread *thread) {
             break;
     }
 
-    if (D_80081FB0 == 0) {
-        func_8006451C();
-    } else if (D_80081FB0->priority < D_80081FA8->priority) {
-        D_80081FB0->state = (1 << 1);
+    if (sRunningThread == 0) {
+        threadTail();
+    } else if (sRunningThread->priority < D_80081FA8->priority) {
+        sRunningThread->state = (1 << 1);
         func_800643BC(&D_80081FA8);
     }
 
     osRestoreInt(savedIntMask);
 }
+

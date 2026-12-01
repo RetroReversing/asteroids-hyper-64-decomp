@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to alUnlink in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B1D2C in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alUnlink in Shadowman (local match library) (matched), with its names changed by decompdecomp */
@@ -31,3 +31,4 @@ void alUnlink(void *arg0) {
         *temp_v1_2 = M2C_FIELD(arg0, void **, 0);
     }
 }
+

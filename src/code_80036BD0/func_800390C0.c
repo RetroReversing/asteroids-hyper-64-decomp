@@ -1,5 +1,5 @@
-#include "common_local_source_103079215522.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 extern u8 D_80075F64[];
 
 void func_800390C0(void *arg0, s32 arg1) {
@@ -17,3 +17,4 @@ void func_800390C0(void *arg0, s32 arg1) {
     *(s8 *)((char *)arg0 + 0x6F) = 0;
     *(s8 *)((char *)arg0 + 0x6D) = (s8)(temp_v0 - temp_a2);
 }
+

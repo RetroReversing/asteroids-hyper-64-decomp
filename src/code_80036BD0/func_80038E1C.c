@@ -1,5 +1,5 @@
-#include "common_local_source_103079215516.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,22 +19,22 @@ extern f32 m2c_fbits;
 
 s32 lookupSoundPageOverride();                                /* extern */
 
-void func_80038E1C(void *arg0) {
-    s16 temp_v0_2;
-    s32 temp_v0;
-    u32 temp_a0;
+/* Starts the fade state for obj: sets its state to 1, scales its fade value by about 0.4, and derives its sound page index from the page override and obj->0x40 times 7. */ void func_80038E1C(void *obj) {
+    s16 pageIndex;
+    s32 pageOverride;
+    u32 scaledValue;
 
-    temp_v0 = lookupSoundPageOverride();
-    M2C_FIELD(arg0, s8 *, 0x78) = 1;
-    M2C_FIELD(arg0, s8 *, 0x75) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 1;
-    temp_a0 = (u32) (M2C_FIELD(arg0, s16 *, 0xC) * 0x1999) >> 0xC;
-    M2C_FIELD(arg0, s16 *, 0x10) = (s16) temp_a0;
-    M2C_FIELD(arg0, s16 *, 0xE) = (s16) temp_a0;
-    M2C_FIELD(arg0, s16 *, 0xC) = (s16) temp_a0;
-    temp_v0_2 = temp_v0 + (M2C_FIELD(arg0, s32 *, 0x40) * 7);
-    M2C_FIELD(arg0, s16 *, 0x6A) = temp_v0_2;
-    M2C_FIELD(arg0, s32 *, 0x38) = (s32) (temp_v0_2 & 0xFFFF);
-    M2C_FIELD(arg0, u16 *, 0) = (u16) (M2C_FIELD(arg0, u16 *, 0) - 0x400);
-    M2C_FIELD(arg0, u16 *, 2) = (u16) (M2C_FIELD(arg0, u16 *, 2) - 0x800);
+    pageOverride = lookupSoundPageOverride();
+    M2C_FIELD(obj, s8 *, 0x78) = 1;
+    M2C_FIELD(obj, s8 *, 0x75) = 0;
+    M2C_FIELD(obj, s32 *, 0x3C) = 1;
+    scaledValue = (u32) (M2C_FIELD(obj, s16 *, 0xC) * 0x1999) >> 0xC;
+    M2C_FIELD(obj, s16 *, 0x10) = (s16) scaledValue;
+    M2C_FIELD(obj, s16 *, 0xE) = (s16) scaledValue;
+    M2C_FIELD(obj, s16 *, 0xC) = (s16) scaledValue;
+    pageIndex = pageOverride + (M2C_FIELD(obj, s32 *, 0x40) * 7);
+    M2C_FIELD(obj, s16 *, 0x6A) = pageIndex;
+    M2C_FIELD(obj, s32 *, 0x38) = (s32) (pageIndex & 0xFFFF);
+    M2C_FIELD(obj, u16 *, 0) = (u16) (M2C_FIELD(obj, u16 *, 0) - 0x400);
+    M2C_FIELD(obj, u16 *, 2) = (u16) (M2C_FIELD(obj, u16 *, 2) - 0x800);
 }

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 extern s32 D_800034CC[];
 void loadRomAsset(char *);
 
@@ -10,3 +10,4 @@ s32 func_80021680(void) {
     loadRomAsset(name);
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct { s32 key; u16 value; } Entry32A8C;
 extern Entry32A8C D_80078D10[];
 
@@ -13,3 +13,4 @@ u16 lookupActorIndex(void *arg0) {
     }
     return D_80078D10[i].value;
 }
+

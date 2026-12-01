@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,23 +14,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80053E38(void *);                      /* extern */
-M2C_UNK func_80053F28(void *);                      /* extern */
+M2C_UNK initRandomDriftActor(void *);                      /* extern */
+M2C_UNK handleActorDestroyed(void *);                      /* extern */
 M2C_UNK func_80054530(void *);                      /* extern */
 
-void func_80053DD0(void *arg0) {
-    u8 temp_v1;
+/* Runs the actor's lifecycle step: mode 0 starts random drift, mode 1 handles destruction, and the flag at 0x80 triggers the follow-up update. */ void func_80053DD0(void *actor) {
+    u8 mode;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    mode = M2C_FIELD(actor, u8 *, 0x78);
+    switch (mode) {                              /* irregular */
     case 0:
-        func_80053E38(arg0);
+        initRandomDriftActor(actor);
         break;
     case 1:
-        func_80053F28(arg0);
+        handleActorDestroyed(actor);
         break;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x80) != 0) {
-        func_80054530(arg0);
+    if (M2C_FIELD(actor, s32 *, 0x80) != 0) {
+        func_80054530(actor);
     }
 }
+

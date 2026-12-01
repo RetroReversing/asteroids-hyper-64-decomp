@@ -1,6 +1,6 @@
-#include "common_local_source_103079215640.h"
-
-/* Draft from identical target func_80015D04, retargeted and judged independently. */
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
+/* Draft from identical target updateActorVelocity, retargeted and judged independently. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,20 +15,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80041878(void *);                      /* extern */
+M2C_UNK triggerMediumBurst(void *);                      /* extern */
 s16 angleSin(s16);                        /* extern */
 s16 angleCos(s16);                             /* extern */
 M2C_UNK applyVelocity(void *, s32);                 /* extern */
-M2C_UNK func_8004FD00(void *);                      /* extern */
+M2C_UNK wrapActorAngles(void *);                      /* extern */
 
-void func_80041960(void *arg0) {
-    s32 temp_lo;
+/* Sets the actor's x/z velocity from its heading and speed, applies the motion, wraps its angles, and triggers a medium burst. */ void func_80041960(void *actor) {
+    s32 moveSpeed;
     
-    temp_lo = angleCos(M2C_FIELD(arg0, s16 *, 0x1E)) * M2C_FIELD(arg0, s32 *, 0x34);
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) (temp_lo >> 0xB);
-    temp_lo = angleSin(M2C_FIELD(arg0, s16 *, 0x1E)) * M2C_FIELD(arg0, s32 *, 0x34);
-    M2C_FIELD(arg0, s32 *, 0x24) = (s32) ((s32) -temp_lo >> 0xB);
-    applyVelocity(arg0, temp_lo);
-    func_8004FD00(arg0);
-    func_80041878(arg0);
+    moveSpeed = angleCos(M2C_FIELD(actor, s16 *, 0x1E)) * M2C_FIELD(actor, s32 *, 0x34);
+    M2C_FIELD(actor, s32 *, 0x20) = (s32) (moveSpeed >> 0xB);
+    moveSpeed = angleSin(M2C_FIELD(actor, s16 *, 0x1E)) * M2C_FIELD(actor, s32 *, 0x34);
+    M2C_FIELD(actor, s32 *, 0x24) = (s32) ((s32) -moveSpeed >> 0xB);
+    applyVelocity(actor, moveSpeed);
+    wrapActorAngles(actor);
+    triggerMediumBurst(actor);
 }
+

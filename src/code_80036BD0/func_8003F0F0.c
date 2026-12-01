@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,20 +18,21 @@ s32 angleSin();
 s32 angleCos();
 s32 func_80048204();
 s32 vectorToAngle();
-extern void *sActorUpdateParam;
+extern void *gActorTarget;
 
-void func_8003F0F0(void *arg0) {
-    s16 temp_s0;
+/* Homes an actor onto the current update target; when the target is marked gone, clears the link and sends the actor off along its current heading. */ void func_8003F0F0(void *actor) {
+    s16 heading;
 
-    M2C_FIELD(arg0, void **, 0x54) = (void *) sActorUpdateParam;
-    if (M2C_FIELD(sActorUpdateParam, u16 *, 0x6A) == 0xFFFF) {
-        M2C_FIELD(arg0, void **, 0x54) = NULL;
-        M2C_FIELD(arg0, s32 *, 0x20) = (s32) -((s32) (angleCos(M2C_FIELD(arg0, s16 *, 0x16), sActorUpdateParam) << 0x10) >> 0xE);
-        M2C_FIELD(arg0, s32 *, 0x24) = (s32) ((s32) (angleSin(M2C_FIELD(arg0, s16 *, 0x16)) << 0x10) >> 0xE);
+    M2C_FIELD(actor, void **, 0x54) = (void *) gActorTarget;
+    if (M2C_FIELD(gActorTarget, u16 *, 0x6A) == 0xFFFF) {
+        M2C_FIELD(actor, void **, 0x54) = NULL;
+        M2C_FIELD(actor, s32 *, 0x20) = (s32) -((s32) (angleCos(M2C_FIELD(actor, s16 *, 0x16), gActorTarget) << 0x10) >> 0xE);
+        M2C_FIELD(actor, s32 *, 0x24) = (s32) ((s32) (angleSin(M2C_FIELD(actor, s16 *, 0x16)) << 0x10) >> 0xE);
         return;
     }
-    temp_s0 = vectorToAngle(M2C_FIELD(arg0, s16 *, 0) - M2C_FIELD(sActorUpdateParam, s16 *, 0), M2C_FIELD(arg0, s16 *, 2) - M2C_FIELD(sActorUpdateParam, s16 *, 2)) + 0x400;
-    M2C_FIELD(arg0, s32 *, 0x20) -= ((s32) (angleCos(temp_s0) << 0x10) >> 0x13);
-    M2C_FIELD(arg0, s32 *, 0x24) += ((s32) (angleSin(temp_s0) << 0x10) >> 0x13);
-    func_80048204(arg0, 0x2000);
+    heading = vectorToAngle(M2C_FIELD(actor, s16 *, 0) - M2C_FIELD(gActorTarget, s16 *, 0), M2C_FIELD(actor, s16 *, 2) - M2C_FIELD(gActorTarget, s16 *, 2)) + 0x400;
+    M2C_FIELD(actor, s32 *, 0x20) -= ((s32) (angleCos(heading) << 0x10) >> 0x13);
+    M2C_FIELD(actor, s32 *, 0x24) += ((s32) (angleSin(heading) << 0x10) >> 0x13);
+    func_80048204(actor, 0x2000);
 }
+

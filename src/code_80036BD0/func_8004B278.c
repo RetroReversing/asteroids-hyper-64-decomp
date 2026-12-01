@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct {
     /* 0x00 */ char pad0[0x34];
     /* 0x34 */ s32 timer;
@@ -13,14 +13,15 @@ typedef struct {
     /* 0x73 */ u8 r;
 } Effect;
 void releaseEntity(void *);
-extern s32 D_8007FA38;
-void func_8004B278(Effect *arg0) {
-    arg0->timer++;
-    arg0->height = (u16) arg0->base + (arg0->timer >> 1);
-    arg0->phase += 0x3DD1;
-    arg0->b = arg0->g = arg0->r = ~(arg0->phase >> 12);
-    if (arg0->height > arg0->base + 0x20) {
-        releaseEntity(arg0);
-        D_8007FA38--;
+extern s32 gActiveEffectCount;
+/* Advances a rising effect one frame: moves it up, cycles its grey colour, and releases it after it has risen 32 units past its base. */
+void func_8004B278(Effect *effect) {
+    effect->timer++;
+    effect->height = (u16) effect->base + (effect->timer >> 1);
+    effect->phase += 0x3DD1;
+    effect->b = effect->g = effect->r = ~(effect->phase >> 12);
+    if (effect->height > effect->base + 0x20) {
+        releaseEntity(effect);
+        gActiveEffectCount--;
     }
 }

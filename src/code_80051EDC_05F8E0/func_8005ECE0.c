@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to func_80097160 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008CF00 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800C25A0 in AIDYN_CHRONICLES (local match library) (matched), with its names changed by decompdecomp */
@@ -25,3 +25,4 @@ s32 func_8005ECE0(void) {
     temp2 = temp & 0x100;
     return temp2 != 0;
 }
+

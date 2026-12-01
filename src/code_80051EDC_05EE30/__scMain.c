@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to __scMain in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 typedef struct OSClient {
     struct OSClient* next;
@@ -42,3 +42,4 @@ extern void __scHandleRDP(OSSched*);
         }
     }
 }
+

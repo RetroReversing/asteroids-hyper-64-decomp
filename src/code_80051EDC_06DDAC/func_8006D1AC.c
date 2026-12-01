@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* adapted from similar verified C in dmaCacheGet in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct OSMesgQueue OSMesgQueue;
 typedef struct OSPiHandle OSPiHandle;
@@ -26,77 +26,77 @@ typedef struct DmaBlock {
     void *buf;
 } DmaBlock;
 
-extern u32 D_800FD8E0;
-extern DmaBlock *dmaCacheUsed;
-extern DmaBlock *dmaCacheFree;
-extern OSIoMesg *D_800FD92C;
+extern u32 sDmaFlags;
+extern DmaBlock *sDmaCacheUsed;
+extern DmaBlock *sDmaCacheFree;
+extern OSIoMesg *sDmaMsgPool;
 extern u32 dmaBufSize;
-extern s32 D_800FD938;
-extern OSMesgQueue dmaMsgQueue;
-extern OSPiHandle *D_800FD958;
-extern OSPiHandle *D_800FD960;
+extern s32 sDmaMsgCount;
+extern OSMesgQueue sDmaMsgQueue;
+extern OSPiHandle *sRomPiHandle;
+extern OSPiHandle *s64ddPiHandle;
 
 /* Returns the cache block that holds the ROM range starting at addr. If the
  * range is not cached, takes a free block, queues a DMA for it and returns it.
  * Addresses in the 0xFF000000 range come from the 64DD device. */
-DmaBlock *func_8006D1AC(u32 addr, s32 len) {
+/* Returns the cache block holding the ROM range at addr, queuing a DMA into a free block when it is not cached. */ DmaBlock *func_8006D1AC(u32 addr, s32 len) {
     OSPiHandle *handle;
-    DmaBlock *n;
+    DmaBlock *node;
     DmaBlock *prev;
-    DmaBlock *freeBlock;
-    OSIoMesg *msg;
+    DmaBlock *newBlock;
+    OSIoMesg *dmaMsg;
     u32 end;
 
     if ((addr & 0xFF000000) == 0xFF000000) {
-        handle = D_800FD960;
+        handle = s64ddPiHandle;
         addr &= 0xFFFFFF;
         addr += 0x140000;
     } else {
-        if (D_800FD8E0 & 1) {
+        if (sDmaFlags & 1) {
             return 0;
         }
-        handle = D_800FD958;
+        handle = sRomPiHandle;
     }
     end = addr + len;
     prev = 0;
-    for (n = dmaCacheUsed; n != 0; n = n->next) {
-        if (addr < n->addr) {
+    for (node = sDmaCacheUsed; node != 0; node = node->next) {
+        if (addr < node->addr) {
             break;
         }
-        if (n->addr + dmaBufSize >= end) {
-            n->state = 2;
-            return n;
+        if (node->addr + dmaBufSize >= end) {
+            node->state = 2;
+            return node;
         }
-        prev = n;
+        prev = node;
     }
-    freeBlock = dmaCacheFree;
-    if (freeBlock == 0) {
-        return dmaCacheUsed;
+    newBlock = sDmaCacheFree;
+    if (newBlock == 0) {
+        return sDmaCacheUsed;
     }
-    dmaCacheFree = freeBlock->next;
+    sDmaCacheFree = newBlock->next;
     if (prev != 0) {
-        freeBlock->next = prev->next;
-        if (freeBlock->next != 0) {
-            freeBlock->next->prev = freeBlock;
+        newBlock->next = prev->next;
+        if (newBlock->next != 0) {
+            newBlock->next->prev = newBlock;
         }
-        freeBlock->prev = prev;
-        prev->next = freeBlock;
+        newBlock->prev = prev;
+        prev->next = newBlock;
     } else {
-        freeBlock->prev = 0;
-        freeBlock->next = dmaCacheUsed;
-        if (dmaCacheUsed != 0) {
-            dmaCacheUsed->prev = freeBlock;
+        newBlock->prev = 0;
+        newBlock->next = sDmaCacheUsed;
+        if (sDmaCacheUsed != 0) {
+            sDmaCacheUsed->prev = newBlock;
         }
-        dmaCacheUsed = freeBlock;
+        sDmaCacheUsed = newBlock;
     }
-    freeBlock->addr = addr & ~1;
-    freeBlock->state = 2;
-    msg = &D_800FD92C[D_800FD938++];
-    msg->hdr.pri = 0;
-    msg->hdr.retQueue = &dmaMsgQueue;
-    msg->dramAddr = freeBlock->buf;
-    msg->devAddr = freeBlock->addr;
-    msg->size = dmaBufSize;
-    osEPiStartDma(handle, msg, 0);
-    return freeBlock;
+    newBlock->addr = addr & ~1;
+    newBlock->state = 2;
+    dmaMsg = &sDmaMsgPool[sDmaMsgCount++];
+    dmaMsg->hdr.pri = 0;
+    dmaMsg->hdr.retQueue = &sDmaMsgQueue;
+    dmaMsg->dramAddr = newBlock->buf;
+    dmaMsg->devAddr = newBlock->addr;
+    dmaMsg->size = dmaBufSize;
+    osEPiStartDma(handle, dmaMsg, 0);
+    return newBlock;
 }

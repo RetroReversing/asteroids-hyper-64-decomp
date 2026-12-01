@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,18 +19,18 @@ extern f32 m2c_fbits;
 #endif
 
 s32 playSoundEffect();
-void func_800390C0();
+void setEntityFrameRange();
 s16 angleSin();
 s16 angleCos();
 void applyVelocity();
 void * allocEntity();
 s32 nextRandom();
-s32 func_8003DE64();
-s32 func_8004FD00();
+s32 turnActorTowardTarget();
+s32 wrapActorAngles();
 extern s32 D_80075F90[];
 extern s32 D_80075F98;
-extern s32 D_8007FB60;
-extern s32 sActorUpdateParam;
+extern s32 sRegenPhase0;
+extern s32 gActorTarget;
 
 /* Aims and moves the turret, fires a shot every 20 frames along its heading, and enters state 6 once its hit count passes the table limit. */ void updateTurret(void *turret) {
     s16 perpCos;
@@ -39,14 +39,14 @@ extern s32 sActorUpdateParam;
     void *shot;
 
     M2C_FIELD(turret, s32 *, 0x34) += 1;
-    func_8003DE64(turret, 0x11, 0, sActorUpdateParam);
+    turnActorTowardTarget(turret, 0x11, 0, gActorTarget);
     M2C_FIELD(turret, s32 *, 0x20) = (s32) ((s32) (angleCos(M2C_FIELD(turret, s16 *, 0x1E)) << 0x10) >> 0xF);
     M2C_FIELD(turret, s32 *, 0x24) = (s32) ((s32) -((s32) (angleSin(M2C_FIELD(turret, s16 *, 0x1E)) << 0x10) >> 3) >> 0xC);
     applyVelocity(turret);
-    func_8004FD00(turret);
+    wrapActorAngles(turret);
     if (M2C_FIELD(turret, s32 *, 0x34) >= 0x14) {
         ((struct { char p[0x34]; s32 timer; } *)turret)->timer = 0;
-        if (D_8007FB60 == 0) {
+        if (sRegenPhase0 == 0) {
             shot = allocEntity();
             if (shot != NULL) {
                 M2C_FIELD(shot, u16 *, 0) = (u16) M2C_FIELD(turret, u16 *, 0);
@@ -82,6 +82,7 @@ extern s32 sActorUpdateParam;
     if ((u32) D_80075F90[D_80075F98] < (u8) M2C_FIELD(turret, u8 *, 0x7B)) {
         playSoundEffect(0x12);
         M2C_FIELD(turret, s8 *, 0x78) = 6;
-        func_800390C0(turret, 2);
+        setEntityFrameRange(turret, 2);
     }
 }
+

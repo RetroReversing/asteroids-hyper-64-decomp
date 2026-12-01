@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,33 +14,34 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800329E0(void *);                      /* extern */
+M2C_UNK applyScaledVelocity(void *);                      /* extern */
 M2C_UNK initDebrisMotion(void *);                      /* extern */
 M2C_UNK func_80033C64(void *);                      /* extern */
 M2C_UNK func_80048204(void *, M2C_UNK);             /* extern */
 M2C_UNK applyVelocity(void *);                      /* extern */
-M2C_UNK func_8004FD00(void *);                      /* extern */
-extern s32 D_80078EAC;
+M2C_UNK wrapActorAngles(void *);                      /* extern */
+extern s32 sActorUpdateTag;
 
-void func_80033CC4(void *arg0) {
-    u8 temp_v1;
+/* Per-frame update for a debris piece: runs its launch or countdown phase, then moves and wraps its angles while it is active. */ void func_80033CC4(void *debris) {
+    u8 phase;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    phase = M2C_FIELD(debris, u8 *, 0x78);
+    switch (phase) {                              /* irregular */
     case 0:
-        initDebrisMotion(arg0);
+        initDebrisMotion(debris);
         break;
     case 1:
-        func_80033C64(arg0);
+        func_80033C64(debris);
         break;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x80) != 0) {
-        if (M2C_FIELD(arg0, u8 *, 0x79) != D_80078EAC) {
-            func_80048204(arg0, 0x1388);
-            applyVelocity(arg0);
+    if (M2C_FIELD(debris, s32 *, 0x80) != 0) {
+        if (M2C_FIELD(debris, u8 *, 0x79) != sActorUpdateTag) {
+            func_80048204(debris, 0x1388);
+            applyVelocity(debris);
         }
-        M2C_FIELD(arg0, u8 *, 0x79) = 0U;
-        func_8004FD00(arg0);
-        func_800329E0(arg0);
+        M2C_FIELD(debris, u8 *, 0x79) = 0U;
+        wrapActorAngles(debris);
+        applyScaledVelocity(debris);
     }
 }
+

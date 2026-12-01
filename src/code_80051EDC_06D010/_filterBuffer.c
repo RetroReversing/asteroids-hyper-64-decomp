@@ -1,26 +1,27 @@
-#include "common.h"
-
-/* identical to _filterBuffer in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _filterBuffer in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
+/* identical to appendFilterCommands in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to appendFilterCommands in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 osVirtualToPhysical();
 
-void *_filterBuffer(void *arg0, s32 arg1, s32 arg2, void *arg3)
+/* Appends the audio filter command words for one buffer to cmdList, clears the pending flag at +0x2C, and returns the pointer past the written words. */ void *_filterBuffer(void *fx, s32 bufAddr, s32 count, void *cmdList)
 {
-    s32 *dst;
-    u16 temp_a1;
-    s32 temp_a1_2;
-    void *new_var;
+    s32 *cmd;
+    u16 addr16;
+    s32 addrWord;
+    void *next;
 
-    temp_a1 = arg1;
-    dst = arg3;
-    dst[0] = temp_a1 | 0x08000000;
-    temp_a1_2 = (temp_a1 << 0x10) | ((arg2 << 1) & 0xFFFF);
-    dst[1] = temp_a1_2;
-    dst[2] = 0x0B000020;
-    dst[3] = osVirtualToPhysical((char *) arg0 + 8, temp_a1_2, (arg2 << 1) & 0xFFFF);
-    new_var = dst + 6;
-    dst[4] = (((*((u8 *) arg0 + 0x2F)) << 0x10) | 0x0E000000) | *((u16 *) ((char *) arg0 + 2));
-    dst[5] = osVirtualToPhysical(*((s32 *) ((char *) arg0 + 0x28)));
-    *((s32 *) ((char *) arg0 + 0x2C)) = 0;
-    return new_var;
+    addr16 = bufAddr;
+    cmd = cmdList;
+    cmd[0] = addr16 | 0x08000000;
+    addrWord = (addr16 << 0x10) | ((count << 1) & 0xFFFF);
+    cmd[1] = addrWord;
+    cmd[2] = 0x0B000020;
+    cmd[3] = osVirtualToPhysical((char *) fx + 8, addrWord, (count << 1) & 0xFFFF);
+    next = cmd + 6;
+    cmd[4] = (((*((u8 *) fx + 0x2F)) << 0x10) | 0x0E000000) | *((u16 *) ((char *) fx + 2));
+    cmd[5] = osVirtualToPhysical(*((s32 *) ((char *) fx + 0x28)));
+    *((s32 *) ((char *) fx + 0x2C)) = 0;
+    return next;
 }
+

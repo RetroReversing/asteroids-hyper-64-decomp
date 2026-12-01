@@ -1,10 +1,10 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 void storeByte(u32, u8);
 void storeWord(u32, u32);
 s32 osPiStartDma(void *, s32, s32, u32, void *, u32, void *);
 s32 osRecvMesg(void *, void *, s32);
-extern s32 D_8006DE20;
+extern s32 sDriveThreadStarted;
 extern u8 piMsgQueue[], piIoMsg[];
 
 /* Copies len bytes from src to RAM address dst. Leading and trailing bytes go
@@ -13,7 +13,7 @@ extern u8 piMsgQueue[], piIoMsg[];
 void copyToRamDma(u32 dst, u8 *src, u32 len) {
     s32 dma = 0;
 
-    if (D_8006DE20 == 0) {
+    if (sDriveThreadStarted == 0) {
         dma = -1;
     }
     while (len != 0 && (dst & 3) != 0) {

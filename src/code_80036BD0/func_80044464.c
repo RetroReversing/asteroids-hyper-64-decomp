@@ -1,26 +1,27 @@
-#include "common_local_source_103079215690.h"
-
-s32 func_800170B4(s32);
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
+s32 stopSoundEffect(s32);
 void *allocEntity();
 s32 releaseEntity(void *);
 s32 func_80052C20(s32);
 extern s32 sEnemyCounts;
 
-void func_80044464(void *arg0) {
-    void *temp_v0;
-    u8 *p;
+/* Destroys a dying enemy: stops its sound, spawns a copy of it when its spawn flag is set, releases the entity and decrements the enemy count. */ void func_80044464(void *enemy) {
+    void *spawned;
+    u8 *countBytes;
 
-    func_800170B4(0x7D);
-    if (*(s32 *)((s8 *)arg0 + 0x5C) != 0) {
-        temp_v0 = allocEntity();
-        if (temp_v0 != NULL) {
-            *(s32 *)((s8 *)temp_v0 + 0x80) = *(s32 *)((s8 *)arg0 + 0x80);
-            *(s32 *)((s8 *)temp_v0 + 0x5C) = *(s32 *)((s8 *)arg0 + 0x5C);
-            *(u16 *)((s8 *)temp_v0 + 0x66) = *(u16 *)((s8 *)arg0 + 0x66);
+    stopSoundEffect(0x7D);
+    if (*(s32 *)((s8 *)enemy + 0x5C) != 0) {
+        spawned = allocEntity();
+        if (spawned != NULL) {
+            *(s32 *)((s8 *)spawned + 0x80) = *(s32 *)((s8 *)enemy + 0x80);
+            *(s32 *)((s8 *)spawned + 0x5C) = *(s32 *)((s8 *)enemy + 0x5C);
+            *(u16 *)((s8 *)spawned + 0x66) = *(u16 *)((s8 *)enemy + 0x66);
         }
     }
     func_80052C20(3);
-    releaseEntity(arg0);
-    p = (u8 *) &sEnemyCounts;
-    p[2] = p[2] - 1;
+    releaseEntity(enemy);
+    countBytes = (u8 *) &sEnemyCounts;
+    countBytes[2] = countBytes[2] - 1;
 }
+

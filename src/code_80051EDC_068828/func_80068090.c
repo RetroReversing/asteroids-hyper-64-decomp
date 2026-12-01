@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to func_8007FDA4 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80098804 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in readDeltaSample in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
@@ -33,3 +33,4 @@ extern f64 D_80009308;
     state->f90 = delta;
     return src;
 }
+

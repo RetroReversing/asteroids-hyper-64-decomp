@@ -1,9 +1,10 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct { u8 pad[24]; } RecFD00;
-extern u32 D_8006DFE0;
-extern RecFD00 D_800FDD38[];
+extern u32 sTextureEntryCount;
+extern RecFD00 sTextureEntries[];
 
 RecFD00 *func_8000FD00(u32 index) {
-    return index < D_8006DFE0 ? &D_800FDD38[index] : 0;
+    return index < sTextureEntryCount ? &sTextureEntries[index] : 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_103079215526.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,22 +17,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800390F8(void *); /* matched callee */
-M2C_UNK func_800390C0(void *, M2C_UNK);             /* extern */
+void updateStepRemainder(void *); /* matched callee */
+M2C_UNK setEntityFrameRange(void *, M2C_UNK);             /* extern */
 
-void func_80039404(void *arg0) {
-    s32 temp_v0;
+/* Advances an entity's animation tick and step remainder; when a step completes it steps the position, resets to the start of the current frame range and recomputes the current frame index. */
+void func_80039404(void *entity) {
+    s32 tick;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x34) + 1;
-    M2C_FIELD(arg0, s32 *, 0x34) = temp_v0;
-    M2C_FIELD(arg0, s32 *, 0x30) = (s32) (temp_v0 >> 1);
-    func_800390F8(arg0);
-    if (M2C_FIELD(arg0, u8 *, 0x6F) != 0) {
-        M2C_FIELD(arg0, s8 *, 0x78) = 1;
-        M2C_FIELD(arg0, u8 *, 0x6F) = 0U;
-        M2C_FIELD(arg0, s32 *, 0x34) = 0;
-        M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 0x800);
-        func_800390C0(arg0, 0);
-        M2C_FIELD(arg0, s16 *, 0x6A) = (s16) (M2C_FIELD(arg0, u16 *, 0x3A) + M2C_FIELD(arg0, u8 *, 0x6C));
+    tick = M2C_FIELD(entity, s32 *, 0x34) + 1;
+    M2C_FIELD(entity, s32 *, 0x34) = tick;
+    M2C_FIELD(entity, s32 *, 0x30) = (s32) (tick >> 1);
+    updateStepRemainder(entity);
+    if (M2C_FIELD(entity, u8 *, 0x6F) != 0) {
+        M2C_FIELD(entity, s8 *, 0x78) = 1;
+        M2C_FIELD(entity, u8 *, 0x6F) = 0U;
+        M2C_FIELD(entity, s32 *, 0x34) = 0;
+        M2C_FIELD(entity, s32 *, 0x1C) = (s32) (M2C_FIELD(entity, s32 *, 0x1C) + 0x800);
+        setEntityFrameRange(entity, 0);
+        M2C_FIELD(entity, s16 *, 0x6A) = (s16) (M2C_FIELD(entity, u16 *, 0x3A) + M2C_FIELD(entity, u8 *, 0x6C));
     }
 }
+

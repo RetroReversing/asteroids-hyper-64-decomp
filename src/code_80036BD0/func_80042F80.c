@@ -1,25 +1,27 @@
-#include "common.h"
-
-/* Draft from identical target func_800436A4, retargeted and judged independently. */
-s16 func_8003DE64();
-s32 func_80042D48();
-s32 func_80042E90();
-extern s32 sActorUpdateParam;
-void func_80042F80(void *arg0)
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
+/* Draft from identical target updateEnemyAttackPhase, retargeted and judged independently. */
+s16 turnActorTowardTarget();
+s32 applyAltVelocityAndKill();
+s32 spawnSidePart();
+extern s32 gActorTarget;
+/* Steers the spawner part toward the target each frame; after 121 frames, if it is aimed close enough, spawns the side part and switches it to mode 2. */ void func_80042F80(void *actor)
 {
-  short temp_s1;
-  s32 temp_v0;
-  temp_s1 = func_8003DE64(arg0, 0x11, 0, sActorUpdateParam);
-  func_80042D48(arg0);
-  temp_v0 = (*((s32 *) (((char *) arg0) + 0x34))) + 1;
-  *((s32 *) (((char *) arg0) + 0x34)) = temp_v0;
-  if (temp_v0 >= 0x79)
+  short turnError;
+  s32 frames;
+  turnError = turnActorTowardTarget(actor, 0x11, 0, gActorTarget);
+  applyAltVelocityAndKill(actor);
+  frames = (*((s32 *) (((char *) actor) + 0x34))) + 1;
+  *((s32 *) (((char *) actor) + 0x34)) = frames;
+  if (frames >= 0x79)
   {
-    if (temp_s1 < 0x33)
+    if (turnError < 0x33)
     {
-      func_80042E90(arg0);
-      *((s32 *) (0x34 + ((char *) arg0))) = 0;
-      *((s8 *) (((char *) arg0) + 0x78)) = 2;
+      spawnSidePart(actor);
+      *((s32 *) (0x34 + ((char *) actor))) = 0;
+      *((s8 *) (((char *) actor) + 0x78)) = 2;
     }
   }
 }
+
+

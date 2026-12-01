@@ -1,7 +1,5 @@
-#include "common.h"
-
-/* identical to func_80099B50 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in runScTaskSync in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct {
     u32 type;
     u32 flags;
@@ -38,7 +36,8 @@ extern s32 D_800FD9F0;
 extern u8 *D_800FD9F4;
 extern u8 D_800548F4[];
 
-/* Builds an RSP task from the given data and microcode, sends it to the task queue, and waits for the reply. */ void func_8006D640(Arg *args) {
+/* Builds an RSP task from the given data and microcode, sends it to the task queue, and waits for the reply. */
+void func_8006D640(Arg *args) {
     ScTask task;
     s32 pad[4];
     void *msg[8];

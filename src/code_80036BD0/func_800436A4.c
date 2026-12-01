@@ -1,24 +1,26 @@
-#include "common.h"
-
-s16 func_8003DE64();
-s32 func_80043538();
-s32 func_800435C0();
-extern s32 sActorUpdateParam;
-void func_800436A4(void *arg0)
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
+s16 turnActorTowardTarget();
+s32 moveActorAlongHeading();
+s32 fireEnemyShot();
+extern s32 gActorTarget;
+/* Steers the enemy toward the target each frame; after 121 frames, if it is aimed close enough, fires and switches it to mode 2. */ void func_800436A4(void *actor)
 {
-  short temp_s1;
-  s32 temp_v0;
-  temp_s1 = func_8003DE64(arg0, 0x11, 0, sActorUpdateParam);
-  func_80043538(arg0);
-  temp_v0 = (*((s32 *) (((char *) arg0) + 0x34))) + 1;
-  *((s32 *) (((char *) arg0) + 0x34)) = temp_v0;
-  if (temp_v0 >= 0x79)
+  short turnError;
+  s32 frames;
+  turnError = turnActorTowardTarget(actor, 0x11, 0, gActorTarget);
+  moveActorAlongHeading(actor);
+  frames = (*((s32 *) (((char *) actor) + 0x34))) + 1;
+  *((s32 *) (((char *) actor) + 0x34)) = frames;
+  if (frames >= 0x79)
   {
-    if (temp_s1 < 0x33)
+    if (turnError < 0x33)
     {
-      func_800435C0(arg0);
-      *((s32 *) (0x34 + ((char *) arg0))) = 0;
-      *((s8 *) (((char *) arg0) + 0x78)) = 2;
+      fireEnemyShot(actor);
+      *((s32 *) (0x34 + ((char *) actor))) = 0;
+      *((s8 *) (((char *) actor) + 0x78)) = 2;
     }
   }
 }
+
+

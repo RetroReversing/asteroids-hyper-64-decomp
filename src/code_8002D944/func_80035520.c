@@ -1,5 +1,5 @@
-#include "common_local_source_103079215460.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,29 +18,29 @@ extern f32 m2c_fbits;
 #endif
 
 void releaseEntity(void *); /* matched callee */
-void func_80035520(void *arg0) {
-    s32 temp_a1;
-    s8 temp_v0;
-    u16 var_v0;
+/* Per-frame update for a timed flash: advances its timer and angle, sweeps its position back and forth, fades its colour bytes, and releases it after 121 frames. */ void func_80035520(void *flash) {
+    s32 timer;
+    s8 fadeColor;
+    u16 sweepPos;
 
-    M2C_FIELD(arg0, s32 *, 0x34) = (s32) (M2C_FIELD(arg0, s32 *, 0x34) + 1);
-    M2C_FIELD(arg0, s32 *, 0x3C) = (s32) (M2C_FIELD(arg0, s32 *, 0x3C) + 0x2200);
-    temp_a1 = M2C_FIELD(arg0, s32 *, 0x34);
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + M2C_FIELD(arg0, s32 *, 0x40));
-    if (temp_a1 >= 0x79) {
-        releaseEntity(arg0);
+    M2C_FIELD(flash, s32 *, 0x34) = (s32) (M2C_FIELD(flash, s32 *, 0x34) + 1);
+    M2C_FIELD(flash, s32 *, 0x3C) = (s32) (M2C_FIELD(flash, s32 *, 0x3C) + 0x2200);
+    timer = M2C_FIELD(flash, s32 *, 0x34);
+    M2C_FIELD(flash, s32 *, 0x1C) = (s32) (M2C_FIELD(flash, s32 *, 0x1C) + M2C_FIELD(flash, s32 *, 0x40));
+    if (timer >= 0x79) {
+        releaseEntity(flash);
         return;
     }
-    if (temp_a1 < 0x3C) {
-        var_v0 = M2C_FIELD(arg0, u16 *, 0x10) + 0xCC;
+    if (timer < 0x3C) {
+        sweepPos = M2C_FIELD(flash, u16 *, 0x10) + 0xCC;
     } else {
-        var_v0 = M2C_FIELD(arg0, u16 *, 0x10) - 0xCC;
+        sweepPos = M2C_FIELD(flash, u16 *, 0x10) - 0xCC;
     }
-    M2C_FIELD(arg0, u16 *, 0x10) = var_v0;
-    M2C_FIELD(arg0, u16 *, 0xE) = var_v0;
-    M2C_FIELD(arg0, u16 *, 0xC) = var_v0;
-    do { temp_v0 = ~((s32) M2C_FIELD(arg0, s32 *, 0x3C) >> 0xC); } while (0);
-    M2C_FIELD(arg0, s8 *, 0x73) = temp_v0;
-    M2C_FIELD(arg0, s8 *, 0x72) = temp_v0;
-    M2C_FIELD(arg0, s8 *, 0x71) = temp_v0;
+    M2C_FIELD(flash, u16 *, 0x10) = sweepPos;
+    M2C_FIELD(flash, u16 *, 0xE) = sweepPos;
+    M2C_FIELD(flash, u16 *, 0xC) = sweepPos;
+    do { fadeColor = ~((s32) M2C_FIELD(flash, s32 *, 0x3C) >> 0xC); } while (0);
+    M2C_FIELD(flash, s8 *, 0x73) = fadeColor;
+    M2C_FIELD(flash, s8 *, 0x72) = fadeColor;
+    M2C_FIELD(flash, s8 *, 0x71) = fadeColor;
 }

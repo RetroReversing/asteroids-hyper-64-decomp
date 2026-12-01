@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef void *OSMesg;
 typedef struct OSThread_s OSThread;
 struct OSThread_s { struct OSThread_s *next; s32 priority; struct OSThread_s **queue; struct OSThread_s *tlnext; u16 state; };
@@ -12,7 +12,7 @@ typedef struct OSMesgQueue_s {
     OSMesg      *msg;
 } OSMesgQueue;
 
-extern OSThread *D_80081FB0;
+extern OSThread *sRunningThread;
 extern u32 osDisableInt(void);
 extern void osRestoreInt(u32);
 extern void func_800643BC(OSThread **);
@@ -28,7 +28,7 @@ s32 osSendMesg(OSMesgQueue *mq, OSMesg msg, s32 flags) {
 
     while (mq->validCount >= mq->msgCount) {
         if (flags == 1) {
-            D_80081FB0->state = (1 << 3);
+            sRunningThread->state = (1 << 3);
             func_800643BC(&mq->fullqueue);
         } else {
             osRestoreInt(saveMask);

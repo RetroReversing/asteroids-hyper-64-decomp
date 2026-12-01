@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct {
     s16 x;
     s16 y;
@@ -64,3 +64,4 @@ extern s32 sSoundPage;
     particle->x >>= 1;
     particle->y >>= 1;
 }
+

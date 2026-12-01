@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,29 +15,30 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 playSoundEffect();
-s32 func_800390C0();
-s32 func_8003DE64();
+s32 setEntityFrameRange();
+s32 turnActorTowardTarget();
 s32 angleSin();
 s32 angleCos();
 s32 applyVelocity();
-s32 func_8004FD00();
-extern s32 sActorUpdateParam;
+s32 wrapActorAngles();
+extern s32 gActorTarget;
 
-void func_80039ABC(void *arg0) {
-    func_8003DE64(arg0, 4, 0x800, sActorUpdateParam);
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) ((s32) -((s32) (angleCos(M2C_FIELD(arg0, s16 *, 0x1E)) << 0x10) >> 4) >> 0xB);
-    M2C_FIELD(arg0, s32 *, 0x24) = (s32) ((s32) (angleSin(M2C_FIELD(arg0, s16 *, 0x1E)) << 0x10) >> 0xF);
-    applyVelocity(arg0);
-    func_8004FD00(arg0);
-    if (M2C_FIELD(arg0, u8 *, 0x76) != 0) {
+/* Steers the actor toward its target, moves it along its heading, and handles bounce and expiry sounds. */ void func_80039ABC(void *actor) {
+    turnActorTowardTarget(actor, 4, 0x800, gActorTarget);
+    M2C_FIELD(actor, s32 *, 0x20) = (s32) ((s32) -((s32) (angleCos(M2C_FIELD(actor, s16 *, 0x1E)) << 0x10) >> 4) >> 0xB);
+    M2C_FIELD(actor, s32 *, 0x24) = (s32) ((s32) (angleSin(M2C_FIELD(actor, s16 *, 0x1E)) << 0x10) >> 0xF);
+    applyVelocity(actor);
+    wrapActorAngles(actor);
+    if (M2C_FIELD(actor, u8 *, 0x76) != 0) {
         playSoundEffect(0x2B);
-        M2C_FIELD(arg0, u8 *, 0x76) = 0U;
+        M2C_FIELD(actor, u8 *, 0x76) = 0U;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x40) >= 3) {
+    if (M2C_FIELD(actor, s32 *, 0x40) >= 3) {
         playSoundEffect(0x12);
-        M2C_FIELD(arg0, s8 *, 0x78) = 8;
-        func_800390C0(arg0, 3);
-        M2C_FIELD(arg0, s32 *, 0x30) = 0;
-        M2C_FIELD(arg0, s32 *, 0x34) = 0;
+        M2C_FIELD(actor, s8 *, 0x78) = 8;
+        setEntityFrameRange(actor, 3);
+        M2C_FIELD(actor, s32 *, 0x30) = 0;
+        M2C_FIELD(actor, s32 *, 0x34) = 0;
     }
 }
+

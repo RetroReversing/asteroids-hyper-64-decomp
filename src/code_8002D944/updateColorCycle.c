@@ -1,9 +1,9 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct { u8 b[16]; } ColorTable;
 extern ColorTable D_80005D24;
 void playSoundEffect(s32);
-void func_800340A8(u8 *);
+void spawnAimedSpark(u8 *);
 
 /* Advances an object's frame counter and sets its RGB colour (bytes 0x71-0x73)
  * from a pulsing table. When the flag at 0x76 is set, it restarts the cycle and
@@ -29,7 +29,7 @@ void updateColorCycle(u8 *obj) {
             obj[0x7B]++;
             (*(s32 *)(obj + 0x44))++;
             if (obj[0x7B] == 5) {
-                func_800340A8(obj);
+                spawnAimedSpark(obj);
                 obj[0x78] = 6;
                 *(s32 *)(obj + 0x3C) = 0;
                 obj[0x7B] = 0;

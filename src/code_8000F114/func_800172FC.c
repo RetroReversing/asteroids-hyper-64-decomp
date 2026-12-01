@@ -1,18 +1,18 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 extern s32 sStateCounter;
 extern s32 D_8006DFA0;
-extern u16 D_8006DFAC;
+extern u16 sPadIndex;
 extern u8 D_8006E080[];
 extern u8 D_8006EA01;
 extern s32 D_80075D70;
-extern u32 D_800F1100[];
+extern u32 sPadButtons[];
 extern u16 **D_800F2120;
 
 static inline s32 held(s32 mask) {
-    return (D_800F1100[D_8006DFAC] & mask) != 0;
+    return (sPadButtons[sPadIndex] & mask) != 0;
 }
-s32 func_800172FC(void) {
+/* Returns 1 when the confirm input is pressed or a pending input flag is set, 0 otherwise; returns 0 when no state is active. */ s32 func_800172FC(void) {
     if (sStateCounter <= 0) {
         return 0;
     }
@@ -27,3 +27,4 @@ s32 func_800172FC(void) {
     }
     return 0;
 }
+

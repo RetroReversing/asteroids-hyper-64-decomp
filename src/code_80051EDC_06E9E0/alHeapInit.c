@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to alHeapInit in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B1D60 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alHeapInit in Shadowman (local match library) (matched), with its names changed by decompdecomp */
@@ -31,3 +31,4 @@ void alHeapInit(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0);
 }
+

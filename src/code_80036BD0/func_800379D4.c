@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,27 +17,28 @@ typedef s32 M2C_UNK32;
 void *allocEntity();                              /* extern */
 s32 nextRandom();                                /* extern */
 
-void func_800379D4(void *arg0) {
-    s32 temp_a0;
-    s32 temp_v1;
-    s32 var_a1;
-    void *temp_v0;
+/* Per-frame update for a sparkle emitter: occasionally spawns a linked child sparkle (type 0x3EF), advances its tick, and sets its phase-based position. */ void func_800379D4(void *emitter) {
+    s32 phase;
+    s32 tick;
+    s32 phaseAdj;
+    void *child;
 
-    if ((nextRandom() >= 0x7E0D) && (M2C_FIELD(arg0, void **, 0x48) == NULL)) {
-        temp_v0 = allocEntity();
-        if (temp_v0 != NULL) {
-            M2C_FIELD(temp_v0, s32 *, 0x80) = 0x3EF;
-            M2C_FIELD(temp_v0, void **, 0x4C) = arg0;
-            M2C_FIELD(arg0, void **, 0x48) = temp_v0;
+    if ((nextRandom() >= 0x7E0D) && (M2C_FIELD(emitter, void **, 0x48) == NULL)) {
+        child = allocEntity();
+        if (child != NULL) {
+            M2C_FIELD(child, s32 *, 0x80) = 0x3EF;
+            M2C_FIELD(child, void **, 0x4C) = emitter;
+            M2C_FIELD(emitter, void **, 0x48) = child;
         }
     }
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x38) + 1;
-    temp_a0 = temp_v1 >> 2;
-    var_a1 = temp_a0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 1);
-    M2C_FIELD(arg0, s32 *, 0x38) = temp_v1;
-    if (temp_a0 < 0) {
-        var_a1 = temp_a0 + 0x1F;
+    tick = M2C_FIELD(emitter, s32 *, 0x38) + 1;
+    phase = tick >> 2;
+    phaseAdj = phase;
+    M2C_FIELD(emitter, s32 *, 0x1C) = (s32) (M2C_FIELD(emitter, s32 *, 0x1C) + 1);
+    M2C_FIELD(emitter, s32 *, 0x38) = tick;
+    if (phase < 0) {
+        phaseAdj = phase + 0x1F;
     }
-    M2C_FIELD(arg0, s16 *, 0x6A) = (s16) (M2C_FIELD(arg0, u16 *, 0x36) + (temp_a0 - ((var_a1 >> 5) << 5)));
+    M2C_FIELD(emitter, s16 *, 0x6A) = (s16) (M2C_FIELD(emitter, u16 *, 0x36) + (phase - ((phaseAdj >> 5) << 5)));
 }
+

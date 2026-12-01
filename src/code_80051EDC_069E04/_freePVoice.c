@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to _freePVoice in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B2304 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _freePVoice in Shadowman (local match library) (matched), with its names changed by decompdecomp */
@@ -25,3 +25,4 @@ void _freePVoice(s32 arg0, M2C_UNK arg1) {
     alUnlink(arg1);
     alLink(arg1, arg0 + 0x14);
 }
+

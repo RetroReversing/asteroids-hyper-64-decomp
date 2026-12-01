@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -39,3 +39,4 @@ void func_8004D540(void *arg0) {
     __repair_narrow_0 = (s16) (M2C_FIELD(arg0, u16 *, 0x3A) + (temp_a1 - (shift_stage * 0x10)));
     M2C_FIELD(arg0, s16 *, 0x6A) = __repair_narrow_0;
 }
+

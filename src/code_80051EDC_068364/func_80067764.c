@@ -1,7 +1,7 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 s32 resetSeqChannel();
-extern s32 D_800FD8A0;
+extern s32 gVoiceSerial;
 typedef struct 
 {
   unsigned char pad_0[4];
@@ -20,17 +20,18 @@ typedef struct
   unsigned char pad_A8[8];
   short field_B0;
 } __repair_record_arg0;
-s32 func_80067764(void *arg0, void *arg1, s32 arg2, s16 arg3, s32 arg4, s32 arg5)
+/* Fills in a voice record for a clip, stamps it with the next serial number, and returns that serial. */ s32 func_80067764(void *voice, void *clip, s32 clipIndex, s16 pitch, s32 volume, s32 flags)
 {
   char *__repair_addr;
   s32 temp_v0;
   s32 temp_v1;
 s32 __repair_phase_temp_v1;
   resetSeqChannel();
-  ((__repair_record_arg0 *) arg0)->field_A6 = arg2;
-  ((__repair_record_arg0 *) arg0)->field_78 = arg1;
- __repair_rows: { ((__repair_record_arg0 *) arg0)->field_9E = arg3; ((__repair_record_arg0 *) arg0)->field_B0 = (s16) arg4; ((__repair_record_arg0 *) arg0)->field_44 = (s32) D_800FD8A0; ((__repair_record_arg0 *) arg0)->field_48 = arg5; temp_v1 = *((s32 *) (((char *) arg1) + 0x10)); D_800FD8A0 += 1; if (temp_v1 != 0) { ((__repair_record_arg0 *) arg0)->field_7C = temp_v1; } __repair_addr = (char *) (arg1 + (arg2 * 8)); __repair_phase_temp_v1 = *((s32 *) (((char *) __repair_addr) + 0x18)); ((__repair_record_arg0 *) arg0)->field_80 = __repair_phase_temp_v1; }
+  ((__repair_record_arg0 *) voice)->field_A6 = clipIndex;
+  ((__repair_record_arg0 *) voice)->field_78 = clip;
+ __repair_rows: { ((__repair_record_arg0 *) voice)->field_9E = pitch; ((__repair_record_arg0 *) voice)->field_B0 = (s16) volume; ((__repair_record_arg0 *) voice)->field_44 = (s32) gVoiceSerial; ((__repair_record_arg0 *) voice)->field_48 = flags; temp_v1 = *((s32 *) (((char *) clip) + 0x10)); gVoiceSerial += 1; if (temp_v1 != 0) { ((__repair_record_arg0 *) voice)->field_7C = temp_v1; } __repair_addr = (char *) (clip + (clipIndex * 8)); __repair_phase_temp_v1 = *((s32 *) (((char *) __repair_addr) + 0x18)); ((__repair_record_arg0 *) voice)->field_80 = __repair_phase_temp_v1; }
 if (0) { do { goto __repair_rows; } while (0); }
-  ((__repair_record_arg0 *) arg0)->field_4 = __repair_phase_temp_v1;
-  return ((__repair_record_arg0 *) arg0)->field_44;
+  ((__repair_record_arg0 *) voice)->field_4 = __repair_phase_temp_v1;
+  return ((__repair_record_arg0 *) voice)->field_44;
 }
+

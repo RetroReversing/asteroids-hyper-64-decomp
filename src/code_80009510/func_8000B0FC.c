@@ -1,15 +1,15 @@
-#include "common.h"
-
-extern s32 D_8006DE24;
-extern u8 D_80084D80[];
-extern u8 D_80084F50[];
-s32 func_8000A6B4(void);
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
+extern s32 sServiceState;
+extern u8 sServiceMsgQueue[];
+extern u8 sServiceReplyQueue[];
+s32 nameLengthWithNul(void);
 void osSendMesg(void *, void *, s32);
 void osRecvMesg(void *, void *, s32);
-s32 func_80009510(void);
-void func_80009C5C(u32, s32, s32);
+s32 disableInterrupts(void);
+void storeBytes(u32, s32, s32);
 s32 func_8000A7BC(s32, s32, s32, s32);
-void func_80009544(s32);
+void restoreInterrupts(s32);
 
 typedef struct {
     s32 src;
@@ -22,24 +22,25 @@ typedef struct {
     void *reply;
 } Msg8000B0FC;
 
-s32 func_8000B0FC(s32 arg0, s32 arg1, s32 arg2) {
+/* Sends service command 0x707 with a handle, destination and parameter, via the service queue when the service thread runs, or as a direct call otherwise. */ s32 func_8000B0FC(s32 objHandle, s32 destId, s32 param) {
     Msg8000B0FC msg;
     s32 result;
     s32 mask;
 
-    if (D_8006DE24 == 2) {
+    if (sServiceState == 2) {
         msg.handle = 0;
         msg.command = 0x80000707;
-        msg.handle2 = arg0;
-        msg.dst = arg1;
-        msg.unk18 = arg2;
-        msg.reply = D_80084F50;
-        osSendMesg(D_80084D80, &msg, 1);
-        osRecvMesg(D_80084F50, &result, 1);
+        msg.handle2 = objHandle;
+        msg.dst = destId;
+        msg.unk18 = param;
+        msg.reply = sServiceReplyQueue;
+        osSendMesg(sServiceMsgQueue, &msg, 1);
+        osRecvMesg(sServiceReplyQueue, &result, 1);
     } else {
-        mask = func_80009510();
-        result = func_8000A7BC(0x707, arg0, arg1, arg2);
-        func_80009544(mask);
+        mask = disableInterrupts();
+        result = func_8000A7BC(0x707, objHandle, destId, param);
+        restoreInterrupts(mask);
     }
     return result;
 }
+

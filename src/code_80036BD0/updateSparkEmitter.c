@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,7 +20,7 @@ s32 angleSin(s16);                             /* extern */
 s32 angleCos(s16);                             /* extern */
 M2C_UNK applyVelocity();                            /* extern */
 void *allocEntity(void);                            /* extern */
-M2C_UNK func_8004FD00(void *);                      /* extern */
+M2C_UNK wrapActorAngles(void *);                      /* extern */
 extern s32 D_80075E20;
 extern s32 D_80075F60;
 extern M2C_UNK sEnemyCounts;
@@ -31,7 +31,7 @@ extern M2C_UNK sEnemyCounts;
     void *spark;
 
     applyVelocity();
-    do { func_8004FD00(emitter); } while (0);
+    do { wrapActorAngles(emitter); } while (0);
     i = 0;
     M2C_FIELD(emitter, s32 *, 0x34) = (s32) (M2C_FIELD(emitter, s32 *, 0x34) + 1);
     M2C_FIELD(emitter, s32 *, 0x1C) = (s32) (M2C_FIELD(emitter, s32 *, 0x1C) + 0x20);
@@ -58,3 +58,4 @@ extern M2C_UNK sEnemyCounts;
     }
     updateHitState(emitter);
 }
+

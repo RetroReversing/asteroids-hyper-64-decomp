@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ s32 findHitInKindRange();
 s32 applyVelocity();
 void *allocEntity();
 s32 releaseEntity();
-s32 func_8004FD00();
+s32 wrapActorAngles();
 s32 func_80052C20();
 extern char playerScores[];
 
@@ -32,7 +32,7 @@ extern char playerScores[];
     M2C_FIELD(enemy, s32 *, 0x14) += 0x20;
     M2C_FIELD(enemy, s32 *, 0x18) += 0x20;
     applyVelocity();
-    func_8004FD00(enemy);
+    wrapActorAngles(enemy);
     if (findHitInKindRange(enemy, 0x12C, 0x1F3) != 0) {
         M2C_FIELD(enemy, u8 *, 0x76) = 0U;
     }
@@ -66,3 +66,4 @@ extern char playerScores[];
     }
     M2C_FIELD(enemy, s32 *, 0x34) += 1;
 }
+

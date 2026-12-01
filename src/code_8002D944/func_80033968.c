@@ -1,5 +1,5 @@
-#include "common_local_source_103079215437.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,29 +18,29 @@ extern f32 m2c_fbits;
 #endif
 
 void releaseEntity(void *); /* matched callee */
-M2C_UNK func_80032EC0(void *);                      /* extern */
+M2C_UNK placeOnRandomOpenEdge(void *);                      /* extern */
 M2C_UNK setRandomEntityVelocity(void *);                      /* extern */
 void *allocEntity();                              /* extern */
 extern u8 D_80075E24;
 
-void func_80033968(void *arg0) {
-    u8 temp_a1;
-    u8 temp_v0_2;
-    void *temp_v0;
+/* Spawns a fragment entity copying the parent's two fields, randomizes its velocity and edge placement, and frees it again if the shared spawn counter reaches its cap; always releases the parent. */ void func_80033968(void *parent) {
+    u8 oldCount;
+    u8 newCount;
+    void *child;
 
-    temp_v0 = allocEntity();
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, s32 *, 0x80) = (s32) M2C_FIELD(arg0, s32 *, 0x80);
-        M2C_FIELD(temp_v0, s32 *, 0x5C) = (s32) M2C_FIELD(arg0, s32 *, 0x5C);
-        setRandomEntityVelocity(temp_v0);
-        func_80032EC0(temp_v0);
-        temp_a1 = D_80075E24;
-        temp_v0_2 = temp_a1 + 1;
-        D_80075E24 = temp_v0_2;
-        if ((temp_v0_2 & 0xFF) == 2) {
-            D_80075E24 = temp_a1;
-            releaseEntity(temp_v0);
+    child = allocEntity();
+    if (child != NULL) {
+        M2C_FIELD(child, s32 *, 0x80) = (s32) M2C_FIELD(parent, s32 *, 0x80);
+        M2C_FIELD(child, s32 *, 0x5C) = (s32) M2C_FIELD(parent, s32 *, 0x5C);
+        setRandomEntityVelocity(child);
+        placeOnRandomOpenEdge(child);
+        oldCount = D_80075E24;
+        newCount = oldCount + 1;
+        D_80075E24 = newCount;
+        if ((newCount & 0xFF) == 2) {
+            D_80075E24 = oldCount;
+            releaseEntity(child);
         }
     }
-    releaseEntity(arg0);
+    releaseEntity(parent);
 }

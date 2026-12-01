@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,22 +15,23 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK spawnChildPiece();                            /* extern */
-M2C_UNK func_8004B4FC();                            /* extern */
-M2C_UNK func_8004B578();                            /* extern */
+M2C_UNK updateRisingSpark();                            /* extern */
+M2C_UNK updateGrowingPiece();                            /* extern */
 
-void func_8004B5E0(void *arg0) {
-    u8 temp_v1;
+/* Runs the handler for the piece's current state byte at offset 0x78. */ void func_8004B5E0(void *piece) {
+    u8 state;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    state = M2C_FIELD(piece, u8 *, 0x78);
+    switch (state) {                              /* irregular */
     case 0:
         spawnChildPiece();
         return;
     case 1:
-        func_8004B4FC();
+        updateRisingSpark();
         return;
     case 2:
-        func_8004B578();
+        updateGrowingPiece();
         return;
     }
 }
+

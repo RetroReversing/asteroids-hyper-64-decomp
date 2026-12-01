@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,25 +17,26 @@ typedef s32 M2C_UNK32;
 M2C_UNK playSoundEffect(M2C_UNK);                     /* extern */
 s16 lookupSoundPageOverride();                                /* extern */
 
-void func_8004E158(void *arg0) {
-    s16 temp_v0;
+/* Resets a pulse object's timers and scale, picks its sound page from the override table, and plays the spawn sound. */ void func_8004E158(void *obj) {
+    s16 soundPage;
 
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    temp_v0 = lookupSoundPageOverride(arg0);
-    M2C_FIELD(arg0, s16 *, 0x6A) = temp_v0;
-    M2C_FIELD(arg0, s32 *, 0x38) = (s32) (temp_v0 & 0xFFFF);
-    M2C_FIELD(arg0, s16 *, 0x10) = 0x400;
-    M2C_FIELD(arg0, s16 *, 0xE) = 0x400;
-    M2C_FIELD(arg0, s16 *, 0xC) = 0x400;
-    M2C_FIELD(arg0, s8 *, 0x74) = 2;
-    M2C_FIELD(arg0, s8 *, 0x78) = 1;
-    M2C_FIELD(arg0, s8 *, 0x7F) = 1;
-    M2C_FIELD(arg0, s16 *, 0) = -0x1F40;
-    M2C_FIELD(arg0, s8 *, 0x75) = 0;
-    M2C_FIELD(arg0, s16 *, 2) = -0x1770;
+    M2C_FIELD(obj, s32 *, 0x44) = 0;
+    M2C_FIELD(obj, s32 *, 0x40) = 0;
+    M2C_FIELD(obj, s32 *, 0x3C) = 0;
+    M2C_FIELD(obj, s32 *, 0x38) = 0;
+    M2C_FIELD(obj, s32 *, 0x34) = 0;
+    soundPage = lookupSoundPageOverride(obj);
+    M2C_FIELD(obj, s16 *, 0x6A) = soundPage;
+    M2C_FIELD(obj, s32 *, 0x38) = (s32) (soundPage & 0xFFFF);
+    M2C_FIELD(obj, s16 *, 0x10) = 0x400;
+    M2C_FIELD(obj, s16 *, 0xE) = 0x400;
+    M2C_FIELD(obj, s16 *, 0xC) = 0x400;
+    M2C_FIELD(obj, s8 *, 0x74) = 2;
+    M2C_FIELD(obj, s8 *, 0x78) = 1;
+    M2C_FIELD(obj, s8 *, 0x7F) = 1;
+    M2C_FIELD(obj, s16 *, 0) = -0x1F40;
+    M2C_FIELD(obj, s8 *, 0x75) = 0;
+    M2C_FIELD(obj, s16 *, 2) = -0x1770;
     playSoundEffect(0x6D);
 }
+

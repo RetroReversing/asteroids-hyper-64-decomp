@@ -1,8 +1,8 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 s32 func_80045398();
-s32 func_800480C8();
-s32 func_80058D20();
+s32 loadModelSlot();
+s32 strCompare();
 s32 sprintf();
 extern char D_80005E34[];
 extern char D_80005E3C[];
@@ -14,37 +14,38 @@ extern char D_80005E78[];
 extern char D_80005E84[];
 extern s32 sSoundPage;
 
-void func_800374F8(char *name, u8 count) {
-    char buf[0x38];
-    u16 i;
+/* Queues the PSD files for a named set: name%d.PSD for fileCount files. The MOTHER set on sound page 4 uses a fixed list. */ void func_800374F8(char *setName, u8 fileCount) {
+    char fileName[0x38];
+    u16 fileIndex;
 
-    if (func_80058D20(name, D_80005E34) == 0) {
-        i = 0;
+    if (strCompare(setName, D_80005E34) == 0) {
+        fileIndex = 0;
         if (sSoundPage == 4) {
-            func_800480C8(D_80005E3C, 0);
-            func_800480C8(D_80005E48, 0);
-            func_800480C8(D_80005E54, 0);
-            func_800480C8(D_80005E60, 0);
-            func_800480C8(D_80005E6C, 0);
+            loadModelSlot(D_80005E3C, 0);
+            loadModelSlot(D_80005E48, 0);
+            loadModelSlot(D_80005E54, 0);
+            loadModelSlot(D_80005E60, 0);
+            loadModelSlot(D_80005E6C, 0);
             return;
         }
         while (1) {
-            if (i < count) {
-            sprintf(buf, D_80005E78, name, i);
-            func_80045398(D_80005E84, buf);
-            func_800480C8(buf, 0);
-                i++;
+            if (fileIndex < fileCount) {
+            sprintf(fileName, D_80005E78, setName, fileIndex);
+            func_80045398(D_80005E84, fileName);
+            loadModelSlot(fileName, 0);
+                fileIndex++;
             } else break;
         }
     } else {
-        i = 0;
+        fileIndex = 0;
         while (1) {
-            if (i < count) {
-            sprintf(buf, D_80005E78, name, i);
-            func_80045398(D_80005E84, buf);
-            func_800480C8(buf, 0);
-                i++;
+            if (fileIndex < fileCount) {
+            sprintf(fileName, D_80005E78, setName, fileIndex);
+            func_80045398(D_80005E84, fileName);
+            loadModelSlot(fileName, 0);
+                fileIndex++;
             } else break;
         }
     }
 }
+

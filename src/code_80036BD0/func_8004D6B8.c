@@ -1,5 +1,5 @@
-#include "common_local_source_103079215859.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 u16 lookupActorIndex(void *);
 void *allocEntity(void);
 
@@ -32,54 +32,55 @@ typedef struct Ent {
     u8 x84;
 } Ent;
 
-void func_8004D6B8(Ent *self) {
-    Ent *child;
-    Ent *first;
+/* Resets an entity and spawns two linked child parts, one on each side of its chain. */
+void func_8004D6B8(Ent *entity) {
+    Ent *part;
+    Ent *firstPart;
 
-    self->x44 = 0;
-    self->x40 = 0;
-    self->x3C = 0;
-    self->x38 = 0;
-    self->x34 = 0;
-    self->x6A = lookupActorIndex(self);
-    self->x38 = self->x6A;
-    self->x74 = 2;
-    self->x78 = 1;
-    self->scaleZ = 0x1000;
-    self->scaleY = 0x1000;
-    self->scaleX = 0x1000;
-    self->x84 = 1;
-    child = allocEntity();
-    first = child;
-    if (child != NULL) {
-        u16 idx;
-        child->x80 = self->x80;
-        idx = self->x6A + 2;
-        child->x7A = 2;
-        child->x74 = 2;
-        child->x78 = 3;
-        child->x6A = idx;
-        child->x38 = child->x6A;
-        child->x = self->x;
-        child->y = self->y;
-        child->x4C = self;
-        self->x48 = child;
-        child->x7F = 1;
+    entity->x44 = 0;
+    entity->x40 = 0;
+    entity->x3C = 0;
+    entity->x38 = 0;
+    entity->x34 = 0;
+    entity->x6A = lookupActorIndex(entity);
+    entity->x38 = entity->x6A;
+    entity->x74 = 2;
+    entity->x78 = 1;
+    entity->scaleZ = 0x1000;
+    entity->scaleY = 0x1000;
+    entity->scaleX = 0x1000;
+    entity->x84 = 1;
+    part = allocEntity();
+    firstPart = part;
+    if (part != NULL) {
+        u16 partIndex;
+        part->x80 = entity->x80;
+        partIndex = entity->x6A + 2;
+        part->x7A = 2;
+        part->x74 = 2;
+        part->x78 = 3;
+        part->x6A = partIndex;
+        part->x38 = part->x6A;
+        part->x = entity->x;
+        part->y = entity->y;
+        part->x4C = entity;
+        entity->x48 = part;
+        part->x7F = 1;
     }
-    child = allocEntity();
-    if (child != NULL) {
-        u16 idx;
-        child->x80 = self->x80;
-        idx = self->x6A + 1;
-        child->x7A = 2;
-        child->x74 = 2;
-        child->x78 = 3;
-        child->x6A = idx;
-        child->x38 = child->x6A;
-        child->x = self->x;
-        child->y = self->y;
-        child->x4C = first;
-        first->x48 = child;
-        child->x7F = 1;
+    part = allocEntity();
+    if (part != NULL) {
+        u16 partIndex;
+        part->x80 = entity->x80;
+        partIndex = entity->x6A + 1;
+        part->x7A = 2;
+        part->x74 = 2;
+        part->x78 = 3;
+        part->x6A = partIndex;
+        part->x38 = part->x6A;
+        part->x = entity->x;
+        part->y = entity->y;
+        part->x4C = firstPart;
+        firstPart->x48 = part;
+        part->x7F = 1;
     }
 }

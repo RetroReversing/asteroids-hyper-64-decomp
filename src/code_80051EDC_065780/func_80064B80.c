@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to func_800A9350 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 func_80064BD0(void);
 s32 func_80064B80(s32 arg0, s32 *arg1) {

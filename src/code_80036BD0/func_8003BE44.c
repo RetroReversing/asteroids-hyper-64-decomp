@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct {
     u16 x, y;
     u8 pad04[2];
@@ -13,21 +13,21 @@ typedef struct {
 s32 playSoundEffect(s16);
 Obj *findHitInKindRange();
 
-void func_8003BE44(u8 *self) {
-    Obj *obj;
-    Obj *found;
+/* Waits for a target in range or a 301-frame timeout, then flags the hit target, plays the trigger sound, and turns this object into a state-3 burst; otherwise drifts its counter forward. */ void func_8003BE44(u8 *self) {
+    Obj *target;
+    Obj *hit;
     u16 i;
 
     (*(s32 *)(self + 0x34))++;
-    found = findHitInKindRange(self, 0x12C, 0x1F3);
-    obj = found;
-    if (found != NULL || *(s32 *)(self + 0x34) >= 0x12D) {
-        if (obj != NULL) {
-            if (found->f80 == 0x12D) {
-                found->f6 = *(u16 *)self;
-                found->f8 = *(u16 *)(self + 2);
+    hit = findHitInKindRange(self, 0x12C, 0x1F3);
+    target = hit;
+    if (hit != NULL || *(s32 *)(self + 0x34) >= 0x12D) {
+        if (target != NULL) {
+            if (hit->f80 == 0x12D) {
+                hit->f6 = *(u16 *)self;
+                hit->f8 = *(u16 *)(self + 2);
             }
-            found->f76 = 1;
+            hit->f76 = 1;
         }
         for (i = 0; i < 3; i++) {
         }
@@ -47,3 +47,4 @@ void func_8003BE44(u8 *self) {
         *(s32 *)(self + 0x18) += 0x28;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,34 +15,35 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK updateRespawnCooldown();                            /* extern */
-M2C_UNK func_80042DD0();                            /* extern */
-M2C_UNK func_80042F80();                            /* extern */
+M2C_UNK updateTimedHomingActor();                            /* extern */
+M2C_UNK updateSpawnerDive();                            /* extern */
 M2C_UNK func_80043004();                            /* extern */
-M2C_UNK func_80043060();                            /* extern */
-M2C_UNK func_8004312C();                            /* extern */
+M2C_UNK updateTimedDespawn();                            /* extern */
+M2C_UNK replaceEntityOnRelease();                            /* extern */
 
-void func_800431B4(void *arg0) {
-    u8 temp_v1;
+/* Runs the per-frame update for the spawner's current phase stored at offset 0x78. */ void func_800431B4(void *spawner) {
+    u8 phase;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    phase = M2C_FIELD(spawner, u8 *, 0x78);
+    switch (phase) {                              /* irregular */
     case 0x0:
         updateRespawnCooldown();
         return;
     case 0x3:
-        func_8004312C();
+        replaceEntityOnRelease();
         return;
     case 0x1:
-        func_80042F80();
+        updateSpawnerDive();
         return;
     case 0x63:
-        func_80043060();
+        updateTimedDespawn();
         return;
     case 0x64:
-        func_80042DD0();
+        updateTimedHomingActor();
         return;
     case 0x2:
         func_80043004();
         return;
     }
 }
+

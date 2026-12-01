@@ -1,5 +1,5 @@
-#include "common_local_source_103079216046.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to func_80039AD0 in PENNY RACERS (matched), with its names changed by decompdecomp */
 s32 osDisableInt(void);
 void osRestoreInt(s32);
@@ -14,3 +14,4 @@ s32 func_8005F020(void) {
     osRestoreInt(temp_v0);
     return temp_s0;
 }
+

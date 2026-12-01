@@ -1,5 +1,5 @@
-#include "common_local_source_103079215924.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,23 +19,24 @@ s16 angleSin();
 s16 angleCos();
 s32 nextRandom();
 
-void func_800545C8(void *arg0) {
+/* Sets up a drifting actor with a random heading and speed, resets its colour and mode, and gives it its starting value. */ void func_800545C8(void *actor) {
     s32 temp_lo;
-    s32 temp_s0;
+    s32 rnd;
     s32 temp_s0_2;
-    s32 temp_s1;
+    s32 angle;
 
-    temp_s0 = nextRandom();
-    temp_s1 = nextRandom() >> 3;
-    M2C_FIELD(arg0, u8 *, 0x73) = 0x80;
-    M2C_FIELD(arg0, u8 *, 0x72) = 0x80;
-    M2C_FIELD(arg0, u8 *, 0x71) = 0x80;
-    M2C_FIELD(arg0, s8 *, 0x74) = 0;
-    M2C_FIELD(arg0, s16 *, 0x6A) = lookupActorValue(arg0);
-    M2C_FIELD(arg0, s8 *, 0x78) = 1;
-    if (M2C_FIELD(arg0, s32 *, 0x5C) == 0) {
-        temp_lo = angleSin((s16) temp_s1) * (temp_s0_2 = ((u32) (temp_s0 & 0xFFFF) >> 6) + 0x266);
-        { M2C_FIELD(arg0, s32 *, 0x20) = (s32) (temp_lo >> 8); }
-        M2C_FIELD(arg0, s32 *, 0x24) = (s32) ((s32) (angleCos((s16) temp_s1) * temp_s0_2) >> 8);
+    rnd = nextRandom();
+    angle = nextRandom() >> 3;
+    M2C_FIELD(actor, u8 *, 0x73) = 0x80;
+    M2C_FIELD(actor, u8 *, 0x72) = 0x80;
+    M2C_FIELD(actor, u8 *, 0x71) = 0x80;
+    M2C_FIELD(actor, s8 *, 0x74) = 0;
+    M2C_FIELD(actor, s16 *, 0x6A) = lookupActorValue(actor);
+    M2C_FIELD(actor, s8 *, 0x78) = 1;
+    if (M2C_FIELD(actor, s32 *, 0x5C) == 0) {
+        temp_lo = angleSin((s16) angle) * (temp_s0_2 = ((u32) (rnd & 0xFFFF) >> 6) + 0x266);
+        { M2C_FIELD(actor, s32 *, 0x20) = (s32) (temp_lo >> 8); }
+        M2C_FIELD(actor, s32 *, 0x24) = (s32) ((s32) (angleCos((s16) angle) * temp_s0_2) >> 8);
     }
 }
+

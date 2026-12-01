@@ -1,16 +1,17 @@
-#include "common_local_source_103079215664.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 s32 playSoundEffect();
-s32 func_800170B4();
+s32 stopSoundEffect();
 void *allocEntity();
 s32 nextRandom();
 extern char playerScores[];
-void func_80042C60(void *arg0)
+/* When an actor is marked destroyed: award 100 points to its owner, play the kill sound, spawn a debris fragment, and mark the actor as dying. */ void func_80042C60(void *actor)
 {
-    char *__base_D_8007F8FC;
-  s32 *temp_v1;
-  s8 temp_v0_2;
-  void *temp_v0;
- do { if ((*((u8 *) (((char *) arg0) + 0x76))) != 0) { playSoundEffect(0xF); __base_D_8007F8FC = playerScores;
- temp_v1 = ((*((u8 *) (((char *) arg0) + 0x6E))) * 4) + __base_D_8007F8FC; *temp_v1 += 0x64; temp_v0 = allocEntity(); if (temp_v0 != NULL) { *((u16 *) (((char *) temp_v0) + 0)) = (u16) (*((u16 *) (((char *) arg0) + 0))); *((u16 *) (((char *) temp_v0) + 2)) = (u16) (*((u16 *) (((char *) arg0) + 2))); *((s32 *) (((char *) temp_v0) + 0x80)) = 0x25A; *((s32 *) (((char *) temp_v0) + 0x38)) = (s32) ((nextRandom() & 1) * 0x10); *((s16 *) (((char *) temp_v0) + 0x6A)) = 0xFE; *((s32 *) (((char *) temp_v0) + 0x34)) = 0; *((u8 *) (((char *) temp_v0) + 0x77)) = (u8) (*((u8 *) (((char *) temp_v0) + 0x3B))); *((u16 *) (((char *) temp_v0) + 0)) = (u16) (*((u16 *) (((char *) arg0) + 0))); *((u16 *) (((char *) temp_v0) + 2)) = (u16) (*((u16 *) (((char *) arg0) + 2))); temp_v0_2 = (nextRandom() >> 0xA) + 0x40; *((s8 *) (((char *) temp_v0) + 0x73)) = temp_v0_2; *((s8 *) (((char *) temp_v0) + 0x72)) = temp_v0_2; *((s8 *) (((char *) temp_v0) + 0x71)) = temp_v0_2; *((s8 *) (((char *) temp_v0) + 0x74)) = 2; } func_800170B4(0x96); *((s8 *) (((char *) arg0) + 0x78)) = 3; } } while (0);
+    char *scores;
+  s32 *scoreSlot;
+  s8 shade;
+  void *debris;
+ do { if ((*((u8 *) (((char *) actor) + 0x76))) != 0) { playSoundEffect(0xF); scores = playerScores;
+ scoreSlot = ((*((u8 *) (((char *) actor) + 0x6E))) * 4) + scores; *scoreSlot += 0x64; debris = allocEntity(); if (debris != NULL) { *((u16 *) (((char *) debris) + 0)) = (u16) (*((u16 *) (((char *) actor) + 0))); *((u16 *) (((char *) debris) + 2)) = (u16) (*((u16 *) (((char *) actor) + 2))); *((s32 *) (((char *) debris) + 0x80)) = 0x25A; *((s32 *) (((char *) debris) + 0x38)) = (s32) ((nextRandom() & 1) * 0x10); *((s16 *) (((char *) debris) + 0x6A)) = 0xFE; *((s32 *) (((char *) debris) + 0x34)) = 0; *((u8 *) (((char *) debris) + 0x77)) = (u8) (*((u8 *) (((char *) debris) + 0x3B))); *((u16 *) (((char *) debris) + 0)) = (u16) (*((u16 *) (((char *) actor) + 0))); *((u16 *) (((char *) debris) + 2)) = (u16) (*((u16 *) (((char *) actor) + 2))); shade = (nextRandom() >> 0xA) + 0x40; *((s8 *) (((char *) debris) + 0x73)) = shade; *((s8 *) (((char *) debris) + 0x72)) = shade; *((s8 *) (((char *) debris) + 0x71)) = shade; *((s8 *) (((char *) debris) + 0x74)) = 2; } stopSoundEffect(0x96); *((s8 *) (((char *) actor) + 0x78)) = 3; } } while (0);
 }
+

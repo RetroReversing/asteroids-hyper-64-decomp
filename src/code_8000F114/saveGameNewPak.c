@@ -1,20 +1,20 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct { char c[16]; } GameName;
 typedef struct { s32 w[17]; } Record;
 typedef struct { s32 w[0x220 / 4]; } SaveBlock;
 void *memSet(void *, s32, u32);
 s32 func_8005FCD0(void *, u16, u32, void *, void *, s32, s32 *);
-s32 func_80062520(void *, u16, u32, void *, void *, s32 *);
-s32 func_80062080(void *, s32, u8, s32, s32, void *);
+s32 osPfsFindFile(void *, u16, u32, void *, void *, s32 *);
+s32 readWritePakFile(void *, s32, u8, s32, s32, void *);
 extern GameName D_800017C0;
 extern u8 sPakReady;
 extern u8 sPfsPaks[];
-extern SaveBlock D_800F9F78;
-extern s32 D_80072948, D_8007294C, D_80072950, D_80072958, D_8007295C;
+extern SaveBlock sMessageLog;
+extern s32 sPakFileLimitHit, sPakOutOfSpace, D_80072950, sSaveBadFlag, sSaveBadCount;
 
 /* Creates a new save entry in the controller pak, then writes the save block into it. Returns 0 on success.
- * Error codes 3 and 4 set D_80072958 (entry creation failed); codes 7 and 8 mark the write as failed. */
+ * Error codes 3 and 4 set sSaveBadFlag (entry creation failed); codes 7 and 8 mark the write as failed. */
 s32 saveGameNewPak(void) {
     u8 saveBuf[0x300];
     GameName name;
@@ -29,33 +29,33 @@ s32 saveGameNewPak(void) {
         return 1;
     }
     {
-        err = func_80062520(sPfsPaks, 0x345A, 0x4E414845, &name, ext, &fileNo);
+        err = osPfsFindFile(sPfsPaks, 0x345A, 0x4E414845, &name, ext, &fileNo);
         if (err != 0) {
             if (err == 4) {
-                D_80072958 = 1;
-                D_8007295C = 0;
+                sSaveBadFlag = 1;
+                sSaveBadCount = 0;
             } else if (err == 3) {
-                D_80072958 = 1;
-                D_8007295C = 0;
+                sSaveBadFlag = 1;
+                sSaveBadCount = 0;
             }
             return 1;
         }
         memSet(saveBuf, 0, 0x300);
-        *(SaveBlock *) saveBuf = D_800F9F78;
-        err = func_80062080(sPfsPaks, fileNo, 1, 0, 0x300, saveBuf);
+        *(SaveBlock *) saveBuf = sMessageLog;
+        err = readWritePakFile(sPfsPaks, fileNo, 1, 0, 0x300, saveBuf);
         if (err != 0) {
             if (err == 8) {
-                D_80072948 = 1;
+                sPakFileLimitHit = 1;
                 D_80072950 = 0;
             } else if (err == 7) {
-                D_8007294C = 1;
+                sPakOutOfSpace = 1;
                 D_80072950 = 0;
             } else if (err == 4) {
-                D_80072958 = 1;
-                D_8007295C = 0;
+                sSaveBadFlag = 1;
+                sSaveBadCount = 0;
             } else if (err == 3) {
-                D_80072958 = 1;
-                D_8007295C = 0;
+                sSaveBadFlag = 1;
+                sSaveBadCount = 0;
             }
             return 1;
         }

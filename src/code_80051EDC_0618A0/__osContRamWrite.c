@@ -1,5 +1,5 @@
-#include "common_local_source_103079216069.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct {
     u8 dummy;
     u8 txsize;
@@ -15,10 +15,10 @@ typedef struct { u32 ramarray[15]; u32 pifstatus; } PifRam;
 extern u8 D_800FAE60;
 extern s32 D_80082280;
 extern PifRam D_800FAEA0;
-void func_8005B524(void);
+void waitForPiAccess(void);
 void func_8005B590(void);
 u8 __osContAddressCrc(u16);
-s32 __osSiRawStartDma(s32, void *);
+s32 osSiRawStartDma(s32, void *);
 s32 osRecvMesg(void *, void *, s32);
 u8 __osContDataCrc(u8 *);
 s32 func_80061380(void *, s32);
@@ -37,7 +37,7 @@ s32 __osContRamWrite(void *mq, s32 channel, u16 address, u8 *buffer, s32 force) 
     if ((force != 1) && (address < 7) && (address != 0)) {
         return 0;
     }
-    func_8005B524();
+    waitForPiAccess();
     do {
         if (D_800FAE60 != 3 || (u32) D_80082280 != channel) {
             D_800FAE60 = 3;
@@ -58,10 +58,10 @@ s32 __osContRamWrite(void *mq, s32 channel, u16 address, u8 *buffer, s32 force) 
         ((ReadFmt *) block)->addrh = address >> 3;
         ((ReadFmt *) block)->addrl = ((address << 5) | __osContAddressCrc(address));
         func_8005F150(buffer, ((ReadFmt *) block)->data, 32);
-        ret = __osSiRawStartDma(1, &D_800FAEA0);
+        ret = osSiRawStartDma(1, &D_800FAEA0);
         crc = __osContDataCrc(buffer);
         osRecvMesg(mq, 0, 1);
-        ret = __osSiRawStartDma(0, &D_800FAEA0);
+        ret = osSiRawStartDma(0, &D_800FAEA0);
         osRecvMesg(mq, 0, 1);
         ret = (((ReadFmt *) block)->rxsize & 0xC0) >> 4;
         if (!ret) {

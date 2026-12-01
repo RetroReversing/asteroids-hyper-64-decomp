@@ -1,5 +1,5 @@
-#include "common_local_source_103079215528.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,22 +12,23 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-s32 func_800390F8();
+s32 updateStepRemainder();
 
-void func_800395C0(void *arg0) {
-    s32 temp_v0;
+/* Advances the wait counter (0x34) and phase (0x30), updates the 0x1C accumulator, and once the 0x6F flag is set switches the object to bounce state 3. */ void func_800395C0(void *obj) {
+    s32 tick;
 
-    temp_v0 = (*(s32 *)((s8 *)arg0 + 0x34));
-    temp_v0 = temp_v0 + 1;
-    (*(s32 *)((s8 *)arg0 + 0x34)) = temp_v0;
-    temp_v0 = temp_v0 >> 2;
-    (*(s32 *)((s8 *)arg0 + 0x30)) = temp_v0;
-    func_800390F8();
-    (*(s32 *)((s8 *)arg0 + 0x1C)) += ((s32) (*(s32 *)((s8 *)arg0 + 0x34)) >> 3);
-    if ((*(u8 *)((s8 *)arg0 + 0x6F)) != 0) {
-        (*(s8 *)((s8 *)arg0 + 0x78)) = 3;
-        (*(u8 *)((s8 *)arg0 + 0x6F)) = 0U;
-        (*(s32 *)((s8 *)arg0 + 0x3C)) = 1;
-        (*(s8 *)((s8 *)arg0 + 0x7B)) = 0;
+    tick = (*(s32 *)((s8 *)obj + 0x34));
+    tick = tick + 1;
+    (*(s32 *)((s8 *)obj + 0x34)) = tick;
+    tick = tick >> 2;
+    (*(s32 *)((s8 *)obj + 0x30)) = tick;
+    updateStepRemainder();
+    (*(s32 *)((s8 *)obj + 0x1C)) += ((s32) (*(s32 *)((s8 *)obj + 0x34)) >> 3);
+    if ((*(u8 *)((s8 *)obj + 0x6F)) != 0) {
+        (*(s8 *)((s8 *)obj + 0x78)) = 3;
+        (*(u8 *)((s8 *)obj + 0x6F)) = 0U;
+        (*(s32 *)((s8 *)obj + 0x3C)) = 1;
+        (*(s8 *)((s8 *)obj + 0x7B)) = 0;
     }
 }
+

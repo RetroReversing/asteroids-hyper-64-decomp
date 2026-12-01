@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,19 +21,20 @@ void *allocEntity(s32, u8);                       /* extern */
 extern s32 D_80075E20;
 extern M2C_UNK sEnemyCounts;
 
-void func_80044C40(void *arg0) {
-    void *temp_v0;
+/* When any enemies are alive, spawns a saucer shot at the saucer's position, aimed at angle 0x400 offset from its heading, and plays the fire sound. */ void func_80044C40(void *arg0) {
+    void *shot;
 
     if ((M2C_FIELD(&sEnemyCounts, u8 *, 0) + M2C_FIELD(&sEnemyCounts, u8 *, 1) + M2C_FIELD(&sEnemyCounts, u8 *, 2) + M2C_FIELD(&sEnemyCounts, u8 *, 3) + D_80075E20) != 0) {
-        temp_v0 = allocEntity(D_80075E20, M2C_FIELD(&sEnemyCounts, u8 *, 2));
-        if (temp_v0 != NULL) {
+        shot = allocEntity(D_80075E20, M2C_FIELD(&sEnemyCounts, u8 *, 2));
+        if (shot != NULL) {
             playSoundEffect(0x1F);
-            M2C_FIELD(temp_v0, s32 *, 0x80) = 0x67;
-            M2C_FIELD(temp_v0, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0);
-            M2C_FIELD(temp_v0, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 2);
-            M2C_FIELD(temp_v0, s32 *, 0x1C) = (s32) M2C_FIELD(arg0, s32 *, 0x1C);
-            M2C_FIELD(temp_v0, s32 *, 0x20) = (s32) ((s32) (angleSin((s16) (M2C_FIELD(temp_v0, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xC);
-            M2C_FIELD(temp_v0, s32 *, 0x24) = (s32) ((s32) (angleCos((s16) (M2C_FIELD(temp_v0, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xC);
+            M2C_FIELD(shot, s32 *, 0x80) = 0x67;
+            M2C_FIELD(shot, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0);
+            M2C_FIELD(shot, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 2);
+            M2C_FIELD(shot, s32 *, 0x1C) = (s32) M2C_FIELD(arg0, s32 *, 0x1C);
+            M2C_FIELD(shot, s32 *, 0x20) = (s32) ((s32) (angleSin((s16) (M2C_FIELD(shot, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xC);
+            M2C_FIELD(shot, s32 *, 0x24) = (s32) ((s32) (angleCos((s16) (M2C_FIELD(shot, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xC);
         }
     }
 }
+

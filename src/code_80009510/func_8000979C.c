@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_802A6E3C in Armorines Project S. (matched), with its names changed by decompdecomp */
 /* identical to func_800B60E0 in AIDYN_CHRONICLES (local match library) (matched), with its names changed by decompdecomp */
 /* Draft from identical target func_800B611C, retargeted and judged independently. */
@@ -25,3 +25,4 @@ s32 func_8000979C(s32 arg0) {
     temp = (~arg0 & 3) * 8;
     return (readRomWord(arg0 & ~3) >> temp) & 0xFF;
 }
+

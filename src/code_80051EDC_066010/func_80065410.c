@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,30 +14,31 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80067814(void *, s32, M2C_UNK, M2C_UNK, s32); /* extern */
-extern s32 D_800FD8A8;
-extern void *D_800FD8B8;
-extern void *D_800FD8BC;
+s32 allocSeqSlotVoice(void *, s32, M2C_UNK, M2C_UNK, s32); /* extern */
+extern s32 sSoundBankData;
+extern void *gFirstSoundBank;
+extern void *sNextSoundBank;
 
-s32 func_80065410(s32 arg0) {
-    s32 temp_v0;
-    void *var_a0;
+/* Allocates a sound voice for a slot in the next-bank override, or the first sound bank if none is set; returns the voice id or 0. */ s32 func_80065410(s32 slotIndex) {
+    s32 voiceId;
+    void *bank;
 
-    var_a0 = D_800FD8BC;
-    if (var_a0 == NULL) {
-        var_a0 = D_800FD8B8;
-        if (var_a0 == NULL) {
-            D_800FD8A8 = 0;
+    bank = sNextSoundBank;
+    if (bank == NULL) {
+        bank = gFirstSoundBank;
+        if (bank == NULL) {
+            sSoundBankData = 0;
             return 0;
         }
         goto block_4;
     }
-    D_800FD8BC = NULL;
+    sNextSoundBank = NULL;
 block_4:
-    if (D_800FD8A8 == 0) {
-        D_800FD8A8 = M2C_FIELD(var_a0, s32 *, 0x10);
+    if (sSoundBankData == 0) {
+        sSoundBankData = M2C_FIELD(bank, s32 *, 0x10);
     }
-    temp_v0 = func_80067814(var_a0, arg0, 0x80, 0x80, -1);
-    D_800FD8A8 = 0;
-    return temp_v0;
+    voiceId = allocSeqSlotVoice(bank, slotIndex, 0x80, 0x80, -1);
+    sSoundBankData = 0;
+    return voiceId;
 }
+

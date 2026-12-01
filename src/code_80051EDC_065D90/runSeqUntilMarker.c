@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to func_800871B0 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007CF10 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80095970 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
@@ -33,10 +33,10 @@ typedef struct Chan {
 } Chan;
 
 extern u8 *(*D_800834E0[])(Chan *, u8 *);
-void func_80065B68(s32);
-void func_80066E90(Chan *);
-void func_80066F54(Chan *);
-s32 func_800679BC(void);
+void MusHandleUnPause(s32);
+void advanceSoundTrack(Chan *);
+void advanceVoiceSequence(Chan *);
+s32 startSeqBank(void);
 extern s32 gAudioVoiceCount;
 extern Chan *gAudioVoices;
 
@@ -54,7 +54,7 @@ s32 runSeqUntilMarker(s32 seqId, s32 stopMarker)
     s32 len;
     u8 *afterLen;
 
-    handle = func_800679BC();
+    handle = startSeqBank();
     chan = gAudioVoices;
     for (i = 0; i < gAudioVoiceCount; i++, chan++) {
         if (chan->handle != handle || chan->id != seqId || chan->pdata == NULL) {
@@ -120,12 +120,12 @@ s32 runSeqUntilMarker(s32 seqId, s32 stopMarker)
         }
         chan->x40 = chan->time;
         if (chan->x38 != 0) {
-            func_80066E90(chan);
+            advanceSoundTrack(chan);
         }
         if (chan->x34 != 0) {
-            func_80066F54(chan);
+            advanceVoiceSequence(chan);
         }
     }
-    func_80065B68(handle);
+    MusHandleUnPause(handle);
     return handle;
 }

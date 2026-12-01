@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to func_800BA2B0 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSwapBuffer in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to viSetSwapBuffer in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -29,3 +29,4 @@ extern void *viPendingContext;
     M2C_FIELD(viPendingContext, u16 *, 0) = (u16) (M2C_FIELD(viPendingContext, u16 *, 0) | 0x10);
     osRestoreInt(int_state);
 }
+

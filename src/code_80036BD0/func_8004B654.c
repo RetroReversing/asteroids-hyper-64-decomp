@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,27 +22,28 @@ extern s32 sSoundPage;
 extern u8 D_8007FA30;
 
 typedef struct { unsigned char pad_0[12]; short field_C; short field_E; short field_10; unsigned char pad_12[38]; int field_38; unsigned char pad_3C[46]; short field_6A; unsigned char pad_6C[8]; signed char field_74; unsigned char pad_75[3]; signed char field_78; unsigned char pad_79[1]; signed char field_7A; unsigned char pad_7B[4]; signed char field_7F; } __repair_record_arg0;
-void func_8004B654(void *arg0) {
-    s16 temp_v0;
-    s16 temp_v0_2;
+/* Sets up a sound entity from the current sound page with a random start value, and releases it when playback is disabled or the active-sound limit is reached. */ void func_8004B654(void *entity) {
+    s16 pageOverride;
+    s16 startValue;
 
-    temp_v0 = lookupSoundPageOverride();
-    ((__repair_record_arg0*)arg0)->field_6A = temp_v0;
-    ((__repair_record_arg0*)arg0)->field_38 = (s32) (temp_v0 & 0xFFFF);
-    ((__repair_record_arg0*)arg0)->field_7A = 2;
-    ((__repair_record_arg0*)arg0)->field_74 = 2;
-    ((__repair_record_arg0*)arg0)->field_78 = 1;
-    ((__repair_record_arg0*)arg0)->field_7F = 1;
-    temp_v0_2 = (nextRandom() >> 4) + 0x2000;
-    ((__repair_record_arg0*)arg0)->field_10 = temp_v0_2;
-    ((__repair_record_arg0*)arg0)->field_E = temp_v0_2;
-    ((__repair_record_arg0*)arg0)->field_C = temp_v0_2;
+    pageOverride = lookupSoundPageOverride();
+    ((__repair_record_arg0*)entity)->field_6A = pageOverride;
+    ((__repair_record_arg0*)entity)->field_38 = (s32) (pageOverride & 0xFFFF);
+    ((__repair_record_arg0*)entity)->field_7A = 2;
+    ((__repair_record_arg0*)entity)->field_74 = 2;
+    ((__repair_record_arg0*)entity)->field_78 = 1;
+    ((__repair_record_arg0*)entity)->field_7F = 1;
+    startValue = (nextRandom() >> 4) + 0x2000;
+    ((__repair_record_arg0*)entity)->field_10 = startValue;
+    ((__repair_record_arg0*)entity)->field_E = startValue;
+    ((__repair_record_arg0*)entity)->field_C = startValue;
     if ((D_80072800 != 0) || (sSoundPage == 5)) {
-        releaseEntity(arg0);
+        releaseEntity(entity);
     }
     if ((u8) D_8007FA30 >= 3U) {
-        releaseEntity(arg0);
+        releaseEntity(entity);
         return;
     }
     D_8007FA30 += 1;
 }
+

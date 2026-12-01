@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct {
     s16 x;
     s16 y;
@@ -18,33 +18,34 @@ typedef struct {
 } Ent;
 extern s32 sLevelIndex;
 extern s32 D_80075EDC;
-extern Ent *sActorUpdateParam;
+extern Ent *gActorTarget;
 extern u8 sTwoPlayerMode;
 extern s32 D_80075F60;
 extern s32 D_80075EE0[];
 Ent *allocEntity(void);
-void func_80038F80(Ent *o) {
+/* Counts a timer while the player is in a late level with the boss-type actor alive; when the level's interval elapses it spawns a 0x19C entity and blocks further spawns until cleared. */ void func_80038F80(Ent *self) {
     s32 level = sLevelIndex;
-    Ent *p;
-    Ent *e;
+    Ent *target;
+    Ent *spawned;
 
-    if ((u32) level < 6 || D_80075EDC != 0 || (p = sActorUpdateParam) == 0 || p->f6A == 0xFFFF || p->type != 0xC8) {
-        o->timer = 0;
+    if ((u32) level < 6 || D_80075EDC != 0 || (target = gActorTarget) == 0 || target->f6A == 0xFFFF || target->type != 0xC8) {
+        self->timer = 0;
         return;
     }
-        o->timer++;
+        self->timer++;
         if (sTwoPlayerMode == 0 && D_80075F60 == 0) {
-            if (D_80075EE0[level] * 60 < o->timer) {
-                o->timer = 0;
-                e = allocEntity();
-                if (e != 0) {
+            if (D_80075EE0[level] * 60 < self->timer) {
+                self->timer = 0;
+                spawned = allocEntity();
+                if (spawned != 0) {
                     D_80075EDC = 1;
-                    e->f1C = 0x200; e->f40 = 0x200;
-                    e->x = -0x4268;
-                    e->y = 0x2EE0;
-                    e->type = 0x19C;
-                    e->f75 = 0;
+                    spawned->f1C = 0x200; spawned->f40 = 0x200;
+                    spawned->x = -0x4268;
+                    spawned->y = 0x2EE0;
+                    spawned->type = 0x19C;
+                    spawned->f75 = 0;
                 }
             }
         }
 }
+

@@ -1,29 +1,30 @@
-#include "common.h"
-
-/* identical to _doModFunc in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
+/* identical to stepModulator in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 extern f64 D_800094D8;
 extern f64 D_800094E0;
 extern f64 D_800094E8;
-f32 _doModFunc(void *arg0, s32 arg1)
+/* Advances a modulator's position by rate times ticks, folds it into a triangle-wave range, and returns the scaled depth. */ f32 _doModFunc(void *mod, s32 ticks)
 {
-  f32 var_ft0;
-  f64 new_var;
-  f32 var_fv1;
-  f64 temp_ft0;
-  var_fv1 = (*((f32 *) (((char *) arg0) + 0x14))) + ((*((f32 *) (((char *) arg0) + 0x10))) * ((f32) arg1));
-  temp_ft0 = (f64) var_fv1;
-  new_var = D_800094D8;
-  *((f32 *) (((char *) arg0) + 0x14)) = var_fv1;
-  if (new_var < temp_ft0)
+  f32 folded;
+  f64 upper;
+  f32 pos;
+  f64 posD;
+  pos = (*((f32 *) (((char *) mod) + 0x14))) + ((*((f32 *) (((char *) mod) + 0x10))) * ((f32) ticks));
+  posD = (f64) pos;
+  upper = D_800094D8;
+  *((f32 *) (((char *) mod) + 0x14)) = pos;
+  if (upper < posD)
   {
-    var_fv1 = (f32) (temp_ft0 - D_800094E0);
+    pos = (f32) (posD - D_800094E0);
   }
-  var_ft0 = var_fv1;
-  *((f32 *) (((char *) arg0) + 0x14)) = var_fv1;
-  if (var_fv1 < 0.0f)
+  folded = pos;
+  *((f32 *) (((char *) mod) + 0x14)) = pos;
+  if (pos < 0.0f)
   {
-    var_ft0 = -var_fv1;
+    folded = -pos;
   }
-  var_fv1 = ((f64) var_ft0) - D_800094E8;
-  return (*((f32 *) (((char *) arg0) + 0x1C))) * ((f32) var_fv1);
+  pos = ((f64) folded) - D_800094E8;
+  return (*((f32 *) (((char *) mod) + 0x1C))) * ((f32) pos);
 }
+

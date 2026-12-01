@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct Obj {
     u16 x;
     u16 y;
@@ -57,20 +57,20 @@ typedef struct Particle {
 Obj *findHitInKindRange();
 Obj *allocEntity();
 s32 applyVelocity();
-s32 func_8004FD00();
-s32 func_800170B4();
+s32 wrapActorAngles();
+s32 stopSoundEffect();
 s32 playSoundEffect();
 s32 nextRandom();
 s16 angleCos();
 s16 angleSin();
-s32 func_80017570();
+s32 isAltActionHeld();
 s32 func_800178CC();
 s32 func_80017B40();
 s32 func_80017DC4();
 s32 func_80052C20();
 s32 lookupActorIndex();
 extern Particle sParticlePool[];
-extern Obj *sActorUpdateParam[];
+extern Obj *gActorTarget[];
 
 extern u32 sTypeSizeTable[];
 extern s32 sSoundPage;
@@ -83,9 +83,9 @@ s32 releaseEntity();
     s16 step;
     u16 spawned;
     u16 poolIndex;
-    s32 radius;
-    s32 dx;
-    s32 dy;
+    s32 tipRadius;
+    s32 tipDx;
+    s32 tipDy;
     u16 x;
     u16 y;
     s32 burstAngle;
@@ -94,10 +94,10 @@ s32 releaseEntity();
     obj->unk3C += 0xF00;
     obj->unk71 = obj->unk72 = obj->unk73 = -0x80 - (obj->unk3C >> 12);
     obj->unk6A = *(u16 *) ((u8 *) &obj->unk38 + 2) + (obj->unk34 >> 2) % 7;
-    if (sActorUpdateParam[0]->unk6A != 0xFFFF) {
-        obj->x = sActorUpdateParam[0]->x;
-        obj->y = sActorUpdateParam[0]->y;
-        obj->u1C.word = sActorUpdateParam[0]->u1C.word;
+    if (gActorTarget[0]->unk6A != 0xFFFF) {
+        obj->x = gActorTarget[0]->x;
+        obj->y = gActorTarget[0]->y;
+        obj->u1C.word = gActorTarget[0]->u1C.word;
         while (obj->u1C.word <= 0) {
             obj->u1C.word += 0x1000;
         }
@@ -107,16 +107,16 @@ s32 releaseEntity();
     }
     if (obj->unk48 != NULL && obj->unk48->unk48 != NULL) {
         obj->unk48->unk48->unk6A = 2;
-        radius = sTypeSizeTable[obj->unk6A] >> 3;
-        dx = (angleCos(obj->u1C.half.angle) * radius) >> 12;
-        dy = (angleSin(obj->u1C.half.angle) * radius) >> 12;
+        tipRadius = sTypeSizeTable[obj->unk6A] >> 3;
+        tipDx = (angleCos(obj->u1C.half.angle) * tipRadius) >> 12;
+        tipDy = (angleSin(obj->u1C.half.angle) * tipRadius) >> 12;
         step = 0;
         while (1) {
             if (step >= 8) {
                 break;
             }
-            obj->unk48->unk48->x -= dx;
-            obj->unk48->unk48->y += dy;
+            obj->unk48->unk48->x -= tipDx;
+            obj->unk48->unk48->y += tipDy;
             target = findHitInKindRange(obj->unk48->unk48, 0x12C, 0x1F3);
             if (target != NULL) {
                 step = 5;
@@ -176,7 +176,7 @@ s32 releaseEntity();
         obj->unk48->unk48->unk6A = 0xFFFF;
     }
     if (obj->unk34 >= 0x81) {
-        func_800170B4(0x5B);
+        stopSoundEffect(0x5B);
         releaseEntity(obj);
     } else if (obj->unk48 != NULL) {
         target = obj->unk48;
@@ -184,3 +184,4 @@ s32 releaseEntity();
         target->u1C.word += 0x28;
     }
 }
+

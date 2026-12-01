@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to func_80087C0C in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007D96C in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800963CC in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
@@ -14,24 +14,24 @@ typedef struct {
     s32 unk14;
     BankEntry entries[1];
 } BankHeader;
-extern BankHeader *D_800FD8B8;
+extern BankHeader *gFirstSoundBank;
 
 /* Converts a sound bank's offsets to absolute addresses once, at the given base.
  * Bit 0 of flags marks the bank as already relocated. */
-void func_80065C1C(s32 base) {
-    s32 i;
-    BankHeader *header;
+void func_80065C1C(s32 bankBase) {
+    s32 entryIndex;
+    BankHeader *bank;
 
-    header = (BankHeader *)base;
-    if (!(header->flags & 1)) {
-        if (D_800FD8B8 == NULL) {
-            D_800FD8B8 = header;
+    bank = (BankHeader *)bankBase;
+    if (!(bank->flags & 1)) {
+        if (gFirstSoundBank == NULL) {
+            gFirstSoundBank = bank;
         }
-        header->flags = 1;
-        header->unk10 = 0;
-        header->unk14 = base + header->unk14;
-        for (i = 0; i < header->count; i++) {
-            header->entries[i].offset = base + header->entries[i].offset;
+        bank->flags = 1;
+        bank->unk10 = 0;
+        bank->unk14 = bankBase + bank->unk14;
+        for (entryIndex = 0; entryIndex < bank->count; entryIndex++) {
+            bank->entries[entryIndex].offset = bankBase + bank->entries[entryIndex].offset;
         }
     }
 }
