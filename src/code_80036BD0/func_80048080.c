@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80048080(void) {
+/* Empty hook; does nothing. Called by initPageState as a placeholder step. */ void func_80048080(void) {
 
 }
 

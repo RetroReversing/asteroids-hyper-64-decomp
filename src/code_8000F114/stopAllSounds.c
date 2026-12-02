@@ -16,15 +16,15 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK stopSound(s16);                         /* extern */
 
-void stopAllSounds(void) {
-    s16 temp_v0;
-    s16 var_s0;
+/* Stops every sound ID from 0 up to 0xA2. */ void stopAllSounds(void) {
+    s16 nextId;
+    s16 soundId;
 
-    var_s0 = 0;
+    soundId = 0;
     do {
-        stopSound(var_s0);
-        temp_v0 = var_s0 + 1;
-        var_s0 = temp_v0;
-    } while (temp_v0 < 0xA3);
+        stopSound(soundId);
+        nextId = soundId + 1;
+        soundId = nextId;
+    } while (nextId < 0xA3);
 }
 

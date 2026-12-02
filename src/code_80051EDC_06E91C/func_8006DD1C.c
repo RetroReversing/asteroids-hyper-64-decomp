@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800FDC20;
-extern s32 D_800FDC24;
+extern s32 sAudioHeap;
+extern s32 sAudioHeapCursor;
 
-s32 func_8006DD1C(void) {
-    return D_800FDC24 - D_800FDC20;
+/* Returns how many bytes of the audio heap are in use: the bump cursor minus the heap start. */ s32 func_8006DD1C(void) {
+    return sAudioHeapCursor - sAudioHeap;
 }
 

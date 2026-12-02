@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK retriggerSoundEffect(s16);                         /* extern */
 
-s32 playSoundEffect(s16 arg0) {
-    retriggerSoundEffect(arg0);
+/* Plays a sound effect by restarting its slot; always returns 0. */ s32 playSoundEffect(s16 soundId) {
+    retriggerSoundEffect(soundId);
     return 0;
 }
 

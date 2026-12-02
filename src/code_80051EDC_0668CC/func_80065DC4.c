@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 gActorCmdCallback;
 
-void func_80065DC4(s32 arg0) {
-    gActorCmdCallback = arg0;
+/* Sets the callback used to handle actor commands. */ void func_80065DC4(s32 callback) {
+    gActorCmdCallback = callback;
 }
 

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005EC30(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK doNothingCallbackBA(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_80009110;
 extern M2C_UNK D_80009114;
 
@@ -25,7 +25,7 @@ extern M2C_UNK D_80009114;
 
     temp_s2 = M2C_FIELD(task, s32 *, 0x10);
     if ((u32) (temp_s2 - 1) >= 2U) {
-        func_8005EC30(&D_80009110, &D_80009114, 0x19C);
+        doNothingCallbackBA(&D_80009110, &D_80009114, 0x19C);
     }
     if (temp_s2 == 2) {
         temp_v0 = M2C_FIELD(sched, M2C_UNK **, 0x26C);

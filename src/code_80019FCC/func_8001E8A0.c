@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8006DF60;
-extern s32 D_800728E4;
+extern s32 sSlotLocked;
+extern s32 sMenuPendingFlag;
 extern s32 sSoundPage;
 
-s32 func_8001E8A0(void) {
-    if ((sSoundPage == 2) || (D_8006DF60 != 0) || (D_800728E4 != 0)) {
+/* Returns 1 when audio can't take new work: sound page 2, a locked slot, or sMenuPendingFlag is set; otherwise 0. */ s32 func_8001E8A0(void) {
+    if ((sSoundPage == 2) || (sSlotLocked != 0) || (sMenuPendingFlag != 0)) {
         return 1;
     }
     return 0;

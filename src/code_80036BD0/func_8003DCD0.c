@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003D870();                            /* extern */
+M2C_UNK initSoundTriggeredEntity();                            /* extern */
 M2C_UNK func_8003D8CC();                            /* extern */
-M2C_UNK func_8003DBDC();                            /* extern */
+M2C_UNK destroyOrbitingSprite();                            /* extern */
 M2C_UNK positionOrbitingSprite();                            /* extern */
 
 /* Runs one frame of an orbiting sprite, chosen by its state byte at +0x78. */
@@ -26,13 +26,13 @@ void func_8003DCD0(void *arg0) {
     temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
     switch (temp_v1) {                              /* irregular */
     case 0:
-        func_8003D870();
+        initSoundTriggeredEntity();
         return;
     case 1:
         func_8003D8CC();
         return;
     case 3:
-        func_8003DBDC();
+        destroyOrbitingSprite();
         return;
     case 2:
         positionOrbitingSprite();

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8003DDE4(void) {
+/* Empty callback hook; does nothing. Reached only through a function pointer table, so the caller is unknown. */ void func_8003DDE4(void) {
 
 }
 

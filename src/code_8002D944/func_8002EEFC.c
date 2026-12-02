@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80072814;
+extern s32 sSavedSetupValue;
 
-void func_8002EEFC(s32 arg0) {
-    D_80072814 = arg0;
+/* Stores the setup value restored from a session snapshot. */ void func_8002EEFC(s32 setupValue) {
+    sSavedSetupValue = setupValue;
 }
 

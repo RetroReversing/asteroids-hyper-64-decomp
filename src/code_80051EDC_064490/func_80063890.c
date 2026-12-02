@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 viActiveContext;
 
-s32 func_80063890(void) {
+/* Returns the active VI manager context. */ s32 func_80063890(void) {
     return viActiveContext;
 }
 

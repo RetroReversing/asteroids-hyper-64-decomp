@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK alFxNew(s32, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK func_8006A090(s32, M2C_UNK, s32);           /* extern */
-M2C_UNK func_8006BD14(s32, M2C_UNK, s32);           /* extern */
+M2C_UNK alMainBusAddSource(s32, M2C_UNK, s32);           /* extern */
+M2C_UNK setFxParamIfMode(s32, M2C_UNK, s32);           /* extern */
 
 /* Allocates an effect slot from the synth's FX pool at fxIndex, initialises it with alFxNew, and returns the slot's address. */ s32 func_8006A400(void *synth, s16 fxIndex, M2C_UNK fxArg2, M2C_UNK fxArg3) {
     s32 poolBase;
@@ -26,8 +26,8 @@ M2C_UNK func_8006BD14(s32, M2C_UNK, s32);           /* extern */
     fxOffset = fxIndex * 0x4C;
     alFxNew(M2C_FIELD(synth, s32 *, 0x34) + fxOffset + 0x20, fxArg2, fxArg3);
     poolBase = M2C_FIELD(synth, s32 *, 0x34) + fxOffset;
-    func_8006BD14(poolBase + 0x20, 1, poolBase);
-    func_8006A090(M2C_FIELD(synth, s32 *, 0x30), 2, M2C_FIELD(synth, s32 *, 0x34) + fxOffset + 0x20);
+    setFxParamIfMode(poolBase + 0x20, 1, poolBase);
+    alMainBusAddSource(M2C_FIELD(synth, s32 *, 0x30), 2, M2C_FIELD(synth, s32 *, 0x34) + fxOffset + 0x20);
     return M2C_FIELD(synth, s32 *, 0x34) + fxOffset + 0x20;
 }
 

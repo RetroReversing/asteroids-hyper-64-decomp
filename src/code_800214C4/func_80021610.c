@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 s32 appendFillScreenDlist(s32);                             /* extern */
 extern s32 gDisplayListPtr;
 
-void func_80021610(void) {
+/* Appends a full-screen fill to the current display list and stores the advanced list pointer back in gDisplayListPtr. */ void func_80021610(void) {
     gDisplayListPtr = appendFillScreenDlist(gDisplayListPtr);
 }
 

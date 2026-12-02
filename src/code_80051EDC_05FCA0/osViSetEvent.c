@@ -21,13 +21,13 @@ s32 osDisableInt();                                /* extern */
 M2C_UNK osRestoreInt(s32);                         /* extern */
 extern void *viPendingContext;
 
-void osViSetEvent(s32 mq, s32 msg, s16 retraceCount) {
-    s32 saved;
+/* Stores the retrace message queue, message and retrace count in the VI pending-event block, with interrupts disabled while writing. */ void osViSetEvent(s32 mq, s32 msg, s16 retraceCount) {
+    s32 savedInterrupts;
 
-    saved = osDisableInt();
+    savedInterrupts = osDisableInt();
     M2C_FIELD(viPendingContext, s32 *, 0x10) = mq;
     M2C_FIELD(viPendingContext, s32 *, 0x14) = msg;
     M2C_FIELD(viPendingContext, s16 *, 2) = retraceCount;
-    osRestoreInt(saved);
+    osRestoreInt(savedInterrupts);
 }
 

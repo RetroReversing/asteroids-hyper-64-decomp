@@ -52,18 +52,18 @@ typedef struct {
 
 extern char sTextureEntries[];
 #define D_800FDD38 ((TexRecord *)sTextureEntries)
-extern char D_800FF8E0[];
-#define PALETTES ((PalRecord *)D_800FF8E0)
+extern char sTexturePalettes[];
+#define PALETTES ((PalRecord *)sTexturePalettes)
 extern u32 sTextureEntryCount;
-extern s32 D_8006E034;
-extern u32 D_8006E038;
+extern s32 sTextureCacheValid;
+extern u32 sCachedTextureIndex;
 extern char D_8000084C[];
 extern char D_80000854[];
 extern char D_80000860[];
 extern char D_80000870[];
 extern char D_80000880[];
 
-Gfx *func_8000FD60(Gfx *gfx, u32 index, u8 variant) {
+/* Like loadTextureCommands, but first remaps the rock texture names (rocknew/rocknewf/rocknews/rocknewh) to the entry for the given variant, then appends the load commands to gfx. */ Gfx *func_8000FD60(Gfx *gfx, u32 index, u8 variant) {
     TexRecord *tex;
     s32 masks = 0;
     s32 maskt = 0;
@@ -84,7 +84,7 @@ Gfx *func_8000FD60(Gfx *gfx, u32 index, u8 variant) {
     } else if (strCompare(tex->name, D_80000880) == 0) {
         index = variant + 0x86;
     }
-    if (D_8006E034 != 0 && D_8006E038 == index) {
+    if (sTextureCacheValid != 0 && sCachedTextureIndex == index) {
         return gfx;
     }
     tex = &D_800FDD38[index];
@@ -119,8 +119,8 @@ Gfx *func_8000FD60(Gfx *gfx, u32 index, u8 variant) {
         gDPSetTextureLUT(gfx++, 0);
         gDPLoadTextureBlock(gfx++, tex->image, 0, G_IM_SIZ_16b, tex->width, tex->height, 0, 2, 2, 0, 0, 0, 0);
     }
-    D_8006E034 = 1;
-    D_8006E038 = index;
+    sTextureCacheValid = 1;
+    sCachedTextureIndex = index;
     return gfx;
 }
 

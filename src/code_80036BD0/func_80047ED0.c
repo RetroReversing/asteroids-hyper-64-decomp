@@ -31,13 +31,13 @@ extern s32 sFireCooldownActive;
 extern s32 sActionPressPending;
 extern s32 sAltEntryCooldownActive;
 extern s32 sEntryCooldownActive;
-extern s32 D_8007FCA4;
-extern s32 D_8007FCA8;
+extern s32 sEntryPendingFlag;
+extern s32 sAltEntryCooldown;
 extern s32 sAltCooldownActive;
-extern s32 D_8007FCB0;
-extern s32 D_8007FCB4;
+extern s32 sAltEntryPendingFlag;
+extern s32 sThirdEntryCooldown;
 extern s32 sCooldownActive;
-extern s32 D_8007FCBC;
+extern s32 sPendingEntryLatch;
 
 /* Clears per-session counters and score tables; a full reset also clears the player and cooldown tables and sets starting values from the difficulty. */ void func_80047ED0(s32 fullReset) {
     s32 difficulty;
@@ -49,13 +49,13 @@ extern s32 D_8007FCBC;
     sActionPressPending = 0;
     sAltEntryCooldownActive = 0;
     sEntryCooldownActive = 0;
-    D_8007FCA4 = 0;
-    D_8007FCA8 = 0;
+    sEntryPendingFlag = 0;
+    sAltEntryCooldown = 0;
     sAltCooldownActive = 0;
-    D_8007FCB0 = 0;
-    D_8007FCB4 = 0;
+    sAltEntryPendingFlag = 0;
+    sThirdEntryCooldown = 0;
     sCooldownActive = 0;
-    D_8007FCBC = 0;
+    sPendingEntryLatch = 0;
     if (D_8006DF6C == 0) {
         if (!(fullReset & 0xFF)) {
             M2C_FIELD(&playerScores, s32 *, 0) = 0;

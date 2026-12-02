@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern void *volatile gAudioVoice;
 
-void func_80010F9C(void) {
+/* Sets fields 0x14, 0x18 and 0x1C of the audio voice to 0x2E1, 0 and 0. */ void func_80010F9C(void) {
     M2C_FIELD(gAudioVoice, s32 *, 0x14) = 0x2E1;
     M2C_FIELD(gAudioVoice, s32 *, 0x18) = 0;
     M2C_FIELD(gAudioVoice, s32 *, 0x1C) = 0;

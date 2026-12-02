@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80011B00(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 1) = 1;
-    M2C_FIELD(arg0, s8 *, 2) = 6;
-    M2C_FIELD(arg0, s8 *, 3) = 5;
-    M2C_FIELD(arg0, s8 *, 4) = 7;
-    M2C_FIELD(arg0, s8 *, 5) = 0xD;
-    M2C_FIELD(arg0, s8 *, 6) = 0xA;
-    M2C_FIELD(arg0, s8 *, 0) = 0;
-    M2C_FIELD(arg0, s8 *, 7) = 0xC;
+/* Fills a second 8-byte slot index table with the same fixed permutation as initSlotIndexTable. */ void func_80011B00(void *table) {
+    M2C_FIELD(table, s8 *, 1) = 1;
+    M2C_FIELD(table, s8 *, 2) = 6;
+    M2C_FIELD(table, s8 *, 3) = 5;
+    M2C_FIELD(table, s8 *, 4) = 7;
+    M2C_FIELD(table, s8 *, 5) = 0xD;
+    M2C_FIELD(table, s8 *, 6) = 0xA;
+    M2C_FIELD(table, s8 *, 0) = 0;
+    M2C_FIELD(table, s8 *, 7) = 0xC;
 }
 

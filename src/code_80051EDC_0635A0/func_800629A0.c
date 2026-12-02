@@ -18,9 +18,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_800FC3F0;
+extern M2C_UNK sPiAccessQueue;
 
-void func_800629A0(void) {
-    osSendMesg(&D_800FC3F0, 0, 0);
+/* Posts an empty message to the PI access queue, releasing a waiter on the cartridge bus. */ void func_800629A0(void) {
+    osSendMesg(&sPiAccessQueue, 0, 0);
 }
 

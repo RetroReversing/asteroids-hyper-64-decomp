@@ -1,21 +1,32 @@
 #include "decompdecomp_sync_0c0071d933ba70e1d293.h"
 #line 1 "func.c"
-typedef struct { u32 start; u32 end; u32 size; u8 unkC; u8 unkD; u8 unkE; } Region;
-extern s32 D_800F9060;
-extern Region D_800F9068;
+typedef struct {
+    u32 top;
+    u32 end;
+    u32 size;
+    u8 unkC;
+    u8 markDepth;
+    u8 unkE;
+    u8 unkF;
+    s32 marks[1];
+} HeapStack;
 
-void func_80011E10(s32 arg0) {
+extern s32 gHeapStart;
+extern HeapStack gHeapStack;
+
+/* Sets up the stack heap from heapStart up to the fixed limit 0x3FFC00: top and size are aligned to 64 bytes and the mark stack is cleared. */
+void func_80011E10(s32 heapStart) {
     u32 size;
 
-    size = 0x3FFC00 - arg0;
-    D_800F9068.unkD = 0;
-    D_800F9060 = arg0;
-    D_800F9068.start = arg0;
-    D_800F9068.size = size;
-    D_800F9068.start = ((D_800F9068.start + 0x3F) >> 6) << 6;
-    D_800F9068.size = (D_800F9068.size >> 6) << 6;
-    D_800F9068.unkC = 0;
-    D_800F9068.unkE = 0;
-    D_800F9068.end = D_800F9068.start + D_800F9068.size;
+    size = 0x3FFC00 - heapStart;
+    gHeapStack.markDepth = 0;
+    gHeapStart = heapStart;
+    gHeapStack.top = heapStart;
+    gHeapStack.size = size;
+    gHeapStack.top = ((gHeapStack.top + 0x3F) >> 6) << 6;
+    gHeapStack.size = (gHeapStack.size >> 6) << 6;
+    gHeapStack.unkC = 0;
+    gHeapStack.unkE = 0;
+    gHeapStack.end = gHeapStack.top + gHeapStack.size;
 }
 

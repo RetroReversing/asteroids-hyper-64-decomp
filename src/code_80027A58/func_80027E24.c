@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern u8 D_80072819;
 
-u8 func_80027E24(void) {
+/* Returns session byte flag D_80072819; its meaning is not yet confirmed. */ u8 func_80027E24(void) {
     return D_80072819;
 }
 

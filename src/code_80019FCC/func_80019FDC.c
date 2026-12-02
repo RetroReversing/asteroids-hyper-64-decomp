@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 D_8006EA2C;
 
-s32 func_80019FDC(void) {
+/* Returns the second asset slot word, which is filled at load time. */ s32 func_80019FDC(void) {
     return D_8006EA2C;
 }
 

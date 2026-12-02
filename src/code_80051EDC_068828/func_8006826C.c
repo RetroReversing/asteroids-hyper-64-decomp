@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006826C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s8 *, 0xD2) = 0;
-    return arg1;
+/* Clears the byte at obj+0xD2 and returns the value argument unchanged. */ s32 func_8006826C(void *obj, s32 value) {
+    M2C_FIELD(obj, s8 *, 0xD2) = 0;
+    return value;
 }
 

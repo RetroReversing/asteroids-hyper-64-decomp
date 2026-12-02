@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80041004(void) {
+/* Empty timed-spawner state handler; state 3 has no per-frame action. */ void func_80041004(void) {
 
 }
 

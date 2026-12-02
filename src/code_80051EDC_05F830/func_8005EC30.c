@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8005EC30(void) {
+/* Empty scheduler hook: does nothing. Called from the scheduler's RSP, RDP, task-complete and list paths. */ void func_8005EC30(void) {
 
 }
 

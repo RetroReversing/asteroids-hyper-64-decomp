@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern u8 D_8007281B;
 
-u8 func_80027E44(void) {
+/* Returns the third session byte flag (D_8007281B), cleared by initSessionState. */ u8 func_80027E44(void) {
     return D_8007281B;
 }
 

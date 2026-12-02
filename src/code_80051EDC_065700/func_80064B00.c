@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-unsigned int func_80064B00(unsigned int value) { return __builtin_mips_exchange_fcsr(value); }
+/* Swaps in a new floating-point control/status register value and returns the previous one. */ unsigned int func_80064B00(unsigned int value) { return __builtin_mips_exchange_fcsr(value); }
 
 

@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f64 _ldexpf(f64 arg0, s32 arg2) {
-    f64 var_fa0;
+/* Returns value multiplied by 2 raised to exponent (ldexp-style scaling). */ f64 _ldexpf(f64 value, s32 exponent) {
+    f64 result;
 
-    var_fa0 = arg0;
-    if (arg2 != 0) {
-        var_fa0 *= (f64) (1 << arg2);
+    result = value;
+    if (exponent != 0) {
+        result *= (f64) (1 << exponent);
     }
-    return var_fa0;
+    return result;
 }
 

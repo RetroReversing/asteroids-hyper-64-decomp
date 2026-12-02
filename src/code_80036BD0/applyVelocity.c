@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void applyVelocity(void *arg0) {
-    M2C_FIELD(arg0, u16 *, 0) = (u16) (M2C_FIELD(arg0, u16 *, 0) + ((s32) M2C_FIELD(arg0, s32 *, 0x20) >> 8));
-    M2C_FIELD(arg0, u16 *, 2) = (u16) (M2C_FIELD(arg0, u16 *, 2) + ((s32) M2C_FIELD(arg0, s32 *, 0x24) >> 8));
-    M2C_FIELD(arg0, u16 *, 4) = (u16) (M2C_FIELD(arg0, u16 *, 4) + ((s32) M2C_FIELD(arg0, s32 *, 0x28) >> 8));
+/* Moves an actor's three 16-bit position components by its 8.8 fixed-point velocity components. */ void applyVelocity(void *actor) {
+    M2C_FIELD(actor, u16 *, 0) = (u16) (M2C_FIELD(actor, u16 *, 0) + ((s32) M2C_FIELD(actor, s32 *, 0x20) >> 8));
+    M2C_FIELD(actor, u16 *, 2) = (u16) (M2C_FIELD(actor, u16 *, 2) + ((s32) M2C_FIELD(actor, s32 *, 0x24) >> 8));
+    M2C_FIELD(actor, u16 *, 4) = (u16) (M2C_FIELD(actor, u16 *, 4) + ((s32) M2C_FIELD(actor, s32 *, 0x28) >> 8));
 }

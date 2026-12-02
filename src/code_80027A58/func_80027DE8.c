@@ -4,11 +4,11 @@
 extern s32 D_8006DFA0;
 extern s32 D_8006DFA4;
 extern u8 D_8006DFAA;
-extern u8 D_80072818;
+extern u8 sSavedLevelIndex;
 
-u8 func_80027DE8(void) {
+/* Returns the saved page value at D_8006DFAA when a restore flag (D_8006DFA0 or D_8006DFA4) is set, otherwise the default at sSavedLevelIndex. */ u8 func_80027DE8(void) {
     if ((D_8006DFA4 != 0) || (D_8006DFA0 != 0)) {
         return D_8006DFAA;
     }
-    return D_80072818;
+    return sSavedLevelIndex;
 }

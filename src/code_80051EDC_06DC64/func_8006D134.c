@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK dmaRomToRamAddr;
 
-M2C_UNK *func_8006D134(void) {
+/* Returns the address of the dmaRomToRamAddr slot used by the DMA pool setup. */ M2C_UNK *func_8006D134(void) {
     return &dmaRomToRamAddr;
 }
 

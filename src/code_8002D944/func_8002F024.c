@@ -18,11 +18,11 @@ M2C_UNK resetObjectPools();                            /* extern */
 M2C_UNK setSoundPage(M2C_UNK);                     /* extern */
 extern s32 D_8006DF28;
 extern s32 D_8006DF34;
-extern s32 D_8007281C;
+extern s32 sSlotActionDone;
 extern s32 D_80072820;
 
-void func_8002F024(void) {
-    D_8007281C = 0;
+/* Clears two state globals, selects sound page 1 and resets the object pools for the standard-width layout. */ void func_8002F024(void) {
+    sSlotActionDone = 0;
     D_80072820 = 0;
     D_8006DF28 = 1;
     setSoundPage(1);

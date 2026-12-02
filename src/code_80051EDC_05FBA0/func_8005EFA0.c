@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8005EF60(M2C_UNK);                     /* extern */
+M2C_UNK writeSpStatus(M2C_UNK);                     /* extern */
 
-void func_8005EFA0(void) {
-    func_8005EF60(0x400);
+/* Asks the RSP to yield its current task by setting the yield signal bit in SP status. */ void func_8005EFA0(void) {
+    writeSpStatus(0x400);
 }
 

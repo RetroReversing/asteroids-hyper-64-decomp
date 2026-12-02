@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_0c0071d933ba70e1d293.h"
 #line 1 "func.c"
-u8 func_8000979C(u32);
+u8 readRomByteAlt(u32);
 u32 readRomWord(u32);
 s32 func_8005B8A0(void *, s32, s32, u32, void *, u32, void *);
 s32 func_8005A650(void *, void *, s32);
@@ -15,7 +15,7 @@ extern u8 piMsgQueue[], piIoMsg[];
         dmaStatus = -1;
     }
     while (len != 0 && (src & 3) != 0) {
-        *dst++ = func_8000979C(src++);
+        *dst++ = readRomByteAlt(src++);
         len--;
     }
     while (len >= 4) {
@@ -36,7 +36,7 @@ extern u8 piMsgQueue[], piIoMsg[];
         }
     }
     while (len != 0) {
-        *dst++ = func_8000979C(src++);
+        *dst++ = readRomByteAlt(src++);
         len--;
     }
 }

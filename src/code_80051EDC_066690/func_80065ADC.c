@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800FD8AC;
+extern s32 sPendingEntry;
 
-s32 func_80065ADC(void) {
-    return D_800FD8AC;
+/* Returns the pending entry recorded by recordPendingEntry. */ s32 func_80065ADC(void) {
+    return sPendingEntry;
 }
 

@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800FD8AC;
+extern void *sPendingEntry;
 
-void func_80065AB8(void *arg0) {
-    if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 *, 0x10) < 0)) {
-        D_800FD8AC = arg0;
+/* Records entry as the pending entry when it is non-null and its field at 0x10 is negative. */ void func_80065AB8(void *entry) {
+    if ((entry != NULL) && (M2C_FIELD(entry, s32 *, 0x10) < 0)) {
+        sPendingEntry = entry;
     }
 }
 

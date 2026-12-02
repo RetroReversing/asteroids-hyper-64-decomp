@@ -56,13 +56,13 @@ Gfx *appendDotFillDlist(Gfx *);
 Gfx *appendFillScreenDlist(Gfx *);
 Gfx *appendFrameSetupCommands(Gfx *, Dynamic *);
 Gfx *appendZBufferClearDlist(Gfx *, s32);
-s32 func_8001E8A0(void);
+s32 isAudioBusy(void);
 void osViBlack(s32);
 s32 osVirtualToPhysical(void *);
-void func_8000B6F4(void);
-Gfx *func_8000BB2C(Gfx *, Dynamic *, u32, u32);
+void clearDepthBuffers(void);
+Gfx *appendFrameHeaderCommands(Gfx *, Dynamic *, u32, u32);
 void setViewportSize(s16, s16);
-Gfx *func_8000CBA0(Gfx *);
+Gfx *updateGameStateFrame(Gfx *);
 void guPerspective(Mtx *, u16 *, f32, f32, f32, f32, f32);
 s32 osSendMesg(s32, void *, s32);
 void osWritebackDCache(void *, s32);
@@ -81,7 +81,7 @@ extern s32 D_8006DE60;
 extern s32 D_8006DEA0;
 extern s32 D_8006DEA4;
 extern s32 D_8006DF20;
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern Mtx D_8006E8C8;
 extern void *D_8006E9C8;
 extern s32 D_80071F88;
@@ -111,16 +111,16 @@ extern Dynamic *sSceneLights;
     D_800DFE98 = gScreenWidth / 2;
     D_800DFEA4 = gScreenHeight / 2;
     D_8008F670 = appendFrameSetupCommands(D_8008F670, dynamicp);
-    if (D_8006DF60 == 0) {
+    if (sSlotLocked == 0) {
         D_8008F670 = appendZBufferClearDlist(D_8008F670, D_800DFEA0);
     }
     gDPSetColorImage(D_8008F670++, 0, 2, gScreenWidth, osVirtualToPhysical(gfxTask->framebuffer));
-    if (func_8001E8A0() != 0) {
+    if (isAudioBusy() != 0) {
         D_8008F670 = appendFillScreenDlist(D_8008F670);
     }
     width = gScreenWidth;
     height = gScreenHeight;
-    if (D_8006DF60 != 0) {
+    if (sSlotLocked != 0) {
         guPerspective(&dynamicp->projection, &perspNorm, 52.0f, width / height, 5.0f, 30000.0f, 1.0f);
         gSPPerspNormalize(D_8008F670++, perspNorm);
         gSPMatrix(D_8008F670++, OS_K0_TO_PHYSICAL(&dynamicp->projection), 7);
@@ -147,10 +147,10 @@ extern Dynamic *sSceneLights;
         gSPPerspNormalize(D_8008F670++, perspNorm);
         gSPMatrix(D_8008F670++, OS_K0_TO_PHYSICAL(&dynamicp->projection), 7);
     }
-    if (D_8006DF60 != 0) {
-        D_8008F670 = func_8000BB2C(D_8008F670, dynamicp, OS_K0_TO_PHYSICAL(D_80056B80), OS_K0_TO_PHYSICAL(D_80081B40));
+    if (sSlotLocked != 0) {
+        D_8008F670 = appendFrameHeaderCommands(D_8008F670, dynamicp, OS_K0_TO_PHYSICAL(D_80056B80), OS_K0_TO_PHYSICAL(D_80081B40));
     } else {
-        D_8008F670 = func_8000BB2C(D_8008F670, dynamicp, OS_K0_TO_PHYSICAL(data_800549D0), OS_K0_TO_PHYSICAL(D_80081460));
+        D_8008F670 = appendFrameHeaderCommands(D_8008F670, dynamicp, OS_K0_TO_PHYSICAL(data_800549D0), OS_K0_TO_PHYSICAL(D_80081460));
     }
     if (D_8006DE60 != 0) {
         D_8008F670 = appendFillScreenDlist(D_8008F670);
@@ -159,13 +159,13 @@ extern Dynamic *sSceneLights;
             D_8008F670 = appendFillScreenDlist(D_8008F670);
             D_8006DF20 = 0;
         }
-        D_8008F670 = func_8000CBA0(D_8008F670);
+        D_8008F670 = updateGameStateFrame(D_8008F670);
         if (D_8006DF20 == 1) {
             D_8008F670 = appendFillScreenDlist(D_8008F670);
             D_8006DF20 = 0;
         }
     }
-    if (D_8006DF60 != 0) {
+    if (sSlotLocked != 0) {
         D_8008F670 = appendDotFillDlist(D_8008F670);
     }
     gDPPipeSync(D_8008F670++);
@@ -178,8 +178,8 @@ extern Dynamic *sSceneLights;
         }
     }
     osWritebackDCache(&gfxTask->dynamic, (u32) D_8008F670 - (u32) &gfxTask->dynamic);
-    func_8000B6F4();
-    if (D_8006DF60 != 0) {
+    clearDepthBuffers();
+    if (sSlotLocked != 0) {
         osWritebackDCache(D_8006E9C8, 0x2EE00);
     }
     osTask = &gfxTask->task;
@@ -189,7 +189,7 @@ extern Dynamic *sSceneLights;
     osTask->list.data_size = D_8008F670 - dynamicp->glist;
     osTask->list.ucode_boot = D_80054900;
     osTask->list.ucode_boot_size = D_800549D0 - D_80054900;
-    if (D_8006DF60 != 0) {
+    if (sSlotLocked != 0) {
         osTask->list.ucode = D_80056B80;
         osTask->list.ucode_data = D_80081B40;
     } else {

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005E230(s32 arg0) {
-    return arg0 + 0x78;
+/* Returns the scheduler's task message queue, which sits at offset 0x78 in the scheduler struct. */ s32 func_8005E230(s32 scheduler) {
+    return scheduler + 0x78;
 }
 

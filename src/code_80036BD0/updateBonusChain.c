@@ -25,13 +25,13 @@ typedef struct Obj {
 s32 playSoundEffect();
 s32 stopSoundEffect();
 s32 isChainInputP1();
-s32 func_80017918();
-s32 func_80017B8C();
-s32 func_80017E10();
-u8 func_80027DE8();
-u8 func_80027E24();
-u8 func_80027E34();
-u8 func_80027E44();
+s32 isBonusEntryFlagSet();
+s32 isBonusStage3FlagSet();
+s32 isBonusStage4FlagSet();
+u8 getPageStartValue();
+u8 getSessionFlag1();
+u8 getSessionFlag2();
+u8 getSessionFlag3();
 s32 handleEntityCollisions();
 extern s32 D_8007FAA0;
 extern s32 D_8007FAA4;
@@ -50,13 +50,13 @@ void updateBonusChain(Obj *head) {
 
     sSpawnLockTable[head->unk6E] = 1;
     if (head->unk6E == 0) {
-        levelIndex = func_80027DE8();
+        levelIndex = getPageStartValue();
     } else if (head->unk6E == 1) {
-        levelIndex = func_80027E24();
+        levelIndex = getSessionFlag1();
     } else if (head->unk6E == 2) {
-        levelIndex = func_80027E34();
+        levelIndex = getSessionFlag2();
     } else if (head->unk6E == 3) {
-        levelIndex = func_80027E44();
+        levelIndex = getSessionFlag3();
     }
     count = 0;
     D_8007FAA0 = 0;
@@ -68,14 +68,14 @@ void updateBonusChain(Obj *head) {
         count = isChainInputP1();
         D_8007FAA0 = isChainInputP1();
     } else if (head->unk6E == 1) {
-        count = func_80017918();
-        D_8007FAA4 = func_80017918();
+        count = isBonusEntryFlagSet();
+        D_8007FAA4 = isBonusEntryFlagSet();
     } else if (head->unk6E == 2) {
-        count = func_80017B8C();
-        D_8007FAA8 = func_80017B8C();
+        count = isBonusStage3FlagSet();
+        D_8007FAA8 = isBonusStage3FlagSet();
     } else if (head->unk6E == 3) {
-        count = func_80017E10();
-        D_8007FAAC = func_80017E10();
+        count = isBonusStage4FlagSet();
+        D_8007FAAC = isBonusStage4FlagSet();
     }
     if ((count == 0 && otherCount == 0) || D_8007FAE4[levelIndex] < head->unk7B) {
         if (!sTwoPlayerMode || head->unk6E == 0) {

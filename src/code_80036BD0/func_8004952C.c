@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 
 extern void *sParticleCursor;
 
-void func_8004952C(void) {
-    void *p = sParticleCursor;
-    M2C_FIELD(p, u16 *, 0) = (u16) (M2C_FIELD(p, u16 *, 0) + ((s32) M2C_FIELD(p, s32 *, 8) >> 8));
-    M2C_FIELD(p, u16 *, 2) = (u16) (M2C_FIELD(p, u16 *, 2) + ((s32) M2C_FIELD(p, s32 *, 0xC) >> 8));
+/* Advances the cursor particle's 16-bit x and y positions by its velocity (fixed point, >> 8), stored at +8 and +0xC. */ void func_8004952C(void) {
+    void *particle = sParticleCursor;
+    M2C_FIELD(particle, u16 *, 0) = (u16) (M2C_FIELD(particle, u16 *, 0) + ((s32) M2C_FIELD(particle, s32 *, 8) >> 8));
+    M2C_FIELD(particle, u16 *, 2) = (u16) (M2C_FIELD(particle, u16 *, 2) + ((s32) M2C_FIELD(particle, s32 *, 0xC) >> 8));
 }
 

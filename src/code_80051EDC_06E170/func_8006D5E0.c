@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osRecvMesg(s32, s16 **, M2C_UNK);           /* extern */
-extern s32 D_800FD9F4;
+extern s32 sSchedInstance;
 
-void func_8006D5E0(void) {
-    s16 *sp10;
+/* Blocks until the scheduler's message queue delivers a frame message with value 1, draining any extra queued messages on the way. */ void func_8006D5E0(void) {
+    s16 *frameMsg;
 
     do {
-        osRecvMesg(D_800FD9F4 + 8, &sp10, 1);
-        osRecvMesg(D_800FD9F4 + 8, NULL, 0);
-    } while (*sp10 != 1);
+        osRecvMesg(sSchedInstance + 8, &frameMsg, 1);
+        osRecvMesg(sSchedInstance + 8, NULL, 0);
+    } while (*frameMsg != 1);
 }
 

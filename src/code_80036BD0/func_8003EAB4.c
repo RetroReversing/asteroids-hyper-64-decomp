@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8003EAB4(void) {
+/* Empty enemy state handler; enemy state 2 has no per-frame action. */ void func_8003EAB4(void) {
 
 }
 

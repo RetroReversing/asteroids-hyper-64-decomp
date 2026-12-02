@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80038B48(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 2);
+/* Steps the emitter's phase timer at +0x1C up by 2 (used in the emitter's second phase). */ void func_80038B48(void *emitter) {
+    M2C_FIELD(emitter, s32 *, 0x1C) = (s32) (M2C_FIELD(emitter, s32 *, 0x1C) + 2);
 }
 

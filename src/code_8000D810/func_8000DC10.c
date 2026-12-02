@@ -20,7 +20,7 @@ typedef struct {
 } Obj;
 
 extern s32 loadNamedAsset(void *, s32 *, s32);
-extern s32 func_8000F848(s32);
+extern s32 getTextureEntryFlag(s32);
 extern s32 func_8000F884(s32);
 extern void saveModelLoadState();
 extern void restoreModelLoadState(void);
@@ -79,7 +79,7 @@ s32 func_8000DC10(Obj *obj, s32 loadMode)
                 restoreModelLoadState();
                 return 1;
             }
-            texW = func_8000F848(((Node *)nodeCur)->texture);
+            texW = getTextureEntryFlag(((Node *)nodeCur)->texture);
             texH = func_8000F884(((Node *)nodeCur)->texture);
             groupCount = ((Node *)nodeCur)->numGroups;
             nodeCur += 0x34;
@@ -124,3 +124,4 @@ s32 func_8000DC10(Obj *obj, s32 loadMode)
     obj->f12 = *(u16 *)(nodeCur + 0xA);
     return 0;
 }
+

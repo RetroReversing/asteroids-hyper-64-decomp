@@ -15,18 +15,18 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osCreateMesgQueue(s32, s32, M2C_UNK);           /* extern */
-s32 __MusIntMemMalloc(M2C_UNK);                         /* extern */
+s32 musIntMemMalloc(M2C_UNK);                         /* extern */
 M2C_UNK osScAddClient(s32, s32, s32);               /* extern */
-extern s32 D_800FD9F0;
-extern s32 D_800FD9F4;
+extern s32 sSchedulerPtr;
+extern s32 sSchedInstance;
 
-void func_8006D57C(void) {
-    s32 temp_v0;
+/* Allocates the scheduler client block, sets up its two message queues and registers the client with the scheduler. */ void func_8006D57C(void) {
+    s32 schedBlock;
 
-    temp_v0 = __MusIntMemMalloc(0x58);
-    D_800FD9F4 = temp_v0;
-    osCreateMesgQueue(temp_v0 + 8, temp_v0 + 0x20, 4);
-    osCreateMesgQueue(D_800FD9F4 + 0x30, D_800FD9F4 + 0x48, 4);
-    osScAddClient(D_800FD9F0, D_800FD9F4, D_800FD9F4 + 8);
+    schedBlock = musIntMemMalloc(0x58);
+    sSchedInstance = schedBlock;
+    osCreateMesgQueue(schedBlock + 8, schedBlock + 0x20, 4);
+    osCreateMesgQueue(sSchedInstance + 0x30, sSchedInstance + 0x48, 4);
+    osScAddClient(sSchedulerPtr, sSchedInstance, sSchedInstance + 8);
 }
 

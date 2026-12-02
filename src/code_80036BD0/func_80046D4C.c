@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 sSoundPage;
 
-void func_80046D4C(void) {
+/* Switches the active sound page (sSoundPage) to page 1. Reached through a dispatch table. */ void func_80046D4C(void) {
     sSoundPage = 1;
 }
 

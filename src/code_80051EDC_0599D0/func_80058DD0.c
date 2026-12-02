@@ -14,23 +14,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 *func_80058DD0(u8 *arg0, u8 *arg1) {
-    u8 *var_a1;
-    u8 *var_v1;
+/* Appends the NUL-terminated string src to dest and returns dest. */ u8 *func_80058DD0(u8 *dest, u8 *src) {
+    u8 *srcCursor;
+    u8 *destCursor;
 
-    var_a1 = arg1;
-    var_v1 = arg0;
-    if (*arg0 != 0) {
+    srcCursor = src;
+    destCursor = dest;
+    if (*dest != 0) {
         do {
-            var_v1 += 1;
-        } while (*var_v1 != 0);
+            destCursor += 1;
+        } while (*destCursor != 0);
     }
-    while (*var_a1 != 0) {
-        *var_v1 = *var_a1;
-        var_a1 += 1;
-        var_v1 += 1;
+    while (*srcCursor != 0) {
+        *destCursor = *srcCursor;
+        srcCursor += 1;
+        destCursor += 1;
     }
-    *var_v1 = 0;
-    return arg0;
+    *destCursor = 0;
+    return dest;
 }
 

@@ -16,14 +16,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006ACD0();
+s32 initAudioUnit();
 extern s32 alAuxBusPull;
-extern s32 func_80069F1C;
+extern s32 alAuxBusAddSource;
 
-void alAuxBusNew(void *arg0, s32 arg1, s32 arg2) {
-    func_8006ACD0(arg0, &alAuxBusPull, &func_80069F1C, 6);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+/* Initialises an aux bus object: registers it with the aux bus pull and callback as a type-6 unit, clears its link at 0x14, and stores the two caller parameters at 0x18 and 0x1C. */ void alAuxBusNew(void *bus, s32 arg1, s32 arg2) {
+    initAudioUnit(bus, &alAuxBusPull, &alAuxBusAddSource, 6);
+    M2C_FIELD(bus, s32 *, 0x14) = 0;
+    M2C_FIELD(bus, s32 *, 0x18) = arg2;
+    M2C_FIELD(bus, s32 *, 0x1C) = arg1;
 }
 

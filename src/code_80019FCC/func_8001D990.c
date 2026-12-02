@@ -20,7 +20,7 @@ extern s32 sRenderStateMask;
 extern s32 sSceneMatrixIndex;
 extern s32 sSpritesThisFrame;
 
-void func_8001D990(void) {
+/* Clears the per-frame particle, sprite and render-state counters at the start of a frame. */ void func_8001D990(void) {
     sSceneMatrixIndex = 0;
     sParticleVtxCount = 0;
     sRenderStateMask = 0;

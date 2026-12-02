@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80044754(void) {
+/* Idle entity state handler; does nothing per frame. */ void func_80044754(void) {
 
 }
 

@@ -37,10 +37,10 @@ typedef struct Ent {
     /* 0x84 */ u8 f84;
 } Ent;
 
-u8 func_80027DE8(void);
-u8 func_80027E24(void);
-u8 func_80027E34(void);
-u8 func_80027E44(void);
+u8 getPageStartValue(void);
+u8 getSessionFlag1(void);
+u8 getSessionFlag2(void);
+u8 getSessionFlag3(void);
 u16 lookupSoundPageOverride(Ent *);
 Ent *allocEntity(void);
 s32 findTouchingEntity();
@@ -129,13 +129,13 @@ extern s32 sSoundPage;
     ship->f6A = D_8007FC34[ship->player];
     ship->f74 = 0;
     if (ship->player == 0) {
-        regenType = func_80027DE8();
+        regenType = getPageStartValue();
     } else if (ship->player == 1) {
-        regenType = func_80027E24();
+        regenType = getSessionFlag1();
     } else if (ship->player == 2) {
-        regenType = func_80027E34();
+        regenType = getSessionFlag2();
     } else if (ship->player == 3) {
-        regenType = func_80027E44();
+        regenType = getSessionFlag3();
     }
     if (regenType == 2) {
         ship->f84 = 1;

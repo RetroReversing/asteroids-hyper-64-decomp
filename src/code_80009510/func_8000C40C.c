@@ -1,11 +1,11 @@
 #include "decompdecomp_sync_0c0071d933ba70e1d293.h"
 #line 1 "func.c"
-void func_8002F024();
+void resetStandardLayoutState();
 void osViSetMode(void *);
 void osViSetSpecialFeatures(u32);
 void allocScreenBuffers(s32);
-void func_80011E68();
-void func_80011E94();
+void pushHeapMark();
+void popHeapMark();
 extern s32 D_8006DE50;
 extern s16 gScreenWidth;
 extern s16 D_8006DEAA;
@@ -30,8 +30,8 @@ s32 func_8000C40C(s32 result, s16 width, s16 height) {
 
     gScreenWidth = width;
     D_8006DEAA = height;
-    func_80011E94();
-    func_80011E68();
+    popHeapMark();
+    pushHeapMark();
     if (gScreenWidth >= 0x141) { allocScreenBuffers(1); } else { allocScreenBuffers(0); }
     D_80091BA0[0].count = 2;
     D_80091BA0[1].count = 2;
@@ -44,6 +44,6 @@ s32 func_8000C40C(s32 result, s16 width, s16 height) {
     }
     if (D_8006DE50 != 0) { osViSetMode(D_80082150); } else { osViSetMode(D_80082060); }
     osViSetSpecialFeatures(0x56U);
-    func_8002F024();
+    resetStandardLayoutState();
     return result;
 }

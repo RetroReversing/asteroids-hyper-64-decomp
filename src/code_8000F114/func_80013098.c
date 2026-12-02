@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK fadeVoiceChannels(M2C_UNK, M2C_UNK);            /* extern */
 s32 countVoicesMatchingMask(M2C_UNK);                         /* extern */
 
-void func_80013098(void) {
+/* Fades out voice channel 1 and busy-waits until no voices match that mask. */ void func_80013098(void) {
     fadeVoiceChannels(1, 0);
     do {
 

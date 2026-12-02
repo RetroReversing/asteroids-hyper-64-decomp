@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_0c0071d933ba70e1d293.h"
 #line 1 "func.c"
-s32 func_80032428();
+s32 isDegenerateTriangle();
 s32 flipTriangleIfNegative();
 extern s32 D_80075DA8;
 
@@ -18,7 +18,7 @@ typedef struct { s32 x, y; } Pt32;
     s32 x;
     s32 y;
 
-    if (func_80032428(arg0, arg1) != 0) {
+    if (isDegenerateTriangle(arg0, arg1) != 0) {
         return 0;
     }
     flipTriangleIfNegative(arg0);

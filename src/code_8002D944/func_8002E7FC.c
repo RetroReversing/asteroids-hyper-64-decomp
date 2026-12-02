@@ -15,17 +15,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 s8 insertHighScore();                                 /* extern */
-extern s32 D_80072834;
+extern s32 gHighScoreInserted;
 extern s32 sNewScoreRank;
 extern s8 D_8007283C;
 
-s32 func_8002E7FC(void) {
+/* Clears the new-score rank and the slot flag, inserts the current score into the high score table, and sets gHighScoreInserted when it made the table. */ s32 func_8002E7FC(void) {
     sNewScoreRank = 0;
     D_8007283C = 0;
     if (insertHighScore() != -1) {
-        D_80072834 = 1;
+        gHighScoreInserted = 1;
     } else {
-        D_80072834 = 0;
+        gHighScoreInserted = 0;
     }
     return 0;
 }

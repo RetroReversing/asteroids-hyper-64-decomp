@@ -14,18 +14,18 @@ typedef struct E8DA30 {
 extern s32 gAudioVoiceCount;
 extern E8DA30 *gAudioVoices;
 
-/* Returns the id (f7C) of the voice channel whose key (f44) matches key; 0 if key is 0 or no channel matches. */ s32 func_80065AE8(s32 key) {
-    E8DA30 *channel;
-    s32 i;
+/* Returns the id (f7C) of the audio voice whose key (f44) matches key; 0 if key is 0 or no voice matches. */ /* Returns the id (f7C) of the voice channel whose key (f44) matches key; 0 if key is 0 or no channel matches. */ s32 func_80065AE8(s32 key) {
+    E8DA30 *voice;
+    s32 index;
 
     if (key == 0) {
         return 0;
     }
-    i = 0;
-    channel = gAudioVoices;
-    for (; i < gAudioVoiceCount; i++, channel++) {
-        if (channel->f44 == key) {
-            return channel->f7C;
+    index = 0;
+    voice = gAudioVoices;
+    for (; index < gAudioVoiceCount; index++, voice++) {
+        if (voice->f44 == key) {
+            return voice->f7C;
         }
     }
     return 0;

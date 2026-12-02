@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8007281C;
-extern s32 D_800728E8;
+extern s32 sSlotActionDone;
+extern s32 sSlotActionPending;
 
-void func_8002F00C(void) {
-    D_800728E8 = 1;
-    D_8007281C = 0;
+/* Marks a slot action as pending and clears the done flag; called when the main menu confirms on a locked slot. */ void func_8002F00C(void) {
+    sSlotActionPending = 1;
+    sSlotActionDone = 0;
 }
 

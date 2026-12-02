@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80011F3C(void) {
+/* Empty placeholder handler; does nothing. Called through a pointer or table, no direct callers. */ void func_80011F3C(void) {
 
 }
 

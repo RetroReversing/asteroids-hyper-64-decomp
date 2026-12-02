@@ -16,11 +16,11 @@ typedef s32 M2C_UNK32;
 
 extern s32 sSoundPage;
 
-void func_800382E4(void *arg0) {
+/* Steps the emitter's counter at +0x14 down, by 4 on sound page 6 and by 1 otherwise. */ void func_800382E4(void *emitter) {
     if (sSoundPage == 6) {
-        M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) - 4);
+        M2C_FIELD(emitter, s32 *, 0x14) = (s32) (M2C_FIELD(emitter, s32 *, 0x14) - 4);
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) - 1);
+    M2C_FIELD(emitter, s32 *, 0x14) = (s32) (M2C_FIELD(emitter, s32 *, 0x14) - 1);
 }
 

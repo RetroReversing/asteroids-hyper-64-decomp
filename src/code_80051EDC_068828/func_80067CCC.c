@@ -17,14 +17,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 *func_80067CCC(s8 *obj, u8 *src) {
-    u8 temp_v0;
+/* Reads one flag byte from the stream into obj+0xB8; if it is nonzero, copies the float at obj+0x2C to obj+0x50. Returns the advanced stream pointer. */ u8 *func_80067CCC(s8 *obj, u8 *stream) {
+    u8 flag;
 
-    temp_v0 = *src++;
-    M2C_FIELD(obj, u8 *, 0xB8) = temp_v0;
-    if (temp_v0 != 0) {
+    flag = *stream++;
+    M2C_FIELD(obj, u8 *, 0xB8) = flag;
+    if (flag != 0) {
         M2C_FIELD(obj, f32 *, 0x50) = (f32) M2C_FIELD(obj, f32 *, 0x2C);
     }
-    return src;
+    return stream;
 }
 

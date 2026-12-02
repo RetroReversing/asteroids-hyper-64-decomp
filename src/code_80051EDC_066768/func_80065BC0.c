@@ -9,24 +9,24 @@ s32 enqueueAudioEvent(s8 *);                            /* extern */
 extern s32 D_800FD8B0;
 extern s32 D_800FD8B4;
 
-void func_80065BC0(s32 arg0) {
+/* Sets the pending song FX change (D_800FD8B0) to fxChange. Setting zero first queues an audio event that carries the current D_800FD8B4 value, and only stores the change if that event was accepted. */ void func_80065BC0(s32 fxChange) {
     s32 *__base_D_800A5A84;
     struct {
         s8 f10;
         s32 f14;
     } __repair_frame;
-    s32 var_v0;
+    s32 proceed;
 
-    var_v0 = 1;
-    if (arg0 == 0) {
+    proceed = 1;
+    if (fxChange == 0) {
         __repair_frame.f10 = 2;
         __base_D_800A5A84 = &D_800FD8B4;
         __repair_frame.f14 = (*__base_D_800A5A84);
         (*(&D_800FD8B4)) = (*__base_D_800A5A84);
-        var_v0 = enqueueAudioEvent(&__repair_frame);
+        proceed = enqueueAudioEvent(&__repair_frame);
     }
-    if (var_v0 != 0) {
-        D_800FD8B0 = arg0;
+    if (proceed != 0) {
+        D_800FD8B0 = fxChange;
     }
 }
 

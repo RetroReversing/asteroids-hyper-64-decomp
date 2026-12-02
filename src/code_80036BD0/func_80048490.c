@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK stopAllSounds();                            /* extern */
 M2C_UNK memSet(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern s32 D_80075FA4;
-extern s8 D_80075FA8;
+extern s32 sTrackingShotCount;
+extern s8 sOrbitSpriteCount;
 extern M2C_UNK *sEntityPool;
 extern M2C_UNK sSpriteSlotUsed;
 extern M2C_UNK sParticlePool;
@@ -25,8 +25,8 @@ extern s32 gActiveEffectCount;
 extern s32 D_8007FA3C;
 
 /* Clears the entity and particle pools and the effect counters when a new sound page starts. */ void func_80048490(void) {
-    D_80075FA8 = 0;
-    D_80075FA4 = 0;
+    sOrbitSpriteCount = 0;
+    sTrackingShotCount = 0;
     gActiveEffectCount = 0;
     D_8007FA3C = 0;
     M2C_FIELD(&sSpriteSlotUsed, s8 *, 0) = 0;

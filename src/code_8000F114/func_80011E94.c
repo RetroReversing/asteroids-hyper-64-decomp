@@ -22,20 +22,20 @@ typedef struct {
     u8 depth;
     u16 unkE;
     s32 marks[1];
-} HeapState80011E94;
+} HeapStack;
 
-extern HeapState80011E94 D_800F9068;
+extern HeapStack gHeapStack;
 
+/* Pops the most recent heap mark: restores the stack top to it and returns the space above it to the free count. */
 void func_80011E94(void) {
     s32 mark;
-    s32 old;
+    s32 oldTop;
 
-    if (D_800F9068.depth != 0) {
-        D_800F9068.depth--;
-        mark = D_800F9068.marks[D_800F9068.depth];
-        old = D_800F9068.top;
-        D_800F9068.top = mark;
-        D_800F9068.free += old - mark;
+    if (gHeapStack.depth != 0) {
+        gHeapStack.depth--;
+        mark = gHeapStack.marks[gHeapStack.depth];
+        oldTop = gHeapStack.top;
+        gHeapStack.top = mark;
+        gHeapStack.free += oldTop - mark;
     }
 }
-

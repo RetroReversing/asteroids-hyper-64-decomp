@@ -3,15 +3,15 @@
 typedef struct { u32 w0; u32 w1; } LoadCmd;
 void appendFrameSetupCommands(LoadCmd *);
 
-void func_8000BB2C(LoadCmd *gfx, s32 arg1, s32 arg2, s32 arg3) {
+/* Writes two RDP state commands into the display list, then appends the frame setup commands. */ void func_8000BB2C(LoadCmd *dlCursor, s32 unusedArg, s32 modeWord, s32 stateWord) {
     {
-        LoadCmd *_g = gfx++;
-        _g->w0 = 0xE1000000;
-        _g->w1 = arg3;
-        _g = gfx++;
-        _g->w0 = 0xDD0007FF;
-        _g->w1 = arg2;
+        LoadCmd *cmd = dlCursor++;
+        cmd->w0 = 0xE1000000;
+        cmd->w1 = stateWord;
+        cmd = dlCursor++;
+        cmd->w0 = 0xDD0007FF;
+        cmd->w1 = modeWord;
     }
-    appendFrameSetupCommands(gfx);
+    appendFrameSetupCommands(dlCursor);
 }
 

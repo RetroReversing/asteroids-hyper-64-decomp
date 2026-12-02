@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK applyScaledVelocity(void *);                      /* extern */
 M2C_UNK initDebrisMotion(void *);                      /* extern */
-M2C_UNK func_80033C64(void *);                      /* extern */
+M2C_UNK updateDebrisCountdown(void *);                      /* extern */
 M2C_UNK func_80048204(void *, M2C_UNK);             /* extern */
 M2C_UNK applyVelocity(void *);                      /* extern */
 M2C_UNK wrapActorAngles(void *);                      /* extern */
@@ -31,7 +31,7 @@ extern s32 sActorUpdateTag;
         initDebrisMotion(debris);
         break;
     case 1:
-        func_80033C64(debris);
+        updateDebrisCountdown(debris);
         break;
     }
     if (M2C_FIELD(debris, s32 *, 0x80) != 0) {

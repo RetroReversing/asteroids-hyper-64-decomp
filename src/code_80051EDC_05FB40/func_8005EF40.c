@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005EF40(void) {
+/* Returns nonzero when the RSP's SP_STATUS register reports DMA or I/O busy (mask 0x1C). */ s32 func_8005EF40(void) {
     return (*(volatile s32 *)0xA4040010 & 0x1C) != 0;
 }
 

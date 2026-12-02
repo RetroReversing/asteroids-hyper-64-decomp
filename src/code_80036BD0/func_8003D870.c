@@ -16,19 +16,19 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playSoundEffect(M2C_UNK);                     /* extern */
 s16 lookupSoundPageValue();                                /* extern */
-extern s32 D_80075FA0;
+extern s32 sOrbitSpriteActive;
 
-void func_8003D870(void *arg0) {
-    s16 temp_v0;
+/* Starts an entity in phase 2 from a looked-up sound value, sets its scale to 0x1800 on all axes, plays sound effect 0x28 and raises the global flag sOrbitSpriteActive. */ void func_8003D870(void *entity) {
+    s16 soundValue;
 
-    temp_v0 = lookupSoundPageValue(arg0);
-    M2C_FIELD(arg0, s16 *, 0x6A) = temp_v0;
-    M2C_FIELD(arg0, s32 *, 0x38) = (s32) (temp_v0 & 0xFFFF);
-    M2C_FIELD(arg0, s8 *, 0x78) = 2;
-    M2C_FIELD(arg0, s16 *, 0x10) = 0x1800;
-    M2C_FIELD(arg0, s16 *, 0xE) = 0x1800;
-    M2C_FIELD(arg0, s16 *, 0xC) = 0x1800;
+    soundValue = lookupSoundPageValue(entity);
+    M2C_FIELD(entity, s16 *, 0x6A) = soundValue;
+    M2C_FIELD(entity, s32 *, 0x38) = (s32) (soundValue & 0xFFFF);
+    M2C_FIELD(entity, s8 *, 0x78) = 2;
+    M2C_FIELD(entity, s16 *, 0x10) = 0x1800;
+    M2C_FIELD(entity, s16 *, 0xE) = 0x1800;
+    M2C_FIELD(entity, s16 *, 0xC) = 0x1800;
     playSoundEffect(0x28);
-    D_80075FA0 = 1;
+    sOrbitSpriteActive = 1;
 }
 

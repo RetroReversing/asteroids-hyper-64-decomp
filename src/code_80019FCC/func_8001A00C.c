@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 D_8006EA38;
 
-s32 func_8001A00C(void) {
+/* Returns the fifth asset slot word (D_8006EA38), filled at load time. */ s32 func_8001A00C(void) {
     return D_8006EA38;
 }
 

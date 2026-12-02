@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006D9F0(void) {
+/* Reads the audio interface status register (AI_STATUS, 0xA450000C). */ s32 func_8006D9F0(void) {
     return *(volatile s32 *)0xA450000C;
 }
 

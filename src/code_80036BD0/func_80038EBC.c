@@ -14,18 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80038EBC(void *arg0) {
-    s32 temp_v1;
+/* Advances the bounce phase at +0x34 by the step at +0x3C, reversing between 0 and 0x1B (7 steps of 4), and stores base (+0x3A) plus phase / 4 at +0x6A. */
+void func_80038EBC(void *actor) {
+    s32 phase;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x34) + M2C_FIELD(arg0, s32 *, 0x3C);
-    M2C_FIELD(arg0, s32 *, 0x34) = temp_v1;
-    if ((temp_v1 >> 2) >= 7) {
-        M2C_FIELD(arg0, s32 *, 0x3C) = -1;
-        M2C_FIELD(arg0, s32 *, 0x34) = 0x1B;
-    } else if (temp_v1 < 0) {
-        M2C_FIELD(arg0, s32 *, 0x3C) = 1;
-        M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    phase = M2C_FIELD(actor, s32 *, 0x34) + M2C_FIELD(actor, s32 *, 0x3C);
+    M2C_FIELD(actor, s32 *, 0x34) = phase;
+    if ((phase >> 2) >= 7) {
+        M2C_FIELD(actor, s32 *, 0x3C) = -1;
+        M2C_FIELD(actor, s32 *, 0x34) = 0x1B;
+    } else if (phase < 0) {
+        M2C_FIELD(actor, s32 *, 0x3C) = 1;
+        M2C_FIELD(actor, s32 *, 0x34) = 0;
     }
-    M2C_FIELD(arg0, s16 *, 0x6A) = (s16) (M2C_FIELD(arg0, u16 *, 0x3A) + ((s32) M2C_FIELD(arg0, s32 *, 0x34) >> 2));
+    M2C_FIELD(actor, s16 *, 0x6A) = (s16) (M2C_FIELD(actor, u16 *, 0x3A) + ((s32) M2C_FIELD(actor, s32 *, 0x34) >> 2));
 }
 

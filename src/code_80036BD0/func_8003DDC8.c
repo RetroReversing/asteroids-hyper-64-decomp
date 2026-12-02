@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 s32 drawSpriteObj();
 
-void func_8003DDC8(s32 arg0, s32 arg1) {
+/* Draws a sprite object by passing its second argument to drawSpriteObj; the first argument is unused. */ void func_8003DDC8(s32 arg0, s32 arg1) {
     drawSpriteObj(arg1);
 }
 

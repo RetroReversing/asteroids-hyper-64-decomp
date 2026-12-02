@@ -25,18 +25,18 @@ typedef s32 M2C_UNK32;
 s32 alLink();
 s32 alUnlink();
 
-void _collectPVoices(void *arg0) {
-    s32 var_s0;
-    void *var_s1;
+/* Moves every voice on the synth's pending list (offset 0x14) to the list at offset 4 by unlinking and relinking each one. */ void _collectPVoices(void *synth) {
+    s32 voice;
+    void *synthPtr;
 
-    var_s1 = arg0;
-    var_s0 = *(s32 *)((char *)var_s1 + 0x14);
-    if (var_s0 != 0) {
+    synthPtr = synth;
+    voice = *(s32 *)((char *)synthPtr + 0x14);
+    if (voice != 0) {
         do {
-            alUnlink(var_s0);
-            alLink(var_s0, var_s1 + 4);
-            var_s0 = *(s32 *)((char *)var_s1 + 0x14);
-        } while (var_s0 != 0);
+            alUnlink(voice);
+            alLink(voice, synthPtr + 4);
+            voice = *(s32 *)((char *)synthPtr + 0x14);
+        } while (voice != 0);
     }
 }
 

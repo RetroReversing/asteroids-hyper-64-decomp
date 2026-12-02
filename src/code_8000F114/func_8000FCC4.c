@@ -14,25 +14,25 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000FCC4(u16 *arg0, u32 arg1) {
-    char *var_a0;
-    s32 temp_v0;
-    u16 var_v1;
-    u32 var_a2;
+/* For each u16 in values, clears bit 0 and sets it again when the rest of the value is non-zero. */ void func_8000FCC4(u16 *values, u32 count) {
+    char *cursor;
+    s32 masked;
+    u16 flagged;
+    u32 i;
 
-    var_a0 = arg0;
-    var_a2 = 0;
-    if (arg1 != 0) {
+    cursor = values;
+    i = 0;
+    if (count != 0) {
         do {
-            temp_v0 = *(u16 *)var_a0 & ~1;
-            var_v1 = temp_v0;
-            if (temp_v0 != 0) {
-                var_v1 = temp_v0 | 1;
+            masked = *(u16 *)cursor & ~1;
+            flagged = masked;
+            if (masked != 0) {
+                flagged = masked | 1;
             }
-            *(u16 *)var_a0 = var_v1;
-            var_a2 += 1;
-            var_a0 += 2;
-        } while (var_a2 < arg1);
+            *(u16 *)cursor = flagged;
+            i += 1;
+            cursor += 2;
+        } while (i < count);
     }
 }
 

@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *sRunningThread;
+extern void *__osRunningThread;
 
-s32 func_800628C0(void *arg0) {
-    void *var_a0;
+/* Returns the priority field (+4) of the given thread, or of the running thread when NULL is passed. */ s32 func_800628C0(void *thread) {
+    void *targetThread;
 
-    var_a0 = arg0;
-    if (var_a0 == NULL) {
-        var_a0 = sRunningThread;
+    targetThread = thread;
+    if (targetThread == NULL) {
+        targetThread = __osRunningThread;
     }
-    return M2C_FIELD(var_a0, s32 *, 4);
+    return M2C_FIELD(targetThread, s32 *, 4);
 }
 

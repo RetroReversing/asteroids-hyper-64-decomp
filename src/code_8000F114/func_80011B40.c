@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80011B40(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 1) = 1;
-    M2C_FIELD(arg0, s8 *, 2) = 6;
-    M2C_FIELD(arg0, s8 *, 3) = 5;
-    M2C_FIELD(arg0, s8 *, 4) = 7;
-    M2C_FIELD(arg0, s8 *, 5) = 0xD;
-    M2C_FIELD(arg0, s8 *, 6) = 0xA;
-    M2C_FIELD(arg0, s8 *, 0) = 0;
-    M2C_FIELD(arg0, s8 *, 7) = 0xC;
+/* Fills an 8-byte default state block with the built-in values. */ void func_80011B40(void *block) {
+    M2C_FIELD(block, s8 *, 1) = 1;
+    M2C_FIELD(block, s8 *, 2) = 6;
+    M2C_FIELD(block, s8 *, 3) = 5;
+    M2C_FIELD(block, s8 *, 4) = 7;
+    M2C_FIELD(block, s8 *, 5) = 0xD;
+    M2C_FIELD(block, s8 *, 6) = 0xA;
+    M2C_FIELD(block, s8 *, 0) = 0;
+    M2C_FIELD(block, s8 *, 7) = 0xC;
 }
 

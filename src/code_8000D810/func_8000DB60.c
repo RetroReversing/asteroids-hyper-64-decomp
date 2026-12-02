@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK resetPoolUsage();                            /* extern */
-M2C_UNK func_80030140();                            /* extern */
+M2C_UNK drawMenuScreen();                            /* extern */
 
-void func_8000DB60(void) {
-    func_80030140();
+/* Draws the menu screen for this frame, then resets the object pool usage counters. */ void func_8000DB60(void) {
+    drawMenuScreen();
     resetPoolUsage();
 }
 

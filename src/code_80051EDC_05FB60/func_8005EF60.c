@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8005EF60(s32 arg0) {
-    *(volatile s32 *)0xA4040010 = arg0;
+/* Writes a value to the RSP status register (SP_STATUS at 0xA4040010), which controls the RSP run and halt bits. */ void func_8005EF60(s32 value) {
+    *(volatile s32 *)0xA4040010 = value;
 }
 

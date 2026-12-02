@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_8000FD00(u32); /* matched callee */
-void * func_8000FD34(u32); /* matched callee */
+void * getTextureEntry(u32); /* matched callee */
+void * getSlotEntry(u32); /* matched callee */
 M2C_UNK setRenderStateOnce(M2C_UNK);                     /* extern */
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #ifndef _SHIFTL
@@ -133,12 +133,12 @@ typedef struct {
     if (temp_a2 == 4) {
         assetId = D_80072194;
 block_10:
-        iconAsset = func_8000FD00(assetId);
+        iconAsset = getTextureEntry(assetId);
     }
     if (iconAsset != NULL) {
         setRenderStateOnce(0x200);
         gSPSetOtherMode(gDisplayListPtr++, 0xe3, 19, 1, 0);
-        temp_v0 = func_8000FD34((u32) (((Rec_func_80023000_var_fp *) iconAsset)->mF));
+        temp_v0 = getSlotEntry((u32) (((Rec_func_80023000_var_fp *) iconAsset)->mF));
         gSPSetOtherMode(gDisplayListPtr++, 0xe3, 14, 2, 0x8000);
         gDPSetTextureImage(gDisplayListPtr++, 0, 2, 1, (((Rec_func_80023000_temp_v0 *) temp_v0)->m4));
         gDPTileSync(gDisplayListPtr++);

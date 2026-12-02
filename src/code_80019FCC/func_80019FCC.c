@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 D_8006EA28;
 
-s32 func_80019FCC(void) {
+/* Returns the first asset slot word, which is filled at load time; the caller stores it in a game global. */ s32 func_80019FCC(void) {
     return D_8006EA28;
 }
 

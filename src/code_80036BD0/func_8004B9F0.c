@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK updateLevelTimer();                            /* extern */
 M2C_UNK updateFlashingEntity();                            /* extern */
 
-void func_8004B9F0(void *arg0) {
-    u8 temp_v1;
+/* Dispatches on the entity's state byte at +0x78: 0 runs the level timer, 1 runs the flashing entity update. */ void func_8004B9F0(void *entity) {
+    u8 state;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    state = M2C_FIELD(entity, u8 *, 0x78);
+    switch (state) {                              /* irregular */
     case 0:
         updateLevelTimer();
         return;

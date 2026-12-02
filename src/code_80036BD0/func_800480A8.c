@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800480A8(void) {
+/* Callback that always returns 0; called only through a function table. */ s32 func_800480A8(void) {
     return 0;
 }
 

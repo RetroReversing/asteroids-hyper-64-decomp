@@ -24,15 +24,15 @@ typedef struct Obj {
     /* 0x80 */ s32 id;
 } Obj;
 
-u8 func_80027DE8();
-u8 func_80027E24();
-u8 func_80027E34();
-u8 func_80027E44();
+u8 getPageStartValue();
+u8 getSessionFlag1();
+u8 getSessionFlag2();
+u8 getSessionFlag3();
 void spawnLinkedEntity();
 void updateBonusChain(void *);
 s32 updateSparkFade();
 s32 updateSpawnClearance();
-s32 func_8004F75C();
+s32 doNothingLinkedObjUpdate();
 extern s32 sParticleState;
 extern s32 D_8007FAB0;
 extern Obj *D_8007FAB4;
@@ -55,17 +55,17 @@ extern u8 D_8007FB04[];
 
     level = 0;
     if (obj->player == 0) {
-        level = func_80027DE8();
+        level = getPageStartValue();
     } else if (obj->player == 1) {
-        level = func_80027E24();
+        level = getSessionFlag1();
     } else if (obj->player == 2) {
-        level = func_80027E34();
+        level = getSessionFlag2();
     } else if (obj->player == 3) {
-        level = func_80027E44();
+        level = getSessionFlag3();
     }
     if (obj->count < D_8007FAE4[level] && obj->type == 0x63) {
         if (sParticleState == 2) {
-            func_8004F75C(obj);
+            doNothingLinkedObjUpdate(obj);
             return;
         }
     } else if (sParticleState == 2 && obj->type != 3) {
@@ -96,7 +96,7 @@ extern u8 D_8007FB04[];
     if (obj->type == 0x63) {
         gPlayerSpawnClear[obj->player] = 0;
         if (obj->count < D_8007FAE4[level]) {
-            func_8004F75C(obj);
+            doNothingLinkedObjUpdate(obj);
         } else if (obj->player == 0) {
             D_8007FAB0 = 0;
         } else if (obj->player == 1) {
@@ -128,7 +128,7 @@ extern u8 D_8007FB04[];
         gPlayerSpawnClear[obj->player] = 0;
         updateBonusChain(obj);
         if (obj->count < D_8007FAE4[level]) {
-            func_8004F75C(obj);
+            doNothingLinkedObjUpdate(obj);
         } else if (obj->player == 0) {
             D_8007FAB0 = 0;
         } else if (obj->player == 1) {

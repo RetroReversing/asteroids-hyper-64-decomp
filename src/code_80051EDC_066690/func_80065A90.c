@@ -16,9 +16,9 @@ typedef s32 M2C_UNK32;
 
 extern void *sSoundBankData;
 
-void *func_80065A90(void *arg0) {
-    if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 *, 0x10) < 0)) {
-        sSoundBankData = arg0;
+/* Makes bank the current sound bank if it is valid (non-null, flag at 0x10 negative), and returns the current bank. */ void *func_80065A90(void *bank) {
+    if ((bank != NULL) && (M2C_FIELD(bank, s32 *, 0x10) < 0)) {
+        sSoundBankData = bank;
     }
     return sSoundBankData;
 }

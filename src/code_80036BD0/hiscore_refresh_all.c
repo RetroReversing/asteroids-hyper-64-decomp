@@ -18,7 +18,7 @@ M2C_UNK loadCurrentSoundPage();                            /* extern */
 M2C_UNK queueSoundPageSounds();                            /* extern */
 M2C_UNK loadMeshList();                            /* extern */
 
-void hiscore_refresh_all(void) {
+/* Loads the page's assets: the mesh list, then queues and loads the current sound page. */ void hiscore_refresh_all(void) {
     loadMeshList();
     queueSoundPageSounds();
     loadCurrentSoundPage();

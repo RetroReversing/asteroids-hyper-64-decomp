@@ -6,7 +6,7 @@
 extern u16 viPostCountdown;
 extern u32 viRetraceCount, viLastCount;
 extern u64 viTotalCount;
-void *func_80063890(void);
+void *getViActiveContext(void);
 void vi_apply_context(void);
 u32 osGetCount(void);
 void __osTimerInterrupt(void);
@@ -23,7 +23,7 @@ void viMgrMain(void *arg0) {
     void *q;
 
     ctx = arg0;
-    viPostCountdown = F(func_80063890(), u16, 2);
+    viPostCountdown = F(getViActiveContext(), u16, 2);
     if (!viPostCountdown) {
         viPostCountdown = 1;
     }
@@ -35,7 +35,7 @@ void viMgrMain(void *arg0) {
         case 13:
             vi_apply_context();
             if (--viPostCountdown == 0) {
-                ctx = func_80063890();
+                ctx = getViActiveContext();
                 if (F(ctx, s32, 16)) {
                     osSendMesg(F(ctx, s32, 16), F(ctx, s32, 20), 0);
                 }

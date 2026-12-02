@@ -6,7 +6,7 @@ s32 playSoundEffect();
 s32 stopSoundEffect();
 void *allocEntity();
 s32 releaseEntity();
-s32 func_80052C20();
+s32 doNothingCallbackAZ();
 extern u32 sBombTimer;
 extern s32 D_80075F60;
 extern s32 playerScores;
@@ -53,7 +53,7 @@ void updateTimedBomb(void *bomb) {
         (*__repair_phase_storage.pointer) = 0;
         stopSoundEffect(0x48);
         D_80075F60 = 0;
-        func_80052C20(3);
+        doNothingCallbackAZ(3);
         releaseEntity(bomb);
         playerScores += 0x7D0;
         return;

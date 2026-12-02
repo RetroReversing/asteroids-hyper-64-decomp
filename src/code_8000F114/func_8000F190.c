@@ -26,10 +26,10 @@ typedef struct {
 } TexPalette;
 
 extern u32 sTextureEntryCount;
-extern s32 D_8006E034;
-extern u32 D_8006E038;
+extern s32 sTextureCacheValid;
+extern u32 sCachedTextureIndex;
 extern TexInfo sTextureEntries[];
-extern TexPalette D_800FF8E0[];
+extern TexPalette sTexturePalettes[];
 
 #define _SHIFTL(v, s, w) ((unsigned int) (((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -103,13 +103,13 @@ extern TexPalette D_800FF8E0[];
     gDPSetTileSize(pkt, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); \
 }
 
-Gfx *func_8000F190(Gfx *gfx, u32 index) {
+/* Appends the RDP commands that load texture index (LUT and tile setup for 4/8/16-bit depths) to gfx and returns the advanced display list pointer; skips a repeat of the last loaded texture. */ Gfx *func_8000F190(Gfx *gfx, u32 index) {
     TexInfo *tex;
     s32 palette;
     s32 masks = 0;
     s32 maskt = 0;
 
-    if (index >= sTextureEntryCount || (D_8006E034 != 0 && D_8006E038 == index)) {
+    if (index >= sTextureEntryCount || (sTextureCacheValid != 0 && sCachedTextureIndex == index)) {
         return gfx;
     }
     tex = &sTextureEntries[index];
@@ -134,18 +134,18 @@ Gfx *func_8000F190(Gfx *gfx, u32 index) {
     }
     if (tex->depth == 4) {
         gDPSetTextureLUT(gfx++, 2 << 14);
-        gDPLoadTLUT_pal16(gfx++, 0, D_800FF8E0[palette].colors);
+        gDPLoadTLUT_pal16(gfx++, 0, sTexturePalettes[palette].colors);
         gDPLoadTextureBlock_4b(gfx++, tex->image, 2, tex->width, tex->height, 0, 0, 0, masks, maskt, 0, 0);
     } else if (tex->depth == 8) {
         gDPSetTextureLUT(gfx++, 2 << 14);
-        gDPLoadTLUT_pal256(gfx++, D_800FF8E0[palette].colors);
+        gDPLoadTLUT_pal256(gfx++, sTexturePalettes[palette].colors);
         gDPLoadTextureBlock(gfx++, tex->image, 2, 1, 2, 1, 1, 1, tex->width, tex->height, 0, 0, 0, masks, maskt, 0, 0);
     } else if (tex->depth == 16) {
         gDPSetTextureLUT(gfx++, 0);
         gDPLoadTextureBlock(gfx++, tex->image, 0, 2, 2, 0, 0, 2, tex->width, tex->height, 0, 2, 2, 0, 0, 0, 0);
     }
-    D_8006E034 = 1;
-    D_8006E038 = index;
+    sTextureCacheValid = 1;
+    sCachedTextureIndex = index;
     return gfx;
 }
 

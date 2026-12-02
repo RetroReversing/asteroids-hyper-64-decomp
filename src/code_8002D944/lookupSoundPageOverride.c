@@ -3,14 +3,14 @@
 typedef struct { s32 key; u16 value; } Entry32B8C;
 extern Entry32B8C sSoundPageOverrideEntries[];
 
-u16 lookupSoundPageOverride(void *arg0) {
-    u16 i;
+/* Looks up the override value for the actor's key at offset 0x80 in sSoundPageOverrideEntries; returns 0 if not found within the first 6 entries. */ u16 lookupSoundPageOverride(void *actor) {
+    u16 index;
 
-    for (i = 0; sSoundPageOverrideEntries[i].key != *(s32 *)((u8 *)arg0 + 0x80); i++) {
-        if (sSoundPageOverrideEntries[i].key == 0x2710 || i >= 6) {
+    for (index = 0; sSoundPageOverrideEntries[index].key != *(s32 *)((u8 *)actor + 0x80); index++) {
+        if (sSoundPageOverrideEntries[index].key == 0x2710 || index >= 6) {
             return 0;
         }
     }
-    return sSoundPageOverrideEntries[i].value;
+    return sSoundPageOverrideEntries[index].value;
 }
 

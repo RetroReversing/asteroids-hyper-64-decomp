@@ -21,7 +21,7 @@ s32 func_80031390(void *, void *, void *, void *);
 s16 buildModelTriangles(void *, void *, void *, void *, s32);
 s32 checkGroupCollision(void *, void *);
 u32 fixedSqrt(s32);
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern s16 D_80075FAA;
 extern s32 D_80075FDC;
 extern s32 D_8007693C;
@@ -58,13 +58,13 @@ Actor *checkPlayerHit(Actor *actor) {
         return NULL;
     }
     radius = (u32) (sTypeSizeTable[actor->model] * actor->scale) >> 12;
-    if (D_8006DF60 != 0 && actor->type == 0x67) {
+    if (sSlotLocked != 0 && actor->type == 0x67) {
         radius = 0x3C;
     }
     func_80031390(actor, &D_80075FDC, &sModelHandles, &D_8007855C);
     D_80075FAA = buildModelTriangles(actor, &D_80075FDC, &D_8007693C, &sModelHandles, 0);
     playerRadius = (u32) (sTypeSizeTable[player->model] * player->scale) >> 12;
-    if (D_8006DF60 != 0 && player->type == 0xC8) {
+    if (sSlotLocked != 0 && player->type == 0xC8) {
         playerRadius = 0x96;
     }
     dx = actor->x - player->x;
@@ -72,7 +72,7 @@ Actor *checkPlayerHit(Actor *actor) {
     dy = actor->y - player->y;
     dy *= dy;
     if (fixedSqrt(((u32) dx >> 12) + ((u32) dy >> 12)) < radius + playerRadius) {
-        if ((D_8006DF60 != 0 && player->type == 0xC8) || (checkGroupCollision(actor, player) & 0xFF)) {
+        if ((sSlotLocked != 0 && player->type == 0xC8) || (checkGroupCollision(actor, player) & 0xFF)) {
             player->target = actor;
             state = actor->angle;
             result = player;

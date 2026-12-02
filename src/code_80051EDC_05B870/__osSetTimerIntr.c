@@ -7,20 +7,20 @@ typedef struct OSTimer_s OSTimer;
 extern u32 osDisableInt(void);
 extern void osRestoreInt(u32);
 extern u32 osGetCount(void);
-extern void func_8005ADE0(u32);
+extern void __osSetCompare(u32);
 extern u32 D_800FADB0;
 
 /* Schedules the next timer interrupt: the compare value is the current count plus tim.
  * Interrupts are masked while the compare register is written. */
-void __osSetTimerIntr(OSTime tim)
+/* Schedules the next timer interrupt: the compare value is the current count plus the interval, written with interrupts masked. */ void __osSetTimerIntr(OSTime interval)
 {
-    OSTime newCompare;
-    u32 savedMask;
+    OSTime nextCompare;
+    u32 intMask;
 
-    savedMask = osDisableInt();
+    intMask = osDisableInt();
     D_800FADB0 = osGetCount();
-    newCompare = D_800FADB0 + tim;
-    func_8005ADE0(newCompare);
-    osRestoreInt(savedMask);
+    nextCompare = D_800FADB0 + interval;
+    __osSetCompare(nextCompare);
+    osRestoreInt(intMask);
 }
 

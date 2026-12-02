@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8004853C(void) {
+/* Entity update for kind 1027 that does nothing; the pool dispatcher calls it for that kind. */ void func_8004853C(void) {
 
 }
 

@@ -3,5 +3,5 @@
 /* identical to func_8008B3B0 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80036C70 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80094580 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-int func_8006A090(char *arg0, int arg1, int arg2) { char *q = *(char **)(arg0 + 0x1C); if (arg1 == 2) { int n = *(int *)(arg0 + 0x14); *(int *)(arg0 + 0x14) = n + 1; ((int *)q)[n] = arg2; } return 0; }
+/* Filter param handler for the main bus: AL_FILTER_ADD_SOURCE appends a source to the sources array. */ int func_8006A090(char *mainBus, int paramID, int source) { char *sources = *(char **)(mainBus + 0x1C); if (paramID == 2) { int sourceCount = *(int *)(mainBus + 0x14); *(int *)(mainBus + 0x14) = sourceCount + 1; ((int *)sources)[sourceCount] = source; } return 0; }
 

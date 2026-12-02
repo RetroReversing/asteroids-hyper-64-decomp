@@ -20,30 +20,30 @@ extern f32 m2c_fbits;
 
 extern char sParticlePool[];
 
-s32 *func_800494E0(void) {
-    u8 *var_a0;
-    s32 var_v1;
+/* Finds the first free slot in the 500-entry particle pool, sets the three bytes at +0x14 to 0x80, and returns it (NULL if the pool is full). */ /* Finds the first free slot in the 500-entry particle pool, sets its three colour bytes to 0x80, and returns it (NULL if the pool is full). */ s32 *func_800494E0(void) {
+    u8 *particle;
+    s32 remaining;
 
-    var_a0 = sParticlePool;
-    var_v1 = 0x1F4;
-    if (var_a0 != NULL) {
+    particle = sParticlePool;
+    remaining = 0x1F4;
+    if (particle != NULL) {
 loop_1:
-    if (M2C_FIELD(var_a0, s32 *, 0x18) != 0) {
-        var_v1 -= 1;
-        var_a0 += 0x1C;
-        if (var_v1 != 0) {
+    if (M2C_FIELD(particle, s32 *, 0x18) != 0) {
+        remaining -= 1;
+        particle += 0x1C;
+        if (remaining != 0) {
             goto loop_1;
         }
     }
-        if (var_v1 != 0) {
+        if (remaining != 0) {
             goto set;
         }
     }
     return NULL;
 set:
-    M2C_FIELD(var_a0, u8 *, 0x14) = 0x80;
-    M2C_FIELD(var_a0, u8 *, 0x15) = 0x80;
-    M2C_FIELD(var_a0, u8 *, 0x16) = 0x80;
-    return var_a0;
+    M2C_FIELD(particle, u8 *, 0x14) = 0x80;
+    M2C_FIELD(particle, u8 *, 0x15) = 0x80;
+    M2C_FIELD(particle, u8 *, 0x16) = 0x80;
+    return particle;
 }
 

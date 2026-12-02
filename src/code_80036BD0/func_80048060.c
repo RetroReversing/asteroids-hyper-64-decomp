@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK absS32();                            /* extern */
 
-void func_80048060(void) {
+/* Thin wrapper that calls absS32; takes no arguments and returns nothing. */ void func_80048060(void) {
     absS32();
 }
 

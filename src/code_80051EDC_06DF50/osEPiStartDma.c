@@ -17,12 +17,12 @@ typedef s32 M2C_UNK32;
 s32 osJamMesg(s32, void *, M2C_UNK);                /* extern */
 s32 osPiGetCmdQueue();                              /* extern */
 s32 osSendMesg(s32, void *, M2C_UNK);               /* extern */
-extern s32 D_800822A0;
+extern s32 sPiMgrInitialized;
 
 /* Starts a PI DMA transfer by filling in the I/O message and queuing it, jamming it to the front when its priority is high; returns -1 if the PI is not initialised. */ s32 osEPiStartDma(s32 devAddr, void *ioMesg, s32 direction) {
     s32 result;
 
-    if (D_800822A0 == 0) {
+    if (sPiMgrInitialized == 0) {
         return -1;
     }
     M2C_FIELD(ioMesg, s32 *, 0x14) = devAddr;

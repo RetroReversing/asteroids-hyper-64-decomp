@@ -4,7 +4,6 @@
 /* identical to func_8007D550 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80095FB0 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in setVoiceParamByOwner in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,18 +17,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-typedef struct E8D72C {
+typedef struct AudioVoice {
     u8 pad0[0x44];
-    s32 f44;
+    s32 owner;
     u8 pad48[0x56];
-    s16 f9E;
+    s16 volume;
     u8 padA0[0x13C - 0xA0];
-} E8D72C;
+} AudioVoice;
 extern s32 gAudioVoiceCount;
-extern E8D72C *gAudioVoices;
+extern AudioVoice *gAudioVoices;
 
-/* Sets the parameter on every voice channel owned by owner and returns how many channels matched; owner 0 matches nothing. */ s32 func_80065800(s32 owner, s16 value) {
-    E8D72C *channel;
+/* Sets the volume on every audio voice owned by owner and returns how many voices matched; owner 0 matches nothing. */
+s32 func_80065800(s32 owner, s16 volume) {
+    AudioVoice *voice;
     s32 index;
     s32 matchCount;
 
@@ -38,10 +38,10 @@ extern E8D72C *gAudioVoices;
     }
     index = 0;
     matchCount = 0;
-    channel = gAudioVoices;
-    for (; index < gAudioVoiceCount; index++, channel++) {
-        if (channel->f44 == owner) {
-            channel->f9E = value;
+    voice = gAudioVoices;
+    for (; index < gAudioVoiceCount; index++, voice++) {
+        if (voice->owner == owner) {
+            voice->volume = volume;
             matchCount++;
         }
     }

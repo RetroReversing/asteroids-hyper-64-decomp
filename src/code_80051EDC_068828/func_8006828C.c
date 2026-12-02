@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8006828C(void *arg0, u8 *arg1) {
-    M2C_FIELD(arg0, s8 *, 0xBD) = (s8) ((u8) *arg1 >> 1);
-    return arg1 + 1;
+/* Reads one byte from the stream, stores it shifted right by one in obj's 0xBD field, and returns the next stream position. */ void *func_8006828C(void *obj, u8 *stream) {
+    M2C_FIELD(obj, s8 *, 0xBD) = (s8) ((u8) *stream >> 1);
+    return stream + 1;
 }
 

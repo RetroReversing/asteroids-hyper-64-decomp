@@ -24,8 +24,8 @@ typedef struct Voice {
 void initEdgeParticlePosition(Voice *);
 void spawnLevelObjects(void);
 Voice *allocEntity(void);
-void func_80058E20(s32);
-extern s32 D_8006DF60;
+void setRngSeed(s32);
+extern s32 sSlotLocked;
 extern u32 D_8006DF64;
 extern s32 D_800728A4;
 extern u32 D_80075E10;
@@ -37,9 +37,9 @@ extern s32 sLevelIndex;
     Voice *voice;
     u16 voiceIndex;
 
-    func_80058E20(sLevelIndex + 1);
+    setRngSeed(sLevelIndex + 1);
     D_80075E24 = 0;
-    if (D_8006DF60 != 0) {
+    if (sSlotLocked != 0) {
         D_8006DF64 = 4;
         for (voiceIndex = 0; voiceIndex < D_8006DF64; voiceIndex++) {
             voice = allocEntity();

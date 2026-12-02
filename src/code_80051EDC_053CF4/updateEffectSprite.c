@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 void releaseEntity();
 s32 stopControllerRumble();
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern char sSpriteSlotUsed[];
 extern char sSpriteScreenPos[];
 typedef struct { u16 x, y, z; } P3;
@@ -50,7 +50,7 @@ typedef struct { u16 x, y, z; } P3;
     sprite = M2C_FIELD(effect, s32 **, 0x48);
     M2C_FIELD(effect, s32 *, 0x1C) += 0x28;
     if (sprite != NULL) {
-        if ((M2C_FIELD(effect, s32 *, 0x3C) == 0) || (D_8006DF60 != 0)) {
+        if ((M2C_FIELD(effect, s32 *, 0x3C) == 0) || (sSlotLocked != 0)) {
             newPos = M2C_FIELD(sprite, u16 *, 0x10) + 0x80;
             M2C_FIELD(sprite, u16 *, 0x10) = newPos;
             M2C_FIELD(sprite, u16 *, 0xE) = newPos;
@@ -58,7 +58,7 @@ typedef struct { u16 x, y, z; } P3;
             temp_v1 = M2C_FIELD(effect, s32 **, 0x48);
             M2C_FIELD(temp_v1, s32 *, 0x1C) += 0x80;
             temp_v1_2 = M2C_FIELD(effect, s32 **, 0x48);
-            if (((s16) M2C_FIELD(temp_v1_2, u16 *, 0xC) >= 0x1401) || (D_8006DF60 != 0)) {
+            if (((s16) M2C_FIELD(temp_v1_2, u16 *, 0xC) >= 0x1401) || (sSlotLocked != 0)) {
                 M2C_FIELD(temp_v1_2, s32 *, 0x1C) = 0;
                 temp_v1_3 = M2C_FIELD(effect, s32 **, 0x48);
                 M2C_FIELD(temp_v1_3, u16 *, 0x10) = 0x1400U;

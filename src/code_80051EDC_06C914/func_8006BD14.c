@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006BD14(s32 *arg0, s32 arg1, s32 arg2) {
-    if (arg1 == 1) {
-        *arg0 = arg2;
+/* Stores value into *param only when mode is 1; always returns 0. */ s32 func_8006BD14(s32 *param, s32 mode, s32 value) {
+    if (mode == 1) {
+        *param = value;
     }
     return 0;
 }

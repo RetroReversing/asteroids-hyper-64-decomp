@@ -6,7 +6,7 @@ extern s32 sAssetLoadAddr;
 extern s32 sModelSlotCount;
 extern s32 D_8006F678;
 
-void func_8001A3D4(void) {
+/* Resets the model slot count and D_8006F678, then sets the asset load address to its default. */ void func_8001A3D4(void) {
     sModelSlotCount = 0;
     D_8006F678 = 0;
     sAssetLoadAddr = D_8006DE90;

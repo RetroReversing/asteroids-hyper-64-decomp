@@ -4,6 +4,6 @@
 f64 approxAtan2(f64, f64); /* matched callee */
 extern f64 D_80008DB0;
 
-void func_80059140(f64 arg0) {
-    approxAtan2(arg0, D_80008DB0);
+/* Approximates atan(x) by calling approxAtan2(x, 1.0). */ void func_80059140(f64 x) {
+    approxAtan2(x, D_80008DB0);
 }

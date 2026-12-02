@@ -24,9 +24,9 @@ extern s32 D_8007FC90;
 extern s32 sFireCooldownActive;
 extern s32 sAltEntryCooldownActive;
 extern s32 sEntryCooldownActive;
-extern s32 D_8007FCA8;
+extern s32 sAltEntryCooldown;
 extern s32 sAltCooldownActive;
-extern s32 D_8007FCB4;
+extern s32 sThirdEntryCooldown;
 extern s32 sCooldownActive;
 
 /* Spins the entity, sets its colour to 70, copies its slot coordinates, and releases it once the slot's cooldown flag clears. */ void updateSlotSpinner(void *entity) {
@@ -57,11 +57,11 @@ extern s32 sCooldownActive;
             goto block_19;
         }
         if (slotIndex == 2) {
-            cooldownFlag = D_8007FCA8;
+            cooldownFlag = sAltEntryCooldown;
             goto block_19;
         }
         if (slotIndex == 3) {
-            cooldownFlag = D_8007FCB4;
+            cooldownFlag = sThirdEntryCooldown;
             goto block_19;
         }
     } else {

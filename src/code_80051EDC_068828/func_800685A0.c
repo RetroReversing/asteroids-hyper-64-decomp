@@ -7,14 +7,14 @@
 extern s32 D_800FD8B0;
 void playSynFx();
 
-/* Sequence command: reads a preset index byte from the stream and applies that delay FX preset when D_800FD8B0 is 1. Returns the advanced cursor. */ u8 *func_800685A0(s32 ignored, u8 *cursor) {
+/* Sequence command: reads a delay FX preset index from the stream and plays it when the global flag is 1; returns the advanced stream pointer. */ /* Sequence command: reads a preset index byte from the stream and applies that delay FX preset when D_800FD8B0 is 1. Returns the advanced cursor. */ u8 *func_800685A0(s32 unusedArg, u8 *stream) {
     u8 presetIndex;
 
-    presetIndex = *cursor++;
+    presetIndex = *stream++;
     if (D_800FD8B0 == 1) {
         playSynFx(presetIndex);
     }
-    return cursor;
+    return stream;
 }
 
 

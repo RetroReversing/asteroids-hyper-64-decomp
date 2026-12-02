@@ -16,7 +16,7 @@ extern u8 D_800FAE60;
 extern s32 D_80082280;
 extern PifRam D_800FAEA0;
 void waitForPiAccess(void);
-void func_8005B590(void);
+void sendContQueueSignal(void);
 u8 __osContAddressCrc(u16);
 s32 osSiRawStartDma(s32, void *);
 s32 osRecvMesg(void *, void *, s32);
@@ -76,6 +76,6 @@ s32 __osContRamRead(void *mq, s32 channel, u16 address, u8 *buffer) {
             ret = 1;
         }
     } while (ret == 4 && retry-- >= 0);
-    func_8005B590();
+    sendContQueueSignal();
     return ret;
 }

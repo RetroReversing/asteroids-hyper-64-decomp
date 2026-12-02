@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 s32 osPfsRepairId(M2C_UNK *);                       /* extern */
 extern M2C_UNK sPfsPaks;
 
-s32 func_80014DD8(void) {
+/* Returns 1 if repairing the controller pak ID failed (osPfsRepairId returned an error), otherwise 0. */ s32 func_80014DD8(void) {
     return osPfsRepairId(&sPfsPaks) != 0;
 }
 

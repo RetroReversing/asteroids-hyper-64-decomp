@@ -2,7 +2,7 @@
 #line 1 "func.c"
 s32 loadModelAssetByName();
 s32 getModelRadius();
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern s32 sSoundVolumes;
 extern s32 sModelHandles[];
 extern s32 sTypeSizeTable[];
@@ -10,7 +10,7 @@ extern s32 sTypeSizeTable[];
 /* Loads the named model into the next slot and records its handle and radius; if the load is disabled, the slot is left empty. */ void func_800480C8(void *modelName) {
     s32 modelHandle;
 
-    if (D_8006DF60 != 0) {
+    if (sSlotLocked != 0) {
         sModelHandles[sSoundVolumes] = 0;
         sTypeSizeTable[sSoundVolumes] = 0;
         sSoundVolumes++;

@@ -16,12 +16,12 @@ typedef s32 M2C_UNK32;
 
 extern s32 D_8006DFA0;
 extern s32 D_8006DFA4;
-extern s32 D_80072814;
+extern s32 sSavedSetupValue;
 
-s32 func_80027DA8(void) {
+/* Returns the difficulty level from sSavedSetupValue, but 1 while either of the two flags D_8006DFA0 or D_8006DFA4 is set. */ s32 func_80027DA8(void) {
     if ((D_8006DFA4 != 0) || (D_8006DFA0 != 0)) {
         return 1;
     }
-    return D_80072814;
+    return sSavedSetupValue;
 }
 

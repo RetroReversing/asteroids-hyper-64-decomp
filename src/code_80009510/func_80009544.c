@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 s32 getCop0Status();                                /* extern */
 M2C_UNK setCop0Status(s32);                         /* extern */
 
-void func_80009544(s32 arg0) {
-    setCop0Status(getCop0Status() | arg0);
+/* Re-enables interrupts by OR-ing the saved status bits back into the COP0 Status register. */ void func_80009544(s32 statusBits) {
+    setCop0Status(getCop0Status() | statusBits);
 }
 

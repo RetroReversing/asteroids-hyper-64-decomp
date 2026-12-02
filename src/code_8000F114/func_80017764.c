@@ -2,14 +2,14 @@
 #line 1 "func.c"
 extern s32 sStateCounter;
 extern u8 sEntryFlags[];
-extern u8 D_8006EA08;
-extern s32 D_80075D70;
+extern u8 sEntryIndex;
+extern s32 sEntryBlocked;
 
-s32 func_80017764(void) {
+/* Returns 1 when the state counter is at least 2, the current entry's flag is set, and the entry is not blocked; otherwise 0. */ s32 func_80017764(void) {
     if (sStateCounter < 2) {
         return 0;
     }
-    if (sEntryFlags[D_8006EA08] != 0 && D_80075D70 == 0) {
+    if (sEntryFlags[sEntryIndex] != 0 && sEntryBlocked == 0) {
         return 1;
     }
     return 0;

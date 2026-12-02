@@ -14,7 +14,7 @@ extern Vol46590 sSoundVolumes;
 void queueSound(s32);
 void queueSoundPage(void);
 void queueSoundPageOverride(void);
-void func_80046330(void);
+void queueSoundPageEntries(void);
 void queueTwoPlayerSoundPage(void);
 
 /* Queues the sounds for the current sound page: the two-player table when sTwoPlayerMode is set, otherwise the one-player table, followed by the page sounds and overrides. */ void func_80046590(void) {
@@ -64,7 +64,7 @@ void queueTwoPlayerSoundPage(void);
     }
     queueSoundPageOverride();
     if (sTwoPlayerMode == 0) {
-        func_80046330();
+        queueSoundPageEntries();
     } else {
         queueTwoPlayerSoundPage();
     }

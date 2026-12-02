@@ -1,10 +1,5 @@
 #include "decompdecomp_sync_0c0071d933ba70e1d293.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_800AD61C in ALL STAR TENNIS '99 (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in func_8007D4F8 in Army Men Sarge (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in func_80065ECC in DESTRUCT DERBY (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in func_80095F58 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in countVoiceChannels in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,8 +17,9 @@ typedef s32 M2C_UNK32;
 extern s32 gAudioVoiceCount;
 extern u8 *gAudioVoices;
 
-/* Counts the voice channels whose +0x44 field equals soundId; returns 0 for soundId 0. */ s32 func_800657A8(s32 soundId) {
-    u8 *channel;
+/* Counts the audio voices whose sound id (+0x44; voices are 316 bytes apart) equals soundId; returns 0 for soundId 0. */
+s32 func_800657A8(s32 soundId) {
+    u8 *voice;
     s32 count;
     s32 i;
 
@@ -31,13 +27,13 @@ extern u8 *gAudioVoices;
         return 0;
     }
     i = 0;
-    channel = gAudioVoices;
+    voice = gAudioVoices;
     count = 0;
     for (; i < gAudioVoiceCount; i++) {
-        if (*(s32 *)(channel + 68) == soundId) {
+        if (*(s32 *)(voice + 68) == soundId) {
             count++;
         }
-        channel += 316;
+        voice += 316;
     }
     return count;
 }

@@ -17,15 +17,15 @@ typedef s32 M2C_UNK32;
 M2C_UNK applyVelocity();                            /* extern */
 M2C_UNK releaseEntity(void *);                      /* extern */
 
-void func_8003D2C4(void *arg0) {
-    u8 temp_v0;
+/* Moves the child entity, counts its fade timer down by 4 (mirrored to +0x71), and releases it once the timer drops below 0x10. */ void func_8003D2C4(void *entity) {
+    u8 fadeTimer;
 
     applyVelocity();
-    temp_v0 = M2C_FIELD(arg0, u8 *, 0x72) - 4;
-    M2C_FIELD(arg0, u8 *, 0x72) = temp_v0;
-    M2C_FIELD(arg0, u8 *, 0x71) = temp_v0;
-    if ((u32) (temp_v0 & 0xFF) < 0x10U) {
-        releaseEntity(arg0);
+    fadeTimer = M2C_FIELD(entity, u8 *, 0x72) - 4;
+    M2C_FIELD(entity, u8 *, 0x72) = fadeTimer;
+    M2C_FIELD(entity, u8 *, 0x71) = fadeTimer;
+    if ((u32) (fadeTimer & 0xFF) < 0x10U) {
+        releaseEntity(entity);
     }
 }
 

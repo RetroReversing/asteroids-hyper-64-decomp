@@ -9,7 +9,7 @@ extern s32 D_8006DF50;
 extern s32 D_8006DF54;
 extern s32 D_8006DF58;
 extern s32 D_8006DF5C;
-extern s32 D_8007282C;
+extern s32 sMenuScreen;
 extern s32 D_8007288C;
 extern s32 D_800728A0;
 extern char D_800738F8[];
@@ -26,7 +26,7 @@ extern s32 sStateCounter;
 /* Advances each player's button-sequence progress for cheat codes; a wrong press resets that player's progress. */
 void func_800327D0(u8 player) {
     if (sStateCounter != 0) {
-        if (player == 1 && D_8007282C == 0) {
+        if (player == 1 && sMenuScreen == 0) {
             if (**D_800F21B0 & D_80075DB0[D_80075DC4]) {
                 D_80075DC4++;
                 if (D_80075DC4 == 10) {
@@ -41,7 +41,7 @@ void func_800327D0(u8 player) {
                 D_80075DC4 = 0;
             }
         }
-        if (player == 2 && D_8007282C == 0) {
+        if (player == 2 && sMenuScreen == 0) {
             if (**D_800F21B0 & D_80075DC8[D_80075DDC]) {
                 D_80075DDC++;
                 if (D_80075DDC == 10) {

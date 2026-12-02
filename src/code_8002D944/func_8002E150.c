@@ -11,20 +11,20 @@ typedef struct { u32 w0; u32 w1; } GfxCmd;
 
 extern Rgb3 D_800038E4;
 extern IconSet D_80004278;
-extern s32 D_8007282C;
+extern s32 sMenuScreen;
 extern u8 D_80072818;
 extern u8 D_800729B4[][4];
 extern GfxCmd *gDisplayListPtr;
-void func_80022BD4(s32, s32, s32, f32, Rgb3 *, s32);
+void drawFontStringSheet0(s32, s32, s32, f32, Rgb3 *, s32);
 
 /* Draws the icon-and-meter panel when the panel state is 3: four tinted icons, then four bars filled to the stored values; ends with a pipe sync. */ /* Draws the icon-and-meter panel when the panel state is 3: four tinted icons, then four bars filled to the stored values; ends by returning to cycle mode. */ void func_8002E150(void) {
     Rgb3 iconTint = D_800038E4;
     IconSet iconIds = D_80004278;
     u16 i;
 
-    if (D_8007282C == 3) {
+    if (sMenuScreen == 3) {
         for (i = 0; i < 4; i++) {
-            func_80022BD4(iconIds.id[i], 0x3C, i * 25 + 0x5A, 1.0f, &iconTint, 0);
+            drawFontStringSheet0(iconIds.id[i], 0x3C, i * 25 + 0x5A, 1.0f, &iconTint, 0);
         }
         CMD(gDisplayListPtr++, 0xE3000A01, 0);
         CMD(gDisplayListPtr++, 0xFCFFFFFF, 0xFFFDF6FB);

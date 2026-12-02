@@ -18,12 +18,12 @@ typedef s32 M2C_UNK32;
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern s32 sPiAccessQueueReady;
-extern M2C_UNK D_800FC3E0;
-extern M2C_UNK D_800FC3F0;
+extern M2C_UNK sPiAccessMsgBuf;
+extern M2C_UNK sPiAccessQueue;
 
-void func_800628E0(void) {
+/* Marks the PI access queue ready and creates it with one slot, posting a token so the first PI access can proceed. */ void func_800628E0(void) {
     sPiAccessQueueReady = 1;
-    osCreateMesgQueue(&D_800FC3F0, &D_800FC3E0, 1);
-    osSendMesg(&D_800FC3F0, 0, 0);
+    osCreateMesgQueue(&sPiAccessQueue, &sPiAccessMsgBuf, 1);
+    osSendMesg(&sPiAccessQueue, 0, 0);
 }
 

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s16 lookupSoundPageOverride();
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 
 typedef struct { unsigned char pad[56]; int value; } __repair_field_38;
 /* Initialises a fade sound entity: clears its motion fields, looks up its sound page override, sets its colour to white, and uses that override as its starting y. */ /* Initialises a fade sound entity: clears its motion fields, looks up its sound page override, sets its colour to white, and places it at that page. */ void func_8004E600(void *entity) {
@@ -39,7 +39,7 @@ typedef struct { unsigned char pad[56]; int value; } __repair_field_38;
     M2C_FIELD(entity, s16 *, 0x10) = 0;
     M2C_FIELD(entity, s16 *, 0xE) = 0;
     M2C_FIELD(entity, s16 *, 0xC) = 0;
-    if (D_8006DF60 != 0) {
+    if (sSlotLocked != 0) {
         M2C_FIELD(entity, s8 *, 0x86) = 0;
     }
 }

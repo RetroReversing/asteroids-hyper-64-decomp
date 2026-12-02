@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_0c0071d933ba70e1d293.h"
 #line 1 "func.c"
-s32 func_80045398();
+s32 returnZeroStub();
 s32 loadModelSlot();
 s32 strCompare();
 s32 sprintf();
@@ -31,7 +31,7 @@ extern s32 sSoundPage;
         while (1) {
             if (fileIndex < fileCount) {
             sprintf(fileName, D_80005E78, setName, fileIndex);
-            func_80045398(D_80005E84, fileName);
+            returnZeroStub(D_80005E84, fileName);
             loadModelSlot(fileName, 0);
                 fileIndex++;
             } else break;
@@ -41,7 +41,7 @@ extern s32 sSoundPage;
         while (1) {
             if (fileIndex < fileCount) {
             sprintf(fileName, D_80005E78, setName, fileIndex);
-            func_80045398(D_80005E84, fileName);
+            returnZeroStub(D_80005E84, fileName);
             loadModelSlot(fileName, 0);
                 fileIndex++;
             } else break;

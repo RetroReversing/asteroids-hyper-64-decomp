@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80011F78(void) {
+/* Empty callback; does nothing. Used as a no-op function-pointer slot. */ void func_80011F78(void) {
 
 }
 

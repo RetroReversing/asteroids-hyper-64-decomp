@@ -599,9 +599,10 @@
       "name": "code_8000D810/func_8000E15C",
       "target_path": "build/asm/nonmatchings/code_8000D810/func_8000E15C.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_8000D810/func_8000E15C.c"
+      },
+      "base_path": "build/src/code_8000D810/func_8000E15C.o"
     },
     {
       "name": "code_8000F114/func_8000F114",
@@ -1991,9 +1992,10 @@
       "name": "code_8000F114/func_8001894C",
       "target_path": "build/asm/nonmatchings/code_8000F114/func_8001894C.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_8000F114/func_8001894C.c"
+      },
+      "base_path": "build/src/code_8000F114/func_8001894C.o"
     },
     {
       "name": "code_80019FCC/func_80019FCC",
@@ -2371,9 +2373,10 @@
       "name": "code_800214C4/func_80021BD0",
       "target_path": "build/asm/nonmatchings/code_800214C4/func_80021BD0.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_800214C4/func_80021BD0.c"
+      },
+      "base_path": "build/src/code_800214C4/func_80021BD0.o"
     },
     {
       "name": "code_800214C4/func_80022304",
@@ -2387,9 +2390,10 @@
       "name": "code_800214C4/func_80022310",
       "target_path": "build/asm/nonmatchings/code_800214C4/func_80022310.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_800214C4/func_80022310.c"
+      },
+      "base_path": "build/src/code_800214C4/func_80022310.o"
     },
     {
       "name": "code_800214C4/drawFontString",
@@ -5562,9 +5566,10 @@
       "name": "code_80036BD0/func_800453E8",
       "target_path": "build/asm/nonmatchings/code_80036BD0/func_800453E8.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80036BD0/func_800453E8.c"
+      },
+      "base_path": "build/src/code_80036BD0/func_800453E8.o"
     },
     {
       "name": "code_80036BD0/queueSound",

@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK musRelocateBank();                            /* extern */
-extern s32 D_800FD8AC;
+extern s32 sPendingEntry;
 
-void func_80065A54(s32 arg0) {
+/* Relocates the music bank, then records it as the active bank if none is set yet. */ void func_80065A54(s32 bank) {
     musRelocateBank();
-    if (D_800FD8AC == 0) {
-        D_800FD8AC = arg0;
+    if (sPendingEntry == 0) {
+        sPendingEntry = bank;
     }
 }
 

@@ -15,18 +15,18 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK requestSlotLoad(M2C_UNK);                     /* extern */
-M2C_UNK func_80013168();                            /* extern */
+M2C_UNK unloadSlotAssets();                            /* extern */
 M2C_UNK playSoundEffect(M2C_UNK);                     /* extern */
 M2C_UNK stopSoundEffect(M2C_UNK);                     /* extern */
-M2C_UNK func_8001D9BC();                            /* extern */
+M2C_UNK setLevelUpdateFlag();                            /* extern */
 M2C_UNK func_8001D9CC(s32, M2C_UNK);                /* extern */
 s32 func_800214D0();
 M2C_UNK drawLeaderBanner(s8 *);                        /* extern */
 M2C_UNK drawWeaponLabel(s8 *);                        /* extern */
 M2C_UNK func_80023D88();                            /* extern */
-M2C_UNK func_80024724();                            /* extern */
+M2C_UNK drawScoreAndStatusHud();                            /* extern */
 M2C_UNK drawParticles();                            /* extern */
-M2C_UNK func_80037708();                            /* extern */
+M2C_UNK doNothingFrameHook();                            /* extern */
 M2C_UNK updateSoundEntities(s32);                         /* extern */
 M2C_UNK updateEntityPool(s32);                         /* extern */
 typedef struct {
@@ -43,7 +43,7 @@ M2C_UNK func_80058E20(M2C_UNK);                     /* extern */
 typedef struct { s8 r, g, b; } HudColor;
 extern HudColor D_80007704;
 extern s32 D_8006DF38;
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern s32 D_8006DFA0;
 extern s32 D_80072804;
 extern s32 D_80072808;
@@ -51,11 +51,11 @@ extern s32 D_8007280C;
 extern s32 D_80075E20;
 extern s8 D_80075E24;
 extern s32 D_80075F60;
-extern s32 D_80075FA0;
+extern s32 sOrbitSpriteActive;
 extern s32 sSoundPage;
 extern s32 D_80078DC4;
 extern s32 D_80078DC8;
-extern s32 D_80078DD0;
+extern s32 sEntityUpdatesPaused;
 extern u8 sEnemyCounts[];
 extern s32 sParticleState;
 extern s16 D_80078EA0;
@@ -109,17 +109,17 @@ extern s32 D_8007FC8C;
             D_8007FA30 = 0;
             D_80075E24 = 0;
             sLevelIndex++;
-            if (D_80075FA0 != 0) {
+            if (sOrbitSpriteActive != 0) {
                 stopSoundEffect(0x28);
                 playSoundEffect(0xF);
-                D_80075FA0 = 0;
+                sOrbitSpriteActive = 0;
             }
             D_8007FC88 = 0;
             D_8007FC8C = 0;
             if (sSoundPage == 1 && sLevelIndex == 0xF && sTwoPlayerMode == 0) {
                 spawned = allocEntity();
                 if (spawned != NULL) {
-                    func_80013168();
+                    unloadSlotAssets();
                     requestSlotLoad(0xE);
                     spawned->type = 0x1C2;
                     D_80075F60 = 1;
@@ -127,7 +127,7 @@ extern s32 D_8007FC8C;
             } else if (sSoundPage == 6 && sLevelIndex == 0xF && sTwoPlayerMode == 0) {
                 spawned = allocEntity();
                 if (spawned != NULL) {
-                    func_80013168();
+                    unloadSlotAssets();
                     requestSlotLoad(0xF);
                     spawned->type = 0x1A2;
                     D_80075F60 = 1;
@@ -135,7 +135,7 @@ extern s32 D_8007FC8C;
             } else if (sSoundPage == 4 && sLevelIndex == 0xF && sTwoPlayerMode == 0) {
                 spawned = allocEntity();
                 if (spawned != NULL) {
-                    func_80013168();
+                    unloadSlotAssets();
                     requestSlotLoad(0xE);
                     spawned->type = 0x1A2;
                     D_80075F60 = 1;
@@ -207,9 +207,9 @@ extern s32 D_8007FC8C;
         if (sParticleState == 1) {
             D_80078EA4++;
         }
-        if (D_80078DD0 == 0) {
+        if (sEntityUpdatesPaused == 0) {
             updateEntityPool(arg0);
-            if (D_8006DF60 != 0) {
+            if (sSlotLocked != 0) {
                 updateEntityPool(arg0);
             }
         }
@@ -218,19 +218,19 @@ extern s32 D_8007FC8C;
             sParticleState = 1;
             D_8006DF38 = 1;
             if (wasBusy == 0) {
-                func_80013168();
+                unloadSlotAssets();
             }
             return;
         }
-        if (D_80078DD0 == 0) {
+        if (sEntityUpdatesPaused == 0) {
             collectParticleDrawList();
         }
     }
-    func_8001D9BC();
-    func_80037708();
+    setLevelUpdateFlag();
+    doNothingFrameHook();
     updateSoundEntities(arg0);
     drawParticles();
-    func_80024724();
+    drawScoreAndStatusHud();
     color = D_80007704;
     drawWeaponLabel(&color);
     if (D_8007F8F4 != 0 && sLevelState != 0) {

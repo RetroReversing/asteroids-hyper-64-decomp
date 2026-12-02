@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80068940();                            /* extern */
+M2C_UNK clearAudioWord();                            /* extern */
 extern s32 D_800835A0;
 
-void alClose(void) {
+/* Closes the audio system: if it was initialised, runs the teardown in clearAudioWord and clears the handle. */ void alClose(void) {
     if (D_800835A0 != 0) {
-        func_80068940();
+        clearAudioWord();
         D_800835A0 = 0;
     }
 }

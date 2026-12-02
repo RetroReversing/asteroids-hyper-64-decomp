@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initSoundPageObject();                            /* extern */
 M2C_UNK updateSlotSpinner();                            /* extern */
 
-void func_8004E97C(void *arg0) {
-    u8 temp_v1;
+/* Dispatches on the entity's state byte at +0x78: state 0 initialises the sound page object, state 1 runs the slot spinner update. */ void func_8004E97C(void *entity) {
+    u8 state;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    state = M2C_FIELD(entity, u8 *, 0x78);
+    switch (state) {                              /* irregular */
     case 0:
         initSoundPageObject();
         return;

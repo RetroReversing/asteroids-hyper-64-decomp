@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 extern M2C_UNK playerScores;
 extern s32 sLevelIndex;
 
-void func_80046D30(void) {
+/* Clears the two stored player scores and resets the current level index to 0. */ void func_80046D30(void) {
     M2C_FIELD(&playerScores, s32 *, 0) = 0;
     M2C_FIELD(&playerScores, s32 *, 4) = 0;
     sLevelIndex = 0;

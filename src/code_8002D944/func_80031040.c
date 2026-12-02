@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80031040(void) {
+/* Empty hook called by updateLevelTransition when sEntryBlocked is set; intentionally does nothing. */ void func_80031040(void) {
 
 }
 

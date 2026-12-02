@@ -16,23 +16,23 @@ typedef s32 M2C_UNK32;
 
 s32 startRumbleThread();
 extern s32 D_800F9040;
-extern s32 D_800F9050;
+extern s32 sRumbleCmdState;
 
-void func_80010A50(void) {
-    char *var_a0;
-    char *var_v1;
-    u32 var_s0;
+/* Starts the rumble thread, then clears the per-pad rumble flags and command state for all four controller slots. */ void func_80010A50(void) {
+    char *flagPtr;
+    char *cmdStatePtr;
+    u32 slot;
 
-    var_s0 = 0;
+    slot = 0;
     startRumbleThread();
-    var_a0 = &D_800F9040;
-    var_v1 = &D_800F9050;
+    flagPtr = &D_800F9040;
+    cmdStatePtr = &sRumbleCmdState;
     do {
-        *(s32 *)var_v1 = 0;
-        *(s32 *)var_a0 = 0;
-        var_a0 += 4;
-        var_s0 += 1;
-        var_v1 += 4;
-    } while (var_s0 < 4U);
+        *(s32 *)cmdStatePtr = 0;
+        *(s32 *)flagPtr = 0;
+        flagPtr += 4;
+        slot += 1;
+        cmdStatePtr += 4;
+    } while (slot < 4U);
 }
 

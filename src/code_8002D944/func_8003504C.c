@@ -17,16 +17,16 @@ typedef s32 M2C_UNK32;
 M2C_UNK spawnDebrisSpark(void *);                      /* extern */
 M2C_UNK applyVelocity();                            /* extern */
 
-void func_8003504C(void *arg0) {
+/* Moves a spark piece, spawns its trail, and when its x position passes the limit, resets its position and scale and moves it to phase 1. */ void func_8003504C(void *spark) {
     applyVelocity();
-    spawnDebrisSpark(arg0);
-    if (M2C_FIELD(arg0, s16 *, 0) >= 0x55F1) {
-        M2C_FIELD(arg0, s16 *, 0x10) = 0xCCC;
-        M2C_FIELD(arg0, s16 *, 0xE) = 0xCCC;
-        M2C_FIELD(arg0, s16 *, 0xC) = 0xCCC;
-        M2C_FIELD(arg0, s16 *, 0) = -0x4E20;
-        M2C_FIELD(arg0, s16 *, 2) = -0x4E20;
-        M2C_FIELD(arg0, s8 *, 0x78) = 1;
+    spawnDebrisSpark(spark);
+    if (M2C_FIELD(spark, s16 *, 0) >= 0x55F1) {
+        M2C_FIELD(spark, s16 *, 0x10) = 0xCCC;
+        M2C_FIELD(spark, s16 *, 0xE) = 0xCCC;
+        M2C_FIELD(spark, s16 *, 0xC) = 0xCCC;
+        M2C_FIELD(spark, s16 *, 0) = -0x4E20;
+        M2C_FIELD(spark, s16 *, 2) = -0x4E20;
+        M2C_FIELD(spark, s8 *, 0x78) = 1;
     }
 }
 

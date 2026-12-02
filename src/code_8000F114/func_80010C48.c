@@ -4,7 +4,7 @@ extern s32 D_8006DFA0;
 extern s32 sRumbleDuration[];
 extern s32 sRumbleElapsed[];
 extern u8 sRumbleReady[];
-extern s32 D_800F9050[];
+extern s32 sRumbleCmdState[];
 void queueRumbleCommand(s32, s32, s32);
 
 /* Counts one frame for a controller slot's rumble. When the slot's rumble is active and its
@@ -13,7 +13,7 @@ void func_80010C48(s32 slot) {
     s32 elapsed;
 
     if (sRumbleReady[slot] != 0 && D_8006DFA0 == 0) {
-        if (D_800F9050[slot] == 1) {
+        if (sRumbleCmdState[slot] == 1) {
             elapsed = sRumbleElapsed[slot] + 1;
             sRumbleElapsed[slot] = elapsed;
             if (elapsed >= sRumbleDuration[slot]) {

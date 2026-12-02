@@ -14,29 +14,29 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80058D80(u8 *arg0, u8 *arg1, s32 arg2) {
-    u8 temp_v0;
-    s32 temp_v1;
-    s32 var_a2;
-    u8 *var_a0;
-    u8 *var_a1;
-    s32 temp_a3;
+/* Compares up to maxLen bytes of two strings, returning the first byte difference or 0 if they match up to the terminator. */ s32 func_80058D80(u8 *str1, u8 *str2, s32 maxLen) {
+    u8 c2;
+    s32 c1;
+    s32 remaining;
+    u8 *p1;
+    u8 *p2;
+    s32 raw1;
 
-    var_a0 = arg0;
-    var_a1 = arg1;
-    var_a2 = arg2;
+    p1 = str1;
+    p2 = str2;
+    remaining = maxLen;
     for (;;) {
-        var_a2 -= 1;
-        if (var_a2 != -1) {
-            temp_a3 = *var_a0;
-            var_a0 += 1;
-            temp_v1 = temp_a3 & 0xFF;
-            temp_v0 = *var_a1 & 0xFF;
-            var_a1 += 1;
-            if (temp_v1 != temp_v0) {
-                return temp_v1 - temp_v0;
+        remaining -= 1;
+        if (remaining != -1) {
+            raw1 = *p1;
+            p1 += 1;
+            c1 = raw1 & 0xFF;
+            c2 = *p2 & 0xFF;
+            p2 += 1;
+            if (c1 != c2) {
+                return c1 - c2;
             }
-            if (temp_a3 == 0) {
+            if (raw1 == 0) {
                 /* Duplicate return node #6. Try simplifying control flow for better match */
                 return 0;
             }

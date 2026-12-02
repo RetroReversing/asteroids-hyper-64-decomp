@@ -10,9 +10,9 @@ typedef struct {
     s32 marks[1];
 } HeapState80011E68;
 
-extern HeapState80011E68 D_800F9068;
+extern HeapState80011E68 gHeapStack;
 
-void func_80011E68(void) {
-    D_800F9068.marks[D_800F9068.depth++] = D_800F9068.top;
+/* Pushes the current heap top onto the gHeapStack mark stack so a later pop can free back to it. */ void func_80011E68(void) {
+    gHeapStack.marks[gHeapStack.depth++] = gHeapStack.top;
 }
 

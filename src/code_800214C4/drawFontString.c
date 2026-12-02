@@ -5,10 +5,10 @@ typedef struct { char pad0[4]; void *tlut; } PalFD34;
 typedef struct { char pad0[0xF]; u8 pal; void *image; } SheetFD00;
 typedef struct { s16 s; s16 t; } Glyph;
 
-SheetFD00 *func_8000FD00(u32);
-PalFD34 *func_8000FD34(u32);
+SheetFD00 *getTextureEntry(u32);
+PalFD34 *getSlotEntry(u32);
 void setRenderStateOnce(s32);
-s32 func_80058D60();
+s32 stringLength();
 extern Gfx *gDisplayListPtr;
 extern s32 sRenderStateMask;
 extern Glyph *D_80071FE0[];
@@ -57,18 +57,18 @@ extern u32 D_80072174;
     u8 *cursor;
 
     if (centerText != 0) {
-        w = func_80058D60() * 18;
+        w = stringLength() * 18;
         w /= 2;
         {
             s32 t = w / 2 + 0x97;
             xPos = t - w;
         }
     }
-    fontSheet = func_8000FD00(sheetSel == 0 ? D_80072170 : D_80072174);
+    fontSheet = getTextureEntry(sheetSel == 0 ? D_80072170 : D_80072174);
     if (fontSheet != NULL) {
         setRenderStateOnce(0x200);
         gDPSetTexturePersp(gDisplayListPtr++, 0);
-        pal = func_8000FD34(fontSheet->pal);
+        pal = getSlotEntry(fontSheet->pal);
         gDPSetTextureLUT(gDisplayListPtr++, 0x8000);
         gDPLoadTLUT_pal256(gDisplayListPtr++, pal->tlut);
         cursor = text;

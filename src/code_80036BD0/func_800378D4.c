@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initFlashSpark();                            /* extern */
 M2C_UNK updateFadeOutEntity();                            /* extern */
 
-void func_800378D4(void *arg0) {
-    u8 temp_v1;
+/* Runs the per-frame update for an effect entity, chosen by its type byte at +0x78. */ void func_800378D4(void *entity) {
+    u8 effectType;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    effectType = M2C_FIELD(entity, u8 *, 0x78);
+    switch (effectType) {                              /* irregular */
     case 0:
         initFlashSpark();
         return;

@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #endif
 
 s32 playSoundEffect(s16); /* matched callee */
-void func_80033C64(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0x76) != 0) {
-        if (M2C_FIELD(arg0, s16 *, 0x64) == 0) {
+/* Counts down a debris piece's flash timer; when triggered, plays the sound and restarts the 15-frame timer. */ void func_80033C64(void *debris) {
+    if (M2C_FIELD(debris, u8 *, 0x76) != 0) {
+        if (M2C_FIELD(debris, s16 *, 0x64) == 0) {
             playSoundEffect(0x57);
-            M2C_FIELD(arg0, s16 *, 0x64) = 0xF;
+            M2C_FIELD(debris, s16 *, 0x64) = 0xF;
         }
-        M2C_FIELD(arg0, u8 *, 0x76) = 0U;
+        M2C_FIELD(debris, u8 *, 0x76) = 0U;
     }
-    if (M2C_FIELD(arg0, s16 *, 0x64) > 0) {
-        M2C_FIELD(arg0, s16 *, 0x64) = (s16) ((u16) M2C_FIELD(arg0, s16 *, 0x64) - 1);
+    if (M2C_FIELD(debris, s16 *, 0x64) > 0) {
+        M2C_FIELD(debris, s16 *, 0x64) = (s16) ((u16) M2C_FIELD(debris, s16 *, 0x64) - 1);
     }
 }

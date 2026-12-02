@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800F9068;
+extern M2C_UNK gHeapStack;
 
-s32 func_80011F4C(void) {
-    M2C_UNK *__base_D_800F9068;
-    __base_D_800F9068 = &D_800F9068;
-    M2C_FIELD(__base_D_800F9068, s8 *, 0xC) = 1;
-    return M2C_FIELD(__base_D_800F9068, s32 *, 0);
+/* Sets the flag byte at offset 0xC of the heap stack record and returns the s32 stored at offset 0. */ s32 func_80011F4C(void) {
+    M2C_UNK *heapStack;
+    heapStack = &gHeapStack;
+    M2C_FIELD(heapStack, s8 *, 0xC) = 1;
+    return M2C_FIELD(heapStack, s32 *, 0);
 }

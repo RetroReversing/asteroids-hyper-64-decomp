@@ -6,9 +6,9 @@ typedef struct { u32 unk0; u32 unk4; u32 unk8; u8 unkC; u8 unkD; } AssetSlot;
 extern void dmaRomToRam(s32, s32, s32);
 extern void MusPtrBankInitialize();
 extern void relocateSoundBank(s32);
-extern void func_80065CCC(s32, s32);
-extern AssetTable D_80000AB0;
-extern AssetTable D_80000FC8;
+extern void setRecordWordAt10(s32, s32);
+extern AssetTable sBankCtlRomTable;
+extern AssetTable sBankTblRomTable;
 extern u32 sAudioHeapEnd;
 extern u32 gAudioHeapTop;
 extern AssetSlot sSoundSlots[];
@@ -113,10 +113,10 @@ extern u8 D_B03C5338[];
 extern u8 D_B03C71D8[];
 extern u8 D_B03C81E0[];
 
-void func_8001212C(void) {
-    AssetTable sp10 = D_80000AB0;
-    AssetTable sp528 = D_80000FC8;
-    u32 var_s4;
+/* DMAs each sound slot's bank ctl and tbl data from ROM into the audio heap, initializes the banks, then relocates and links them. */ void func_8001212C(void) {
+    AssetTable ctlRomTable = sBankCtlRomTable;
+    AssetTable tblRomTable = sBankTblRomTable;
+    u32 heapPos;
     u32 size;
     u32 i;
 
@@ -127,17 +127,17 @@ void func_8001212C(void) {
         sSoundSlots[i].unkC = 0;
         sSoundSlots[i].unkD = 0;
     }
-    var_s4 = sAudioHeapEnd;
+    heapPos = sAudioHeapEnd;
     for (i = 0; i < 163; i++) {
-        if (sp10.e[i].romStart != 0) {
-            sSoundSlots[i].unk0 = ((var_s4 + 0xF) >> 4 << 4);
-            size = (sp10.e[i].size + 0xF) >> 4 << 4;
-            dmaRomToRam(sp10.e[i].romStart, sSoundSlots[i].unk0, size);
-            var_s4 += size;
-            sSoundSlots[i].unk4 = ((var_s4 + 0xF) >> 4 << 4);
-            size = (sp528.e[i].size + 0xF) >> 4 << 4;
-            dmaRomToRam(sp528.e[i].romStart, sSoundSlots[i].unk4, size);
-            var_s4 += size;
+        if (ctlRomTable.e[i].romStart != 0) {
+            sSoundSlots[i].unk0 = ((heapPos + 0xF) >> 4 << 4);
+            size = (ctlRomTable.e[i].size + 0xF) >> 4 << 4;
+            dmaRomToRam(ctlRomTable.e[i].romStart, sSoundSlots[i].unk0, size);
+            heapPos += size;
+            sSoundSlots[i].unk4 = ((heapPos + 0xF) >> 4 << 4);
+            size = (tblRomTable.e[i].size + 0xF) >> 4 << 4;
+            dmaRomToRam(tblRomTable.e[i].romStart, sSoundSlots[i].unk4, size);
+            heapPos += size;
         }
     }
     sSoundSlots[4].unkC = 1;
@@ -170,7 +170,7 @@ void func_8001212C(void) {
     sSoundSlots[160].unkC = 1;
     sSoundSlots[161].unkC = 1;
     sSoundSlots[162].unkC = 1;
-    gAudioHeapTop = var_s4;
+    gAudioHeapTop = heapPos;
     MusPtrBankInitialize(sSoundSlots[1].unk0, D_B02DF7B0);
     MusPtrBankInitialize(sSoundSlots[2].unk0, D_B02E0A88);
     MusPtrBankInitialize(sSoundSlots[4].unk0, D_B02E4CB0);
@@ -279,7 +279,7 @@ void func_8001212C(void) {
     }
     for (i = 0; i < 163; i++) {
         if (sSoundSlots[i].unk0 != 0) {
-            func_80065CCC(sSoundSlots[i].unk4, sSoundSlots[i].unk0);
+            setRecordWordAt10(sSoundSlots[i].unk4, sSoundSlots[i].unk0);
         }
     }
 }

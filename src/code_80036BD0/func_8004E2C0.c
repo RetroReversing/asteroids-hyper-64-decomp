@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initPulseObject();                            /* extern */
 M2C_UNK updatePulseObject();                            /* extern */
 
-void func_8004E2C0(void *arg0) {
-    u8 temp_v1;
+/* Dispatches on the object's state byte at +0x78: 0 initialises the pulse object, 1 updates it. */ void func_8004E2C0(void *object) {
+    u8 state;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    state = M2C_FIELD(object, u8 *, 0x78);
+    switch (state) {                              /* irregular */
     case 0:
         initPulseObject();
         return;

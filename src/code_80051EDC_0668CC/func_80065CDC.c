@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 audioDriver;
 
-void func_80065CDC(s32 arg0) {
-    audioDriver = arg0;
+/* Stores the audio driver handle. */ void func_80065CDC(s32 driver) {
+    audioDriver = driver;
 }
 

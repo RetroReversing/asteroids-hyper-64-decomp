@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 s32 heapAlloc(M2C_UNK, M2C_UNK);                /* extern */
 extern s32 sEntityPool;
 
-void func_8003DD60(void) {
-    s32 *__base_D_80075FC0;
-    __base_D_80075FC0 = &sEntityPool;
-    if ((*__base_D_80075FC0) == 0) {
-        (*__base_D_80075FC0) = heapAlloc(0x3520, 6);
+/* Allocates the entity pool (0x3520 bytes, 64-byte aligned) from the heap the first time it is called. */ void func_8003DD60(void) {
+    s32 *pool;
+    pool = &sEntityPool;
+    if ((*pool) == 0) {
+        (*pool) = heapAlloc(0x3520, 6);
     }
 }
 

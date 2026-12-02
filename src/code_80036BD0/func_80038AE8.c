@@ -16,27 +16,27 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_8007FA90;
 
-void func_80038AE8(void *arg0) {
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 var_a1;
-    s8 var_v0;
+/* Advances the emitter's frame counter, picks its current animation slot (frame / 4 mod 16), and sets its three intensity bytes from a global level. */ void func_80038AE8(void *emitter) {
+    s32 nextFrame;
+    s32 frameDiv4;
+    s32 frameDiv4Biased;
+    s8 intensity;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x38) + 1;
-    temp_v1 = temp_v0 >> 2;
-    var_a1 = temp_v1;
-    M2C_FIELD(arg0, s32 *, 0x38) = temp_v0;
-    if (temp_v1 < 0) {
-        var_a1 = temp_v1 + 0xF;
+    nextFrame = M2C_FIELD(emitter, s32 *, 0x38) + 1;
+    frameDiv4 = nextFrame >> 2;
+    frameDiv4Biased = frameDiv4;
+    M2C_FIELD(emitter, s32 *, 0x38) = nextFrame;
+    if (frameDiv4 < 0) {
+        frameDiv4Biased = frameDiv4 + 0xF;
     }
-    M2C_FIELD(arg0, s8 *, 0x77) = (s8) (temp_v1 - ((var_a1 >> 4) * 0x10));
+    M2C_FIELD(emitter, s8 *, 0x77) = (s8) (frameDiv4 - ((frameDiv4Biased >> 4) * 0x10));
     if (M2C_FIELD(&D_8007FA90, s32 *, 0) < 0xC0) {
-        var_v0 = ~M2C_FIELD(&D_8007FA90, u8 *, 3);
+        intensity = ~M2C_FIELD(&D_8007FA90, u8 *, 3);
     } else {
-        var_v0 = 0x40;
+        intensity = 0x40;
     }
-    M2C_FIELD(arg0, s8 *, 0x73) = var_v0;
-    M2C_FIELD(arg0, s8 *, 0x72) = var_v0;
-    M2C_FIELD(arg0, s8 *, 0x71) = var_v0;
+    M2C_FIELD(emitter, s8 *, 0x73) = intensity;
+    M2C_FIELD(emitter, s8 *, 0x72) = intensity;
+    M2C_FIELD(emitter, s8 *, 0x71) = intensity;
 }
 

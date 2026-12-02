@@ -5,7 +5,7 @@ extern u8 sEnemyCounts[];
 void playSoundEffect(s32);
 void *allocEntity(void);
 s32 nextRandom(void);
-void func_80052C20(s32);
+void doNothingCallbackAZ(s32);
 void releaseEntity(void *);
 typedef struct {
     u16 x;
@@ -63,7 +63,7 @@ void updatePulsingTarget(Obj36F08 *obj) {
                     sEnemyCounts[2]++;
                 }
             }
-            func_80052C20(3);
+            doNothingCallbackAZ(3);
             releaseEntity(obj);
         } else {
             playSoundEffect(0x7E);

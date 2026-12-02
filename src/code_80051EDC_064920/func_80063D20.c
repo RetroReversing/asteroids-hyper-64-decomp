@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK rsp_set_pc_if_halted(M2C_UNK);                     /* extern */
+M2C_UNK rspSetPcIfHalted(M2C_UNK);                     /* extern */
 
-void func_80063D20(void) {
-    rsp_set_pc_if_halted(0);
+/* Resets the RSP program counter to the start of IMEM (0) if the RSP is halted. */ void func_80063D20(void) {
+    rspSetPcIfHalted(0);
 }
 

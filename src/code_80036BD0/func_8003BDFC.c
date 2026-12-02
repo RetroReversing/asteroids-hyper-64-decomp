@@ -16,13 +16,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK applyVelocity();                            /* extern */
 
-void func_8003BDFC(void *arg0) {
+/* Moves a falling spark by its velocity and applies gravity; when its vertical position at +4 goes negative it lands and switches to state 2. */ void func_8003BDFC(void *spark) {
     applyVelocity();
-    if (M2C_FIELD(arg0, s16 *, 4) < 0) {
-        M2C_FIELD(arg0, s16 *, 4) = 0;
-        M2C_FIELD(arg0, s8 *, 0x78) = 2;
+    if (M2C_FIELD(spark, s16 *, 4) < 0) {
+        M2C_FIELD(spark, s16 *, 4) = 0;
+        M2C_FIELD(spark, s8 *, 0x78) = 2;
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0x28) = (s32) (M2C_FIELD(arg0, s32 *, 0x28) - 0x2800);
+    M2C_FIELD(spark, s32 *, 0x28) = (s32) (M2C_FIELD(spark, s32 *, 0x28) - 0x2800);
 }
 

@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800682F0(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x84) = 0;
-    return arg1;
+/* Clears the word at obj+0x84 and returns the value argument unchanged. */ s32 func_800682F0(void *obj, s32 value) {
+    M2C_FIELD(obj, s32 *, 0x84) = 0;
+    return value;
 }
 

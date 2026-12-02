@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 gFirstSoundBank;
 
-s32 func_80065CC0(void) {
+/* Returns the first sound bank used by the audio driver. */ s32 func_80065CC0(void) {
     return gFirstSoundBank;
 }
 

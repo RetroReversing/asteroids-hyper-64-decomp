@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006825C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s8 *, 0xD2) = 1;
-    return arg1;
+/* Sets obj's flag byte at +0xD2 to 1, then returns value unchanged. Called through a table. */ /* Sets obj's flag byte at +0xD2 to 1, then returns value unchanged. Called through a table. */ s32 func_8006825C(void *obj, s32 value) {
+    M2C_FIELD(obj, s8 *, 0xD2) = 1;
+    return value;
 }
 

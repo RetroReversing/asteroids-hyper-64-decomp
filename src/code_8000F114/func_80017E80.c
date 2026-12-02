@@ -2,18 +2,18 @@
 #line 1 "func.c"
 extern s32 sStateCounter;
 extern u8 sThirdEntryFlags[];
-extern u8 D_8006EA1E;
-extern s32 D_8007FCBC;
+extern u8 sThirdEntryCurrent;
+extern s32 sPendingEntryLatch;
 
-s32 func_80017E80(void) {
+/* Returns 1 if a pending entry latch was set (clearing it), or if the current third-entry flag is set; returns 0 before the state counter reaches 4 (clearing the latch then too). */ s32 func_80017E80(void) {
     if (sStateCounter < 4) {
-        D_8007FCBC = 0;
+        sPendingEntryLatch = 0;
         return 0;
     }
-    if (D_8007FCBC != 0) {
-        D_8007FCBC = 0;
+    if (sPendingEntryLatch != 0) {
+        sPendingEntryLatch = 0;
         return 1;
     }
-    return sThirdEntryFlags[D_8006EA1E] != 0;
+    return sThirdEntryFlags[sThirdEntryCurrent] != 0;
 }
 

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800682FC(s32 arg0, s32 arg1) {
-    return arg1 + 1;
+/* Ignores its first argument and returns the second plus 1; used as a table callback. */ s32 func_800682FC(s32 unused, s32 value) {
+    return value + 1;
 }
 

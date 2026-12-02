@@ -21,7 +21,7 @@ extern u8 D_800FAE60;
 extern s32 osRecvMesg(OSMesgQueue *, OSMesg *, s32);
 extern s32 osSiRawStartDma(s32, void *);
 void waitForPiAccess(void);
-void func_8005B590(void);
+void sendContQueueSignal(void);
 static OSPifRam __MotorDataBuf[4] __attribute__((aligned(8)));
 
 /* Runs one rumble-pak command on the channel's 32-byte block. flag is the fill byte:
@@ -63,7 +63,7 @@ static OSPifRam __MotorDataBuf[4] __attribute__((aligned(8)));
         }
     }
 
-    func_8005B590();
+    sendContQueueSignal();
 
     return result;
 }

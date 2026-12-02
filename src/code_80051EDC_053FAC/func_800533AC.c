@@ -25,10 +25,10 @@ typedef struct Ent {
 } Ent;
 
 void queueRumbleCommand(u8, s32, s32);
-u8 func_80027DE8(void);
-u8 func_80027E24(void);
-u8 func_80027E34(void);
-u8 func_80027E44(void);
+u8 getPageStartValue(void);
+u8 getSessionFlag1(void);
+u8 getSessionFlag2(void);
+u8 getSessionFlag3(void);
 Ent *allocEntity(void);
 extern u16 D_8007FC34[];
 
@@ -49,13 +49,13 @@ extern u16 D_8007FC34[];
         newChild->sx = newChild->sy = newChild->sz = 0x400;
         self->state = 2;
         if (self->slot == 0) {
-            variant = func_80027DE8();
+            variant = getPageStartValue();
         } else if (self->slot == 1) {
-            variant = func_80027E24();
+            variant = getSessionFlag1();
         } else if (self->slot == 2) {
-            variant = func_80027E34();
+            variant = getSessionFlag2();
         } else if (self->slot == 3) {
-            variant = func_80027E44();
+            variant = getSessionFlag3();
         }
         if (variant == 2) {
             newChild->alt = 1;

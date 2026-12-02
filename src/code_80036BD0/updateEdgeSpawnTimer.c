@@ -23,7 +23,7 @@ void setRandomHeadingVelocity(void *); /* matched callee */
 void * allocEntity(void); /* matched callee */
 s32 nextRandom(void); /* matched callee */
 M2C_UNK respawnOnOpenEdge(void *);                      /* extern */
-extern s32 D_8006DF60[];
+extern s32 sSlotLocked[];
 extern u32 D_80075E20;
 
 typedef struct E {
@@ -64,7 +64,7 @@ extern M2C_UNK8 sEnemyCounts[];
         spawner->f68++;
         return;
     }
-    if (D_8006DF60[0] != 0 || (((u8 *) sEnemyCounts)[0] <= spawner->f7C && ((u8 *) sEnemyCounts)[1] <= spawner->f7D && ((u8 *) sEnemyCounts)[2] <= spawner->f7E && spawner->f7D >= D_80075E20)) {
+    if (sSlotLocked[0] != 0 || (((u8 *) sEnemyCounts)[0] <= spawner->f7C && ((u8 *) sEnemyCounts)[1] <= spawner->f7D && ((u8 *) sEnemyCounts)[2] <= spawner->f7E && spawner->f7D >= D_80075E20)) {
         shot = (E *) allocEntity();
         if (shot != NULL) {
             shot->parent = spawner;
@@ -72,7 +72,7 @@ extern M2C_UNK8 sEnemyCounts[];
             shot->f80 = 1;
         }
         if (spawner->f40 == 0) {
-            flag = D_8006DF60[0];
+            flag = sSlotLocked[0];
             spawner->f6A = 0x27;
             if (flag != 0) {
                 spawner->sz = 0x999;
@@ -88,7 +88,7 @@ extern M2C_UNK8 sEnemyCounts[];
                 }
             }
         } else {
-            if (D_8006DF60[0] != 0) {
+            if (sSlotLocked[0] != 0) {
                 spawner->sz = 0x4CC;
                 spawner->sy = 0x4CC;
                 spawner->sx = 0x4CC;
@@ -96,25 +96,25 @@ extern M2C_UNK8 sEnemyCounts[];
             spawner->f6A = 0x28;
         }
         spawner->f78 = 1;
-        if (spawner->f5C == 0 || D_8006DF60[0] != 0) {
+        if (spawner->f5C == 0 || sSlotLocked[0] != 0) {
             edgeRoll = nextRandom();
-            spawner->y = (D_8006DF60[0] != 0 ? 0x18F0 : 0x4000) - edgeRoll;
+            spawner->y = (sSlotLocked[0] != 0 ? 0x18F0 : 0x4000) - edgeRoll;
             if (edgeRoll & 1) {
-                if (D_8006DF60[0] != 0) {
+                if (sSlotLocked[0] != 0) {
                     spawner->x = -0x4000;
                     spawner->f38 = -0x4000;
                 } else {
                     spawner->x = -0x4E20;
                     spawner->f38 = -0x4E20;
                 }
-            } else if (D_8006DF60[0] != 0) {
+            } else if (sSlotLocked[0] != 0) {
                 spawner->x = 0x4000;
                 spawner->f38 = 0x4000;
             } else {
                 spawner->x = 0x4E20;
                 spawner->f38 = 0x4E20;
             }
-            if (D_8006DF60[0] != 0) {
+            if (sSlotLocked[0] != 0) {
                 spawner->f38 >>= spawner->f40 ^ 1;
                 spawner->vx = -spawner->f38;
                 spawner->x >>= 1;

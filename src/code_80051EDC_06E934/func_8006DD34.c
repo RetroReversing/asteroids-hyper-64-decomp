@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800FDC20;
+extern M2C_UNK sAudioHeap;
 
-M2C_UNK *func_8006DD34(void) {
-    return &D_800FDC20;
+/* Returns the address of the audio heap state used by the synth thread setup. */ M2C_UNK *func_8006DD34(void) {
+    return &sAudioHeap;
 }
 

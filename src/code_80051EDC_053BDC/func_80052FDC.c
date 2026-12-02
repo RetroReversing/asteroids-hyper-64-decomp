@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80052C20();
+void doNothingCallbackAZ();
 M2C_UNK requestSoundPageSlot(s32);                         /* extern */
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern s32 D_8006DFA0;
 extern s32 D_80075F60;
 extern s32 sSoundPage;
@@ -42,7 +42,7 @@ extern u8 sTwoPlayerMode;
     M2C_FIELD(obj, u8 *, 0x72) = frame;
     M2C_FIELD(obj, u8 *, 0x71) = frame;
     M2C_FIELD(obj, u8 *, 0x73) = (u8) (frame + 1);
-    if (((frame & 0xFF) == 0x80) || (D_8006DF60 != 0)) {
+    if (((frame & 0xFF) == 0x80) || (sSlotLocked != 0)) {
         M2C_FIELD(obj, s32 *, 0x34) = 0;
         M2C_FIELD(obj, u16 *, 0x10) = 0x1C00U;
         M2C_FIELD(obj, u16 *, 0xE) = 0x1C00U;
@@ -55,7 +55,7 @@ extern u8 sTwoPlayerMode;
                 M2C_FIELD(obj, s8 *, 0x78) = 3;
             }
         } else {
-            func_80052C20(4);
+            doNothingCallbackAZ(4);
             M2C_FIELD(obj, s8 *, 0x78) = 6;
         }
     }

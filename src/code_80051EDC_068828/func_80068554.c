@@ -16,12 +16,12 @@ typedef s32 M2C_UNK32;
 
 extern f64 D_80009310;
 
-void *func_80068554(void *arg0, u8 *arg1) {
-    f32 temp_fv0;
+/* Reads a one-byte bend range from the stream, scales it, and stores it in the object's range fields (0x6C and 0x24 = range times the value at 0x70). Returns the stream advanced by one byte. */ void *func_80068554(void *obj, u8 *stream) {
+    f32 range;
 
-    temp_fv0 = (f32) ((f64) (f32) *arg1 * D_80009310);
-    M2C_FIELD(arg0, f32 *, 0x6C) = temp_fv0;
-    M2C_FIELD(arg0, f32 *, 0x24) = (f32) (M2C_FIELD(arg0, f32 *, 0x70) * temp_fv0);
-    return arg1 + 1;
+    range = (f32) ((f64) (f32) *stream * D_80009310);
+    M2C_FIELD(obj, f32 *, 0x6C) = range;
+    M2C_FIELD(obj, f32 *, 0x24) = (f32) (M2C_FIELD(obj, f32 *, 0x70) * range);
+    return stream + 1;
 }
 

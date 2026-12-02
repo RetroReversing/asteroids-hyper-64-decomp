@@ -14,26 +14,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80083A54;
+extern void *gSynFxParamTable;
 
-s32 func_8006CE50(void) {
-    void **__base_D_80083A54;
-    s32 temp_v1;
-    s32 var_a1;
-    void **var_a0;
+/* Returns the largest word at offset 4 across the NULL-terminated synth FX parameter table. */ s32 func_8006CE50(void) {
+    void **paramTable;
+    s32 entryCount;
+    s32 maxCount;
+    void **entry;
 
-    var_a1 = 0;
-    __base_D_80083A54 = &D_80083A54;
-    if ((*__base_D_80083A54) != NULL) {
-        var_a0 = __base_D_80083A54;
+    maxCount = 0;
+    paramTable = &gSynFxParamTable;
+    if ((*paramTable) != NULL) {
+        entry = paramTable;
         do {
-            temp_v1 = M2C_FIELD(*var_a0, s32 *, 4);
-            if (var_a1 < temp_v1) {
-                var_a1 = temp_v1;
+            entryCount = M2C_FIELD(*entry, s32 *, 4);
+            if (maxCount < entryCount) {
+                maxCount = entryCount;
             }
-            var_a0 += 1;
-        } while (*var_a0 != NULL);
+            entry += 1;
+        } while (*entry != NULL);
     }
-    return var_a1;
+    return maxCount;
 }
 

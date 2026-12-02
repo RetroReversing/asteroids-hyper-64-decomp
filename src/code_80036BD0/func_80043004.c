@@ -18,16 +18,16 @@ s32 turnActorTowardTarget();
 s32 applyAltVelocityAndKill();
 extern s32 gActorTarget;
 
-void func_80043004(void *arg0) {
-    s32 temp_v0;
+/* Spawner seek phase: turns toward the target, moves along its heading, and once the frame count reaches 121 switches the phase to 1. */ /* Spawner seek phase: turns toward the target, moves along its heading, and after 120 frames switches the phase to 1. */ void func_80043004(void *spawner) {
+    s32 frameCount;
 
-    turnActorTowardTarget(arg0, 0x11, 0x800, gActorTarget);
-    applyAltVelocityAndKill(arg0);
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x34) + 1;
-    M2C_FIELD(arg0, s32 *, 0x34) = temp_v0;
-    if (temp_v0 >= 0x79) {
-        M2C_FIELD(arg0, s32 *, 0x34) = 0;
-        M2C_FIELD(arg0, s8 *, 0x78) = 1;
+    turnActorTowardTarget(spawner, 0x11, 0x800, gActorTarget);
+    applyAltVelocityAndKill(spawner);
+    frameCount = M2C_FIELD(spawner, s32 *, 0x34) + 1;
+    M2C_FIELD(spawner, s32 *, 0x34) = frameCount;
+    if (frameCount >= 0x79) {
+        M2C_FIELD(spawner, s32 *, 0x34) = 0;
+        M2C_FIELD(spawner, s8 *, 0x78) = 1;
     }
 }
 

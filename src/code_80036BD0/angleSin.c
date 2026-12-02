@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 f64 approxCos(f64);                        /* extern */
-extern f64 D_80006C80;
-extern f64 D_80006C88;
+extern f64 kAngleToRadians;
+extern f64 kTrigScale;
 
-s16 angleSin(s16 arg0) {
-    return (s16) (s32) (approxCos((f64) (f32) ((f64) (f32) arg0 * D_80006C80)) * D_80006C88);
+/* Returns cos(angle) as a fixed-point s16 scaled by 4096, where angle uses 4096 units per turn. */ /* Returns cos(angle) as a fixed-point s16 scaled by 4096, where angle uses 4096 units per turn. Despite its name, it computes cosine. */ /* Returns the cosine of a 4096-units-per-turn angle, scaled by 4096 to a fixed-point s16 (callers use it for direction offsets). */ s16 angleSin(s16 angle) {
+    return (s16) (s32) (approxCos((f64) (f32) ((f64) (f32) angle * kAngleToRadians)) * kTrigScale);
 }
 

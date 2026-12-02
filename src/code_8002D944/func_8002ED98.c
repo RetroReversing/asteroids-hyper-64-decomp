@@ -17,19 +17,19 @@ typedef s32 M2C_UNK32;
 M2C_UNK resetObjectPools();                            /* extern */
 M2C_UNK loadShellAsset(M2C_UNK);                     /* extern */
 extern s32 D_8006DF14;
-extern s32 D_8007281C;
-extern s32 D_80072828;
-extern s32 D_8007282C;
+extern s32 sSlotActionDone;
+extern s32 sMenuSelection;
+extern s32 sMenuScreen;
 extern s32 D_80072890;
 extern s32 D_80072898;
 
-void func_8002ED98(void) {
+/* Resets the object pools and the shell's state flags, then loads shell asset 3. */ void func_8002ED98(void) {
     resetObjectPools();
-    D_8007282C = 0;
-    D_80072828 = 1;
+    sMenuScreen = 0;
+    sMenuSelection = 1;
     loadShellAsset(3);
     D_80072890 = 1;
     D_80072898 = 1;
     D_8006DF14 = 1;
-    D_8007281C = 0;
+    sSlotActionDone = 0;
 }

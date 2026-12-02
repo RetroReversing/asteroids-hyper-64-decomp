@@ -19,16 +19,16 @@ extern f32 m2c_fbits;
 #endif
 
 void resetObjectPools(void); /* matched callee */
-void func_8001A3D4(void); /* matched callee */
-u8 func_80027DE8(void); /* matched callee */
-u8 func_80027E24(void); /* matched callee */
-u8 func_80027E34(void); /* matched callee */
-u8 func_80027E44(void); /* matched callee */
+void resetAssetLoadState(void); /* matched callee */
+u8 getPageStartValue(void); /* matched callee */
+u8 getSessionFlag1(void); /* matched callee */
+u8 getSessionFlag2(void); /* matched callee */
+u8 getSessionFlag3(void); /* matched callee */
 void func_80047294(void); /* matched callee */
 s32 getDifficultyLevel(void); /* matched callee */
 void * memSet(void *, s32, u32); /* matched callee */
-M2C_UNK func_80048080();                            /* extern */
-extern s32 D_8006DF60;
+M2C_UNK doNothingPageInitHook();                            /* extern */
+extern s32 sSlotLocked;
 extern s32 D_8006DF6C;
 extern s32 D_8006DF70;
 extern s32 D_8006DF74;
@@ -53,7 +53,7 @@ extern s32 D_8007F8F0;
 extern M2C_UNK D_8007F90C;
 extern M2C_UNK D_8007F920;
 extern M2C_UNK D_8007F99C;
-extern s32 D_8007FA34;
+extern s32 sTimedEffectActive;
 extern M2C_UNK D_8007FBA0;
 extern s16 D_8007FC34;
 extern s16 D_8007FC36;
@@ -63,11 +63,11 @@ extern s32 D_8007FC90;
 extern s32 sActionPressPending;
 extern s32 sAltEntryCooldownActive;
 extern s32 sEntryCooldownActive;
-extern s32 D_8007FCA4;
-extern s32 D_8007FCA8;
-extern s32 D_8007FCB0;
-extern s32 D_8007FCB4;
-extern s32 D_8007FCBC;
+extern s32 sEntryPendingFlag;
+extern s32 sAltEntryCooldown;
+extern s32 sAltEntryPendingFlag;
+extern s32 sThirdEntryCooldown;
+extern s32 sPendingEntryLatch;
 extern M2C_UNK playerScores;
 extern s32 sAltCooldownActive;
 extern M2C_UNK sBannerEntity;
@@ -93,18 +93,18 @@ extern u8 sTwoPlayerMode;
     sActionPressPending = 0;
     sAltEntryCooldownActive = 0;
     sEntryCooldownActive = 0;
-    D_8007FCA4 = 0;
-    D_8007FCA8 = 0;
+    sEntryPendingFlag = 0;
+    sAltEntryCooldown = 0;
     sAltCooldownActive = 0;
-    D_8007FCB0 = 0;
-    D_8007FCB4 = 0;
+    sAltEntryPendingFlag = 0;
+    sThirdEntryCooldown = 0;
     sCooldownActive = 0;
-    D_8007FCBC = 0;
-    D_8007FA34 = 0;
+    sPendingEntryLatch = 0;
+    sTimedEffectActive = 0;
     gEarthCriticalFlag = 0;
     gEarthHitsWarningFlag = 0;
     resetObjectPools();
-    func_8001A3D4();
+    resetAssetLoadState();
     M2C_FIELD(&sBannerEntity, s32 *, 0) = 0;
     M2C_FIELD(&sBannerEntity, s32 *, 4) = 0;
     M2C_FIELD(&sBannerEntity, s32 *, 8) = 0;
@@ -155,7 +155,7 @@ extern u8 sTwoPlayerMode;
                 M2C_FIELD(&D_8007F90C, s32 *, 4) = 4;
                 M2C_FIELD(&D_8007F90C, s32 *, 8) = 4;
                 M2C_FIELD(&D_8007F90C, s32 *, 0xC) = 4;
-                if (D_8006DF60 != 0) {
+                if (sSlotLocked != 0) {
                     M2C_FIELD(&D_8007F90C, s32 *, 0) = 3;
                 }
                 D_80078DC4 = 3;
@@ -180,9 +180,9 @@ extern u8 sTwoPlayerMode;
         D_8006DF6C = 0;
         M2C_FIELD(&D_8007F920, s32 *, 0) = (s32) M2C_FIELD(&playerScores, s32 *, 0);
     }
-    func_80048080();
+    doNothingPageInitHook();
     func_80047294();
-    temp_v0_2 = func_80027DE8();
+    temp_v0_2 = getPageStartValue();
     if (temp_v0_2 & 0xFF) {
         D_8007FC34 = (D_80078C74 + (temp_v0_2 & 0xFF)) - 1;
     } else {
@@ -190,7 +190,7 @@ extern u8 sTwoPlayerMode;
     }
     if (sTwoPlayerMode != 0) {
         if (D_80072804 != 0) {
-            temp_v0_3 = func_80027E24();
+            temp_v0_3 = getSessionFlag1();
             if (temp_v0_3 & 0xFF) {
                 D_8007FC36 = (D_80078C74 + (temp_v0_3 & 0xFF)) - 1;
                 return;
@@ -199,20 +199,20 @@ extern u8 sTwoPlayerMode;
             return;
         }
         if (D_8007280C != 0) {
-            temp_v0_4 = func_80027E24();
+            temp_v0_4 = getSessionFlag1();
             if (temp_v0_4 & 0xFF) {
                 D_8007FC36 = (D_80078C74 + (temp_v0_4 & 0xFF)) - 1;
             } else {
                 D_8007FC36 = 0;
             }
-            temp_v0_5 = func_80027E34();
+            temp_v0_5 = getSessionFlag2();
             if (temp_v0_5 & 0xFF) {
                 D_8007FC38 = (D_80078C74 + (temp_v0_5 & 0xFF)) - 1;
             } else {
                 D_8007FC38 = 0;
             }
             if (D_80072808 == 0) {
-                temp_v0_6 = func_80027E44();
+                temp_v0_6 = getSessionFlag3();
                 if (temp_v0_6 & 0xFF) {
                     D_8007FC3A = (D_80078C74 + (temp_v0_6 & 0xFF)) - 1;
                     return;

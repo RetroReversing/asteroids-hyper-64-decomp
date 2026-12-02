@@ -6,7 +6,7 @@
 /* adapted from similar verified C in resetSeqChannel in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 extern s32 D_800FD894;
 extern s32 sSoundBankData;
-extern s32 D_800FD8AC;
+extern s32 sPendingEntry;
 
 /* Resets a sound sequence channel block to its default state: zeroes it, sets default volume, pan, rate and envelope values, and keeps the byte at offset 0xC9. */ /* Resets a sound sequence channel block to its default state: zeroes it, sets default volume, pan, rate and envelope values, and keeps the byte at offset 0xC9. */ void resetSeqChannel(u8 *channel) {
     u8 keptByte;
@@ -50,7 +50,7 @@ extern s32 D_800FD8AC;
     *(s16 *) (channel + 0xA8) = rateStep;
     *(s16 *) (channel + 0x9C) = rateStep;
     if (bankId == 0) {
-        bankId = D_800FD8AC;
+        bankId = sPendingEntry;
     }
     *(s32 *) (channel + 0x7C) = bankId;
     channel[0xC9] = keptByte;

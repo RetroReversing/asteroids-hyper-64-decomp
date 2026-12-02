@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 D_80071764;
 
-void func_8001D9BC(void) {
+/* Sets the level-update flag (D_80071764) to 1; updateLevelFrame calls it to request the update. Flag meaning is not confirmed. */ void func_8001D9BC(void) {
     D_80071764 = 1;
 }
 

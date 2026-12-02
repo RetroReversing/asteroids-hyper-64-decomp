@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80065CA0(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4);
+/* Returns the 32-bit word stored at offset 4 of a record; called through a function table. */ s32 func_80065CA0(void *record) {
+    return M2C_FIELD(record, s32 *, 4);
 }
 

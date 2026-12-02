@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8004E5F8(void) {
+/* Empty update for entity kind 1030 (the case in updateEntityPool). Does nothing. */ void func_8004E5F8(void) {
 
 }
 

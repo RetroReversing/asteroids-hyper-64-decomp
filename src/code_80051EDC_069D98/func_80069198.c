@@ -16,11 +16,11 @@ typedef s32 M2C_UNK32;
 
 extern void *D_800835A0;
 
-void func_80069198(M2C_UNK *arg0) {
+/* Pushes a node onto the head of the list stored at offset 0x2C of the global audio block D_800835A0. */ void func_80069198(M2C_UNK *node) {
     void *__repair_link_base;
 
     __repair_link_base = D_800835A0;
-    *arg0 = M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C);
-    M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C) = arg0;
+    *node = M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C);
+    M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C) = node;
 }
 

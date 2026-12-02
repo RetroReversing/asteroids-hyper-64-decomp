@@ -18,16 +18,16 @@ s32 turnActorTowardTarget();
 s32 moveActorAlongHeading();
 extern s32 gActorTarget;
 
-void func_80043728(void *arg0) {
-    s32 temp_v0;
+/* Seek phase: turns toward the target, moves along its heading, and once the frame count reaches 121 switches the phase to 1. */ void func_80043728(void *entity) {
+    s32 frameCount;
 
-    turnActorTowardTarget(arg0, 0x11, 0x800, gActorTarget);
-    moveActorAlongHeading(arg0);
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x34) + 1;
-    M2C_FIELD(arg0, s32 *, 0x34) = temp_v0;
-    if (temp_v0 >= 0x79) {
-        M2C_FIELD(arg0, s32 *, 0x34) = 0;
-        M2C_FIELD(arg0, s8 *, 0x78) = 1;
+    turnActorTowardTarget(entity, 0x11, 0x800, gActorTarget);
+    moveActorAlongHeading(entity);
+    frameCount = M2C_FIELD(entity, s32 *, 0x34) + 1;
+    M2C_FIELD(entity, s32 *, 0x34) = frameCount;
+    if (frameCount >= 0x79) {
+        M2C_FIELD(entity, s32 *, 0x34) = 0;
+        M2C_FIELD(entity, s8 *, 0x78) = 1;
     }
 }
 

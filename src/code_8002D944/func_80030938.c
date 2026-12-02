@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_0c0071d933ba70e1d293.h"
 #line 1 "func.c"
-void func_80013168(void);
-void func_80017238(void);
+void unloadSlotAssets(void);
+void stopAllSoundIds(void);
 extern s32 D_8006DF14;
 extern s32 D_8006DF24;
 extern s32 D_8006DF28;
@@ -18,8 +18,8 @@ extern s32 D_80075D54;
         D_8006DF28 = 1;
         D_8006DF34 = 0;
         D_8006DF24 = 1;
-        func_80017238();
-        func_80013168();
+        stopAllSoundIds();
+        unloadSlotAssets();
     }
 }
 

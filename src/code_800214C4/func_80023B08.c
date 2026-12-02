@@ -15,14 +15,14 @@ extern u8 D_8000369C[];
 extern u8 D_800036B0[];
 extern u8 D_800036C0[];
 extern u8 D_800036CC[];
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern s32 gSelectedWeapon;
 extern s32 gWeaponCount;
 
-/* Draws the HUD name of the selected weapon (gSelectedWeapon) with its ammo count, centred at a per-weapon x position, unless the HUD is hidden by D_8006DF60. */ void func_80023B08(s32 color) {
+/* Draws the HUD name of the selected weapon (gSelectedWeapon) with its ammo count, centred at a per-weapon x position, unless the HUD is hidden by sSlotLocked. */ void func_80023B08(s32 color) {
     u8 label[0x100];
 
-    if (D_8006DF60 == 0) {
+    if (sSlotLocked == 0) {
         if (gSelectedWeapon == 1) {
             sprintf(label, D_80003604);
             drawFontString(label, 0xC8, 0x11, 1.3f, color, 0, 0);

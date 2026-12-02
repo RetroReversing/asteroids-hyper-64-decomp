@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80054530(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) - ((s32) M2C_FIELD(arg0, s32 *, 0x20) >> 0xA));
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) + ((s32) M2C_FIELD(arg0, s32 *, 0x24) >> 0xA));
+/* Same fixed-point actor step as applyScaledVelocity (a second copy used by updateActorLifecycle). */ void func_80054530(void *actor) {
+    M2C_FIELD(actor, s32 *, 0x18) = (s32) (M2C_FIELD(actor, s32 *, 0x18) - ((s32) M2C_FIELD(actor, s32 *, 0x20) >> 0xA));
+    M2C_FIELD(actor, s32 *, 0x14) = (s32) (M2C_FIELD(actor, s32 *, 0x14) + ((s32) M2C_FIELD(actor, s32 *, 0x24) >> 0xA));
 }
 

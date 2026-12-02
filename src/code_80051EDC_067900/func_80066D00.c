@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80066D00(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0xD9) = 0;
-    M2C_FIELD(arg0, s32 *, 0x94) = (s32) M2C_FIELD(arg0, s32 *, 0x40);
-    M2C_FIELD(arg0, s8 *, 0xDA) = (s8) (M2C_FIELD(arg0, u8 *, 0xBD) & 0x40);
+/* Starts a pitch sweep on a channel: clears its sweep flag, saves the note start, and latches bit 0x40 of the flags byte. */ void func_80066D00(void *chan) {
+    M2C_FIELD(chan, s8 *, 0xD9) = 0;
+    M2C_FIELD(chan, s32 *, 0x94) = (s32) M2C_FIELD(chan, s32 *, 0x40);
+    M2C_FIELD(chan, s8 *, 0xDA) = (s8) (M2C_FIELD(chan, u8 *, 0xBD) & 0x40);
 }
 

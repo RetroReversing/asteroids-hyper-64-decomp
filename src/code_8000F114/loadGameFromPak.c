@@ -9,7 +9,7 @@ void *memcpy(void *, const void *, u32);
 extern GameName sSaveGameName;
 extern u8 sPakReady;
 extern u8 sPfsPaks[];
-extern u8 D_8006EA00[], D_8006EA08[], D_8006EA10[], D_8006EA18[];
+extern u8 sSlotOrder[], sEntryIndex[], sAltEntryPendingIndex[], sThirdEntryPendingIndex[];
 extern u8 D_800728A3, D_8006DF5F, D_8006DF5B, D_8006DF4B, D_8006DF4F, D_8006DF53, D_8006DF57, D_800728B1, D_800728B3;
 extern u8 sHighScoreNamesMain[], sHighScoresMain[];
 extern s32 sPakFileLimitHit, sPakOutOfSpace, D_80072950, sSaveBadFlag, sSaveBadCount;
@@ -55,10 +55,10 @@ s32 loadGameFromPak(void) {
             sSaveBadCount = 0;
         }
     } else {
-    memcpy(D_8006EA00, saveBuf, 8);
-    memcpy(D_8006EA08, saveBuf + 8, 8);
-    memcpy(D_8006EA10, saveBuf + 16, 8);
-    memcpy(D_8006EA18, saveBuf + 24, 8);
+    memcpy(sSlotOrder, saveBuf, 8);
+    memcpy(sEntryIndex, saveBuf + 8, 8);
+    memcpy(sAltEntryPendingIndex, saveBuf + 16, 8);
+    memcpy(sThirdEntryPendingIndex, saveBuf + 24, 8);
     copyDefaultStateBlocks(D_800F9F58, D_800F9F60, D_800F9F68, D_800F9F70);
     D_800728A0 = saveBuf[0x20];
     D_8006DF5C = saveBuf[0x21];

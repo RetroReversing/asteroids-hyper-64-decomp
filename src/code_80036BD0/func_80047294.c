@@ -14,29 +14,29 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800374BC();                            /* extern */
+M2C_UNK bumpPageAudioCounter();                            /* extern */
 M2C_UNK setSoundPageMatrices();                            /* extern */
-M2C_UNK hiscore_refresh_all();                            /* extern */
+M2C_UNK loadPageAssets();                            /* extern */
 M2C_UNK loadBootAssets();                            /* extern */
-M2C_UNK func_8004723C();                            /* extern */
+M2C_UNK resetAudioPageState();                            /* extern */
 M2C_UNK resetEffectPools();                            /* extern */
 M2C_UNK startPageSounds();                            /* extern */
-extern s32 D_8006DF60;
-extern s32 D_800728E4;
+extern s32 sSlotLocked;
+extern s32 sMenuPendingFlag;
 extern s32 sSoundVolumes;
 extern u8 D_80078DD4;
 extern s32 sParticleState;
 extern s32 D_80078E9C;
 
 /* Restarts the audio state for a new page: resets volumes and boot assets when the page flag is set, then starts the page sounds and matrices. */ void func_80047294(void) {
-    func_8004723C();
+    resetAudioPageState();
     if (D_80078DD4 != 0) {
         sSoundVolumes = 0;
-        if (D_8006DF60 == 0) {
-            if (D_800728E4 == 0) {
-                func_800374BC();
+        if (sSlotLocked == 0) {
+            if (sMenuPendingFlag == 0) {
+                bumpPageAudioCounter();
                 loadBootAssets();
-                hiscore_refresh_all();
+                loadPageAssets();
             }
         }
         D_80078E9C = 0;

@@ -3,14 +3,14 @@
 typedef struct { s32 key; u16 value; } Entry32B0C;
 extern Entry32B0C sSoundPageEntries[];
 
-u16 lookupSoundPageValue(void *arg0) {
-    u16 i;
+/* Looks up the value for the actor's key at offset 0x80 in sSoundPageEntries; returns 0 if not found within the first 6 entries. */ u16 lookupSoundPageValue(void *actor) {
+    u16 index;
 
-    for (i = 0; sSoundPageEntries[i].key != *(s32 *)((u8 *)arg0 + 0x80); i++) {
-        if (sSoundPageEntries[i].key == 0x2710 || i >= 6) {
+    for (index = 0; sSoundPageEntries[index].key != *(s32 *)((u8 *)actor + 0x80); index++) {
+        if (sSoundPageEntries[index].key == 0x2710 || index >= 6) {
             return 0;
         }
     }
-    return sSoundPageEntries[i].value;
+    return sSoundPageEntries[index].value;
 }
 

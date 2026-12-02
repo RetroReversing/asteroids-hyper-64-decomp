@@ -1,19 +1,17 @@
 #include "decompdecomp_sync_0c0071d933ba70e1d293.h"
 #line 1 "func.c"
-/* identical to func_8008D190 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800BB8D0 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to rsp_set_pc_if_halted in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to rsp_set_pc_if_halted in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+#define SP_STATUS_REG (*(vu32 *)0xA4040010)
+#define SP_PC_REG (*(vs32 *)0xA4080000)
+
 /* Sets the RSP program counter (SP_PC) to pc, but only while the RSP is halted (SP_STATUS bit 0); returns -1 otherwise. */
 s32 rsp_set_pc_if_halted(s32 pc) {
-    s32 ret;
+    s32 result;
 
-    if (*(vu32 *)0xA4040010 & 1) {
-        *(vs32 *)0xA4080000 = pc;
-        ret = 0;
+    if (SP_STATUS_REG & 1) {
+        SP_PC_REG = pc;
+        result = 0;
     } else {
-        ret = -1;
+        result = -1;
     }
-    return ret;
+    return result;
 }
-

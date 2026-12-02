@@ -41,7 +41,7 @@ extern s32 sSoundPage;
     MOVE(0xDC08060A, &sSceneLights->l[0]); \
     MOVE(0xDC08090A, &sSceneLights->a)
 
-void func_8001E8E0(void) {
+/* When the scene is active (both flags set), rewrites the ambient and directional light colours and directions for the current sound page, then emits the light display commands. */ void func_8001E8E0(void) {
     if (D_80071F90 != 0 && D_80071F94 != 0) {
         if (sSoundPage == 1) {
             sSceneLights->a.col[0] = 0x55;

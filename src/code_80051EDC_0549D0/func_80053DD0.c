@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK initRandomDriftActor(void *);                      /* extern */
 M2C_UNK handleActorDestroyed(void *);                      /* extern */
-M2C_UNK func_80054530(void *);                      /* extern */
+M2C_UNK moveActorByVelocity(void *);                      /* extern */
 
 /* Runs the actor's lifecycle step: mode 0 starts random drift, mode 1 handles destruction, and the flag at 0x80 triggers the follow-up update. */ void func_80053DD0(void *actor) {
     u8 mode;
@@ -31,7 +31,7 @@ M2C_UNK func_80054530(void *);                      /* extern */
         break;
     }
     if (M2C_FIELD(actor, s32 *, 0x80) != 0) {
-        func_80054530(actor);
+        moveActorByVelocity(actor);
     }
 }
 

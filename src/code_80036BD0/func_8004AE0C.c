@@ -34,7 +34,7 @@ extern char sLabelFormatCount[];
 extern u8 sTwoPlayerMode;
 void debugPrintStub();
 s32 sprintf();
-s32 func_80058D60(char *);
+s32 stringLength(char *);
 
 /* Updates a player's weapon HUD label: rebuilds its text when the weapon or count changes, then places it and sets its colour and scale while the label is shown. */ void func_8004AE0C(Obj_8004AE0C *label) {
     label->mode = 2;
@@ -91,7 +91,7 @@ s32 func_80058D60(char *);
         } else {
             label->y = 0x20;
             label->x = 0x244;
-            label->x -= func_80058D60(sWeaponLabels[label->player]) * 0x10;
+            label->x -= stringLength(sWeaponLabels[label->player]) * 0x10;
         }
         debugPrintStub(label, sWeaponLabels[label->player]);
         label->b = 0xFF;

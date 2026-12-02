@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005F010(void) {
+/* Reads the RSP status register (SP_STATUS at 0xA4040010); osSpTaskYielded checks it for the yield bit. */ s32 func_8005F010(void) {
     return *(volatile s32 *)0xA4040010;
 }
 

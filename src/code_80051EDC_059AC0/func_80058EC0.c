@@ -14,23 +14,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 *func_80058EC0(u8 *arg0, u8 *arg1, s32 arg2) {
+/* Copies size bytes from src to dst, one at a time, and returns dst. */ u8 *func_80058EC0(u8 *dst, u8 *src, s32 size) {
     u8 __repair_frame[8];
-    s32 var_v1;
-    u8 *var_a1;
-    u8 *var_a3;
+    s32 remaining;
+    u8 *srcPtr;
+    u8 *dstPtr;
 
-    var_a1 = arg1;
-    var_a3 = arg0;
-    var_v1 = arg2 - 1;
-    if (arg2 != 0) {
+    srcPtr = src;
+    dstPtr = dst;
+    remaining = size - 1;
+    if (size != 0) {
         do {
-            *var_a3 = *var_a1;
-            var_a1 += 1;
-            var_v1 -= 1;
-            var_a3 += 1;
-        } while (var_v1 != -1);
+            *dstPtr = *srcPtr;
+            srcPtr += 1;
+            remaining -= 1;
+            dstPtr += 1;
+        } while (remaining != -1);
     }
-    return arg0;
+    return dst;
 }
 

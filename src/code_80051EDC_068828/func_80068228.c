@@ -16,10 +16,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80068228(void *arg0, u8 *arg1) {
-    M2C_FIELD(arg0, u8 *, 0xD8) = (u8) *arg1++;
-    M2C_FIELD(arg0, u8 *, 0xCE) = (u8) *arg1++;
-    M2C_FIELD(arg0, u8 *, 0xCF) = (u8) *arg1++;
-    return arg1;
+/* Reads three bytes from the sequence cursor into voice fields 0xD8, 0xCE and 0xCF, and returns the advanced cursor. */ void *func_80068228(void *voice, u8 *cursor) {
+    M2C_FIELD(voice, u8 *, 0xD8) = (u8) *cursor++;
+    M2C_FIELD(voice, u8 *, 0xCE) = (u8) *cursor++;
+    M2C_FIELD(voice, u8 *, 0xCF) = (u8) *cursor++;
+    return cursor;
 }
 

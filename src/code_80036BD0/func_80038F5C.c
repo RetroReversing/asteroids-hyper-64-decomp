@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80038F5C(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x78) = 1;
-    M2C_FIELD(arg0, s16 *, 2) = -0x599;
-    M2C_FIELD(arg0, s8 *, 0x75) = 0;
-    M2C_FIELD(arg0, s16 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 1;
+/* Sets the entity to state 1 and resets its position, timer and flag fields for a new spawn. */ void func_80038F5C(void *entity) {
+    M2C_FIELD(entity, s8 *, 0x78) = 1;
+    M2C_FIELD(entity, s16 *, 2) = -0x599;
+    M2C_FIELD(entity, s8 *, 0x75) = 0;
+    M2C_FIELD(entity, s16 *, 0) = 0;
+    M2C_FIELD(entity, s32 *, 0x3C) = 1;
 }
 

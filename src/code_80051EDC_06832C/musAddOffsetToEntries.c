@@ -14,23 +14,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void musAddOffsetToEntries(s32 *arg0, s32 arg1, s32 arg2) {
+/* Adds delta to each non-zero 32-bit entry in a table of count entries, relocating stored offsets. */ /* Adds delta to each non-zero 32-bit entry in a table of count entries, relocating stored offsets. */ /* Adds offset to each non-zero 32-bit entry in a table of count entries, relocating stored offsets. */ /* Adds offset to each non-zero 32-bit entry in a table of count entries, relocating stored offsets. */ void musAddOffsetToEntries(s32 *entries, s32 delta, s32 count) {
     u8 __repair_frame[8];
-    char *var_a0;
-    s32 temp_v0;
+    char *entry;
+    s32 value;
     s32 var_v1;
 
-    var_a0 = arg0;
+    entry = entries;
     var_v1 = 0;
-    if (arg2 > 0) {
+    if (count > 0) {
         do {
-            temp_v0 = *(s32 *)var_a0;
+            value = *(s32 *)entry;
             var_v1 += 1;
-            if (temp_v0 != 0) {
-                *(s32 *)var_a0 = temp_v0 + arg1;
+            if (value != 0) {
+                *(s32 *)entry = value + delta;
             }
-            var_a0 += 4;
-        } while (var_v1 < arg2);
+            entry += 4;
+        } while (var_v1 < count);
     }
 }
 

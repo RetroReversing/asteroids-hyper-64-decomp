@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80031048(void) {
+/* Returns 0 (never blocked); a nonzero result would make the caller skip the transition step. */ s32 func_80031048(void) {
     return 0;
 }
 

@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 
 s32 drawFontString();
 
-void func_80022BD4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    __repair_rows: { drawFontString(arg0, arg1, arg2, arg3, arg4, 0, arg5); }
+/* Draws a string with drawFontString using the default font sheet (sheet 0); centerText is forwarded as-is. */ void func_80022BD4(s32 text, s32 xPos, s32 yPos, s32 scale, s32 reserved, s32 centerText) {
+    __repair_rows: { drawFontString(text, xPos, yPos, scale, reserved, 0, centerText); }
 if (0) goto __repair_rows;
 }
 

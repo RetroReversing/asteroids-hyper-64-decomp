@@ -17,11 +17,11 @@ typedef struct OSThread_s {
     u8                    context[0x1A0];
 } OSThread;
 
-extern OSThread *sRunningThread;
-extern OSThread *D_80081FA8;
+extern OSThread *__osRunningThread;
+extern OSThread *__osRunQueue;
 u32 osDisableInt(void);
 void osRestoreInt(u32);
-void func_800643BC(OSThread **);
+void __osEnqueueAndYield(OSThread **);
 void __osEnqueueThread(OSThread **, OSThread *);
 OSThread *__osPopThread(OSThread **);
 void threadTail(void);
@@ -36,25 +36,25 @@ void osStartThread(OSThread *thread) {
     switch (thread->state) {
         case (1 << 3):
             thread->state = (1 << 1);
-            __osEnqueueThread(&D_80081FA8, thread);
+            __osEnqueueThread(&__osRunQueue, thread);
             break;
         case (1 << 0):
-            if (thread->queue == 0 || thread->queue == &D_80081FA8) {
+            if (thread->queue == 0 || thread->queue == &__osRunQueue) {
                 thread->state = (1 << 1);
-                __osEnqueueThread(&D_80081FA8, thread);
+                __osEnqueueThread(&__osRunQueue, thread);
             } else {
                 thread->state = (1 << 3);
                 __osEnqueueThread(thread->queue, thread);
-                __osEnqueueThread(&D_80081FA8, __osPopThread(thread->queue));
+                __osEnqueueThread(&__osRunQueue, __osPopThread(thread->queue));
             }
             break;
     }
 
-    if (sRunningThread == 0) {
+    if (__osRunningThread == 0) {
         threadTail();
-    } else if (sRunningThread->priority < D_80081FA8->priority) {
-        sRunningThread->state = (1 << 1);
-        func_800643BC(&D_80081FA8);
+    } else if (__osRunningThread->priority < __osRunQueue->priority) {
+        __osRunningThread->state = (1 << 1);
+        __osEnqueueAndYield(&__osRunQueue);
     }
 
     osRestoreInt(savedIntMask);

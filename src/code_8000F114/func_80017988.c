@@ -2,17 +2,17 @@
 #line 1 "func.c"
 extern s32 sStateCounter;
 extern u8 sEntryFlags[];
-extern u8 D_8006EA0E;
-extern s32 D_8007FCA4;
+extern u8 sEntryPendingIndex;
+extern s32 sEntryPendingFlag;
 
-s32 func_80017988(void) {
+/* Once the state counter is at least 2, returns 1 and clears a pending one-shot flag if it is set; otherwise returns whether the pending entry's flag is set. */ s32 func_80017988(void) {
     if (sStateCounter < 2) {
         return 0;
     }
-    if (D_8007FCA4 != 0) {
-        D_8007FCA4 = 0;
+    if (sEntryPendingFlag != 0) {
+        sEntryPendingFlag = 0;
         return 1;
     }
-    return sEntryFlags[D_8006EA0E] != 0;
+    return sEntryFlags[sEntryPendingIndex] != 0;
 }
 

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80045398(void) {
+/* Hook that always returns 0. Reached only through a function pointer table, so the caller is unknown. */ s32 func_80045398(void) {
     return 0;
 }
 

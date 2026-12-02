@@ -3,11 +3,11 @@
 extern char D_8007F930[];
 s32 debugPrintStub(void *arg0, void *arg1);
 
-void func_8004A9B8(void *arg0) {
-    char *base = D_8007F930;
-    u8 n = *(u8 *)((char *)arg0 + 0x6E);
-    s32 idx = (n << 2) + n;
-    idx = idx << 2;
-    debugPrintStub(arg0, base + idx);
+/* Looks up this HUD's 20-byte entry in the table by the index byte at +0x6E and passes it to debugPrintStub, which is a no-op. */
+void func_8004A9B8(void *hud) {
+    char *entryTable = D_8007F930;
+    u8 entryIndex = *(u8 *)((char *)hud + 0x6E);
+    s32 entryOffset = (entryIndex << 2) + entryIndex;
+    entryOffset = entryOffset << 2;
+    debugPrintStub(hud, entryTable + entryOffset);
 }
-

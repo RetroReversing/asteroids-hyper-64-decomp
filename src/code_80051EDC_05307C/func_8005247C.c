@@ -17,11 +17,11 @@ typedef struct {
     u8 visible;
 } DeadActor;
 
-void func_80013168(void);
+void unloadSlotAssets(void);
 s32 stopSoundEffect(s16 id);
 void releaseEntity(void *entity);
 s32 stopControllerRumble(s32 slot);
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern s32 D_8006DF68;
 extern s32 D_80072804;
 extern s32 D_80072808;
@@ -87,7 +87,7 @@ extern u8 sTwoPlayerMode;
                 }
                 if (++D_8007F8F0 >= 1) {
                     sParticleState = 6;
-                    func_80013168();
+                    unloadSlotAssets();
                     if (found == 1) {
                         D_8007289C = winner + 1;
                     } else {
@@ -116,12 +116,12 @@ extern u8 sTwoPlayerMode;
                     }
                 }
                 if (++D_8007F8F0 >= 2) {
-                    if (D_8006DF60 == 0) {
+                    if (sSlotLocked == 0) {
                         sParticleState = 6;
                     } else {
                         D_8006DF68 = 1;
                     }
-                    func_80013168();
+                    unloadSlotAssets();
                     if (found == 1) {
                         D_8007289C = winner + 1;
                     } else {
@@ -151,12 +151,12 @@ extern u8 sTwoPlayerMode;
                     }
                 }
                 if (++D_8007F8F0 >= 3) {
-                    if (D_8006DF60 == 0) {
+                    if (sSlotLocked == 0) {
                         sParticleState = 6;
                     } else {
                         D_8006DF68 = 1;
                     }
-                    func_80013168();
+                    unloadSlotAssets();
                     if (found == 1) {
                         D_8007289C = winner + 1;
                     } else {

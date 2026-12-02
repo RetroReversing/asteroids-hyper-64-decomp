@@ -7,16 +7,16 @@ typedef struct { s8 c[3]; } C3;
 typedef struct { s32 *p[8]; } AxisTable;
 
 void *memSet();
-void setSoundPage(), func_800119A0(), func_800119E8(), func_80011A30(), func_80011A78();
+void setSoundPage(), resetSlotOrder(), resetEntryIndex(), resetAltEntryIndex(), resetThirdEntryIndex();
 void guPosition(Mtx *, f32, f32, f32, f32, f32, f32, f32);
 Pad **refreshPfsPortState();
 Pad **readControllerPorts();
 s32 initPakDevices();
 void updateCheatCodeInput();
 void setAllSoundsMutedAlt(), initAllRumblePaks(), loadRequestedSlot(), updateLevelTransition(), endFrameCleanup();
-void func_8000DB60(), func_80017238(), resetObjectPools(), func_8002ED44(), func_8002ED98(), func_8002E7FC();
+void drawMenuFrame(), stopAllSoundIds(), resetObjectPools(), resetToShellState(), initShellState(), recordHighScoreEntry();
 s32 getDifficultyLevel();
-void loadDefaultName(), func_80021680(), func_800216C0();
+void loadDefaultName(), loadSyroxPak(), loadLogoPak();
 
 extern F3 D_800004D0, D_800004DC;
 extern C3 D_800004E8;
@@ -27,9 +27,9 @@ extern Pad **D_800F2120, **D_800F2168, **D_800F21B0;
 extern s32 sStateCounter, gDisplayListPtr;
 extern s32 D_8006DE54, D_8006DE60, D_8006DEE0, D_8006DEE4, D_8006DEE8, D_8006DEEC, D_8006DEF0, D_8006DEF4, D_8006DEF8, D_8006DEFC;
 extern s32 D_8006DF00, D_8006DF04, D_8006DF08, D_8006DF0C, D_8006DF14, D_8006DF18, D_8006DF1C, D_8006DF20, D_8006DF28, D_8006DF2C;
-extern s32 D_8006DF34, D_8006DF38, D_8006DF3C, D_8006DF40, D_8006DF48, D_8006DF4C, D_8006DF50, D_8006DF5C, D_8006DF60, D_8006DF78, D_8006DFA0;
-extern s32 D_80072800, D_80072804, D_80072808, D_8007280C, D_8007281C, D_80072820, D_800728A0, D_800728A4, D_800728A8, D_800728B8;
-extern s32 D_80072980, D_80072994, D_80072998, D_800729A4, D_800729A8, D_80075D5C, D_80075D68, D_80075D70, D_80078DC4, D_8007F8F4, D_8007F8FC;
+extern s32 D_8006DF34, D_8006DF38, D_8006DF3C, D_8006DF40, D_8006DF48, D_8006DF4C, D_8006DF50, D_8006DF5C, sSlotLocked, D_8006DF78, D_8006DFA0;
+extern s32 sEntryHold, D_80072804, D_80072808, D_8007280C, sSlotActionDone, D_80072820, D_800728A0, D_800728A4, D_800728A8, D_800728B8;
+extern s32 D_80072980, D_80072994, D_80072998, D_800729A4, D_800729A8, D_80075D5C, D_80075D68, sEntryBlocked, D_80078DC4, D_8007F8F4, D_8007F8FC;
 extern s32 D_8007F99C[];
 
 static __inline__ void applyDeadzone(s32 *out, s32 x) {
@@ -45,7 +45,7 @@ static __inline__ void applyDeadzone(s32 *out, s32 x) {
     *out = v;
 }
 
-s32 func_8000CBA0(s32 arg0) {
+/* Runs one frame of the game state machine: reads controllers and pak state, handles pause and state transitions, then returns the display list pointer. */ s32 func_8000CBA0(s32 displayList) {
     s32 pressed = 0;
     s32 debugSkip = 0;
     s32 sp20[3];
@@ -70,10 +70,10 @@ s32 func_8000CBA0(s32 arg0) {
     if (D_8006DF40 != 0) {
         setSoundPage(1);
         D_8006DF40 = 0;
-        func_800119A0();
-        func_800119E8();
-        func_80011A30();
-        func_80011A78();
+        resetSlotOrder();
+        resetEntryIndex();
+        resetAltEntryIndex();
+        resetThirdEntryIndex();
         guPosition(&D_800F2128, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -15000.0f);
         guPosition(&D_800F2170, 0.0f, 0.0f, 0.0f, 100.0f, 0.0f, 0.0f, -15000.0f);
         D_800F21B0 = refreshPfsPortState(0);
@@ -117,9 +117,9 @@ s32 func_8000CBA0(s32 arg0) {
             }
         }
     }
-    gDisplayListPtr = arg0;
+    gDisplayListPtr = displayList;
     if (D_8006DF14 == 2) {
-        if (D_80075D70 != 0) {
+        if (sEntryBlocked != 0) {
             D_800F2168 = readControllerPorts(0);
         } else {
             D_800F2120 = readControllerPorts(0);
@@ -132,7 +132,7 @@ s32 func_8000CBA0(s32 arg0) {
         if (sStateCounter != 0) {
             if (D_800F2120[0]->button & 0x20) {
                 D_8006DEE0 = 1;
-                if (D_80072800 == 0) {
+                if (sEntryHold == 0) {
                     D_8006DF78 = 1;
                     D_8006DF7C = 1;
                 }
@@ -141,7 +141,7 @@ s32 func_8000CBA0(s32 arg0) {
             }
             if (D_800F2120[0]->button & 0x10) {
                 D_8006DEE4 = 1;
-                if (D_80072800 == 0) {
+                if (sEntryHold == 0) {
                     D_8006DF78 = 1;
                     D_8006DF7C = 2;
                 }
@@ -158,9 +158,9 @@ s32 func_8000CBA0(s32 arg0) {
             }
         }
     }
-    if (D_8006DF28 == 0 && D_8006DF14 == 2 && D_80075D70 == 0) {
+    if (D_8006DF28 == 0 && D_8006DF14 == 2 && sEntryBlocked == 0) {
         for (j = 0; j < sStateCounter; j++) {
-            if (j == 0 || (sStateCounter >= 2 && D_80072800 != 0)) {
+            if (j == 0 || (sStateCounter >= 2 && sEntryHold != 0)) {
                 if (j == 2 && D_80072804 != 0) {
                     break;
                 }
@@ -175,7 +175,7 @@ s32 func_8000CBA0(s32 arg0) {
             }
         }
         if (!(D_800F2120[0]->button & 0x20) && !debugSkip) {
-            if (pressed && D_8006DF3C == 0 && (D_8007F8F4 == 0 || D_8006DF60 != 0)) {
+            if (pressed && D_8006DF3C == 0 && (D_8007F8F4 == 0 || sSlotLocked != 0)) {
                 D_8006DF34 = 1;
                 D_8006DF14 = 3;
                 D_80075D5C = 0;
@@ -186,13 +186,13 @@ s32 func_8000CBA0(s32 arg0) {
                 if (D_800F21B0[0]->button != 0) {
                     D_8006DF34 = 0;
                 }
-                if (sStateCounter >= 2 && D_80072800 == 1 && D_800F21B0[1]->button != 0) {
+                if (sStateCounter >= 2 && sEntryHold == 1 && D_800F21B0[1]->button != 0) {
                     D_8006DF34 = 0;
                 }
-                if (sStateCounter >= 3 && D_80072800 == 1 && D_800F21B0[2]->button != 0) {
+                if (sStateCounter >= 3 && sEntryHold == 1 && D_800F21B0[2]->button != 0) {
                     D_8006DF34 = 0;
                 }
-                if (sStateCounter >= 4 && D_80072800 == 1 && D_800F21B0[3]->button != 0) {
+                if (sStateCounter >= 4 && sEntryHold == 1 && D_800F21B0[3]->button != 0) {
                     D_8006DF34 = 0;
                 }
             }
@@ -226,7 +226,7 @@ s32 func_8000CBA0(s32 arg0) {
             }
         } else if (D_8006DF14 == 3) {
             updateLevelTransition();
-            func_8000DB60();
+            drawMenuFrame();
             if (D_8006DF14 == 1) {
                 D_8006DF20 = 1;
             }
@@ -237,8 +237,8 @@ s32 func_8000CBA0(s32 arg0) {
         if (D_8006DF38 != 0) {
             if (D_8006DF14 != 3) {
                 initAllRumblePaks();
-                func_80017238();
-                if (D_8006DF2C != 0 || D_80078DC4 == 0 || D_80072800 == 1 || D_80072804 == 1 || D_80072808 == 1 || D_8007280C == 1) {
+                stopAllSoundIds();
+                if (D_8006DF2C != 0 || D_80078DC4 == 0 || sEntryHold == 1 || D_80072804 == 1 || D_80072808 == 1 || D_8007280C == 1) {
                     if (getDifficultyLevel() == 0) {
                         if (D_8006DF2C != 0) {
                             D_8006DF48 = 1;
@@ -256,26 +256,26 @@ s32 func_8000CBA0(s32 arg0) {
                         D_800728A0 = 1;
                         D_8006DF5C = 1;
                     }
-                    if (D_8006DF38 != 0 && D_80072800 == 0 && D_8006DF2C == 0) {
+                    if (D_8006DF38 != 0 && sEntryHold == 0 && D_8006DF2C == 0) {
                         D_800728B8 = 1;
                     }
                     D_8006DF14 = 1;
-                    D_8007281C = 0;
+                    sSlotActionDone = 0;
                     D_80072820 = 0;
                     D_8006DF28 = 1;
                     setSoundPage(1);
                     D_8006DF34 = 0;
                     resetObjectPools();
-                    if (D_80072800 == 0) {
+                    if (sEntryHold == 0) {
                         if (D_8006DF38 == 0 || D_8006DF2C == 1) {
-                            func_8002ED44();
+                            resetToShellState();
                         } else {
                             D_8006DF2C = 0;
                             D_8006DF38 = 0;
-                            func_8002E7FC(D_8007F8FC);
+                            recordHighScoreEntry(D_8007F8FC);
                         }
                     } else {
-                        func_8002ED98();
+                        initShellState();
                         D_8006DF2C = 0;
                         D_8006DF38 = 0;
                     }
@@ -305,7 +305,7 @@ s32 func_8000CBA0(s32 arg0) {
                 D_8006DF00 = 1;
             }
         } else if (D_8006DF04 == 0) {
-            func_80021680();
+            loadSyroxPak();
             if (++D_8006DF0C >= 200) {
                 D_8006DF0C = 0;
                 D_8006DF04 = 1;
@@ -317,7 +317,7 @@ s32 func_8000CBA0(s32 arg0) {
                 D_8006DF20 = 1;
                 D_8006DF0C = 0x190;
             }
-            func_800216C0();
+            loadLogoPak();
             endFrameCleanup();
             if (D_8006DF0C >= 200) {
                 D_8006DF0C = 0;

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005EC30();
+s32 doNothingCallbackBA();
 s32 osSendMesg();
 s32 osViBlack();
 s32 osViSwapBuffer();
@@ -26,7 +26,7 @@ extern s32 D_8008227C;
 
     if (!(M2C_FIELD(task, s32 *, 4) & 3)) {
         if (M2C_FIELD(task, s32 *, 0x50) == 0) {
-            func_8005EC30(D_80009110, D_80009114, 0x178);
+            doNothingCallbackBA(D_80009110, D_80009114, 0x178);
         }
         osSendMesg(M2C_FIELD(task, s32 *, 0x50), M2C_FIELD(task, s32 *, 0x54), 1);
         if (M2C_FIELD(task, s32 *, 0x10) == 1) {

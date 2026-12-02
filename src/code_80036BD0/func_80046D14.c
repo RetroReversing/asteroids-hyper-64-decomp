@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80046D14(void) {
+/* Empty per-entity update for entity kind 1031; the pool loop calls it and does nothing. */ void func_80046D14(void) {
 
 }
 

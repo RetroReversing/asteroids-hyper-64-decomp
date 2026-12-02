@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800FAD90;
+extern s32 sRngSeed;
 
-void func_80058E20(s32 arg0) {
-    D_800FAD90 = arg0;
+/* Sets the random number generator seed. */ void func_80058E20(s32 seed) {
+    sRngSeed = seed;
 }
 

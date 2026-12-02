@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 sSoundPageValue;
 
-s32 func_80021BC0(void) {
+/* Returns the current sound page value (sSoundPageValue). */ s32 func_80021BC0(void) {
     return sSoundPageValue;
 }
 

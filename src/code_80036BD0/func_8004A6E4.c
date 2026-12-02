@@ -27,10 +27,10 @@ typedef struct E {
     /* 0x80 */ s32 unk80;
     /* 0x84 */ u8 unk84;
 } E;
-u8 func_80027DE8();
-u8 func_80027E24();
-u8 func_80027E34();
-u8 func_80027E44();
+u8 getPageStartValue();
+u8 getSessionFlag1();
+u8 getSessionFlag2();
+u8 getSessionFlag3();
 void *allocEntity();
 void releaseEntity();
 extern s32 D_8007F90C[];
@@ -69,13 +69,13 @@ void func_8004A6E4(E *self) {
                 child->unkE = 0x1400;
                 child->unkC = 0x1400;
                 if (child->unk6E == 0) {
-                    kind = func_80027DE8();
+                    kind = getPageStartValue();
                 } else if (child->unk6E == 1) {
-                    kind = func_80027E24();
+                    kind = getSessionFlag1();
                 } else if (child->unk6E == 2) {
-                    kind = func_80027E34();
+                    kind = getSessionFlag2();
                 } else if (child->unk6E == 3) {
-                    kind = func_80027E44();
+                    kind = getSessionFlag3();
                 }
                 if (kind == 2) {
                     child->unk84 = 1;

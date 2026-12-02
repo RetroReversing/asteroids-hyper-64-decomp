@@ -15,21 +15,21 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK resetObjectPools();                            /* extern */
-M2C_UNK func_80017238();                            /* extern */
+M2C_UNK stopAllSoundIds();                            /* extern */
 M2C_UNK setSoundPage(M2C_UNK);                     /* extern */
 extern s32 D_8006DF14;
 extern s32 D_8006DF28;
 extern s32 D_8006DF34;
-extern s32 D_8007281C;
+extern s32 sSlotActionDone;
 extern s32 D_80072820;
 
-void func_8002EDF4(void) {
+/* Clears the playback flags, switches to sound page 1, stops every sound id, and resets the object pools. */ void func_8002EDF4(void) {
     D_8006DF14 = 1;
-    D_8007281C = 0;
+    sSlotActionDone = 0;
     D_80072820 = 0;
     D_8006DF28 = 1;
     setSoundPage(1);
     D_8006DF34 = 0;
     resetObjectPools();
-    func_80017238();
+    stopAllSoundIds();
 }

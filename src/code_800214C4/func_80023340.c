@@ -5,10 +5,10 @@ typedef struct { char pad0[4]; void *tlut; } PalFD34;
 typedef struct { char pad0[0xF]; u8 pal; void *image; } SheetFD00;
 typedef struct { s16 s; s16 t; } Glyph;
 
-SheetFD00 *func_8000FD00(u32);
-PalFD34 *func_8000FD34(u32);
+SheetFD00 *getTextureEntry(u32);
+PalFD34 *getSlotEntry(u32);
 void setRenderStateOnce(s32);
-s32 func_80058D60(u8 *);
+s32 stringLength(u8 *);
 extern Gfx *gDisplayListPtr;
 extern s32 sRenderStateMask;
 extern Glyph *D_80071FE0[];
@@ -48,40 +48,40 @@ extern u32 D_80072178;
     gCmd(pkt, _SHIFTL(0xE1, 24, 8), _SHIFTL(s, 16, 16) | _SHIFTL(t, 0, 16)); \
     gCmd(pkt, _SHIFTL(0xF1, 24, 8), _SHIFTL(dsdx, 16, 16) | _SHIFTL(dtdy, 0, 16)); }
 
-void func_80023340(u8 *str, s32 x, s32 y, s32 a3, s32 a4, s32 center) {
-    SheetFD00 *sheet;
+/* Draws a string of 4-bit font glyphs from the default font sheet into the display list, one glyph every 10 pixels, optionally centered. */ /* Draws a string of 4-bit font glyphs from the default font sheet into the display list, one glyph every 10 pixels, optionally centered. */ void func_80023340(u8 *text, s32 xPos, s32 yPos, s32 a3, s32 a4, s32 centerText) {
+    SheetFD00 *fontSheet;
     PalFD34 *pal;
-    Glyph *g;
+    Glyph *glyph;
     s32 w;
-    u8 *p;
+    u8 *cursor;
 
-    if (center != 0) {
-        w = func_80058D60(str) * 18;
+    if (centerText != 0) {
+        w = stringLength(text) * 18;
         w /= 2;
         {
             s32 t = w / 2 + 0x97;
-            x = t - w;
+            xPos = t - w;
         }
     }
-    sheet = func_8000FD00(D_80072178);
-    if (sheet != NULL) {
+    fontSheet = getTextureEntry(D_80072178);
+    if (fontSheet != NULL) {
         setRenderStateOnce(0x200);
         gDPSetTexturePersp(gDisplayListPtr++, 0);
-        pal = func_8000FD34(sheet->pal);
+        pal = getSlotEntry(fontSheet->pal);
         gDPSetTextureLUT(gDisplayListPtr++, 0x8000);
         gDPLoadTLUT_pal256(gDisplayListPtr++, pal->tlut);
-        p = str;
+        cursor = text;
         while (1) {
-            if (*p == 0) break;
-            if (*p != ' ') {
-                g = D_80071FE0[*p];
-                if (g != NULL) {
-                    gDPLoadTextureTile_4b(gDisplayListPtr++, sheet->image, 2, 208, 0, g->s, g->t, g->s + 8, g->t + 8, 0, 2, 2, 0, 0, 0, 0);
-                    gSPTextureRectangle(gDisplayListPtr++, x * 4, y * 4, (x + 8) * 4, (y + 7) * 4, 0, g->s << 5, g->t << 5, 0x400, 0x400);
+            if (*cursor == 0) break;
+            if (*cursor != ' ') {
+                glyph = D_80071FE0[*cursor];
+                if (glyph != NULL) {
+                    gDPLoadTextureTile_4b(gDisplayListPtr++, fontSheet->image, 2, 208, 0, glyph->s, glyph->t, glyph->s + 8, glyph->t + 8, 0, 2, 2, 0, 0, 0, 0);
+                    gSPTextureRectangle(gDisplayListPtr++, xPos * 4, yPos * 4, (xPos + 8) * 4, (yPos + 7) * 4, 0, glyph->s << 5, glyph->t << 5, 0x400, 0x400);
                 }
             }
-            p++;
-            x += 10;
+            cursor++;
+            xPos += 10;
         }
         gDPPipeSync(gDisplayListPtr++);
         gDPSetTexturePersp(gDisplayListPtr++, 0x80000);

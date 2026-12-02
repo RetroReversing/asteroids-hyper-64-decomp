@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 void *allocEntity();                              /* extern */
 M2C_UNK releaseEntity(void *);                      /* extern */
-M2C_UNK func_80052C20(M2C_UNK);                     /* extern */
+M2C_UNK doNothingCallbackAZ(M2C_UNK);                     /* extern */
 extern s32 D_80075F60;
 
 /* Spawns a copy of the entity with type 0x196 when its 0x6C flag is clear and the global lock is off, then releases the original. */ void func_80041C08(void *entity) {
@@ -34,7 +34,7 @@ extern s32 D_80075F60;
             M2C_FIELD(copy, u8 *, 0x6C) = (u8) M2C_FIELD(entity, u8 *, 0x6C);
         }
     }
-    func_80052C20(3);
+    doNothingCallbackAZ(3);
     releaseEntity(entity);
 }
 

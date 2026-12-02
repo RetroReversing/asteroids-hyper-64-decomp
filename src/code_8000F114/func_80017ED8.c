@@ -2,7 +2,7 @@
 #line 1 "func.c"
 s32 sendDriveRequest(s32, s32);
 s32 sendCartRequest(s32);
-void func_8002EDF4(void);
+void resetPlaybackState(void);
 s32 writeFileChunked(s32, u8 *, u32);
 extern u8 D_80001860[];
 extern s32 D_8006DFA0;
@@ -16,7 +16,7 @@ extern u8 sAltEntryFlags[];
 extern u8 sThirdEntryFlags[];
 extern s32 sStateCounter;
 
-void func_80017ED8(void) {
+/* Per-frame demo handling: while a demo is recording, packs the pad button bits into sPadButtons and writes the buffer to DEMO1.DAT when full; otherwise it stores the pad state into the flag tables used during playback. Stops playback on any button press. */ void func_80017ED8(void) {
     s32 b0_0, b0_1, b0_2, b0_3, b0_4, b0_5, b0_6, b0_7, b0_8, b0_9, b0_10, b0_11, b0_12, b0_13;
     s32 b1_0, b1_1, b1_2, b1_3, b1_4, b1_5, b1_6, b1_7, b1_8, b1_9, b1_10, b1_11, b1_12, b1_13;
     s32 b2_0, b2_1, b2_2, b2_3, b2_4, b2_5, b2_6, b2_7, b2_8, b2_9, b2_10, b2_11, b2_12, b2_13;
@@ -96,7 +96,7 @@ void func_80017ED8(void) {
         b0_13 = t13 != 0;
         if (*D_800F2120[0] != 0 && D_8006DFA0 != 0) {
             D_8006DFA0 = 0;
-            func_8002EDF4();
+            resetPlaybackState();
             return;
         }
         if (D_8006DFA0 == 0) {
@@ -154,7 +154,7 @@ void func_80017ED8(void) {
         } else if (D_8006DFA0 != 0) {
             if (sPadIndex >= 0x3FF) {
                 D_8006DFA0 = 0;
-                func_8002EDF4();
+                resetPlaybackState();
                 return;
             }
             sPadIndex++;
@@ -162,7 +162,7 @@ void func_80017ED8(void) {
         if (sStateCounter >= 2) {
             if (*D_800F2120[0] != 0 && D_8006DFA0 != 0) {
                 D_8006DFA0 = 0;
-                func_8002EDF4();
+                resetPlaybackState();
                 return;
             }
             if (*D_800F2120[1] & 0x200) b1_0 = 1;
@@ -196,7 +196,7 @@ void func_80017ED8(void) {
         if (sStateCounter >= 3) {
             if (*D_800F2120[2] != 0 && D_8006DFA0 != 0) {
                 D_8006DFA0 = 0;
-                func_8002EDF4();
+                resetPlaybackState();
                 return;
             }
             if (*D_800F2120[2] & 0x200) b2_0 = 1;
@@ -230,7 +230,7 @@ void func_80017ED8(void) {
         if (sStateCounter >= 4) {
             if (*D_800F2120[0] != 0 && D_8006DFA0 != 0) {
                 D_8006DFA0 = 0;
-                func_8002EDF4();
+                resetPlaybackState();
                 return;
             }
             if (*D_800F2120[3] & 0x200) b3_0 = 1;

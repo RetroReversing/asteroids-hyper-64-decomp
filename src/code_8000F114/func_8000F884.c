@@ -2,12 +2,12 @@
 #line 1 "func.c"
 extern u32 sTextureEntryCount;
 extern char sTextureEntries[];
-u8 func_8000F884(u32 arg0) {
-    char *base;
-    if (arg0 >= sTextureEntryCount) {
+/* Returns byte 0xD of the texture entry at index, or 0 when index is past sTextureEntryCount. */ u8 func_8000F884(u32 index) {
+    char *entries;
+    if (index >= sTextureEntryCount) {
         return 0U;
     }
-    base = sTextureEntries;
-    return *(u8 *)((arg0 * 0x18) + base + 0xD);
+    entries = sTextureEntries;
+    return *(u8 *)((index * 0x18) + entries + 0xD);
 }
 

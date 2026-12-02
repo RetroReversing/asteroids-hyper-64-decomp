@@ -3,7 +3,7 @@
 extern s32 playerScores[];
 extern s32 D_80075E20;
 void playSoundEffect(s32);
-void func_80052C20(s32);
+void doNothingCallbackAZ(s32);
 void releaseEntity(u8 *);
 
 /* Per-frame update for a flashing pickup: fades its scale, pulses its brightness, and awards score when collected. */ void updateFlashingItem(u8 *item) {
@@ -30,7 +30,7 @@ void releaseEntity(u8 *);
         } else {
             playerScores[item[0x6E]] += 0x190;
         }
-        func_80052C20(3);
+        doNothingCallbackAZ(3);
         releaseEntity(item);
         D_80075E20--;
     } else if ((u32)(*(s32 *)(*(u8 **)(item + 0x5C) + 0xC) * 60) < *(u32 *)(item + 0x3C)) {

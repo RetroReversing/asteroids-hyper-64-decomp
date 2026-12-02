@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8006EA08;
+extern M2C_UNK sEntryIndex;
 
-void func_800119E8(void) {
-    M2C_FIELD(&D_8006EA08, s8 *, 0) = 0;
-    M2C_FIELD(&D_8006EA08, s8 *, 1) = 1;
-    M2C_FIELD(&D_8006EA08, s8 *, 2) = 6;
-    M2C_FIELD(&D_8006EA08, s8 *, 3) = 5;
-    M2C_FIELD(&D_8006EA08, s8 *, 4) = 7;
-    M2C_FIELD(&D_8006EA08, s8 *, 5) = 0xD;
-    M2C_FIELD(&D_8006EA08, s8 *, 6) = 0xA;
-    M2C_FIELD(&D_8006EA08, s8 *, 7) = 0xC;
+/* Resets the 8-entry sEntryIndex table to its default permutation. */ void func_800119E8(void) {
+    M2C_FIELD(&sEntryIndex, s8 *, 0) = 0;
+    M2C_FIELD(&sEntryIndex, s8 *, 1) = 1;
+    M2C_FIELD(&sEntryIndex, s8 *, 2) = 6;
+    M2C_FIELD(&sEntryIndex, s8 *, 3) = 5;
+    M2C_FIELD(&sEntryIndex, s8 *, 4) = 7;
+    M2C_FIELD(&sEntryIndex, s8 *, 5) = 0xD;
+    M2C_FIELD(&sEntryIndex, s8 *, 6) = 0xA;
+    M2C_FIELD(&sEntryIndex, s8 *, 7) = 0xC;
 }

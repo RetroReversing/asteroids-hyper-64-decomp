@@ -4,17 +4,17 @@
 typedef struct N8C9ECB { u8 pad0[0x1C]; s32 f1C; } N8C9ECB;
 typedef struct N8C9ECA { u8 pad0[0x74]; N8C9ECB *f74; u8 pad78[0xC]; s32 f84; } N8C9ECA;
 
-u8 *func_800682A8(N8C9ECA *arg0, u8 *arg1) {
-    s32 v;
+/* Reads a 1- or 2-byte index from the stream (high bit selects the 2-byte form) and stores the matching 6-byte entry address in the slot; returns the advanced stream pointer. */ u8 *func_800682A8(N8C9ECA *slot, u8 *stream) {
+    s32 index;
 
-    v = *arg1++;
-    if (v >= 0x80) {
-        v &= 0x7F;
-        v <<= 8;
-        v |= *arg1++;
+    index = *stream++;
+    if (index >= 0x80) {
+        index &= 0x7F;
+        index <<= 8;
+        index |= *stream++;
     }
-    arg0->f84 = arg0->f74->f1C + v * 6;
-    return arg1;
+    slot->f84 = slot->f74->f1C + index * 6;
+    return stream;
 }
 
 

@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK initSoundEntity();                            /* extern */
 M2C_UNK updateSoundEntityFade();                            /* extern */
 
-void func_8004B78C(void *arg0) {
-    u8 temp_v1;
+/* Dispatches on the entity's state byte at +0x78: 0 initialises the sound entity, 1 updates its fade. */ void func_8004B78C(void *entity) {
+    u8 state;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    state = M2C_FIELD(entity, u8 *, 0x78);
+    switch (state) {                              /* irregular */
     case 0:
         initSoundEntity();
         return;

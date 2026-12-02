@@ -2,7 +2,7 @@
 #line 1 "func.c"
 void *allocEntity(void);
 void releaseEntity(void *);
-extern s32 D_80072800;
+extern s32 sEntryHold;
 extern u16 sEmitterSerial;
 
 typedef struct Emitter {
@@ -32,7 +32,7 @@ typedef struct Emitter {
     u8 flag84;
 } Emitter;
 
-/* Turns this emitter into a flash: sets its fixed pose, spawns two linked child emitters (unless D_80072800 is set) and a tinted glow entity, then releases itself. */ void spawnEmitterChildren(Emitter *self) {
+/* Turns this emitter into a flash: sets its fixed pose, spawns two linked child emitters (unless sEntryHold is set) and a tinted glow entity, then releases itself. */ void spawnEmitterChildren(Emitter *self) {
     Emitter *e;
     u16 serial;
     u16 top;
@@ -47,7 +47,7 @@ typedef struct Emitter {
     self->active = 1;
     self->serial = top;
     self->id = top;
-    if (D_80072800 == 0) {
+    if (sEntryHold == 0) {
         e = allocEntity();
         if (e != NULL) {
             serial = sEmitterSerial + 0x27;

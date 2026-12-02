@@ -15,18 +15,18 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK beginFadeState();                            /* extern */
-M2C_UNK func_80038EBC();                            /* extern */
+M2C_UNK updateBounceOffset();                            /* extern */
 
-void func_80038F14(void *arg0) {
-    u8 temp_v1;
+/* Dispatches on the entity's state byte at +0x78: 0 starts the fade, 1 advances the bounce. */ void func_80038F14(void *entity) {
+    u8 state;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    state = M2C_FIELD(entity, u8 *, 0x78);
+    switch (state) {                              /* irregular */
     case 0:
         beginFadeState();
         return;
     case 1:
-        func_80038EBC();
+        updateBounceOffset();
         return;
     }
 }

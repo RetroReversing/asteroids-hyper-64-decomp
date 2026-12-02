@@ -30,7 +30,7 @@ s32 func_80031390(void *, void *, void *, void *);
 s16 buildModelTriangles(void *, void *, void *, void *, s32);
 s32 checkGroupCollision(void *, void *);
 u32 fixedSqrt(s32);
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern s16 D_80075FAA;
 extern s32 D_80075FDC;
 extern s32 D_8007693C;
@@ -40,11 +40,11 @@ extern s32 sTypeSizeTable[];
 extern u16 gPlayerSpawnClear;
 extern Ent *sEntityPool;
 extern s32 D_8007FC90, D_8007FCC0, sFireCooldownActive, sFireCooldownFrames, sActionPressPending, D_8007FCC8;
-extern s32 sAltEntryCooldownActive, sAltEntryCooldownTicks, sEntryCooldownActive, sEntryCooldownTicks, D_8007FCA4, D_8007FCD4;
-extern s32 D_8007FCA8, D_8007FCD8, sAltCooldownActive, sAltCooldownTimer, D_8007FCB0, D_8007FCE0;
-extern s32 D_8007FCB4, D_8007FCE4, sCooldownActive, sCooldownTimer, D_8007FCBC, D_8007FCEC;
+extern s32 sAltEntryCooldownActive, sAltEntryCooldownTicks, sEntryCooldownActive, sEntryCooldownTicks, sEntryPendingFlag, D_8007FCD4;
+extern s32 sAltEntryCooldown, sAltEntryCooldownFrames, sAltCooldownActive, sAltCooldownTimer, sAltEntryPendingFlag, D_8007FCE0;
+extern s32 sThirdEntryCooldown, sThirdEntryCooldownFrames, sCooldownActive, sCooldownTimer, sPendingEntryLatch, D_8007FCEC;
 
-Ent *findHitInKindRange(Ent *self, s32 kindMin, s32 kindMax) {
+/* Finds the first live entity whose kind is in [kindMin, kindMax] and whose collision radius overlaps self's, applying per-kind side effects (cooldowns, spawns) on the way; returns it or NULL. */ Ent *findHitInKindRange(Ent *self, s32 kindMin, s32 kindMax) {
     Ent *candidate;
     Ent *spawned;
     u16 i;
@@ -66,7 +66,7 @@ Ent *findHitInKindRange(Ent *self, s32 kindMin, s32 kindMax) {
     if (self->type != 0xFFFF) {
         candidate = sEntityPool;
         radius = (u32) (sTypeSizeTable[self->type] * self->scale) >> 12;
-        if (D_8006DF60 != 0) {
+        if (sSlotLocked != 0) {
             if (self->kind == 0xC8) {
                 radius = 0x96;
             } else if (self->kind == 0x64) {
@@ -97,7 +97,7 @@ Ent *findHitInKindRange(Ent *self, s32 kindMin, s32 kindMax) {
                 if (kind == 0x12D) {
                     otherRadius = 0x2710;
                 }
-                if (D_8006DF60 != 0) {
+                if (sSlotLocked != 0) {
                     if (kind == 0x12C) {
                         if (candidate->unk34 == 0) {
                             otherRadius = 0x258;
@@ -162,16 +162,16 @@ Ent *findHitInKindRange(Ent *self, s32 kindMin, s32 kindMax) {
                                 sEntryCooldownActive = 1;
                                 sEntryCooldownTicks = 0;
                             } else if (candidate->kind == 0x13C) {
-                                D_8007FCA4 = 1;
+                                sEntryPendingFlag = 1;
                                 D_8007FCD4 = 0;
                             }
                         } else if (self->angle == 2) {
                             if (candidate->kind == 0x13A) {
-                                if (D_8007FCA8 != 1) {
+                                if (sAltEntryCooldown != 1) {
                                     flagA = 1;
                                 }
-                                D_8007FCA8 = 1;
-                                D_8007FCD8 = 0;
+                                sAltEntryCooldown = 1;
+                                sAltEntryCooldownFrames = 0;
                             } else if (candidate->kind == 0x13B) {
                                 if (sAltCooldownActive != 1) {
                                     flagB = 1;
@@ -179,16 +179,16 @@ Ent *findHitInKindRange(Ent *self, s32 kindMin, s32 kindMax) {
                                 sAltCooldownActive = 1;
                                 sAltCooldownTimer = 0;
                             } else if (candidate->kind == 0x13C) {
-                                D_8007FCB0 = 1;
+                                sAltEntryPendingFlag = 1;
                                 D_8007FCE0 = 0;
                             }
                         } else if (self->angle == 3) {
                             if (candidate->kind == 0x13A) {
-                                if (D_8007FCB4 != 1) {
+                                if (sThirdEntryCooldown != 1) {
                                     flagA = 1;
                                 }
-                                D_8007FCB4 = 1;
-                                D_8007FCE4 = 0;
+                                sThirdEntryCooldown = 1;
+                                sThirdEntryCooldownFrames = 0;
                             } else if (candidate->kind == 0x13B) {
                                 if (sCooldownActive != 1) {
                                     flagB = 1;
@@ -196,7 +196,7 @@ Ent *findHitInKindRange(Ent *self, s32 kindMin, s32 kindMax) {
                                 sCooldownActive = 1;
                                 sCooldownTimer = 0;
                             } else if (candidate->kind == 0x13C) {
-                                D_8007FCBC = 1;
+                                sPendingEntryLatch = 1;
                                 D_8007FCEC = 0;
                             }
                         }
@@ -221,7 +221,7 @@ Ent *findHitInKindRange(Ent *self, s32 kindMin, s32 kindMax) {
                     }
                 }
                 if (fixedSqrt(dx + dy) < radius + otherRadius) {
-                    if (D_8006DF60 != 0) {
+                    if (sSlotLocked != 0) {
                         if (candidate->kind == 0x12C) {
                             self->unk76 = 1;
                             candidate->source = self;

@@ -22,7 +22,7 @@ extern s32 D_80075FD8;
 extern M2C_UNK sModelHandles;
 extern s16 D_80078C74;
 
-void func_8004723C(void) {
+/* Clears the audio page state: zeroes the sound volumes and the 0x578-byte model handle block, and resets four related state words. */ void func_8004723C(void) {
     sSoundVolumes = 0;
     D_80075FC8 = 0;
     memSet(&sModelHandles, 0, 0x578);

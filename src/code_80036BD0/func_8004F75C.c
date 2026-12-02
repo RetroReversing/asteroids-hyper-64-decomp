@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8004F75C(void) {
+/* Empty update for a player-linked object (type 0x63) that is still counting down. Does nothing. */ void func_8004F75C(void) {
 
 }
 

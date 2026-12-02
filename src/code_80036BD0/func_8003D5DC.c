@@ -17,17 +17,17 @@ typedef s32 M2C_UNK32;
 M2C_UNK playSoundEffect(M2C_UNK);                     /* extern */
 M2C_UNK stopSoundEffect(M2C_UNK);                     /* extern */
 M2C_UNK releaseEntity(s32);                         /* extern */
-extern s32 D_80075FA4;
+extern s32 sTrackingShotCount;
 
-void func_8003D5DC(s32 arg0) {
-    s32 temp_v0;
+/* Plays the shot's destroy sound, decrements the tracking shot count, stops the loop sound when the last shot is gone, and releases the shot. */ void func_8003D5DC(s32 shot) {
+    s32 remaining;
 
     playSoundEffect(0xF);
-    temp_v0 = D_80075FA4 - 1;
-    D_80075FA4 = temp_v0;
-    if (temp_v0 == 0) {
+    remaining = sTrackingShotCount - 1;
+    sTrackingShotCount = remaining;
+    if (remaining == 0) {
         stopSoundEffect(0x38);
     }
-    releaseEntity(arg0);
+    releaseEntity(shot);
 }
 

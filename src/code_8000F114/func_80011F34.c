@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80011F34(void) {
+/* Empty callback; used where a hook is required but no work is done. */ void func_80011F34(void) {
 
 }
 

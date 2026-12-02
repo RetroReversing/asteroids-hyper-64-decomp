@@ -18,11 +18,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005ECE0(void) {
-  u32 temp;
-  u32 temp2;
-    temp = *(volatile u32 *)0xA410000C;
-    temp2 = temp & 0x100;
-    return temp2 != 0;
+/* Reads the RDP DPC_STATUS register and returns whether its DMA-busy bit (0x100) is set. */ s32 func_8005ECE0(void) {
+  u32 dpcStatus;
+  u32 dmaBusyBit;
+    dpcStatus = *(volatile u32 *)0xA410000C;
+    dmaBusyBit = dpcStatus & 0x100;
+    return dmaBusyBit != 0;
 }
 

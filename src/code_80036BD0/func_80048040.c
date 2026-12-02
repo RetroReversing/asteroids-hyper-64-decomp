@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK beginPlayerChase();                            /* extern */
-extern s32 D_80078DD0;
+extern s32 sEntityUpdatesPaused;
 
-void func_80048040(s32 arg0) {
-    D_80078DD0 = arg0;
+/* Stores the entity-update pause flag, then runs one chase frame via beginPlayerChase. */ void func_80048040(s32 paused) {
+    sEntityUpdatesPaused = paused;
     beginPlayerChase();
 }
 

@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 sNextSoundBank;
 
-void func_80065CB4(s32 arg0) {
-    sNextSoundBank = arg0;
+/* Sets the sound bank to use for the next sound voice. */ void func_80065CB4(s32 bank) {
+    sNextSoundBank = bank;
 }
 

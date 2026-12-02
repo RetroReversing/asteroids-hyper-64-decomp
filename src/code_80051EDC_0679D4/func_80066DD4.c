@@ -14,20 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80066DD4(void *arg0) {
-    u8 temp_v0;
+/* Steps a voice's wobble LFO: when the countdown at +0xD0 runs out it flips the wobble value at +0xD1 between 0 and the depth at +0xD8, reloading the countdown from +0xCE (up) or +0xCF (down). Returns the wobble value as f32. */
+f32 func_80066DD4(void *voice) {
+    u8 countdown;
 
-    temp_v0 = M2C_FIELD(arg0, u8 *, 0xD0) - 1;
-    M2C_FIELD(arg0, u8 *, 0xD0) = temp_v0;
-    if (!(temp_v0 & 0xFF)) {
-        if (M2C_FIELD(arg0, s8 *, 0xD1) == 0) {
-            M2C_FIELD(arg0, s8 *, 0xD1) = (s8) M2C_FIELD(arg0, u8 *, 0xD8);
-            M2C_FIELD(arg0, u8 *, 0xD0) = (u8) M2C_FIELD(arg0, u8 *, 0xCE);
+    countdown = M2C_FIELD(voice, u8 *, 0xD0) - 1;
+    M2C_FIELD(voice, u8 *, 0xD0) = countdown;
+    if (!(countdown & 0xFF)) {
+        if (M2C_FIELD(voice, s8 *, 0xD1) == 0) {
+            M2C_FIELD(voice, s8 *, 0xD1) = (s8) M2C_FIELD(voice, u8 *, 0xD8);
+            M2C_FIELD(voice, u8 *, 0xD0) = (u8) M2C_FIELD(voice, u8 *, 0xCE);
         } else {
-            M2C_FIELD(arg0, s8 *, 0xD1) = 0;
-            M2C_FIELD(arg0, u8 *, 0xD0) = (u8) M2C_FIELD(arg0, u8 *, 0xCF);
+            M2C_FIELD(voice, s8 *, 0xD1) = 0;
+            M2C_FIELD(voice, u8 *, 0xD0) = (u8) M2C_FIELD(voice, u8 *, 0xCF);
         }
     }
-    return (f32) M2C_FIELD(arg0, s8 *, 0xD1);
+    return (f32) M2C_FIELD(voice, s8 *, 0xD1);
 }
 

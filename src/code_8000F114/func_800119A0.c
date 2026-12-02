@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_0c0071d933ba70e1d293.h"
 #line 1 "func.c"
-/* identical to func_800119E8 (matched), with its names changed by decompdecomp */
+/* identical to resetEntryIndex (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8006EA00;
+extern M2C_UNK sSlotOrder;
 
-void func_800119A0(void) {
-    M2C_FIELD(&D_8006EA00, s8 *, 0) = 0;
-    M2C_FIELD(&D_8006EA00, s8 *, 1) = 1;
-    M2C_FIELD(&D_8006EA00, s8 *, 2) = 6;
-    M2C_FIELD(&D_8006EA00, s8 *, 3) = 5;
-    M2C_FIELD(&D_8006EA00, s8 *, 4) = 7;
-    M2C_FIELD(&D_8006EA00, s8 *, 5) = 0xD;
-    M2C_FIELD(&D_8006EA00, s8 *, 6) = 0xA;
-    M2C_FIELD(&D_8006EA00, s8 *, 7) = 0xC;
+/* Resets the 8-entry slot order table to its default permutation. */ void func_800119A0(void) {
+    M2C_FIELD(&sSlotOrder, s8 *, 0) = 0;
+    M2C_FIELD(&sSlotOrder, s8 *, 1) = 1;
+    M2C_FIELD(&sSlotOrder, s8 *, 2) = 6;
+    M2C_FIELD(&sSlotOrder, s8 *, 3) = 5;
+    M2C_FIELD(&sSlotOrder, s8 *, 4) = 7;
+    M2C_FIELD(&sSlotOrder, s8 *, 5) = 0xD;
+    M2C_FIELD(&sSlotOrder, s8 *, 6) = 0xA;
+    M2C_FIELD(&sSlotOrder, s8 *, 7) = 0xC;
 }

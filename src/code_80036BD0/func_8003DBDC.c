@@ -17,16 +17,16 @@ typedef s32 M2C_UNK32;
 M2C_UNK playSoundEffect(M2C_UNK);                     /* extern */
 M2C_UNK stopSoundEffect(M2C_UNK);                     /* extern */
 M2C_UNK releaseEntity(s32);                   /* extern */
-extern s32 D_80075FA0;
-extern u8 D_80075FA8;
+extern s32 sOrbitSpriteActive;
+extern u8 sOrbitSpriteCount;
 
-void func_8003DBDC(s32 arg0) {
-    u8 *__base_D_80075FA8;
+/* Destroys an orbiting sprite: stops its loop sound, plays the destroy sound, clears the active flag, decrements the sprite count and releases the entity. */ void func_8003DBDC(s32 sprite) {
+    u8 *countPtr;
     stopSoundEffect(0x28);
     playSoundEffect(0xF);
-    D_80075FA0 = 0;
-    __base_D_80075FA8 = &D_80075FA8;
-    (*__base_D_80075FA8) -= 1;
-    releaseEntity(arg0);
+    sOrbitSpriteActive = 0;
+    countPtr = &sOrbitSpriteCount;
+    (*countPtr) -= 1;
+    releaseEntity(sprite);
 }
 

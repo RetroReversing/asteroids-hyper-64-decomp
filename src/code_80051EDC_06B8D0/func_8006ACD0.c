@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8006ACD0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s16 *, 0xC) = 0;
-    M2C_FIELD(arg0, s16 *, 0xE) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg3;
+/* Common base initializer for audio units: clears the link and counters, then stores the pull handler, param handler and type code. */ void func_8006ACD0(void *unit, s32 pullFn, s32 paramFn, s32 unitType) {
+    M2C_FIELD(unit, s32 *, 0) = 0;
+    M2C_FIELD(unit, s32 *, 4) = pullFn;
+    M2C_FIELD(unit, s32 *, 8) = paramFn;
+    M2C_FIELD(unit, s16 *, 0xC) = 0;
+    M2C_FIELD(unit, s16 *, 0xE) = 0;
+    M2C_FIELD(unit, s32 *, 0x10) = unitType;
 }
 

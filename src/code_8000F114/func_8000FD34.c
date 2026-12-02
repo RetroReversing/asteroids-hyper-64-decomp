@@ -2,9 +2,9 @@
 #line 1 "func.c"
 typedef struct { u8 pad[8]; } RecFD34;
 extern u32 sSlotCount;
-extern RecFD34 D_800FF8E0[];
+extern RecFD34 sTexturePalettes[];
 
-RecFD34 *func_8000FD34(u32 index) {
-    return index < sSlotCount ? &D_800FF8E0[index] : 0;
+/* Returns the slot table entry at slotIndex, or NULL if the index is past sSlotCount. */ RecFD34 *func_8000FD34(u32 slotIndex) {
+    return slotIndex < sSlotCount ? &sTexturePalettes[slotIndex] : 0;
 }
 

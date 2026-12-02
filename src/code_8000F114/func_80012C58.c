@@ -16,21 +16,21 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK sSlotLoadAddrs;
 
-void func_80012C58(void) {
-    M2C_UNK *var_v0;
-    s32 var_v1;
+/* Clears the first slot load address record in sSlotLoadAddrs (three words and two bytes). */ void func_80012C58(void) {
+    M2C_UNK *slot;
+    s32 pass;
 
-    var_v1 = 0;
-    var_v0 = &sSlotLoadAddrs;
+    pass = 0;
+    slot = &sSlotLoadAddrs;
     __repair_rows: {
-        M2C_FIELD(var_v0, s32 *, 0) = 0;
-        M2C_FIELD(var_v0, s32 *, 4) = 0;
-        M2C_FIELD(var_v0, s32 *, 8) = 0;
-        M2C_FIELD(var_v0, s8 *, 0xC) = 0;
-        M2C_FIELD(var_v0, s8 *, 0xD) = 0;
-        var_v1 += 1;
-        var_v0 += 4;
+        M2C_FIELD(slot, s32 *, 0) = 0;
+        M2C_FIELD(slot, s32 *, 4) = 0;
+        M2C_FIELD(slot, s32 *, 8) = 0;
+        M2C_FIELD(slot, s8 *, 0xC) = 0;
+        M2C_FIELD(slot, s8 *, 0xD) = 0;
+        pass += 1;
+        slot += 4;
     }
-if (var_v1 == 0) goto __repair_rows;
+if (pass == 0) goto __repair_rows;
 }
 

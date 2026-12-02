@@ -16,12 +16,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK fadeVoiceChannels(M2C_UNK, M2C_UNK);            /* extern */
 s32 countVoicesMatchingMask(M2C_UNK);                         /* extern */
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern s32 sSlotAssetsLoaded;
 extern s16 sRequestedSlot;
 
-void func_80013168(void) {
-    if ((sSlotAssetsLoaded != 0) && (D_8006DF60 == 0)) {
+/* Unloads the loaded sound slot: if one is loaded and not locked, fades its voices out, waits until none are playing, then clears the slot. */ void func_80013168(void) {
+    if ((sSlotAssetsLoaded != 0) && (sSlotLocked == 0)) {
         fadeVoiceChannels(2, 0);
         do {
 

@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_0c0071d933ba70e1d293.h"
 #line 1 "func.c"
-void *func_800494E0();
+void *allocParticle();
 s32 nextRandom();
 
 /* Spawns a spark particle at the source object's position with a random offset, a neutral grey colour and a lifetime of 6 frames. */ /* Spawns a spark particle at the source object's position with a random offset, a neutral grey colour and a lifetime of 6 frames. */ void func_8003C3BC(const void *source)
@@ -12,7 +12,7 @@ s32 nextRandom();
     void *spark;
     u16 srcY;
 
-    spark = func_800494E0();
+    spark = allocParticle();
     if (spark != NULL)
     {
         rnd = nextRandom();

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80064BD0(void) {
+/* Returns nonzero while the SI_STATUS register reports a DMA or I/O read in progress (mask 3). */ s32 func_80064BD0(void) {
     return (*(volatile s32 *)0xA4800018 & 3) != 0;
 }
 

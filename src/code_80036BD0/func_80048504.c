@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK applyVelocity();                            /* extern */
 
-void func_80048504(void) {
+/* Advances the entity by its velocity; wrapper around applyVelocity. */ void func_80048504(void) {
     applyVelocity();
 }
 

@@ -25,9 +25,9 @@ void func_800453E8(void);
 void updateEffectSprite(Obj *);
 void updateSlotIndicator(Obj *);
 void updateExitingActor(Obj *);
-extern s32 D_8007280C, D_80072804, D_80072808, D_8007FC88, D_8006DFA0, sSoundPage, D_8006DF60;
+extern s32 D_8007280C, D_80072804, D_80072808, D_8007FC88, D_8006DFA0, sSoundPage, sSlotLocked;
 extern u8 D_8006DFA8, sTwoPlayerMode;
-extern s32 D_8007FC90, sFireCooldownActive, sActionPressPending, sAltEntryCooldownActive, sEntryCooldownActive, D_8007FCA4, D_8007FCA8, sAltCooldownActive, D_8007FCB0, D_8007FCB4, sCooldownActive, D_8007FCBC, sRegenPhase0, sRegenPhase1, sRegenPhase2, sRegenPhase3, D_8007FC84;
+extern s32 D_8007FC90, sFireCooldownActive, sActionPressPending, sAltEntryCooldownActive, sEntryCooldownActive, sEntryPendingFlag, sAltEntryCooldown, sAltCooldownActive, sAltEntryPendingFlag, sThirdEntryCooldown, sCooldownActive, sPendingEntryLatch, sRegenPhase0, sRegenPhase1, sRegenPhase2, sRegenPhase3, D_8007FC84;
 
 /* Per-frame update for state 0: clears the frame counters, places the object at its player slot's screen position, and sets its colour and scale. */ void updateSlotPlacement(Obj *obj) {
     D_8007FC90 = 0;
@@ -35,13 +35,13 @@ extern s32 D_8007FC90, sFireCooldownActive, sActionPressPending, sAltEntryCooldo
     sActionPressPending = 0;
     sAltEntryCooldownActive = 0;
     sEntryCooldownActive = 0;
-    D_8007FCA4 = 0;
-    D_8007FCA8 = 0;
+    sEntryPendingFlag = 0;
+    sAltEntryCooldown = 0;
     sAltCooldownActive = 0;
-    D_8007FCB0 = 0;
-    D_8007FCB4 = 0;
+    sAltEntryPendingFlag = 0;
+    sThirdEntryCooldown = 0;
     sCooldownActive = 0;
-    D_8007FCBC = 0;
+    sPendingEntryLatch = 0;
     sRegenPhase0 = 0;
     sRegenPhase1 = 0;
     sRegenPhase2 = 0;
@@ -119,7 +119,7 @@ extern s32 D_8007FC90, sFireCooldownActive, sActionPressPending, sAltEntryCooldo
     if (D_8006DFA0 != 0 && D_8006DFA8 == 6) {
         obj->unk78 = 7;
     }
-    if (D_8006DF60 != 0) {
+    if (sSlotLocked != 0) {
         updateSlotIndicator(obj);
         updateEffectSprite(obj);
         updateExitingActor(obj);

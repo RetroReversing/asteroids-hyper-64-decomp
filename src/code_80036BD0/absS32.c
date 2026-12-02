@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 absS32(s32 arg0) {
-    s32 var_v0;
+/* Returns the absolute value of a signed 32-bit integer. */ s32 absS32(s32 value) {
+    s32 absValue;
 
-    var_v0 = arg0;
-    if (var_v0 < 0) {
-        var_v0 = -var_v0;
+    absValue = value;
+    if (absValue < 0) {
+        absValue = -absValue;
     }
-    return var_v0;
+    return absValue;
 }
 

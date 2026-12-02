@@ -20,7 +20,7 @@ s32 applyVelocity();
 void *allocEntity();
 s32 releaseEntity();
 s32 wrapActorAngles();
-s32 func_80052C20();
+s32 doNothingCallbackAZ();
 extern char playerScores[];
 
 /* Moves a damaged enemy, counts hits, plays hit sounds, and destroys it after six hits, awarding 1000 points to the player who hit it. */ void updateDamagedEnemy(void *enemy) {
@@ -60,7 +60,7 @@ extern char playerScores[];
         }
         scoreSlot = (M2C_FIELD(enemy, u8 *, 0x6E) * 4) + playerScores;
         *scoreSlot += 0x3E8;
-        func_80052C20(3);
+        doNothingCallbackAZ(3);
         M2C_FIELD(enemy, s8 *, 0x78) = 3;
         return;
     }

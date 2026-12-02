@@ -8,7 +8,7 @@
 
 extern u8 sAudioBufferHalf;
 extern s32 osVirtualToPhysical(s32);
-extern s32 func_8006DAA0(void);
+extern s32 isAiDmaFull(void);
 
 /* Starts an audio DMA from virtual address vaddr for len bytes. Alternates between two
  * halves of the buffer (0x2000 apart) so the DMA does not overlap the previous one.
@@ -28,7 +28,7 @@ extern s32 func_8006DAA0(void);
   {
     sAudioBufferHalf = 0;
   }
-  if (func_8006DAA0() == 0)
+  if (isAiDmaFull() == 0)
   {
     status = osVirtualToPhysical(dmaAddr);
     AI_DRAM_ADDR = status;

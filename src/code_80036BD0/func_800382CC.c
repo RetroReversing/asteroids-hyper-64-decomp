@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800382CC(void) {
+/* Empty per-frame hook called by updateLevelFrame after setLevelUpdateFlag; does nothing. */ void func_800382CC(void) {
 
 }
 

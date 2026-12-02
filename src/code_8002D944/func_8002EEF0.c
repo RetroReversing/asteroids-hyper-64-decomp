@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_80072818;
+extern s8 sSavedLevelIndex;
 
-void func_8002EEF0(s8 arg0) {
-    D_80072818 = arg0;
+/* Stores the level index restored from a session snapshot. */ void func_8002EEF0(s8 levelIndex) {
+    sSavedLevelIndex = levelIndex;
 }
 

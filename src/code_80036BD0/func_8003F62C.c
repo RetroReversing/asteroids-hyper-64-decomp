@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8003F62C(void) {
+/* Empty voice state handler; voice segment state 2 has no per-frame action. */ void func_8003F62C(void) {
 
 }
 

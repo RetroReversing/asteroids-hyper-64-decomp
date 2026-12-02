@@ -19,10 +19,10 @@ M2C_UNK triggerBonusBurst(void *);                      /* extern */
 s16 vectorToAngle(s32, s32);                        /* extern */
 M2C_UNK applyVelocity(void *);                      /* extern */
 
-void func_80040A28(void *arg0) {
+/* Steers a homing actor toward its target, moves it, points its heading along its velocity, and then triggers its bonus burst. */ void func_80040A28(void *actor) {
     accelTowardActorTarget();
-    applyVelocity(arg0);
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (vectorToAngle(M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x24)) + 0x400);
-    triggerBonusBurst(arg0);
+    applyVelocity(actor);
+    M2C_FIELD(actor, s32 *, 0x1C) = (s32) (vectorToAngle(M2C_FIELD(actor, s32 *, 0x20), M2C_FIELD(actor, s32 *, 0x24)) + 0x400);
+    triggerBonusBurst(actor);
 }
 

@@ -8,17 +8,17 @@ inline static int inline_fn(u32 arg0, s32 arg1, int arg2)
   return ((arg0 + sAudioReserveBytes) - (arg1 - arg2)) & (~0xF);
 }
 
-u32 func_8006DC58(s32 arg0)
+/* Returns how many bytes can be written from writePos, but never less than the usable buffer size. */
+u32 func_8006DC58(s32 writePos)
 {
-  u32 temp_a1;
-  u32 var_v0;
-  var_v0 = sAudioBufferUsableBytes;
-  temp_a1 = inline_fn(sAudioBufferBytes, arg0, 0x10);
-  if (temp_a1 < var_v0) {
-      return var_v0;
+  u32 freeBytes;
+  u32 usableBytes;
+  usableBytes = sAudioBufferUsableBytes;
+  freeBytes = inline_fn(sAudioBufferBytes, writePos, 0x10);
+  if (freeBytes < usableBytes) {
+      return usableBytes;
   }
     
-  return (temp_a1);
+  return (freeBytes);
 }
-
 

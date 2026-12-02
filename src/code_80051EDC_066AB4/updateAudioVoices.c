@@ -8,7 +8,7 @@ s32 updateVoiceVolumePan(s32 *, s32);
 s32 updateVoicePitch(s32 *, s32, f32);
 s32 stepVoiceEnvelope(s32 *);
 s32 stepVoiceLfo(s32 *);
-f32 __MusIntProcessWobble(s32 *);
+f32 updateVoiceWobble(s32 *);
 f32 __MusIntProcessVibrato(s32 *);
 s32 advanceSoundTrack(s32 *);
 s32 advanceVoiceSequence(s32 *);
@@ -142,7 +142,7 @@ inline static int inline_fn(int arg0)
               }
               if ((*((u8 *) (((s8 *) voiceFields) + 0x24))) != 0)
               {
-                gain += __MusIntProcessWobble(voice);
+                gain += updateVoiceWobble(voice);
               }
               if ((*((s32 *) (((s8 *) voiceFields) + inline_fn(0xA2)))) == 0)
               {

@@ -18,9 +18,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_800FAE80;
+extern M2C_UNK sContMesgQueue;
 
-void func_8005B590(void) {
-    osSendMesg(&D_800FAE80, 0, 0);
+/* Posts an empty message to the controller message queue to wake the controller thread. */ void func_8005B590(void) {
+    osSendMesg(&sContMesgQueue, 0, 0);
 }
 

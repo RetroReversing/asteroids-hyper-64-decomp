@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80038080();                            /* extern */
+M2C_UNK initEmitterEffect();                            /* extern */
 M2C_UNK updateBobbingEffect();                            /* extern */
 
-void func_80038128(void *arg0) {
-    u8 temp_v1;
+/* Dispatches on the effect's type byte at +0x78: type 0 initialises an emitter effect, type 1 runs the bobbing update. */ void func_80038128(void *effect) {
+    u8 effectType;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    effectType = M2C_FIELD(effect, u8 *, 0x78);
+    switch (effectType) {                              /* irregular */
     case 0:
-        func_80038080();
+        initEmitterEffect();
         return;
     case 1:
         updateBobbingEffect();

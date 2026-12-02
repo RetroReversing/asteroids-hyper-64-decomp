@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80068940(s32 *arg0) {
-    *arg0 = 0;
+/* Zeroes the 32-bit word that its pointer argument refers to; the audio teardown step run by alClose. */ void func_80068940(s32 *word) {
+    *word = 0;
 }
 

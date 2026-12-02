@@ -2,8 +2,8 @@
 #line 1 "func.c"
 typedef struct { s8 r, g, b; } Rgb3;
 extern Rgb3 D_800038E4;
-void func_80022BD4(s32, s32, s32, f32, Rgb3 *, s32);
-extern s32 D_8007282C;
+void drawFontStringSheet0(s32, s32, s32, f32, Rgb3 *, s32);
+extern s32 sMenuScreen;
 extern s32 D_800728EC[];
 extern u8 D_800F9F58[];
 extern u8 D_800F9F60[];
@@ -19,16 +19,16 @@ extern u8 D_800F9F70[];
     shade = D_800038E4;
     for (; row < 8; row++) {
         spriteIndex = 0;
-        if (D_8007282C == 5) {
+        if (sMenuScreen == 5) {
             spriteIndex = D_800F9F58[row];
-        } else if (D_8007282C == 6) {
+        } else if (sMenuScreen == 6) {
             spriteIndex = D_800F9F60[row];
-        } else if (D_8007282C == 0x13) {
+        } else if (sMenuScreen == 0x13) {
             spriteIndex = D_800F9F68[row];
-        } else if (D_8007282C == 0x14) {
+        } else if (sMenuScreen == 0x14) {
             spriteIndex = D_800F9F70[row];
         }
-        func_80022BD4(D_800728EC[spriteIndex], 0xA7, 0x3C + row * 10, 1.0f, &shade, 0);
+        drawFontStringSheet0(D_800728EC[spriteIndex], 0xA7, 0x3C + row * 10, 1.0f, &shade, 0);
     }
 }
 

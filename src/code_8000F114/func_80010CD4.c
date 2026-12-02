@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_0c0071d933ba70e1d293.h"
 #line 1 "func.c"
 extern char sPfsPaks[];
-extern s32 D_800F9050[];
+extern s32 sRumbleCmdState[];
 s32 __osMotorAccess(void *, s32);
 s32 initControllerPaks(s32);
 
@@ -26,9 +26,9 @@ s32 initControllerPaks(s32);
     __osMotorAccess(pak3, 0);
     __osMotorAccess(pak3, 0);
     __osMotorAccess(pak3, 0);
-    D_800F9050[0] = 2;
-    D_800F9050[1] = 2;
-    D_800F9050[2] = 2;
-    D_800F9050[3] = 2;
+    sRumbleCmdState[0] = 2;
+    sRumbleCmdState[1] = 2;
+    sRumbleCmdState[2] = 2;
+    sRumbleCmdState[3] = 2;
 }
 

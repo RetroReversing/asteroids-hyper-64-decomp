@@ -3,10 +3,10 @@
 extern u32 D_8006DEB4;
 extern u16 *sFrameBuffer0;
 extern u16 *sFrameBuffer1;
-void func_8000B6F4(void) {
-    u32 i;
-    for (i = 0; i < D_8006DEB4; i++) {
-        sFrameBuffer1[i * 4 + 0x963C] = sFrameBuffer0[i * 4 + 0x963C] = 0xFFFF;
+/* Clears a strided set of entries in both frame (depth) buffers to 0xFFFF, the maximum depth value. */ void func_8000B6F4(void) {
+    u32 index;
+    for (index = 0; index < D_8006DEB4; index++) {
+        sFrameBuffer1[index * 4 + 0x963C] = sFrameBuffer0[index * 4 + 0x963C] = 0xFFFF;
     }
 }
 

@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK stopSoundEffect(M2C_UNK);                     /* extern */
 void *allocEntity();                              /* extern */
 M2C_UNK releaseEntity(void *);                      /* extern */
-M2C_UNK func_80052C20(M2C_UNK);                     /* extern */
+M2C_UNK doNothingCallbackAZ(M2C_UNK);                     /* extern */
 
 /* Stops sound 0x18, copies the entity into a new one when its 0x6C flag is clear, then releases the original. */ void func_800428A4(void *entity) {
     void *copy;
@@ -35,7 +35,7 @@ M2C_UNK func_80052C20(M2C_UNK);                     /* extern */
             M2C_FIELD(copy, u8 *, 0x6C) = (u8) M2C_FIELD(entity, u8 *, 0x6C);
         }
     }
-    func_80052C20(3);
+    doNothingCallbackAZ(3);
     releaseEntity(entity);
 }
 

@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80038F5C();                            /* extern */
+M2C_UNK beginSpawnState();                            /* extern */
 M2C_UNK updateLevelSpawnTimer();                            /* extern */
 
-void func_80039078(void *arg0) {
-    u8 temp_v1;
+/* Dispatches on the entity's state byte at +0x78: 0 begins the spawn state, 1 runs the level spawn timer. */ void func_80039078(void *entity) {
+    u8 state;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {                              /* irregular */
+    state = M2C_FIELD(entity, u8 *, 0x78);
+    switch (state) {                              /* irregular */
     case 0:
-        func_80038F5C();
+        beginSpawnState();
         return;
     case 1:
         updateLevelSpawnTimer();

@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK initEmitterHead(void *);                      /* extern */
 M2C_UNK updateEnemySpawner(void *);                      /* extern */
-M2C_UNK func_80038AE8(void *);                      /* extern */
-M2C_UNK func_80038B48(void *);                      /* extern */
+M2C_UNK updateEmitterAnimation(void *);                      /* extern */
+M2C_UNK advanceEmitterPhaseTimer(void *);                      /* extern */
 
 /* Runs the emitter's update for its current state (0 init, 1 and 2 the two middle phases, 3 spawner update), then advances its countdown byte at 0x77 while it is nonzero. */ void func_80038B58(void *emitter) {
     u8 timer;
@@ -32,10 +32,10 @@ M2C_UNK func_80038B48(void *);                      /* extern */
         updateEnemySpawner(emitter);
         break;
     case 1:
-        func_80038AE8(emitter);
+        updateEmitterAnimation(emitter);
         break;
     case 2:
-        func_80038B48(emitter);
+        advanceEmitterPhaseTimer(emitter);
         break;
     }
     timer = M2C_FIELD(emitter, u8 *, 0x77);

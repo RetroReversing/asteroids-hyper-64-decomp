@@ -13,10 +13,10 @@ typedef struct {
     /* 0x84 */ u8 pad84[0x4];
 } Entity;
 
-void func_8003DDC8(s32, Entity *);
+void drawSpriteObjWrapper(s32, Entity *);
 void *memSet(void *, s32, u32);
 void func_8001A620();
-void func_8003DDA8();
+void doNothingSoundEntityHook();
 void setSoundPageMatrices();
 void setSoundPageParams();
 extern u8 sModelHandles[];
@@ -76,7 +76,7 @@ extern s32 sSoundPage;
                 }
             }
             if (entity->type == 0x64 || entity->type == 0x25A || entity->type == 0x25C || entity->type == 0x25D || entity->type == 0x25E || entity->type == 0x25B) {
-                func_8003DDC8(arg0, entity);
+                drawSpriteObjWrapper(arg0, entity);
             } else {
                 if (entity->state == 3) {
                     func_8001A620(entity, sModelHandles, 0, 1, 0);
@@ -84,7 +84,7 @@ extern s32 sSoundPage;
                     func_8001A620(entity, sModelHandles, 0, 1, 0);
                 } else if (entity->state == 1) {
                     func_8001A620(entity, sModelHandles, 0, 1, 0);
-                    func_8003DDA8(arg0, entity);
+                    doNothingSoundEntityHook(arg0, entity);
                 } else {
                     func_8001A620(entity, sModelHandles, 0, 0, 0);
                 }

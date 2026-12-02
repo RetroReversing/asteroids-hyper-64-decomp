@@ -13,23 +13,23 @@ typedef struct {
     u8 b73;
 } Obj;
 void releaseEntity(void *);
-extern s32 D_8007FA34;
-void func_8004E3B0(Obj *o) {
-    u8 n;
+extern s32 sTimedEffectActive;
+/* Resets a timed effect: sets its timers and fade bytes, then counts the fade down and releases the entity when it ends. */ void func_8004E3B0(Obj *effect) {
+    u8 fadeStep;
 
-    o->f0 = 0x78;
-    o->f2 = 0x64;
-    o->b73 = 0;
-    o->b71 = 0;
-    D_8007FA34 = 1;
-    o->fC = o->fE = o->f10 = 0x1000;
-    o->fC = o->fE = o->f10 = 0x733;
-    o->f2 = 0;
-    o->f0 = 0;
-    o->b71 = o->b73 = o->b72;
-    n = o->b73 - 1;
-    o->b73 = n; o->b72 = n; o->b71 = n; if (n < 8) {
-        releaseEntity(o);
-        D_8007FA34 = 0;
+    effect->f0 = 0x78;
+    effect->f2 = 0x64;
+    effect->b73 = 0;
+    effect->b71 = 0;
+    sTimedEffectActive = 1;
+    effect->fC = effect->fE = effect->f10 = 0x1000;
+    effect->fC = effect->fE = effect->f10 = 0x733;
+    effect->f2 = 0;
+    effect->f0 = 0;
+    effect->b71 = effect->b73 = effect->b72;
+    fadeStep = effect->b73 - 1;
+    effect->b73 = fadeStep; effect->b72 = fadeStep; effect->b71 = fadeStep; if (fadeStep < 8) {
+        releaseEntity(effect);
+        sTimedEffectActive = 0;
     }
 }

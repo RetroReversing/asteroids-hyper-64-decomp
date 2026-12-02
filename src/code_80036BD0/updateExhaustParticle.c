@@ -3,7 +3,7 @@
 s32 applyVelocity(void *);
 void *allocEntity(void);
 s32 releaseEntity(void *);
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 typedef struct 
 {
   unsigned char pad[52];
@@ -16,7 +16,7 @@ typedef struct
   s32 lifeLimit;
   void *child;
   ((__repair_field_34 *) particle)->value = (s32) (((__repair_field_34 *) particle)->value + 1);
-  if (D_8006DF60 == 0)
+  if (sSlotLocked == 0)
   {
     timer = *((s32 *) (((char *) particle) + 0x3C));
     if (timer > 0)
@@ -49,7 +49,7 @@ typedef struct
   *((u8 *) (((char *) particle) + 0x77)) = (u8) ((*((u8 *) (((char *) particle) + 0x3B))) + (((s32) ((__repair_field_34 *) particle)->value) >> 1));
   applyVelocity(particle);
   lifeLimit = 0xF;
-  if (D_8006DF60 == 1)
+  if (sSlotLocked == 1)
   {
     lifeLimit = 9;
   }

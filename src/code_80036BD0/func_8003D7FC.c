@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initTrackingEntity();                            /* extern */
-M2C_UNK func_8003D5DC();                            /* extern */
+M2C_UNK destroyTrackingShot();                            /* extern */
 M2C_UNK updateTimedFlare();                            /* extern */
 
 /* Dispatches a tracking entity to its update for its current state: 0 initialises tracking, 1 updates the timed flare, 2 runs the third state handler. */ void func_8003D7FC(void *entity) {
@@ -30,7 +30,7 @@ M2C_UNK updateTimedFlare();                            /* extern */
         updateTimedFlare();
         return;
     case 2:
-        func_8003D5DC();
+        destroyTrackingShot();
         return;
     }
 }

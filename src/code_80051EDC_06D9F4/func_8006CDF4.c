@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_800838C8;
 
-void func_8006CDF4(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x1C) = 6;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &D_800838C8;
+/* Sets the synth block's +0x1C field to 6 and points its +0x20 field at the shared config block D_800838C8. */ void func_8006CDF4(void *synth) {
+    M2C_FIELD(synth, s8 *, 0x1C) = 6;
+    M2C_FIELD(synth, M2C_UNK **, 0x20) = &D_800838C8;
 }
 

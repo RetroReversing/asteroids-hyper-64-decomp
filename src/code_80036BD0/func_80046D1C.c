@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 D_80078DA4;
+extern u16 sTickCounter;
 
-void func_80046D1C(void) {
-    D_80078DA4 += 1;
+/* Adds one to the 16-bit tick counter; reached through a function pointer, so it has no direct callers. */ void func_80046D1C(void) {
+    sTickCounter += 1;
 }
 

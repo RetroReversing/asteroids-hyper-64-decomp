@@ -2,19 +2,19 @@
 #line 1 "func.c"
 extern u8 D_80075F64[];
 
-void func_800390C0(void *arg0, s32 arg1) {
-    u8 *temp_v1;
-    s32 temp_a1;
-    u8 temp_a2;
-    u8 temp_v0;
+/* Looks up a start/end frame pair in the range table D_80075F64 by index, stores the start at entity+0x6C and the span (end - start) at entity+0x6D, and clears the byte at entity+0x6F. */ void func_800390C0(void *entity, s32 rangeIndex) {
+    u8 *table;
+    s32 offset;
+    u8 startFrame;
+    u8 endFrame;
 
-    temp_v1 = D_80075F64;
-    temp_a1 = (arg1 & 0xFF) * 2;
-    temp_a2 = *(temp_a1 + temp_v1);
-    *(u8 *)((char *)arg0 + 0x6C) = temp_a2;
-    temp_a1 = temp_a1 + 1;
-    temp_v0 = *(temp_a1 + temp_v1);
-    *(s8 *)((char *)arg0 + 0x6F) = 0;
-    *(s8 *)((char *)arg0 + 0x6D) = (s8)(temp_v0 - temp_a2);
+    table = D_80075F64;
+    offset = (rangeIndex & 0xFF) * 2;
+    startFrame = *(offset + table);
+    *(u8 *)((char *)entity + 0x6C) = startFrame;
+    offset = offset + 1;
+    endFrame = *(offset + table);
+    *(s8 *)((char *)entity + 0x6F) = 0;
+    *(s8 *)((char *)entity + 0x6D) = (s8)(endFrame - startFrame);
 }
 

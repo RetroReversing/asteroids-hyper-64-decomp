@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80052C20(void) {
+/* Shared empty callback: does nothing. Used as the no-op default in several update and spawn paths. */ void func_80052C20(void) {
 
 }
 

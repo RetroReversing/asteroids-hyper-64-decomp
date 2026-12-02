@@ -5,13 +5,13 @@ s32 osDisableInt(void);
 void osRestoreInt(s32);
 extern s32 *viActiveContext;
 
-s32 func_8005F020(void) {
-    s32 temp_s0;
-    s32 temp_v0;
+/* Reads the second word of the active VI context with interrupts disabled, so the value is consistent with the retrace handler. */ s32 func_8005F020(void) {
+    s32 value;
+    s32 savedInt;
 
-    temp_v0 = osDisableInt();
-    temp_s0 = viActiveContext[1];
-    osRestoreInt(temp_v0);
-    return temp_s0;
+    savedInt = osDisableInt();
+    value = viActiveContext[1];
+    osRestoreInt(savedInt);
+    return value;
 }
 

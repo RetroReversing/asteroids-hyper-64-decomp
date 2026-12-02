@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK alHeapDBAlloc(M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK, s32); /* extern */
-extern M2C_UNK D_800FDC20;
+extern M2C_UNK sAudioHeap;
 
-void func_8006DCEC(s32 arg0) {
-    alHeapDBAlloc(0, 0, &D_800FDC20, 1, arg0);
+/* Allocates one block of the given size from the audio heap (sAudioHeap). */ void func_8006DCEC(s32 size) {
+    alHeapDBAlloc(0, 0, &sAudioHeap, 1, size);
 }
 

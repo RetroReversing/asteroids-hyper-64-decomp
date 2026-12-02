@@ -7,13 +7,13 @@ void osRestoreInt(s32);
 extern void *viPendingContext;
 
 /* Sets the VI controller's Y scale and turns on the scale enable bit, with interrupts off. */
-void osViSetYScale(f32 yScale)
+/* Sets the VI controller's Y scale and turns on the scale enable bit, with interrupts off. */ void osViSetYScale(f32 yScale)
 {
-    s32 savedInt;
+    s32 savedIntState;
 
-    savedInt = osDisableInt();
+    savedIntState = osDisableInt();
     *(f32 *)((s8 *)viPendingContext + 0x24) = yScale;
     *(u16 *)((s8 *)viPendingContext + 0) = (u16)(*(u16 *)((s8 *)viPendingContext + 0) | 4);
-    osRestoreInt(savedInt);
+    osRestoreInt(savedIntState);
 }
 

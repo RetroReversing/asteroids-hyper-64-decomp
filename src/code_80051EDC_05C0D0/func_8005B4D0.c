@@ -18,12 +18,12 @@ typedef s32 M2C_UNK32;
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern s32 D_80082050;
-extern M2C_UNK D_800FAE70;
-extern M2C_UNK D_800FAE80;
+extern M2C_UNK sContMesgBuf;
+extern M2C_UNK sContMesgQueue;
 
-void func_8005B4D0(void) {
+/* Sets the controller-ready flag, creates the controller message queue, and posts one initial message to it. */ void func_8005B4D0(void) {
     D_80082050 = 1;
-    osCreateMesgQueue(&D_800FAE80, &D_800FAE70, 1);
-    osSendMesg(&D_800FAE80, 0, 0);
+    osCreateMesgQueue(&sContMesgQueue, &sContMesgBuf, 1);
+    osSendMesg(&sContMesgQueue, 0, 0);
 }
 

@@ -15,16 +15,16 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initSynthesizer(s32, M2C_UNK);                /* extern */
-M2C_UNK func_8006CDF4(M2C_UNK);                     /* extern */
+M2C_UNK setSynthConfigSlot(M2C_UNK);                     /* extern */
 extern s32 D_800835A0;
-extern s32 D_800FD8F0;
+extern s32 gAudioSynthHandle;
 
-void func_8006C610(s32 arg0, M2C_UNK arg1) {
+/* One-time audio synth setup: records the synth pointer in the globals and initialises the synth on the first call only. */ void func_8006C610(s32 synth, M2C_UNK config) {
     if (D_800835A0 == 0) {
-        D_800835A0 = arg0;
-        func_8006CDF4(arg1);
-        D_800FD8F0 = D_800835A0;
-        initSynthesizer(D_800835A0, arg1);
+        D_800835A0 = synth;
+        setSynthConfigSlot(config);
+        gAudioSynthHandle = D_800835A0;
+        initSynthesizer(D_800835A0, config);
     }
 }
 

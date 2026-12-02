@@ -2,17 +2,17 @@
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-void func_80016A44(void *arg0) {
-    u16 temp_v1;
-    u8 temp_v0;
+/* Moves the object to its next pattern position; after three steps it wraps back to the base position. */ void func_80016A44(void *obj) {
+    u16 pos;
+    u8 step;
 
-    temp_v1 = (*(u16 *)((char *)(arg0) + 0x3A)) + (*(u8 *)((char *)(arg0) + 0x6E));
-    (*(u16 *)((char *)(arg0) + 0x6A)) = temp_v1;
-    temp_v0 = (*(u8 *)((char *)(arg0) + 0x6E)) + 1;
-    (*(u8 *)((char *)(arg0) + 0x6E)) = temp_v0;
-    if ((u32) (temp_v0 & 0xFF) >= 3U) {
-        (*(u8 *)((char *)(arg0) + 0x6E)) = 0U;
-        (*(u16 *)((char *)(arg0) + 0x6A)) = (u16) (*(u16 *)((char *)(arg0) + 0x3A));
+    pos = (*(u16 *)((char *)(obj) + 0x3A)) + (*(u8 *)((char *)(obj) + 0x6E));
+    (*(u16 *)((char *)(obj) + 0x6A)) = pos;
+    step = (*(u8 *)((char *)(obj) + 0x6E)) + 1;
+    (*(u8 *)((char *)(obj) + 0x6E)) = step;
+    if ((u32) (step & 0xFF) >= 3U) {
+        (*(u8 *)((char *)(obj) + 0x6E)) = 0U;
+        (*(u16 *)((char *)(obj) + 0x6A)) = (u16) (*(u16 *)((char *)(obj) + 0x3A));
     }
 }
 
