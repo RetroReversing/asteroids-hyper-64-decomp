@@ -2,8 +2,8 @@
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s16 angleSin(s16);                             /* extern */
 s16 angleCos(s16);                             /* extern */
+s16 angleSin(s16);                             /* extern */
 void *allocEntity();                              /* extern */
 s32 releaseEntity(void *);                      /* extern */
 s32 nextRandom();                                /* extern */
@@ -30,8 +30,8 @@ s32 nextRandom();                                /* extern */
                 rnd = nextRandom();
                 angle = nextRandom() >> 3; } while (0);
                 (*(s32 *)((char *)(fragment) + 0x38)) = (s32) ((nextRandom() & 0x3F) + 0x40);
-                (*(s32 *)((char *)(fragment) + 0x20)) = (s32) ((s32) (angleSin((s16) angle) * (((u32) (rnd & 0xFFFF) >> 6) + 0x733)) >> 0xA);
-                (*(s32 *)((char *)(fragment) + 0x24)) = (s32) ((s32) (angleCos((s16) angle) * (((u32) (rnd & 0xFFFF) >> 6) + 0x733)) >> 0xA);/*__repair_loop_weight*/do {
+                (*(s32 *)((char *)(fragment) + 0x20)) = (s32) ((s32) (angleCos((s16) angle) * (((u32) (rnd & 0xFFFF) >> 6) + 0x733)) >> 0xA);
+                (*(s32 *)((char *)(fragment) + 0x24)) = (s32) ((s32) (angleSin((s16) angle) * (((u32) (rnd & 0xFFFF) >> 6) + 0x733)) >> 0xA);/*__repair_loop_weight*/do {
                 i += 1;} while (0);
             } else {
                 i += 1;

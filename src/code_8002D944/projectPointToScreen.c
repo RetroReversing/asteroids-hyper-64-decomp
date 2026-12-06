@@ -1,5 +1,5 @@
-#include "common_local_source_103079215421.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 extern f32 D_800DFE98;
 extern f32 D_800DFEA4;
 
@@ -24,3 +24,4 @@ extern f32 D_800DFEA4;
         screen[2] = screenY;
     }
 }
+

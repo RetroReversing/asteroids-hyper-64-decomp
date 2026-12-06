@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_0c0071d933ba70e1d293.h"
 #line 1 "func.c"
-s16 angleSin(s16);
-s32 angleCos(s16);
+s16 angleCos(s16);
+s32 angleSin(s16);
 s32 vectorToAngle(s32, s32);
 s32 vectorLength(s32, s32);
 
@@ -32,10 +32,10 @@ typedef struct {
         return;
     }
     angle = (s16) orbitAngle % 0x1000;
-    orbitAngle = angleCos(angle) << 16;
+    orbitAngle = angleSin(angle) << 16;
     velX = orbitAngle >> 16;
     velX *= speed;
-    distance = angleSin(angle);
+    distance = angleCos(angle);
     distance *= speed;
     velX = velX >> 12;
     orbitAngle = -velX;

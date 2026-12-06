@@ -23,8 +23,8 @@ extern s32 D_80075E20;
 extern s32 D_80075F60;
 void playSoundEffect(s32);
 void *allocEntity(u8);
-s16 angleSin(s16);
 s16 angleCos(s16);
+s16 angleSin(s16);
 void updateHitState(void *);
 void applyVelocity(void);
 void wrapActorAngles(void *);
@@ -53,8 +53,8 @@ void updateSparkBurst(SparkBurst *burst) {
                     *(u16 *)&spark->x = (u16) burst->x;
                     *(u16 *)&spark->y = (u16) burst->y;
                     spark->angle = (s32) (burst->angle + spread);
-                    spark->velX = (s32) ((s32) (angleSin((s16) (*(u16 *)((u8 *)spark + 0x1E) - 0x400)) << 0x10) >> 0xC);
-                    spark->velY = (s32) ((s32) (angleCos((s16) (*(u16 *)((u8 *)spark + 0x1E) - 0x400)) << 0x10) >> 0xC);
+                    spark->velX = (s32) ((s32) (angleCos((s16) (*(u16 *)((u8 *)spark + 0x1E) - 0x400)) << 0x10) >> 0xC);
+                    spark->velY = (s32) ((s32) (angleSin((s16) (*(u16 *)((u8 *)spark + 0x1E) - 0x400)) << 0x10) >> 0xC);
                 }
             }
             i += 1;

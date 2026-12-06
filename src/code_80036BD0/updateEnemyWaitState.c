@@ -21,8 +21,8 @@ s32 playSoundEffect(s16); /* matched callee */
 s16 vectorToAngle(s32, s32); /* matched callee */
 s32 nextRandom(void); /* matched callee */
 M2C_UNK respawnOnOpenEdge(void *, M2C_UNK *);           /* extern */
-s32 angleSin(s16);                             /* extern */
 s32 angleCos(s16);                             /* extern */
+s32 angleSin(s16);                             /* extern */
 extern u32 D_80075E20;
 extern M2C_UNK sEnemyCounts;
 
@@ -45,8 +45,8 @@ extern M2C_UNK sEnemyCounts;
         jitter = nextRandom();
         spawnAngle = baseAngle + 0x200;
         M2C_FIELD(enemy, s32 *, 0x1C) = (s32) (spawnAngle - (jitter >> 5));
-        M2C_FIELD(enemy, s32 *, 0x20) = (s32) ((s32) (angleCos(M2C_FIELD(enemy, s16 *, 0x1E)) << 0x10) >> 0xC);
-        M2C_FIELD(enemy, s32 *, 0x24) = (s32) ((s32) (angleSin(M2C_FIELD(enemy, s16 *, 0x1E)) << 0x10) >> 0xC);
+        M2C_FIELD(enemy, s32 *, 0x20) = (s32) ((s32) (angleSin(M2C_FIELD(enemy, s16 *, 0x1E)) << 0x10) >> 0xC);
+        M2C_FIELD(enemy, s32 *, 0x24) = (s32) ((s32) (angleCos(M2C_FIELD(enemy, s16 *, 0x1E)) << 0x10) >> 0xC);
         playSoundEffect(0x4B);
     }
 }

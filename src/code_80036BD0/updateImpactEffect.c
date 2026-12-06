@@ -32,8 +32,8 @@ typedef struct { u16 x, y; char pad4[4]; s32 vx, vy; char pad10[4]; u8 r, g, b, 
 typedef struct { u16 x, y; } Point;
 
 Ent *allocEntity(void);
-s16 angleCos(s16);
 s16 angleSin(s16);
+s16 angleCos(s16);
 void releaseEntity(Ent *);
 s32 nextRandom(void);
 s32 playSoundEffect(s16);
@@ -96,8 +96,8 @@ extern s32 D_8007FB10;
                             u16 speed = (nextRandom() >> 2) + 0x800;
                             u8 color = (nextRandom() >> 8) + 0x40;
                             particle->active = 7;
-                            particle->vx = (angleCos(angle) * speed) >> 9;
-                            particle->vy = -((angleSin(angle) * speed) >> 9);
+                            particle->vx = (angleSin(angle) * speed) >> 9;
+                            particle->vy = -((angleCos(angle) * speed) >> 9);
                             particle->x = x;
                             particle->y = y;
                             particle->r = particle->g = particle->b = color;

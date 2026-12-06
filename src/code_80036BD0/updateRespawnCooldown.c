@@ -18,8 +18,8 @@ M2C_UNK playSoundEffect(M2C_UNK);                     /* extern */
 s16 lookupSoundPageValue(void *);                          /* extern */
 M2C_UNK respawnOnOpenEdge(void *, M2C_UNK *);           /* extern */
 s32 randomTargetSpread(void *);                          /* extern */
-s32 angleSin(s16);                             /* extern */
 s32 angleCos(s16);                             /* extern */
+s32 angleSin(s16);                             /* extern */
 s16 vectorToAngle(s16, s16);                        /* extern */
 s32 nextRandom();                                /* extern */
 extern u32 D_80075E20;
@@ -54,8 +54,8 @@ extern M2C_UNK sEnemyCounts;
         M2C_FIELD(arg0, s8 *, 0x78) = 1;
         aimAngle = vectorToAngle(M2C_FIELD(arg0, s16 *, 0), M2C_FIELD(arg0, s16 *, 2));
         M2C_FIELD(arg0, s32 *, 0x1C) = (s32) ((aimOffset = aimAngle + 0x200) - (nextRandom() >> 5));
-        M2C_FIELD(arg0, s32 *, 0x20) = (s32) ((s32) (angleCos(M2C_FIELD(arg0, s16 *, 0x1E)) << 0x10) >> 0xC);
-        M2C_FIELD(arg0, s32 *, 0x24) = (s32) ((s32) (angleSin(M2C_FIELD(arg0, s16 *, 0x1E)) << 0x10) >> 0xC);
+        M2C_FIELD(arg0, s32 *, 0x20) = (s32) ((s32) (angleSin(M2C_FIELD(arg0, s16 *, 0x1E)) << 0x10) >> 0xC);
+        M2C_FIELD(arg0, s32 *, 0x24) = (s32) ((s32) (angleCos(M2C_FIELD(arg0, s16 *, 0x1E)) << 0x10) >> 0xC);
         playSoundEffect(0x96);
     }
 }

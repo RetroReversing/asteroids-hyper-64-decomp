@@ -1,8 +1,8 @@
-#include "common_local_source_103079215420.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 extern f32 D_800DFE98;
 extern f32 D_800DFEA4;
-extern s16 D_8006DEAA;
+extern s16 gScreenHeight;
 
 /* Transforms a 3D point by a 4x4 matrix, does the perspective divide, and maps the result to screen coordinates (x at [0], y at [2]). */ void transformPointToScreen(f32 *screenPos, f32 *point, f32 *matrix) {
     f32 w;
@@ -20,8 +20,9 @@ extern s16 D_8006DEAA;
     }
     {
         f32 a = screenPos[0] * D_800DFE98 + D_800DFE98;
-        f32 b = D_8006DEAA - (screenPos[2] * D_800DFEA4 + D_800DFEA4);
+        f32 b = gScreenHeight - (screenPos[2] * D_800DFEA4 + D_800DFEA4);
         screenPos[0] = a;
         screenPos[2] = b;
     }
 }
+

@@ -18,8 +18,8 @@ typedef struct {
 
 s32 lookupActorValue(void *);
 s32 absS32(s16);
-s16 angleSin(s16);
 s16 angleCos(s16);
+s16 angleSin(s16);
 s32 releaseEntity(void *);
 s32 nextRandom();
 extern u8 D_80075E24;
@@ -43,8 +43,8 @@ extern s32 sSoundPage;
     if (obj->owner == 0) {
         rnd = nextRandom();
         angle = (s32) (nextRandom() << 0xD) >> 0x10;
-        obj->velX = (angleSin(angle) * ((rnd >> 6) + 0x733)) >> 0xA;
-        obj->velY = (angleCos(angle) * ((rnd >> 6) + 0x733)) >> 0xA;
+        obj->velX = (angleCos(angle) * ((rnd >> 6) + 0x733)) >> 0xA;
+        obj->velY = (angleSin(angle) * ((rnd >> 6) + 0x733)) >> 0xA;
     }
     if (sSoundPage == 5) {
         obj->y = (absS32(obj->y) >> 1) + 0x1770;

@@ -1,4 +1,5 @@
-#include "common_local_source_103079215961.h"
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 
 /* Returns the sine of an angle in radians: reduces it to [-pi/2, pi/2] with a polynomial and flips the sign for odd half-turns. */ float sinRadians(float angle) {
     double quotient = angle / (3.141592653589793);
@@ -19,3 +20,4 @@
     }
     return angle;
 }
+

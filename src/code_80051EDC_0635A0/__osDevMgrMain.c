@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to __osDevMgrMain in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osDevMgrMain in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef struct OSMesgQueue_s OSMesgQueue;
@@ -197,3 +197,4 @@ typedef struct {
         }
     }
 }
+

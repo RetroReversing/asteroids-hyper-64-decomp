@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to vi_apply_context in TWINE (matched), with its names changed by decompdecomp */
 typedef struct {
     u16 flags; u16 pad; s32 buffer; struct Mode *mode; s32 control; u8 pad10[16];
@@ -77,3 +77,4 @@ extern s32 osVirtualToPhysical(s32);
     VI_CONTROL = ctrl;
     __builtin_memcpy(previousActive, pending, sizeof(ViContext));
 }
+

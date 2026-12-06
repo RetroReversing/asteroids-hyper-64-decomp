@@ -29,16 +29,16 @@ extern u8 sEnemyCounts[];
 void playSoundEffect();
 Ent *findHitInKindRange();
 void turnActorTowardTarget();
-s16 angleSin();
 s16 angleCos();
+s16 angleSin();
 s16 vectorToAngle();
 void applyVelocity();
 Ent *allocEntity();
 void releaseEntity();
 void wrapActorAngles();
-void func_80052C20();
+void doNothingCallbackAZ();
 s32 nextRandom(void);
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern s32 D_80075E20;
 extern s32 playerScores[];
 extern Ent *gActorTarget;
@@ -67,15 +67,15 @@ extern Ent *gActorTarget;
                 enemy->dy = -(s16) enemy->y * 2;
             }
             aimAngle = vectorToAngle(enemy->dx, enemy->dy);
-            enemy->dx = (angleSin(aimAngle) << 0x10) >> 0xE;
-            enemy->dy = (angleCos(aimAngle) << 0x10) >> 0xE;
+            enemy->dx = (angleCos(aimAngle) << 0x10) >> 0xE;
+            enemy->dy = (angleSin(aimAngle) << 0x10) >> 0xE;
             if ((target->type != 0xFFFF) && (enemy->layer == 0) && (sEnemyCounts[0] + sEnemyCounts[1] + sEnemyCounts[2] + sEnemyCounts[3] + D_80075E20 != 0)) {
                 bullet = allocEntity();
                 if (bullet != NULL) {
                     playSoundEffect((enemy->size == 0) ? 0x1D : 0x25);
                     bullet->life = 0x67;
-                    bullet->dx = (angleSin((s16) (*(u16 *) ((u8 *) enemy->partner + 0x1E) - 0x400)) << 0x10) >> 0xC;
-                    bullet->dy = (angleCos((s16) (*(u16 *) ((u8 *) enemy->partner + 0x1E) - 0x400)) << 0x10) >> 0xC;
+                    bullet->dx = (angleCos((s16) (*(u16 *) ((u8 *) enemy->partner + 0x1E) - 0x400)) << 0x10) >> 0xC;
+                    bullet->dy = (angleSin((s16) (*(u16 *) ((u8 *) enemy->partner + 0x1E) - 0x400)) << 0x10) >> 0xC;
                     bullet->x = enemy->x;
                     bullet->y = enemy->y;
                     n = enemy->scale;
@@ -106,7 +106,7 @@ extern Ent *gActorTarget;
             soundId = 0x35;
             goto die;
         }
-        if ((enemy->hits >= 3) || (D_8006DF60 != 0)) {
+        if ((enemy->hits >= 3) || (sSlotLocked != 0)) {
             soundId = 0x27;
 die:
             playSoundEffect(soundId);
@@ -118,7 +118,7 @@ die:
             } else {
                 playerScores[enemy->player] += 0xC8;
             }
-            func_80052C20(3);
+            doNothingCallbackAZ(3);
             playerScores[enemy->player] += 0xC8;
             target = allocEntity();
             if (target != NULL) {

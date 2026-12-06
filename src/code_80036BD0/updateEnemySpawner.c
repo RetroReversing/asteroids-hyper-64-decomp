@@ -21,8 +21,8 @@ extern f32 m2c_fbits;
 s32 playSoundEffect(s16); /* matched callee */
 s32 getDifficultyLevel(void); /* matched callee */
 u16 lookupActorValue(void *); /* matched callee */
-s16 angleSin(s16); /* matched callee */
 s16 angleCos(s16); /* matched callee */
+s16 angleSin(s16); /* matched callee */
 s16 vectorToAngle(s32, s32); /* matched callee */
 void * allocEntity(void); /* matched callee */
 extern u8 sSpawnIntervalSecs[];
@@ -60,8 +60,8 @@ extern void *gActorTarget;
                 M2C_FIELD(enemy, s32 *, 0x80) = 0x12C;
                 M2C_FIELD(enemy, s8 *, 0x78) = 1;
                 M2C_FIELD(enemy, s32 *, 0x34) = 1;
-                M2C_FIELD(enemy, s32 *, 0x20) = (s32) ((s32) (angleSin(launchAngle) << 0x10) >> 0xE);
-                M2C_FIELD(enemy, s32 *, 0x24) = (s32) ((s32) (angleCos(launchAngle) << 0x10) >> 0xE);
+                M2C_FIELD(enemy, s32 *, 0x20) = (s32) ((s32) (angleCos(launchAngle) << 0x10) >> 0xE);
+                M2C_FIELD(enemy, s32 *, 0x24) = (s32) ((s32) (angleSin(launchAngle) << 0x10) >> 0xE);
                 M2C_FIELD(enemy, s16 *, 0x6A) = (s16) (lookupActorValue(enemy) + 0xA);
                 M2C_FIELD(enemy, s16 *, 0) = 0x3C18;
                 M2C_FIELD(enemy, s16 *, 2) = 0x2328;

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to alResamplePull in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alResamplePull in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* identical to alResamplePull in V-RALLY (matched), with its names changed by decompdecomp */
@@ -4175,12 +4175,12 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
 void            _collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  
@@ -7474,3 +7474,4 @@ s32 alResampleParam(void *filter, s32 paramID, void *param);
 
     return cmd;
 }
+

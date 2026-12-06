@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* Approximates e^x with a degree-6 polynomial. For negative x it returns the
  * reciprocal of the value at -x. */
 f32 approxExp(f32 x) {

@@ -20,8 +20,8 @@ extern f32 m2c_fbits;
 
 s32 playSoundEffect();
 void setEntityFrameRange();
-s16 angleSin();
 s16 angleCos();
+s16 angleSin();
 void applyVelocity();
 void * allocEntity();
 s32 nextRandom();
@@ -40,8 +40,8 @@ extern s32 gActorTarget;
 
     M2C_FIELD(turret, s32 *, 0x34) += 1;
     turnActorTowardTarget(turret, 0x11, 0, gActorTarget);
-    M2C_FIELD(turret, s32 *, 0x20) = (s32) ((s32) (angleCos(M2C_FIELD(turret, s16 *, 0x1E)) << 0x10) >> 0xF);
-    M2C_FIELD(turret, s32 *, 0x24) = (s32) ((s32) -((s32) (angleSin(M2C_FIELD(turret, s16 *, 0x1E)) << 0x10) >> 3) >> 0xC);
+    M2C_FIELD(turret, s32 *, 0x20) = (s32) ((s32) (angleSin(M2C_FIELD(turret, s16 *, 0x1E)) << 0x10) >> 0xF);
+    M2C_FIELD(turret, s32 *, 0x24) = (s32) ((s32) -((s32) (angleCos(M2C_FIELD(turret, s16 *, 0x1E)) << 0x10) >> 3) >> 0xC);
     applyVelocity(turret);
     wrapActorAngles(turret);
     if (M2C_FIELD(turret, s32 *, 0x34) >= 0x14) {
@@ -51,17 +51,17 @@ extern s32 gActorTarget;
             if (shot != NULL) {
                 M2C_FIELD(shot, u16 *, 0) = (u16) M2C_FIELD(turret, u16 *, 0);
                 M2C_FIELD(shot, u16 *, 2) = (u16) M2C_FIELD(turret, u16 *, 2);
-                M2C_FIELD(shot, u16 *, 0) -= angleCos(M2C_FIELD(turret, s16 *, 0x1E));
-                M2C_FIELD(shot, u16 *, 2) += angleSin(M2C_FIELD(turret, s16 *, 0x1E));
-                perpCos = angleCos((s16) ((u16) M2C_FIELD(turret, s16 *, 0x1E) + 0x400));
+                M2C_FIELD(shot, u16 *, 0) -= angleSin(M2C_FIELD(turret, s16 *, 0x1E));
+                M2C_FIELD(shot, u16 *, 2) += angleCos(M2C_FIELD(turret, s16 *, 0x1E));
+                perpCos = angleSin((s16) ((u16) M2C_FIELD(turret, s16 *, 0x1E) + 0x400));
                 M2C_FIELD(shot, u16 *, 0) -= ((s32) (perpCos * (0x800 - (nextRandom() >> 3))) >> 0xC);
-                perpSin = angleSin((s16) ((u16) M2C_FIELD(turret, s16 *, 0x1E) + 0x400));
+                perpSin = angleCos((s16) ((u16) M2C_FIELD(turret, s16 *, 0x1E) + 0x400));
                 sideOffset = perpSin * (0x800 - (nextRandom() >> 3));
                 M2C_FIELD(shot, s32 *, 0x80) = 0x1C2;
                 M2C_FIELD(shot, s8 *, 0x78) = 0xB;
                 M2C_FIELD(shot, u16 *, 2) += (sideOffset >> 0xC);
-                M2C_FIELD(shot, s32 *, 0x20) = (s32) -((s32) (angleCos(M2C_FIELD(turret, s16 *, 0x1E)) << 0x10) >> 0xF);
-                M2C_FIELD(shot, s32 *, 0x24) = (s32) ((s32) (angleSin(M2C_FIELD(turret, s16 *, 0x1E)) << 0x10) >> 0xF);
+                M2C_FIELD(shot, s32 *, 0x20) = (s32) -((s32) (angleSin(M2C_FIELD(turret, s16 *, 0x1E)) << 0x10) >> 0xF);
+                M2C_FIELD(shot, s32 *, 0x24) = (s32) ((s32) (angleCos(M2C_FIELD(turret, s16 *, 0x1E)) << 0x10) >> 0xF);
                 M2C_FIELD(shot, s8 *, 0x7A) = 2;
                 M2C_FIELD(shot, s8 *, 0x74) = 2;
                 M2C_FIELD(shot, u8 *, 0x73) = 0xFF;

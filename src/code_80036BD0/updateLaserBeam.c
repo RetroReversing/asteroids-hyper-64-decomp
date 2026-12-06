@@ -33,8 +33,8 @@ typedef struct Ent {
 
 typedef struct { u16 x, y; char pad4[4]; s32 vx, vy; char pad10[4]; u8 r, g, b, pad17; s32 active; } Particle;
 s32 nextRandom(void);
-s16 angleSin();
 s16 angleCos();
+s16 angleSin();
 void applyVelocity();
 Ent *allocEntity();
 void releaseEntity();
@@ -60,8 +60,8 @@ void updateLaserBeam(Ent *self) {
     if (self->partner != NULL) {
         self->partner->type = 2;
         reach = (u32) ((sTypeSizeTable[self->type] / 6) * self->scale) >> 12;
-        stepX = (angleCos(self->angle) * reach) >> 12;
-        stepY = (angleSin(self->angle) * reach) >> 12;
+        stepX = (angleSin(self->angle) * reach) >> 12;
+        stepY = (angleCos(self->angle) * reach) >> 12;
         step = 0;
         do {
             self->partner->x += stepX;
@@ -105,8 +105,8 @@ void updateLaserBeam(Ent *self) {
                     u16 particleSpeed = (nextRandom() >> 2) + 0x800;
                     u8 particleColor = (nextRandom() >> 8) + 0x40;
                     particle->active = 7;
-                    particle->vx = (angleCos(particleAngle) * particleSpeed) >> 9;
-                    particle->vy = -((angleSin(particleAngle) * particleSpeed) >> 9);
+                    particle->vx = (angleSin(particleAngle) * particleSpeed) >> 9;
+                    particle->vy = -((angleCos(particleAngle) * particleSpeed) >> 9);
                     particle->x = tipX;
                     particle->y = tipY;
                     particle->r = particle->g = particle->b = particleColor;

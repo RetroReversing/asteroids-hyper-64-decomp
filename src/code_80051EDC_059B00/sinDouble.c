@@ -1,4 +1,5 @@
-#include "common_local_source_103079215946.h"
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 
 /* Sine of an angle in radians: reduces it by whole multiples of pi, then evaluates a Taylor polynomial, flipping the sign on odd multiples. */ double sinDouble(double angle) {
     double quotient = angle / (3.141592653589793);
@@ -17,3 +18,4 @@
     }
     return angle;
 }
+

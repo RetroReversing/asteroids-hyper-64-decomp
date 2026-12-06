@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to __scSchedule in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scSchedule in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005F020();                                /* extern */
-s32 func_8005F060();                                /* extern */
+s32 getViActiveContextWord1();                                /* extern */
+s32 getViPendingContextWord1();                                /* extern */
 
 /* Scheduler step: moves the head of the pending task list to the running or next slot in
  * outRunning/outNext, depending on the task's type and flags. Returns the flags still pending;
@@ -56,8 +56,8 @@ s32 scheduleTask(void *sched, s32 **outRunning, s32 **outNext, s32 flags) {
         }
     } else {
         if (headTask != NULL) {
-            temp_s0 = func_8005F020();
-            var_v0 = (s32) headTask & -(temp_s0 == func_8005F060());
+            temp_s0 = getViActiveContextWord1();
+            var_v0 = (s32) headTask & -(temp_s0 == getViPendingContextWord1());
         } else {
             var_v0 = 0;
         }

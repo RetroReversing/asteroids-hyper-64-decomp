@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* identical to func_800890D0 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800346C0 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80091D80 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -4175,12 +4175,12 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
 void            _collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  
@@ -7498,23 +7498,26 @@ void alSaveNew(ALSave *f);
 
 void alFxFillDecay (ALLowPass *lp)
 {
-    s32		i, temp;
-    s16		fc;
-    f64		ffc, fcoef;
+    s32		i, scaledCutoff;
+    s16		cutoffCoef;
+    f64		cutoffFloat, tapCoef;
 
-    temp = lp->fc * 16384 ;
-    fc = temp >> 15;
-    lp->fgain = 16384  - fc;
+    /* Fills a low-pass filter's gain and coefficients from lp->fc: taps 0-7 are zero,
+     * tap 8 is the cutoff, and taps 9-15 are its successive powers. */
+    scaledCutoff = lp->fc * 16384 ;
+    cutoffCoef = scaledCutoff >> 15;
+    lp->fgain = 16384  - cutoffCoef;
 
     lp->first = 1;
     for (i=0; i<8; i++)
 	lp->fcvec.fccoef[i] = 0;
 
-    lp->fcvec.fccoef[i++] = fc;
-    fcoef = ffc = (f64)fc/ 16384 ;
+    lp->fcvec.fccoef[i++] = cutoffCoef;
+    tapCoef = cutoffFloat = (f64)cutoffCoef/ 16384 ;
 
     for (; i<16; i++){
-	fcoef *= ffc;
-	lp->fcvec.fccoef[i] = (s16)(fcoef * 16384 );
+	tapCoef *= cutoffFloat;
+	lp->fcvec.fccoef[i] = (s16)(tapCoef * 16384 );
     }
 }
+

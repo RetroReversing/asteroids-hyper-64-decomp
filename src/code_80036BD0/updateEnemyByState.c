@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800391B4();                            /* extern */
-M2C_UNK func_80039404();                            /* extern */
+M2C_UNK initSegmentedActor();                            /* extern */
+M2C_UNK advanceEntityAnimation();                            /* extern */
 M2C_UNK updateHomingShot();                            /* extern */
-M2C_UNK func_800395C0();                            /* extern */
-M2C_UNK func_8003962C();                            /* extern */
-M2C_UNK func_80039728();                            /* extern */
-M2C_UNK func_800397B4();                            /* extern */
+M2C_UNK updateWaitForBounce();                            /* extern */
+M2C_UNK updateBouncingPart();                            /* extern */
+M2C_UNK updateEnemyMotion();                            /* extern */
+M2C_UNK updateEnemyAimAndFrame();                            /* extern */
 M2C_UNK updateTurret();                            /* extern */
-M2C_UNK func_80039ABC();                            /* extern */
-M2C_UNK func_80039B80();                            /* extern */
-M2C_UNK func_80039C08();                            /* extern */
-M2C_UNK func_80039FAC();                            /* extern */
-M2C_UNK func_8003A698();                            /* extern */
-M2C_UNK func_8003A710();                            /* extern */
-M2C_UNK func_8003A790();                            /* extern */
-M2C_UNK func_8003A824();                            /* extern */
+M2C_UNK updateSeekingActor();                            /* extern */
+M2C_UNK updateEntityAnimation();                            /* extern */
+M2C_UNK updateTwinGunPod();                            /* extern */
+M2C_UNK updateChainedActor();                            /* extern */
+M2C_UNK updateFadeTimerEntity();                            /* extern */
+M2C_UNK updateShipUnlockEntity();                            /* extern */
+M2C_UNK updateFadingDebris();                            /* extern */
+M2C_UNK updateFadeMoveEntity();                            /* extern */
 
 /* Runs one update step for the object's current state (byte at 0x78) and does nothing for unknown states. */ void updateEnemyByState(void *obj) {
     u8 state;
@@ -37,54 +37,55 @@ M2C_UNK func_8003A824();                            /* extern */
     state = M2C_FIELD(obj, u8 *, 0x78);
     switch (state) {
     case 0:
-        func_800391B4();
+        initSegmentedActor();
         return;
     case 1:
         updateHomingShot();
         return;
     case 2:
-        func_800395C0();
+        updateWaitForBounce();
         return;
     case 3:
-        func_8003962C();
+        updateBouncingPart();
         return;
     case 4:
-        func_80039728();
+        updateEnemyMotion();
         return;
     case 5:
         updateTurret();
         return;
     case 6:
-        func_800397B4();
+        updateEnemyAimAndFrame();
         return;
     case 7:
-        func_80039ABC();
+        updateSeekingActor();
         return;
     case 8:
-        func_80039B80();
+        updateEntityAnimation();
         return;
     case 9:
-        func_80039404();
+        advanceEntityAnimation();
         return;
     case 10:
-        func_80039C08();
+        updateTwinGunPod();
         return;
     case 12:
-        func_8003A790();
+        updateFadingDebris();
         return;
     case 13:
-        func_80039FAC();
+        updateChainedActor();
         return;
     case 15:
-        func_8003A710();
+        updateShipUnlockEntity();
         return;
     case 14:
-        func_8003A698();
+        updateFadeTimerEntity();
         return;
     case 11:
-        func_8003A824();
+        updateFadeMoveEntity();
         /* fallthrough */
     default:
         return;
     }
 }
+

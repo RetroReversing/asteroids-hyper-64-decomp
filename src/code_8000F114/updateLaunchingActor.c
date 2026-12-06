@@ -19,8 +19,8 @@ void updateLaunchingActor(void *actor) {
         (*(s32 *)((char *)(actor) + 0x34)) = 0x1000;
         (*(s32 *)((char *)((*(void **)((char *)(actor) + 0x48))) + 0x34)) = 0x1000;
         turnActorTowardTarget(actor, (*(u8 *)((char *)(actor) + 0x86)), 0, gActorTarget);
-        (*(s32 *)((char *)(actor) + 0x20)) = (s32) ((s32) ((s16) angleCos((*(s16 *)((char *)(actor) + 0x1E))) * (*(s32 *)((char *)(actor) + 0x34))) >> 9);
-        (*(s32 *)((char *)(actor) + 0x24)) = (s32) ((s32) -((s16) angleSin((*(s16 *)((char *)(actor) + 0x1E))) * (*(s32 *)((char *)(actor) + 0x34))) >> 9);
+        (*(s32 *)((char *)(actor) + 0x20)) = (s32) ((s32) ((s16) angleSin((*(s16 *)((char *)(actor) + 0x1E))) * (*(s32 *)((char *)(actor) + 0x34))) >> 9);
+        (*(s32 *)((char *)(actor) + 0x24)) = (s32) ((s32) -((s16) angleCos((*(s16 *)((char *)(actor) + 0x1E))) * (*(s32 *)((char *)(actor) + 0x34))) >> 9);
     }
     applyVelocity(actor);
     wrapActorAngles(actor);

@@ -1,4 +1,5 @@
-#include "common_local_source_103079215947.h"
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 
 /* Approximates cos(radians) by reducing the angle by multiples of pi and evaluating a polynomial series, flipping the sign on odd half-turns */ double approxCos(double radians) {
     double quotient = radians / (3.141592653589793);
@@ -18,3 +19,4 @@
     }
     return radians;
 }
+

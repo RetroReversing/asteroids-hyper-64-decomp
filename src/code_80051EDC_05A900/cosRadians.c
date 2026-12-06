@@ -1,4 +1,5 @@
-#include "common_local_source_103079215962.h"
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 
 /* Returns the cosine of an angle in radians: reduces it by half turns and evaluates the cosine polynomial, negating on odd half-turns. */ float cosRadians(float angle) {
     double quotient = angle / (3.141592653589793);
@@ -17,3 +18,4 @@
     }
     return angle;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_103079216131.h"
-
+#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x58];
     f32 slope[3];

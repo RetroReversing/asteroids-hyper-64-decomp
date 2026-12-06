@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK updateChargeBurst(void *);                      /* extern */
-s16 angleSin(s16);                        /* extern */
-s16 angleCos(s16);                             /* extern */
+s16 angleCos(s16);                        /* extern */
+s16 angleSin(s16);                             /* extern */
 M2C_UNK applyVelocity(void *, s32);                 /* extern */
 M2C_UNK wrapActorAngles(void *);                      /* extern */
 
@@ -24,9 +24,9 @@ M2C_UNK wrapActorAngles(void *);                      /* extern */
     s32 component;
 
     if ((M2C_FIELD(self, s32 *, 0x80) != 0x1A0) || (M2C_FIELD(self, u8 *, 0x74) != 1)) {
-        component = angleCos(M2C_FIELD(self, s16 *, 0x1E)) * M2C_FIELD(self, s32 *, 0x34);
-        M2C_FIELD(self, s32 *, 0x20) = (s32) (component >> 0xB);
         component = angleSin(M2C_FIELD(self, s16 *, 0x1E)) * M2C_FIELD(self, s32 *, 0x34);
+        M2C_FIELD(self, s32 *, 0x20) = (s32) (component >> 0xB);
+        component = angleCos(M2C_FIELD(self, s16 *, 0x1E)) * M2C_FIELD(self, s32 *, 0x34);
         M2C_FIELD(self, s32 *, 0x24) = (s32) ((s32) -component >> 0xB);
         applyVelocity(self, component);
         wrapActorAngles(self);
