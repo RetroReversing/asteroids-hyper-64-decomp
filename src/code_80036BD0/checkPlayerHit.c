@@ -17,7 +17,7 @@ typedef struct Actor {
     s32 type;
 } Actor;
 
-s32 func_80031390(void *, void *, void *, void *);
+s32 projectModelScreenBox(void *, void *, void *, void *);
 s16 buildModelTriangles(void *, void *, void *, void *, s32);
 s32 checkGroupCollision(void *, void *);
 u32 fixedSqrt(s32);
@@ -61,7 +61,7 @@ Actor *checkPlayerHit(Actor *actor) {
     if (sSlotLocked != 0 && actor->type == 0x67) {
         radius = 0x3C;
     }
-    func_80031390(actor, &D_80075FDC, &sModelHandles, &D_8007855C);
+    projectModelScreenBox(actor, &D_80075FDC, &sModelHandles, &D_8007855C);
     D_80075FAA = buildModelTriangles(actor, &D_80075FDC, &D_8007693C, &sModelHandles, 0);
     playerRadius = (u32) (sTypeSizeTable[player->model] * player->scale) >> 12;
     if (sSlotLocked != 0 && player->type == 0xC8) {

@@ -49,7 +49,7 @@ extern u32 *D_8006EA34, *D_8006EA38, *D_8006EA3C, *D_8006EA40;
     I(p,-4) = SWAP_S(I(p,-4)); \
     I(p,0) = SWAP_S(I(p,0));
 
-void func_8001894C(void *arg0) {
+/* Converts an asset block from big-endian to native byte order in place: the header, the three 0x58-byte record tables and the trailing 0x50-byte tables, and records where each table starts in the D_8006EA2C..D_8006EA40 globals. */ void func_8001894C(void *arg0) {
     u8 *h = arg0;
     u32 w4 = W(h,4), w10 = W(h,0x10);
     u32 n0,n1,n2,n3,n4,n5,i;

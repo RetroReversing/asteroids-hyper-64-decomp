@@ -29,7 +29,7 @@ s32 getDifficultyLevel(void); /* matched callee */
 void * memSet(void *, s32, u32); /* matched callee */
 M2C_UNK doNothingPageInitHook();                            /* extern */
 extern s32 sSlotLocked;
-extern s32 D_8006DF6C;
+extern s32 sMessageLogTaken;
 extern s32 D_8006DF70;
 extern s32 D_8006DF74;
 extern s32 D_8006DFA0;
@@ -134,7 +134,7 @@ extern u8 sTwoPlayerMode;
     D_80075F60 = 0;
     gEarthHitCount = 0;
     D_80078DD4 = pageFlag;
-    if (D_8006DF6C == 0) {
+    if (sMessageLogTaken == 0) {
         M2C_FIELD(&gSelectedWeapon, s32 *, 0) = 0;
         M2C_FIELD(&gSelectedWeapon, s32 *, 4) = 0;
         M2C_FIELD(&gSelectedWeapon, s32 *, 8) = 0;
@@ -177,7 +177,7 @@ extern u8 sTwoPlayerMode;
             sLevelIndex = D_8006DFA9;
         }
     } else {
-        D_8006DF6C = 0;
+        sMessageLogTaken = 0;
         M2C_FIELD(&D_8007F920, s32 *, 0) = (s32) M2C_FIELD(&playerScores, s32 *, 0);
     }
     doNothingPageInitHook();

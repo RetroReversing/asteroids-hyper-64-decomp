@@ -12,8 +12,8 @@ s32 stringLength();
 extern Gfx *gDisplayListPtr;
 extern s32 sRenderStateMask;
 extern Glyph *D_80071FE0[];
-extern u32 D_80072170;
-extern u32 D_80072174;
+extern u32 sGameFontTex;
+extern u32 sGameFont1Tex;
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
 #define gCmd(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
@@ -64,7 +64,7 @@ extern u32 D_80072174;
             xPos = t - w;
         }
     }
-    fontSheet = getTextureEntry(sheetSel == 0 ? D_80072170 : D_80072174);
+    fontSheet = getTextureEntry(sheetSel == 0 ? sGameFontTex : sGameFont1Tex);
     if (fontSheet != NULL) {
         setRenderStateOnce(0x200);
         gDPSetTexturePersp(gDisplayListPtr++, 0);

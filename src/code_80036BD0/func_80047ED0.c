@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 getDifficultyLevel(void); /* matched callee */
-extern s32 D_8006DF6C;
+extern s32 sMessageLogTaken;
 extern s32 D_80078DC4;
 extern M2C_UNK gSelectedWeapon;
 extern M2C_UNK gWeaponCount;
@@ -56,7 +56,7 @@ extern s32 sPendingEntryLatch;
     sThirdEntryCooldown = 0;
     sCooldownActive = 0;
     sPendingEntryLatch = 0;
-    if (D_8006DF6C == 0) {
+    if (sMessageLogTaken == 0) {
         if (!(fullReset & 0xFF)) {
             M2C_FIELD(&playerScores, s32 *, 0) = 0;
             M2C_FIELD(&playerScores, s32 *, 4) = 0;

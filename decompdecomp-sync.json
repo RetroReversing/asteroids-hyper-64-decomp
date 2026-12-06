@@ -73,7 +73,7 @@
     "src/code_80036BD0/func_8003DD60.c": "fbc62df69c81a7b5f6fc24bd61ca490b053a5c6ce41fd83740e746b4c1160156",
     "src/code_80036BD0/func_80048060.c": "96e77544f259773977229e8689b43ff004c062c35e997a6ab541f07716668644",
     "src/code_80036BD0/resetLevelObjects.c": "e8419e752e308bf0a19f267a63956b3ac92dc143fe2b1624bacae00037f54c18",
-    "src/code_80036BD0/func_8003DCD0.c": "442e2c1203a6da3af3c50c595b79f591d6afe7d8739dba9ecbb86f143daf9003",
+    "src/code_80036BD0/func_8003DCD0.c": "c17cd049e231c72a634b5cd8d2a886a96aad2a8cd24d04a5b18bb69031fcddd3",
     "src/code_80036BD0/func_80042D48.c": "8932328090a5a697f4f0120fb9db3773b9cac9abbea7dcd1ab328afed55ed73f",
     "src/code_80036BD0/func_8004B9F0.c": "3be8976ed796daea0a3f964526ef494c251579e9525f390fa53f4674b3012d64",
     "src/code_80036BD0/func_800443E4.c": "fe89941a551e523df0e19d8b4767ea32394436c14157dd171ababa6b64574fc0",
@@ -85,7 +85,7 @@
     "src/code_80036BD0/func_80046DC0.c": "e9e29952325bac43f17b7af700528281d3a0033e5336490ea7a0ce15c4e668d8",
     "src/code_80036BD0/func_80038318.c": "7bb3e422480363baa848eb5ca4da18eb66dae4817d35d5d53f467004d851ffb8",
     "src/code_80036BD0/func_800470F0.c": "e5b858f2bf24a11f3ebf43b62daa7e26b2ffed92b32da8edbb147dcead703396",
-    "src/code_80036BD0/checkPlayerHit.c": "5c58d049d448c83f5646f9ec528374ff4ed6b1a063a6826c50d420ca16a0128b",
+    "src/code_80036BD0/checkPlayerHit.c": "2036756e1db4100236ac61565dc1a4b0a0fab847ddd817f2af144ecc8cf4dc09",
     "src/code_80036BD0/updateVoiceFollow.c": "2ec94d42f152fe710f18369d2dc44448658b8821888c1f08864d5a5c2bce8121",
     "src/code_80036BD0/updateEdgeSpawnTimer.c": "13c70bc2d0812405830762988a16559c5be36e425b1518954d1c62cff49db58b",
     "src/code_80036BD0/func_8004F75C.c": "03fed2dd8f94257ae3afb750a1613fa7abd602c22ac5f43aaf5fa41f1b04b88f",
@@ -219,7 +219,7 @@
     "src/code_80036BD0/func_8004EAC0.c": "a390551d235f94e755bbd55aac53a7e1f8d1cd5ed0e30aa7730e73e88699348e",
     "src/code_80036BD0/func_8003D7FC.c": "6c9853419a52a74a30e7c623d38ee69fa94c4be6687d98c45a30e7a997f5d354",
     "src/code_80036BD0/func_800402D0.c": "592ced8e20f2f45992716a0787decfdae3fc051d52333cdb529efb857afe488e",
-    "src/code_80036BD0/func_80036BD0.c": "7caba7157283e3b1eced92ec6c4887ac5ee8932d45e4e4cbe03c6feef04b2cb8",
+    "src/code_80036BD0/func_80036BD0.c": "48ceac6e4906c2cd1546f88665bf3c304cdab752e41ea01820fd8ccc205da0a1",
     "src/code_80036BD0/updateDamagedEnemy.c": "c72cf28a65e3616d4abeacd868a986cb672ad7f428b41b0245f8816afb421388",
     "src/code_80036BD0/releaseEntity.c": "df49512994ad2e94ae09b9a39e6a2590cf6051ee61cac11a4e8c0131bfdb718e",
     "src/code_80036BD0/activateEnemy.c": "30a058935cddf9bd57d42c74d9d0763497da0b708ae38d4adcb0287254739cef",
@@ -444,7 +444,7 @@
     "src/code_80051EDC_066768/func_80065B68.c": "d2afb06f246f338800d478277fd1c6983be4fb9f39577e5db841288dc3631485",
     "src/code_80051EDC_066768/func_80065BC0.c": "0a0d254c9c8b62c73baf45f5ea4f4356ac31b34ab8a16828fb9253d5013442fa",
     "src/code_80051EDC_059980/func_80058D80.c": "93594ff2b613fe0b12e64494ecd645b462bd0bd3da8a6fd908558fcdb48aa9ef",
-    "src/code_80051EDC_053830/updateSlotPlacement.c": "96d2e20231ceba0a8d3acdfa35594608900edd884e7b1e28d3e86ae53089c28e",
+    "src/code_80051EDC_053830/updateSlotPlacement.c": "1887675fa807558cd8bfc7eb3631bcf3c0f932ce5cf8f9cdaf68acf447a17784",
     "src/code_80009510/func_8000A6B4.c": "7c8f2cdf99acde59a48f4538902e8c2a7798f67511edf9236ce6bd505a86dea3",
     "src/code_80009510/func_80009ED4.c": "b84f2ea031f84d378c40d591a4a84eb7dafdaded4eb2759a7d3c4b54d554301b",
     "src/code_80009510/func_8000979C.c": "53dfba23bc82b22903c2aaf9c489b276f4e0e32323880ea244960ac0e26defc2",
@@ -532,7 +532,7 @@
     "src/code_8000F114/func_80012C58.c": "fdccf4350d768e850a7132fa0bbb6cab931ff3c5dff8803f64f3e2f116df09e7",
     "src/code_8000F114/func_80017BC4.c": "3c3245203667dbf534c6415926a6344d5e97dd0e70c3bc45014ea6c75712ee0f",
     "src/code_8000F114/func_80011A78.c": "ca1cf178f127fccf95156e0995b2e78187389714a84c94ccb2ba6fbd4b2f9bdb",
-    "src/code_8000F114/playQuadrantSounds.c": "65f97144c238a843f8304bc399b64568b10cdedd7dc51749c8147b23ef8e7968",
+    "src/code_8000F114/playQuadrantSounds.c": "fd119c43feacbfd7cbcceea1e550bf41d44224a5f7ee39ded486101ed3d3e38f",
     "src/code_8000F114/func_800130C8.c": "e21b4026b71608bb74a9a8ef8ab235b2c1a32a2452eb3fcf7971600b09873681",
     "src/code_8000F114/updateBossWarningPhase.c": "d494bec44c480836bbe00b3fe51cb4b41e5066174de5cc8da6523bd58042b6af",
     "src/code_8000F114/func_8000FD00.c": "916e53641bd109c59429d895ffb0a3dab02519487333bbf3bdd4e4414ca6dbb2",
@@ -542,11 +542,11 @@
     "src/code_8000F114/func_80016A44.c": "424ab28a25321cc6352fa83912c26ed28e490d6e851a4c761540b7129fdf51a6",
     "src/code_8000F114/func_80011F68.c": "75aaa42773b25c9d97a21a33160a83f9e7259e021c6fb96a8eedae291dc07d59",
     "src/code_8000F114/func_80017DC4.c": "bff8bb7f063e0c95de00148caed5c1604dce6dd6ae052def1eb952cb348e5530",
-    "src/code_8000F114/playTriangleSounds.c": "9d7be50414aecdfa7e04560674026ef4dbdac9b7ddb0a7ebd330c18b7fd687a0",
+    "src/code_8000F114/playTriangleSounds.c": "f565f6cb6258bb84ee470983daed2d25da726b0e8004b7f1c7a80a5c83a5dc25",
     "src/code_8000F114/func_80017950.c": "d1899af923a99a795eeb6399342a27056e1e9e4f2ad20ff252969b7ee28ecd75",
     "src/code_8000F114/readLzDistance.c": "56dfd8b8234f358f743e3b7beed3657411fa13d1ab2713d0907997950dccff97",
     "src/code_8000F114/func_80017660.c": "67e834c1e506e786875bc752181a8fd03a416594328e02683047367865cb0054",
-    "src/code_8000F114/func_80015310.c": "48da5097ee8620347c69d9e6f2a8d2067da126d3cc3fc8891359f932829c5816",
+    "src/code_8000F114/func_80015310.c": "0e745c4556dd094c9a16ccd22fca64b316bd2afa6733e295f9a9fac0b641b48a",
     "src/code_8000F114/func_8001749C.c": "a13bd7c6126e9e7f85d5df825e064f24d481a3a029177c5480467d70d6a4e9cf",
     "src/code_8000F114/updateTimedBomb.c": "4e3f8b9fe8f3d9492699b062872aa395bb695fc6564e04f5dbeff4e3f82f5664",
     "src/code_8000F114/func_80011F90.c": "d3b848423b1a1a2907fe597735fed406176432dfa2ffe397fbd9e2187547cb59",
@@ -568,7 +568,7 @@
     "src/code_8000F114/func_80015D04.c": "6ba469345120edcd2417f39a2b77d063fec4d4ef5e56913894eacbf38fe02b6f",
     "src/code_8000F114/loadGameFromPak.c": "e2df5bba12f0ae86ff15a12149b8fdcbd6be22660ea20597c96ffff4c5d35975",
     "src/code_8000F114/stopAllSounds.c": "e4cf6a74c8371a6d61b485035b18b0d5ea62a6bcfb3be38220ed64bc1c499455",
-    "src/code_8000F114/playStereoSoundPair.c": "3782bdd2a03ccd289474e8db8ee67951ac7f078e6afe0e4cefa82897a5cd0d5b",
+    "src/code_8000F114/playStereoSoundPair.c": "30af4a96ea9af7779d3707429b17a80017fdb3c72473ab15764fd44af7a12bfc",
     "src/code_8000F114/func_800118A8.c": "c950b5a9bafe9dc5e136fae0249af627f6bda4ab2c6f2daa019456b52aff15ad",
     "src/code_8000F114/func_80017988.c": "857c141627d9b936fde98d3186e72d39181d7aa2300bb57fa43623e00b1944b3",
     "src/code_8000F114/func_80017B8C.c": "6e66cfeef2af6fae5fb3d43c3e000b967047b9cb7cc82a44adbf1f128d7677ea",
@@ -624,11 +624,11 @@
     "src/code_80051EDC_06E320/audioThreadLoop.c": "69d53f7e5b10df17a7e580f46fdbe17e3ea9cd5ef85be169ba738ae1cff754c3",
     "src/code_80051EDC_065700/func_80064B00.c": "179eed788e926a8a6278399883f463c5e6753c5652f2b3536c7e62d88649b6de",
     "src/code_8000D810/func_8000DB84.c": "6e890ac2ff29044ae5629d30fce8383e8caac8dce1ff6f479ee8d9eeb66976bb",
-    "src/code_8000D810/updateLevelTransition.c": "d2daecf83ba260ef563e2a09583895dbceba4c040e8972074e31ac35f0213c6d",
+    "src/code_8000D810/updateLevelTransition.c": "6426db157fee9e708bff370810092bfff16e761f645bff78a960ef0ebe7daf0a",
     "src/code_8000D810/func_8000E0F8.c": "c0dde6422dfec477eb13b8a3450f6143f637d53f305339464389783d2a8d1cc5",
     "src/code_8000D810/func_8000DB60.c": "f3ceaef29afc542d01eb44accf68a8efdf78edead8c2d8ba79a17cf9d50fc974",
     "src/code_8000D810/func_8000DFB0.c": "961ab47d5b6e818e9d80148647a8896bd2d947f71ab60497edb29076201f7c76",
-    "src/code_8000D810/func_8000DAF4.c": "d9f57d050b1b6813e4aba0b091f53c635c6729b4e04c67456e0d2ce778d3301a",
+    "src/code_8000D810/func_8000DAF4.c": "76f6cebc4a9bddfe4969d4f8a4e78678cbbb000a8a00a79b13da529c8e26813c",
     "src/code_8000D810/func_8000E054.c": "91808893e42f65673a6874721c2f2aa0964878db6902a3004f2c73a107f2a803",
     "src/code_80051EDC_06E600/ai_dma_start.c": "a90305fd32c7595e2daeb11b75d568d8ca9217b843bf641832c295ac6228fef6",
     "src/code_80051EDC_05F280/__scTaskComplete.c": "c97b3912ce25f427b3c2982777b418a7824d7379fa7398fb710581fa7f8dc6ab",
@@ -802,18 +802,18 @@
     "src/code_80051EDC_05A900/cosRadians.c": "67953b55899e793a219c457731089ebfb0a60f45036e13850ea0cfc2920a60f6",
     "src/code_800214C4/func_80021B1C.c": "51fc849fe1d6d5c734465519b5534bf64c3274cfb08664a8e1fbed409cc5389e",
     "src/code_800214C4/loadDefaultName.c": "f35135512ad165574cc9c3987c5ca44e85d81be5d7977e30d97a3daa9b7147c6",
-    "src/code_800214C4/initSessionState.c": "45a14440ac71071243cd6c737f6df2a41ccab2c4c63efda49e3e9a738e72e902",
+    "src/code_800214C4/initSessionState.c": "3583f4eab1142c3caae3dd07f11b0e1ab567ae934d446f42cd39dc2db427980a",
     "src/code_800214C4/func_800216C0.c": "662867252905b8e80737678e139f7c57f084c662422cbda9a97b8954a247565c",
     "src/code_800214C4/func_80022BD4.c": "4839b5b2e50683afee9cf92aa6043c08a4ae29d26881cf65c4866df70f682be3",
     "src/code_800214C4/func_80021BC0.c": "051e0082b57862e31282761ac41cf5431434e61ce3a8df50d541fca09b7e2507",
     "src/code_800214C4/func_80021610.c": "6d2193f4839f9e44f8bd2a23746d65165099271d70a28dccaa08527dab508ae5",
     "src/code_800214C4/loadRomAsset.c": "9330492bed0b971dcfbef1487cfed4c150f61583f5982043f30a1b8d39c03feb",
     "src/code_800214C4/drawFontStringAlt.c": "45df4054ef871abe7f0137615a3eb770ee122bd8b4eac622bf7be932341190a7",
-    "src/code_800214C4/func_80023340.c": "3b8c2ee523cea4a3e80303d610b54d32cc5ae74b5a68060eac64e79b0a338280",
+    "src/code_800214C4/func_80023340.c": "64f63aa00b5126bf7db051dfc9e4ba4241803a31d33e0fc368649f099bacb94b",
     "src/code_800214C4/func_80021A80.c": "862d1b6c1b2c38e90e60f45b42be22136b884b04d95c73a2df201847e2f8d49b",
     "src/code_800214C4/func_80021680.c": "fb301f662e0efa7ca866c50c472b0d8c6d4f1dd0503735a547421d46b8b16e4a",
-    "src/code_800214C4/drawHudIcon.c": "aae4278644a2a4aac8b5523b89b42a7b198e126ad0e0a794a616e65c842e90f5",
-    "src/code_800214C4/drawFontString.c": "c74ab5897792b5491909ea5edd17740fe956f0688fed7e44778157e9ca062963",
+    "src/code_800214C4/drawHudIcon.c": "919e6d838eb8b50ffe008647ca8c7c44926b76e0a28370d0ed662b45d09e699d",
+    "src/code_800214C4/drawFontString.c": "e1572453632d0843c59e67529eee96562d4979520ca37a8ab574417f2a3e008f",
     "src/code_80051EDC_069D6C/__allocParam.c": "2e0e3adf44d7223d783036df07b92a5d879976aa0528dbbb72315071890d94f7",
     "src/code_80051EDC_06D210/func_8006C610.c": "9e0bd8279be4c0fdddca59b122cc4681a17321f7be5bb9424439ebd6085347fe",
     "src/code_80051EDC_065ACC/initAudioDriver.c": "7b7a51f2fd167cbbd0cfff168adac70ce43e5e7bb71e28f1d5b0861712777b08",
@@ -929,16 +929,16 @@
     "src/code_80009510/func_8000A484.c": "6fdbfe5b3d35ce99e78379934748d6f2855e6124693d41ef69d0c5b404b0fe82",
     "src/code_8002D944/func_800327D0.c": "1e18f7c06e19bb9b926f84ad6219b8db7199f58178b41a6690bcfa9214ece34a",
     "src/code_80036BD0/func_80041244.c": "07301cf17c5cde9c7f8dad486301eeddaf206fe4bd27ad45d2c6b7cecd809027",
-    "src/code_80009510/func_8000CBA0.c": "fb30f7e4fa4712b53d9c6e9e6e53d3aa516352af6d95794ffc8e3d1560e494e3",
+    "src/code_80009510/func_8000CBA0.c": "79f7f20ded7cc4053ac75284b238a2960cc2df4c1d567162a1846a753d5e5e78",
     "src/code_80051EDC_062C80/func_80062080.c": "39fee049634b621c8bae5cec839edad4fa1b372d5a1db1faf98b105a14919aaa",
     "src/code_80036BD0/func_800391B4.c": "bcb273a09a8d04fa002e19f5aa73f9c259578838f48f5e5aef702a4bec3a5631",
     "src/code_80036BD0/func_8004B578.c": "6de3687a74b194297b67d3980bf94d926325185e034c2eb636ef726573088dbc",
     "src/code_80036BD0/func_8004F378.c": "c1a67bff81b628f26632c79ef6e5ab508cc92977216388c51b88baa007836806",
     "src/code_8000F114/func_80012A0C.c": "beba0e61c4b1702c6bfe674c3884cbfef1c9675c174d11dac40ff964a80f9aec",
-    "src/code_8000F114/func_80015630.c": "89062b94ac678ed23c6c2933c890ff0f2b4692a9ba04da19d3b4d8ff78f8e4f4",
+    "src/code_8000F114/func_80015630.c": "87edaee6b71fd0a5a14593942262478f3b965aeb65d65d30ad84f75e8b8a6617",
     "src/code_80036BD0/queueSound.c": "a6b9a50160abf40ed178d54c0d50c78046af35ea3e1863dd51f9e5aa6f372c3e",
     "src/code_80009510/func_8000C530.c": "45162323542bd184739d09f35728bd13d7894db4adb4062bd31b7968e5b6ea6a",
-    "src/code_8002D944/func_8002EE48.c": "75adcb14dd10919bad17c07b62885fadc4a4929d60e14b6e966a013258f2f31a",
+    "src/code_8002D944/func_8002EE48.c": "ce01a99ffcedc7d690585d6f31c96e70e4c8c9d1a5b98a52a6092bb2ac50f4b5",
     "src/code_80009510/func_8000A00C.c": "f3b448c6bc32d9040e7ffb18c59185bfbee364e0f5ca840a1708f76e0858995f",
     "src/code_8000F114/func_80011E10.c": "06d107b424b6ac5fe6583f6a59428a23272d69bc6708806c5bac47d687ec4ead",
     "src/code_800214C4/func_800215C4.c": "1b306578075a2d37805c36d086b5401054bc4d1025ed051aefc592afac6e178c",
@@ -964,7 +964,7 @@
     "src/code_80036BD0/func_80037440.c": "eb720ab023fc5645f12e9140b1ab6f64e6a977ab0c8f34fc60fa9d68b2e3a0bc",
     "src/code_80036BD0/func_80046FAC.c": "273f405abf7fcefefb2f8962985e71784790ea60ef75d4d469f7efda76bce058",
     "src/code_80019FCC/func_8001E440.c": "2aa136dcae6bf47bc6754564d7fa20da5c84cd310cd0f0e77ee206338b276915",
-    "src/code_80036BD0/func_80047430.c": "8cb8a64c6a39b4cb9c910ebbb9b89b6f56d9560a5b8fc0fc379ce5d738e334e3",
+    "src/code_80036BD0/func_80047430.c": "9e3492bc6526e6b9866eab7ad4a57b284a823106b97713346e1463ddba0de085",
     "src/code_80051EDC_061CE0/func_800610E0.c": "1fb6cc4e9676654e5e4959f480386e03281763cc59009ee0438196d1694eba5f",
     "src/code_80036BD0/func_80039C08.c": "6abdfe109ae7b3c28a8d8d0a1f29a8d51af48a6aaf61339a36f163d562adc4d9",
     "src/code_80009510/func_8000BB2C.c": "028fd474a608c5d90508a59a05506a711b4c80af78e19d9ae7eb09f865a81a19",
@@ -999,7 +999,7 @@
     "src/code_8002D944/func_80032D34.c": "fe93ccd6cbda7ebea7cc7acf0ae7e76f3483ffad7a5a37bc6fada8984ee8c483",
     "src/code_80051EDC_067724/func_80066B24.c": "9ded3921d119fd0ebe5b40ca12108ffd81d84eeb4581fa58e9f73947cc3e57fa",
     "src/code_80009510/func_80009610.c": "0b70fdceb63e1cae48a6578b80852d0809c3d40cfc472e922ca1065d8cf9118f",
-    "src/code_80036BD0/findHitInKindRange.c": "7872f4988fa5cc5c20736a2f393ff16982ff3857ef709c647a7b2f88d4fb952b",
+    "src/code_80036BD0/findHitInKindRange.c": "70ebc3bc08ee8bd94be495cd13ece640da78357f757cd47425857188709ac41b",
     "src/code_8002D944/func_800321D4.c": "8195a062fe2c057fcf86c8b4e70044cc410a68eaaa2019a7ff760375d47bfc86",
     "src/code_80036BD0/func_8004E064.c": "b52a13363cb01202e4e91f7a1dbc651c7118441d084ce06bcd03b03c1023b94d",
     "src/code_80036BD0/func_80046820.c": "0d337e3797d3713b3c01ffaf53c6e7d0ffd3558aa0df11e05a48f795c81f0b20",
@@ -1013,11 +1013,11 @@
     "src/code_80036BD0/func_80039FAC.c": "6e30f3b0fcd2618666cf5bfdc7dd30a63e5ea59b95ed3e6d63f8f2d1fcece923",
     "src/code_80036BD0/func_8004A894.c": "677da27cd9f73996ed72a878958c8b1b21da778616d0cbb5a4a33bd0bc6d1aa0",
     "src/code_80036BD0/func_80049D44.c": "7e21cdee277e3b49df5c9b4aa2aaa32cd4cfb72a16f2e31c19478c4dcd9eb5cc",
-    "src/code_80036BD0/func_80047ED0.c": "56ceffd5b543fd767a8aa59c785cd897f930529da6e14fc73a1640953e74a423",
+    "src/code_80036BD0/func_80047ED0.c": "ae1611b1f04c6c68c40985cea8568030063bb89b3595b6edaf80dbe236143a7f",
     "src/code_80051EDC_059D40/func_80059140.c": "5a90f6f534206642ebb987afbdbdda2d57f50023da37883445c8bcd001cbe02e",
     "src/code_80019FCC/func_8001E8E0.c": "25001dd79ee2c0c6a560d755bc0177e73f743804fb29e4fe0ee09fd351e1fae4",
-    "src/code_8000F114/func_80010FC0.c": "bd29b4dd874d4487c20a0139cdbc0b37b9be20ff8edac27164ed551ac02e3ab4",
-    "src/code_8000F114/func_800156C4.c": "6a934faeb85381adffcb4fd410cd1aa1984ee6b2dfba3a165b55527cbb2fdc59",
+    "src/code_8000F114/func_80010FC0.c": "db7da5c546186c8093a4bd3cf59efc7b34d6fa027bfc4334b2aaf14e201c025c",
+    "src/code_8000F114/func_800156C4.c": "603039c8300666e1bf42aa23bbe069577fe0a0b612c6709398aa5cc709c6b462",
     "src/code_8002D944/func_8002E150.c": "e9a3411815cab54150a9c62c61ba7b752ba022b931009ccb8c463646f3c277e8",
     "src/code_8000F114/func_8001212C.c": "a329302ad6997b28ebd1ed504d283339c7c0714d85e80a108084f1cf9a76022c",
     "src/code_80051EDC_0546D4/func_80053AD4.c": "59f650e229b6b4b0932ce663bf96eee8f2fa91807c8807d9f5b0e79b3a8a07cc",
@@ -1046,15 +1046,15 @@
     "src/code_80036BD0/func_8003CFB8.c": "a1b5b518711408c1fc65f22c878652d07a9e8b857617f55ffb8cfa79fdfa5973",
     "src/code_8002D944/func_80034EA0.c": "cb957b75b1f10dae3042f3375563f1de623d053cefe2cea890601e7882cc9381",
     "src/code_8000F114/func_80015030.c": "5328d57cd9d741b7f95aa2e3682fa9fb6736af4b0f1072aacd719d2b881f6172",
-    "src/code_80036BD0/func_80047A48.c": "f0dd9bdada7338909780e211239de4377d4c73347b5581bcdd9544ebff65ae7e",
+    "src/code_80036BD0/func_80047A48.c": "c8d007623be959e6194c9af93e53e0a184de2312568f52bf321acc26ef83be61",
     "src/code_80036BD0/func_80043284.c": "06aef97b262b40c9d415c53ecdfe61f631418bc5e48d2083295cb1dace45ac32",
     "src/code_80036BD0/func_8004CB20.c": "af5f65d09443c3ff0172c2bce498602a4626ea38bb01afe99d2836c92ba4551f",
     "src/code_80036BD0/func_8003C104.c": "66c439a0b465190103979d0f935425f6c167a456a1c0b5952cb82f28cf311c66",
     "src/code_800214C4/func_800219F8.c": "2af18c193a00f8651113da1230fd8ea534dc2a1c504b4c986f5c399859f930db",
-    "src/code_80009510/func_8000BE04.c": "f277d4ead312133e0f1b7d0c7494c0f46f2068c5fc0a49579c4c004e4e62b1dd",
+    "src/code_80009510/func_8000BE04.c": "54a39323a356a529d9e345749316a852591d82bdc5d12382310580b45ded8fd5",
     "src/code_80009510/func_8000BB70.c": "e40f038cd0aec2d2313c5d90c2588fca646ec8b89b8e6780f0ef451eaf6c1c01",
     "src/code_8000F114/func_80014DFC.c": "39cf50f21df8202389573a0d33ef50d045a11f587a1371ec3ca357101e119c99",
-    "src/code_8000F114/func_800186E0.c": "883dc8dcd990382101f1935026f24964054f27b942d0f2c1d37fb8e86fc489fe",
+    "src/code_8000F114/func_800186E0.c": "005c188261d2bb8a50c73fb1c90bc2894d5eea47027184d85533ca31bcc8a436",
     "src/code_8002D944/func_80035698.c": "55bad2cbb1161b200f1142936ed704b1a8b0da2d58e7ed4d8ed3d46a9466ae6e",
     "src/code_80036BD0/func_800380C4.c": "9a2b3736230d2d924c3cfb049def7a0b9faaed931be9ca8d091e992bbc290aa5",
     "src/code_80036BD0/vectorLength.c": "5b7ed158e2fd20b8a99f53a39401663410e94114075a97dbbc06391be18bc61d",
@@ -1067,9 +1067,9 @@
     "src/code_800214C4/func_80023B08.c": "c8657ea6e5da9cb8ac5d3e8dc55d8b7ab290148209af98431a32dce8fc1266dd",
     "src/code_8000F114/func_80011EDC.c": "3d2d427f9dad5c5bb13ffa80c65ed79d6a3aaa9e74e72269ad5b11989d8efc75",
     "src/code_8002D944/func_80030938.c": "9643262682494b85ca0943f7612da58be9f4094af84081a09fcc7fb983730561",
-    "src/code_80036BD0/func_800485C8.c": "2ff25d7258d46ed26a78d336dbea0623ad832b1ac9c0a8e90f6e962f8a0d835d",
+    "src/code_80036BD0/func_800485C8.c": "15720f178eb566622aad34e7322f21a87b6f334db40fa7535f1f575c3d7ab453",
     "src/code_80036BD0/func_8004FC00.c": "147c1f53aa05b372118876d7d1a7cb32e8e79e72b7043ee20a38f18b538b4b39",
-    "src/code_80036BD0/func_8003A9D0.c": "1495e1d9bc84410aa11d03c96a9211c550335240d2d8628e4e35876b63e49526",
+    "src/code_80036BD0/func_8003A9D0.c": "7d6f0a093873dcb8950d4ea12e64eed1bbf76062ce162bac005c2403d0868d07",
     "src/code_80009510/func_8000BD44.c": "5512e48c7fa97f2a8822d809b6af9158074cbc71f1d9778c8c14d12e139a6e2a",
     "src/code_8000F114/func_800158A8.c": "4c6f1f9bcaf298582e7e929f0fb577f6840bc9daf2ad4b339683747a5a93639e",
     "src/code_80019FCC/func_8001A040.c": "6b700c753d3b1a6d950f22b0412409e7ad5a69b2cd3c3b0ccec37f57dc1a9400",
@@ -1080,11 +1080,11 @@
     "src/code_8000F114/func_8000FB24.c": "ae658347842b5e563a988cda567b733193162265999db66d2a0488052ac9eaa0",
     "src/code_80051EDC_05307C/func_8005247C.c": "8bf05a8ffe6915ad4149ff1e7c043db1f144415e610c51581c7291d7700f2b05",
     "src/code_8002D944/func_800309A0.c": "bb58183a31d291662a264f428ad219b81817b9551062b34373102ef2ff061784",
-    "src/code_80036BD0/func_800453E8.c": "08c06e513902fdc2eb4b4e2b927dfd12f0aa9740940ae4cb9251020dcd5d9fd7",
-    "src/code_800214C4/func_80021BD0.c": "c375f72e98fa31c59053bf27734639c89fb04cb6a1100ed6c8590554f2b9af41",
-    "src/code_800214C4/func_80022310.c": "a0d7cf59aaa1c11425876bb59dc88fa5ab19bfc4078901d6838039ca4cf94ada",
-    "src/code_8000F114/func_8001894C.c": "a3b65b89d9f8692134f86f9aebdf1bbdc84eaded518a8fa7c6895be10c2606b5",
-    "src/code_8000D810/func_8000E15C.c": "3a15d19dca6f742b4e393a43b54cc9fa6870cb199d0ab30db9925dcd2a61ec09"
+    "src/code_80036BD0/func_800453E8.c": "a0a177422a2cfc627539b9a26c2087f59c9a6eee7798b439a73f2779630a7164",
+    "src/code_800214C4/func_80021BD0.c": "2559c8a2363f48e09b2451398323d2b43159a97ddcf111f99cdb53879b5b4a99",
+    "src/code_800214C4/func_80022310.c": "987f978dc1291b8d629352f65e81e10b26c5f61a69f8f43bcbb1a353fd03c174",
+    "src/code_8000F114/func_8001894C.c": "9996b99c23631d35fa965ac43bf63542dc943d0c0df666f7031dd0cc1e975563",
+    "src/code_8000D810/func_8000E15C.c": "622aa118be7d155d3b6e8d54bdce6fbedf68bfc38efdd9a28ecd632c39118d18"
   },
   "accepted": [
     "CustomInit",
@@ -1234,6 +1234,7 @@
     "buildPositionMatrix",
     "bumpPageAudioCounter",
     "bumpTickCounter",
+    "byteSwapAssetTables",
     "calcAudioBufferSize",
     "callAbsS32",
     "canAdvanceAltEntry",
@@ -1790,6 +1791,7 @@
     "initFadeSoundEntity",
     "initFlashSpark",
     "initHardware",
+    "initHudGlyphsAndAssets",
     "initLabelPair",
     "initLinkedChildEntity",
     "initLinkedPartPair",
@@ -1865,6 +1867,7 @@
     "loadCurrentSoundPage",
     "loadDefaultName",
     "loadGameFromPak",
+    "loadLevelAndSpawnEntities",
     "loadLogoPak",
     "loadMeshList",
     "loadModelAssetByName",
@@ -2446,6 +2449,22 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "gfxMessageThread",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "takeMessageLogEntry",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "startMessageLogEntry",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "packSessionState",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "osPfsRequestData",
       "reason": "The object also emits tentative COMMON storage (__osPfsPifRam). Verify its original addresses or use correct extern declarations before standalone export; the focal function verdict is unchanged."
     },
@@ -2464,6 +2483,10 @@
     {
       "function": "driveThreadMain",
       "reason": "func_8000A870: not identical yet"
+    },
+    {
+      "function": "bootThreadMain",
+      "reason": "func_8000B230: not identical yet"
     },
     {
       "function": "drawMessageLog",
@@ -2498,11 +2521,15 @@
       "reason": "func_8001A420: not identical yet\n  - unverified constant at 0x80001870 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001878 (8 bytes); add a reviewed data mapping"
     },
     {
+      "function": "drawActorModel",
+      "reason": "001A58 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001A60 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001A64 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001A68 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001A6C (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001A70 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001A74 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001A78 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001A7C (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001A80 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001A84 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001A88 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001A90 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001A94 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001A98 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001A9C (4 bytes); add a reviewed data mapping"
+    },
+    {
       "function": "drawSpriteObj",
       "reason": "func_8001D5BC: not identical yet\n  - unverified constant at 0x80001AA0 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001AA4 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001AA8 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001AAC (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001AB0 (4 bytes); add a reviewed data mapping"
     },
     {
-      "function": "func_8001D9CC",
+      "function": "drawDamageBar",
       "reason": "func_8001D9CC: not identical yet\n  - unverified constant at 0x80001AB4 (5 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001AC0 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001AC4 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001AC8 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001ACC (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001AD0 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001AD4 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001AD8 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001ADC (4 bytes); add a reviewed data mapping"
     },
     {
@@ -2510,7 +2537,7 @@
       "reason": "func_8001E0B0: not identical yet\n  - unverified constant at 0x80001AE0 (16 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001AF0 (16 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001B00 (16 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001B10 (16 bytes); add a reviewed data mapping\n  - unverified constant at 0x80001B20 (16 bytes); add a reviewed data mapping"
     },
     {
-      "function": "func_8001F040",
+      "function": "classifyAssetName",
       "reason": "func_8001F040: not identical yet\n  - unverified constant at 0x800025F4 (11 bytes); add a reviewed data mapping"
     },
     {
@@ -2518,7 +2545,7 @@
       "reason": "func_80023740: not identical yet\n  - unverified constant at 0x800035A0 (9 bytes); add a reviewed data mapping\n  - unverified constant at 0x800035AC (19 bytes); add a reviewed data mapping\n  - unverified constant at 0x800035C0 (15 bytes); add a reviewed data mapping\n  - unverified constant at 0x800035D0 (15 bytes); add a reviewed data mapping\n  - unverified constant at 0x800035E0 (18 bytes); add a reviewed data mapping\n  - unverified constant at 0x800035F4 (16 bytes); add a reviewed data mapping"
     },
     {
-      "function": "func_80023D88",
+      "function": "drawHudOverlay",
       "reason": "func_80023D88: not identical yet\n  - unverified constant at 0x80003780 (4 bytes); add a reviewed data mapping"
     },
     {
@@ -2530,12 +2557,16 @@
       "reason": "func_80024FCC: not identical yet\n  - unverified constant at 0x800037D0 (2 bytes); add a reviewed data mapping\n  - unverified constant at 0x800037D4 (22 bytes); add a reviewed data mapping\n  - unverified constant at 0x800037EC (26 bytes); add a reviewed data mapping\n  - unverified constant at 0x80003808 (25 bytes); add a reviewed data mapping"
     },
     {
-      "function": "func_80025454",
+      "function": "drawFrontEndScreen",
       "reason": "004144 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80004148 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x8000414C (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80004150 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80004154 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80004158 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x8000415C (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80004160 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80004164 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80004168 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x8000416C (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80004170 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80004174 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80004178 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x8000417C (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80004180 (4 bytes); add a reviewed data mapping"
     },
     {
       "function": "loadShellAsset",
       "reason": "func_80027A58: not identical yet\n  - unverified constant at 0x80004184 (11 bytes); add a reviewed data mapping\n  - unverified constant at 0x80004190 (11 bytes); add a reviewed data mapping\n  - unverified constant at 0x8000419C (11 bytes); add a reviewed data mapping\n  - unverified constant at 0x800041A8 (13 bytes); add a reviewed data mapping"
+    },
+    {
+      "function": "updateFrontEndMenuState",
+      "reason": "func_80027E54: not identical yet\n  - unverified constant at 0x800041B8 (24 bytes); add a reviewed data mapping\n  - unverified constant at 0x800041D0 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x800041D4 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x800041D8 (40 bytes); add a reviewed data mapping\n  - unverified constant at 0x80004200 (36 bytes); add a reviewed data mapping"
     },
     {
       "function": "drawMenuItems",
@@ -2570,7 +2601,7 @@
       "reason": "func_8002F0C0: not identical yet\n  - unverified constant at 0x800038E4 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x800042C8 (8 bytes); add a reviewed data mapping"
     },
     {
-      "function": "func_8002F4C8",
+      "function": "drawControllerPakMenu",
       "reason": "func_8002F4C8: not identical yet\n  - unverified constant at 0x80004370 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80004374 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80004378 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x8000437C (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80004380 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80004384 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80004388 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x8000438C (4 bytes); add a reviewed data mapping"
     },
     {
@@ -2586,7 +2617,7 @@
       "reason": "func_80031050: not identical yet\n  - unverified constant at 0x80005B60 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80005B64 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80005B68 (4 bytes); add a reviewed data mapping"
     },
     {
-      "function": "func_80031390",
+      "function": "projectModelScreenBox",
       "reason": "005C58 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80005C5C (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80005C60 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x80005C68 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x80005C70 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x80005C78 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80005C7C (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80005C80 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x80005C88 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80005C8C (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80005C90 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80005C94 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80005C98 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80005CA0 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x80005CA8 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x80005CAC (4 bytes); add a reviewed data mapping"
     },
     {
@@ -2662,7 +2693,7 @@
       "reason": "func_80035CF4: not identical yet\n  - unverified constant at 0x80005DE8 (36 bytes); add a reviewed data mapping"
     },
     {
-      "function": "func_80035DDC",
+      "function": "updateActorDeathAndSpawns",
       "reason": "func_80035DDC: not identical yet"
     },
     {
@@ -2730,7 +2761,7 @@
       "reason": "func_8003D49C: not identical yet"
     },
     {
-      "function": "func_8003D8CC",
+      "function": "updateOrbitingSpriteAttack",
       "reason": "func_8003D8CC: not identical yet"
     },
     {
@@ -2994,6 +3025,10 @@
       "reason": "func_8004EB10: not identical yet"
     },
     {
+      "function": "updatePlayerShipControl",
+      "reason": "func_8004FF70: not identical yet"
+    },
+    {
       "function": "updateShooterActor",
       "reason": "updateShooterActor: not identical yet"
     },
@@ -3111,9 +3146,9 @@
     }
   ],
   "verified_build": true,
-  "matched_app": 1127,
+  "matched_app": 1135,
   "build_tools": {
-    "build.py": "f4069ec9fa425fbfdd4a39612a555020fe1a14158697b05d09451705a48f9aae",
-    "export_entry.py": "02f20397c18eba64a610d8b23ef0c263490c79842b725de4e2e214cbb1c342f5"
+    "build.py": "83bc398909f51aec9ed3ec8a687a0bff79624593338c61046e142998abec1ebf",
+    "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"
   }
 }

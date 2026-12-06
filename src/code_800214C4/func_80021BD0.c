@@ -16,7 +16,7 @@ extern s32 sRenderStateMask;
 extern Gfx D_010000B8[];
 extern Gfx D_010000E0[];
 
-void func_80021BD0(s32 state) {
+/* Emits the RDP/RSP setup for one render state (bit flag) once per display list; a state already set in sRenderStateMask is skipped. */ void func_80021BD0(s32 state) {
     if (state == 0x1) {
         if (!(sRenderStateMask & 0x1)) {
             sRenderStateMask = state;

@@ -4,15 +4,15 @@ typedef struct { u32 w0; u32 w1; } Cmd_156C4;
 typedef struct { s32 m[16]; } Mtx_156C4;
 extern u8 D_6E948[];
 extern u8 D_6E988[];
-extern s32 D_8006DE58;
+extern s32 sFrameBufferIndex;
 extern Cmd_156C4 *gDisplayListPtr;
 extern Mtx_156C4 sModelViewMatrix;
 extern Mtx_156C4 sViewMatrix;
 extern Mtx_156C4 D_8006E988;
 
-/* Emits a display-list matrix load for the model-view matrix, picks the source matrix by D_8006DE58, copies it into sModelViewMatrix, and returns its argument unchanged. */
+/* Emits a display-list matrix load for the model-view matrix, picks the source matrix by sFrameBufferIndex, copies it into sModelViewMatrix, and returns its argument unchanged. */
 s32 func_800156C4(s32 value) {
-    if (D_8006DE58 == 0) {
+    if (sFrameBufferIndex == 0) {
         {
             Cmd_156C4 *cmd = gDisplayListPtr++;
             cmd->w0 = 0xDA380003;

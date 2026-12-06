@@ -77,7 +77,7 @@ extern u8 D_8008F630[];
 extern u8 D_800DFEB0[];
 extern u8 D_800E0AB0[];
 extern u8 D_800F0AB0[];
-extern s32 D_8006DE60;
+extern s32 sResetRequested;
 extern s32 D_8006DEA0;
 extern s32 D_8006DEA4;
 extern s32 D_8006DF20;
@@ -152,7 +152,7 @@ extern Dynamic *sSceneLights;
     } else {
         D_8008F670 = appendFrameHeaderCommands(D_8008F670, dynamicp, OS_K0_TO_PHYSICAL(data_800549D0), OS_K0_TO_PHYSICAL(D_80081460));
     }
-    if (D_8006DE60 != 0) {
+    if (sResetRequested != 0) {
         D_8008F670 = appendFillScreenDlist(D_8008F670);
     } else {
         if (D_8006DF20 == 1) {

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initSoundTriggeredEntity();                            /* extern */
-M2C_UNK func_8003D8CC();                            /* extern */
+M2C_UNK updateOrbitingSpriteAttack();                            /* extern */
 M2C_UNK destroyOrbitingSprite();                            /* extern */
 M2C_UNK positionOrbitingSprite();                            /* extern */
 
@@ -29,7 +29,7 @@ void func_8003DCD0(void *arg0) {
         initSoundTriggeredEntity();
         return;
     case 1:
-        func_8003D8CC();
+        updateOrbitingSpriteAttack();
         return;
     case 3:
         destroyOrbitingSprite();

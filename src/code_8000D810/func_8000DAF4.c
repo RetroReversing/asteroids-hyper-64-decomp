@@ -22,7 +22,7 @@ void latchAssetLoadAddr(void); /* matched callee */
 void resetFrameRenderCounters(void); /* matched callee */
 M2C_UNK reserveScratchStack();                            /* extern */
 M2C_UNK resetParticleBuffers();                            /* extern */
-M2C_UNK func_80025454();                            /* extern */
+M2C_UNK drawFrontEndScreen();                            /* extern */
 extern s32 sSlotLocked;
 extern s32 D_8006DFC4;
 
@@ -31,7 +31,7 @@ extern s32 D_8006DFC4;
         resetParticleBuffers();
     }
     resetFrameRenderCounters();
-    func_80025454();
+    drawFrontEndScreen();
     if (D_8006DFC4 == 1) {
         reserveScratchStack();
         latchAssetLoadAddr();

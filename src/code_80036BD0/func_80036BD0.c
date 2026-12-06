@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK applyScaledVelocity(void *);                      /* extern */
 M2C_UNK initRandomVelocityActor(void *);                      /* extern */
-M2C_UNK func_80035DDC(void *);                      /* extern */
+M2C_UNK updateActorDeathAndSpawns(void *);                      /* extern */
 
 void func_80036BD0(void *actor) {
     u8 moveType;
@@ -27,7 +27,7 @@ void func_80036BD0(void *actor) {
         initRandomVelocityActor(actor);
         break;
     case 1:
-        func_80035DDC(actor);
+        updateActorDeathAndSpawns(actor);
         break;
     }
     if (M2C_FIELD(actor, s32 *, 0x80) != 0) {

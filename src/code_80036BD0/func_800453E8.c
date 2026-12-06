@@ -46,7 +46,7 @@ extern u8 *sSpawnEntries;
 extern LevelHeader *sSpawnHeader;
 extern u8 sTwoPlayerMode;
 
-s32 func_800453E8(void) {
+/* Builds the LEV asset filename for the current level (two-player and difficulty variants), loads it, fills the sound queue, then spawns the level's objects and enemies. */ s32 func_800453E8(void) {
     u8 name[48];
     SoundIds sounds;
     SpawnIds spawns;

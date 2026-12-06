@@ -38,7 +38,7 @@ s8 addAssetSlot(s32, s32);                         /* extern */
 s32 getImageLoadSize(s32, M2C_UNK *, s32 *, u32 *, u32 *, s32 *); /* extern */
 M2C_UNK decompressAsset();               /* extern */
 void *findAssetEntry(s32, u8 *);                     /* extern */
-M2C_UNK func_8001F040(u8 *, s32 *, s32 *);          /* extern */
+M2C_UNK classifyAssetName(u8 *, s32 *, s32 *);          /* extern */
 M2C_UNK debugLogMessage(M2C_UNK *);                   /* extern */
 M2C_UNK osInvalDCache(s32, s32);                    /* extern */
 M2C_UNK sprintf(u8 *, M2C_UNK *, s32);              /* extern */
@@ -82,7 +82,7 @@ extern u8 D_B00C8008;
 
 #define SWAP16(x) ((((x) & 0xFF) << 8) + (((x) & 0xFF00) >> 8))
 #define SWAP32(x) ((SWAP16(x) << 16) + SWAP16((x) >> 16))
-u32 func_8000E15C(u8 *arg0, s32 *arg1, s32 arg2) {
+/* Loads a named texture asset (from the cartridge or drive) into the texture table, or reuses it if already loaded, and returns its entry index. */ u32 func_8000E15C(u8 *arg0, s32 *arg1, s32 arg2) {
     u8 sp20[0x80];
     struct { s32 type; void *paletteInfo; u16 *palette; void *imageInfo; u8 *pixels; u8 reserved[0xC]; } img;
 #define spA0 (&img)
@@ -246,7 +246,7 @@ u32 func_8000E15C(u8 *arg0, s32 *arg1, s32 arg2) {
         return sp1440;
     }
     if (arg2 == 0) {
-        func_8001F040(arg0, &sp1410, &sp1414);
+        classifyAssetName(arg0, &sp1410, &sp1414);
         if (D_8006DFD0 == 0) {
             osInvalDCache(temp_s4, 0x40);
             osCreateMesgQueue(sp13E0, (s32) &sp1418, 1);

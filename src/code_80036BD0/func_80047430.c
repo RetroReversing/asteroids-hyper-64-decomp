@@ -19,11 +19,11 @@ M2C_UNK unloadSlotAssets();                            /* extern */
 M2C_UNK playSoundEffect(M2C_UNK);                     /* extern */
 M2C_UNK stopSoundEffect(M2C_UNK);                     /* extern */
 M2C_UNK setLevelUpdateFlag();                            /* extern */
-M2C_UNK func_8001D9CC(s32, M2C_UNK);                /* extern */
+M2C_UNK drawDamageBar(s32, M2C_UNK);                /* extern */
 s32 func_800214D0();
 M2C_UNK drawLeaderBanner(s8 *);                        /* extern */
 M2C_UNK drawWeaponLabel(s8 *);                        /* extern */
-M2C_UNK func_80023D88();                            /* extern */
+M2C_UNK drawHudOverlay();                            /* extern */
 M2C_UNK drawScoreAndStatusHud();                            /* extern */
 M2C_UNK drawParticles();                            /* extern */
 M2C_UNK doNothingFrameHook();                            /* extern */
@@ -237,19 +237,19 @@ extern s32 D_8007FC8C;
         drawLeaderBanner(&color);
     }
     if (D_8007FAB0 != 0 && D_8007FAB4 != 0) {
-        func_8001D9CC(D_8007FAB4, 0x64);
+        drawDamageBar(D_8007FAB4, 0x64);
     }
     if (sTwoPlayerMode != 0) {
         if (D_8007FAB8 != 0 && D_8007FABC != 0) {
-            func_8001D9CC(D_8007FABC, 0x64);
+            drawDamageBar(D_8007FABC, 0x64);
         }
         if (D_8007FAC0 != 0 && D_8007FAC4 != 0) {
-            func_8001D9CC(D_8007FAC4, 0x64);
+            drawDamageBar(D_8007FAC4, 0x64);
         }
         if (D_8007FAC8 != 0 && D_8007FACC != 0) {
-            func_8001D9CC(D_8007FACC, 0x64);
+            drawDamageBar(D_8007FACC, 0x64);
         }
     }
-    func_80023D88();
+    drawHudOverlay();
 }
 

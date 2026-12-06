@@ -11,7 +11,7 @@ s32 osRecvMesg(void *, void *, s32);
 s32 readAssetCount(u32);
 AssetEntry *findAssetEntry(u32, s32);
 void decompressAsset(u32, u32);
-void func_8001894C(u32);
+void byteSwapAssetTables(u32);
 extern u32 D_8006DE70;
 extern u32 D_8006DE74;
 extern s32 D_8006EA20;
@@ -74,7 +74,7 @@ u32 func_800186E0(s32 assetId) {
             outBuf = ALIGN16(base);
         }
         decompressAsset(buffer, outBuf);
-        func_8001894C(outBuf);
+        byteSwapAssetTables(outBuf);
         return outBuf;
     }
 }

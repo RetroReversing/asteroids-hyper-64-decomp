@@ -21,7 +21,7 @@ typedef struct {
 } Obj;
 void playSoundEffect(s16);
 void requestSoundPageSlot(s32);
-void func_800453E8(void);
+void loadLevelAndSpawnEntities(void);
 void updateEffectSprite(Obj *);
 void updateSlotIndicator(Obj *);
 void updateExitingActor(Obj *);
@@ -53,23 +53,23 @@ extern s32 D_8007FC90, sFireCooldownActive, sActionPressPending, sAltEntryCooldo
     }
     if (D_8007280C == 0) {
         if (obj->unk3C == 0 && obj->unk6E == 0) {
-            func_800453E8();
+            loadLevelAndSpawnEntities();
         }
     } else {
         if (obj->unk3C == 0 && obj->unk6E == 0 && D_8007FC88 == 0) {
-            func_800453E8();
+            loadLevelAndSpawnEntities();
             D_8007FC88 = 1;
         }
         if (obj->unk3C == 0 && obj->unk6E == 1 && D_8007FC88 == 0) {
-            func_800453E8();
+            loadLevelAndSpawnEntities();
             D_8007FC88 = 1;
         }
         if (obj->unk3C == 0 && obj->unk6E == 2 && D_8007FC88 == 0) {
-            func_800453E8();
+            loadLevelAndSpawnEntities();
             D_8007FC88 = 1;
         }
         if (D_80072808 == 0 && obj->unk3C == 0 && obj->unk6E == 3 && D_8007FC88 == 0) {
-            func_800453E8();
+            loadLevelAndSpawnEntities();
             D_8007FC88 = 1;
         }
     }
