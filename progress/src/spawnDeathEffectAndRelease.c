@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK stopSoundEffect(M2C_UNK);                     /* extern */
 void *allocEntity();                              /* extern */
 M2C_UNK releaseEntity(void *);                      /* extern */
-M2C_UNK func_80052C20(M2C_UNK);                     /* extern */
+M2C_UNK doNothingCallbackAZ(M2C_UNK);                     /* extern */
 
 /* Stops the death sound, spawns an effect entity that copies this entity's fields if it has no child yet, then releases this entity. */ void spawnDeathEffectAndRelease(void *entity) {
     void *effect;
@@ -31,6 +31,6 @@ M2C_UNK func_80052C20(M2C_UNK);                     /* extern */
             M2C_FIELD(effect, u8 *, 0x7E) = (u8) M2C_FIELD(entity, u8 *, 0x7E);
         }
     }
-    func_80052C20(3);
+    doNothingCallbackAZ(3);
     releaseEntity(entity);
 }

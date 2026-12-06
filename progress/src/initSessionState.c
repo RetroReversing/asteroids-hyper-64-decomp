@@ -17,23 +17,23 @@ extern f32 m2c_fbits;
 #endif
 
 void requestSlotLoad(s16); /* matched callee */
-s32 func_80027DD8(void); /* matched callee */
+s32 getEntryHold(void); /* matched callee */
 s32 initPakDevices(M2C_UNK);                         /* extern */
 M2C_UNK initPlayerShip();                            /* extern */
 s32 func_80013880();                                /* extern */
 M2C_UNK loadSaveBlockFromPak();                            /* extern */
-M2C_UNK func_80022310();                            /* extern */
+M2C_UNK initHudGlyphsAndAssets();                            /* extern */
 M2C_UNK loadShellAsset(M2C_UNK);                     /* extern */
 M2C_UNK initPageState(u8, M2C_UNK, s32);            /* extern */
 extern s32 D_8006DEEC;
 extern s32 D_8006DEF4;
 extern s32 D_8006DEF8;
 extern M2C_UNK D_8006DF24;
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern s32 D_8006DFB0;
 extern s32 D_8006DFD0;
 extern s32 D_8006F660;
-extern s32 D_80072800;
+extern s32 sEntryHold;
 extern s32 D_80072804;
 extern s32 D_80072808;
 extern s32 D_8007280C;
@@ -43,9 +43,9 @@ extern s8 D_80072819;
 extern s8 D_8007281A;
 extern s8 D_8007281B;
 extern s32 D_80072824;
-extern s32 D_80072828;
-extern s32 D_8007282C;
-extern s32 D_80072834;
+extern s32 sMenuSelection;
+extern s32 sMenuScreen;
+extern s32 gHighScoreInserted;
 extern s32 D_80072890;
 extern s32 D_800728A0;
 extern s32 D_800728B8;
@@ -109,7 +109,7 @@ extern M2C_UNK *D_800FA198[];
     D_800FA198[18] = &D_80075638;
     D_800FA198[19] = &D_800745E8;
     D_800FA198[20] = &D_80074948;
-    D_80072800 = 0;
+    sEntryHold = 0;
     D_80072804 = 0;
     D_80072808 = 0;
     D_8007280C = 0;
@@ -120,22 +120,22 @@ extern M2C_UNK *D_800FA198[];
         D_8007281A = 0;
         D_8007281B = 0;
     }
-    D_80072828 = 1;
-    D_8007282C = 0;
-    if (D_8006DF60 != 0) {
-        D_80072828 = 0;
+    sMenuSelection = 1;
+    sMenuScreen = 0;
+    if (sSlotLocked != 0) {
+        sMenuSelection = 0;
     }
     D_80072824 = 1;
     D_8006F660 = 0;
     D_8006DFD0 = 0;
-    initPageState(M2C_FIELD(&D_8006DF24, u8 *, 3), 0, func_80027DD8());
+    initPageState(M2C_FIELD(&D_8006DF24, u8 *, 3), 0, getEntryHold());
     initPlayerShip();
-    func_80022310();
+    initHudGlyphsAndAssets();
     if ((D_800728B8 == 0) && (D_80072890 == 0)) {
-        if (D_80072834 != 0) {
-            D_8007282C = 7;
-            D_80072828 = 1;
-            if (D_8006DF60 == 0) {
+        if (gHighScoreInserted != 0) {
+            sMenuScreen = 7;
+            sMenuSelection = 1;
+            if (sSlotLocked == 0) {
                 loadShellAsset(2);
             }
         }
@@ -161,7 +161,7 @@ block_20:
                     loadSaveBlockFromPak();
                 } else {
                     D_800728C4 = 1;
-                    D_80072828 = pakStatus;
+                    sMenuSelection = pakStatus;
                 }
             }
         }

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 void *allocEntity();                              /* extern */
 M2C_UNK releaseEntity(void *);                      /* extern */
-M2C_UNK func_80052C20(M2C_UNK);                     /* extern */
+M2C_UNK doNothingCallbackAZ(M2C_UNK);                     /* extern */
 
 /* Releases an entity; if its 0x6C flag is clear, first clones its state into a newly allocated replacement entity. */ void replaceEntityOnRelease(void *entity) {
     void *replacement;
@@ -31,6 +31,6 @@ M2C_UNK func_80052C20(M2C_UNK);                     /* extern */
             M2C_FIELD(replacement, u8 *, 0x6C) = (u8) M2C_FIELD(entity, u8 *, 0x6C);
         }
     }
-    func_80052C20(3);
+    doNothingCallbackAZ(3);
     releaseEntity(entity);
 }

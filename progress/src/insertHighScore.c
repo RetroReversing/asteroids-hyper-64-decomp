@@ -1,5 +1,5 @@
 typedef char Name[4];
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern s32 sNewScoreRank;
 extern Name sHighScoreNamesMain[];
 extern s32 sHighScoresMain[];
@@ -8,7 +8,7 @@ extern s32 sHighScoresAlt[];
 s32 sprintf(char *, const char *, ...);
 char *strcpy(char *, const char *);
 
-/* Inserts a score into the top-10 table (the alt table when D_8006DF60 is set), shifting lower
+/* Inserts a score into the top-10 table (the alt table when sSlotLocked is set), shifting lower
  * entries down and giving the new entry the name "A". Returns its rank, or -1 if it did not
  * make the table. */
 s8 insertHighScore(s32 score) {
@@ -16,7 +16,7 @@ s8 insertHighScore(s32 score) {
     s8 rank = -1;
     u32 i = 0;
 
-    if (D_8006DF60 != 0) {
+    if (sSlotLocked != 0) {
         for (; i < 10; i++) {
             if (sHighScoresAlt[i] < score) {
                 for (j = 9; i < j; j--) {

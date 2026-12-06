@@ -1,6 +1,6 @@
 typedef struct { char *p[64]; } Names46820;
 s32 strCompare(char *, char *);
-s32 func_80045398();
+s32 returnZeroStub();
 void loadModelSlot(char *, s32);
 void loadPsdSet(char *, s32);
 extern Names46820 D_80006B30;
@@ -25,7 +25,7 @@ extern u16 D_80075FC6, D_80078C74;
             continue;
         }
         if (D_80078E9C == 0) {
-            func_80045398(D_80006C30, name);
+            returnZeroStub(D_80006C30, name);
         } else {
             cachedCount++;
         }

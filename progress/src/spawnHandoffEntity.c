@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 
 void *allocEntity();                              /* extern */
 M2C_UNK releaseEntity(void *);                      /* extern */
-M2C_UNK func_80052C20(M2C_UNK);                     /* extern */
+M2C_UNK doNothingCallbackAZ(M2C_UNK);                     /* extern */
 
-/* When the flag at 0x6C is clear, spawns a child entity (type 0x193) copying this entity's fields; then calls func_80052C20(3) and releases this entity. */ void spawnHandoffEntity(void *entity) {
+/* When the flag at 0x6C is clear, spawns a child entity (type 0x193) copying this entity's fields; then calls doNothingCallbackAZ(3) and releases this entity. */ void spawnHandoffEntity(void *entity) {
     void *child;
 
     if (M2C_FIELD(entity, u8 *, 0x6C) == 0) {
@@ -31,6 +31,6 @@ M2C_UNK func_80052C20(M2C_UNK);                     /* extern */
             M2C_FIELD(child, u8 *, 0x6C) = (u8) M2C_FIELD(entity, u8 *, 0x6C);
         }
     }
-    func_80052C20(3);
+    doNothingCallbackAZ(3);
     releaseEntity(entity);
 }

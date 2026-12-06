@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 angleSin(s16);                             /* extern */
 s16 angleCos(s16);                             /* extern */
+s16 angleSin(s16);                             /* extern */
 M2C_UNK applyVelocity(void *);                      /* extern */
 M2C_UNK wrapActorAngles(void *);                      /* extern */
 
 /* Sets this entity's x and y velocity from its heading angle, moves it by that velocity, and wraps its angles. */ void updateAngledMotion(void *entity) {
-    M2C_FIELD(entity, s32 *, 0x20) = (s32) (angleCos(M2C_FIELD(entity, s16 *, 0x1E)) * 6);
-    M2C_FIELD(entity, s32 *, 0x24) = (s32) ((s32) -(angleSin(M2C_FIELD(entity, s16 *, 0x1E)) * 0x3000) >> 0xB);
+    M2C_FIELD(entity, s32 *, 0x20) = (s32) (angleSin(M2C_FIELD(entity, s16 *, 0x1E)) * 6);
+    M2C_FIELD(entity, s32 *, 0x24) = (s32) ((s32) -(angleCos(M2C_FIELD(entity, s16 *, 0x1E)) * 0x3000) >> 0xB);
     applyVelocity(entity);
     wrapActorAngles(entity);
 }

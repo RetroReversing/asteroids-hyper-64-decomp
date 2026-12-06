@@ -4,7 +4,7 @@ s32 osDisableInt();
 s32 osRestoreInt();
 s32 __osDequeueThread();
 extern void *sActiveThreadList;
-extern void *sRunningThread;
+extern void *__osRunningThread;
 
 typedef struct OSThread
 {
@@ -29,7 +29,7 @@ typedef struct OSThread
   savedIntLevel = osDisableInt();
   if (thread == NULL)
   {
-    target = sRunningThread;
+    target = __osRunningThread;
   }
   else if (((OSThread *)target)->state != 1)
   {
@@ -62,7 +62,7 @@ walk:
     while (walk != NULL);
   }
 done:
-  if (target == sRunningThread)
+  if (target == __osRunningThread)
   {
     threadTail();
   }

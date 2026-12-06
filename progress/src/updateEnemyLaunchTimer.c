@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 M2C_UNK playSoundEffect(M2C_UNK);                     /* extern */
 M2C_UNK respawnOnOpenEdge(void *, M2C_UNK *);           /* extern */
 s32 randomTargetSpread(void *);                          /* extern */
-s32 angleSin(s16);                             /* extern */
 s32 angleCos(s16);                             /* extern */
+s32 angleSin(s16);                             /* extern */
 s16 vectorToAngle(s16, s16);                        /* extern */
 void *allocEntity();                              /* extern */
 s32 nextRandom();                                /* extern */
@@ -53,8 +53,8 @@ extern M2C_UNK sEnemyCounts;
         M2C_FIELD(enemy, s8 *, 0x78) = 1;
         angle = vectorToAngle(M2C_FIELD(enemy, s16 *, 0), M2C_FIELD(enemy, s16 *, 2));
         { s32 o; M2C_FIELD(enemy, s32 *, 0x1C) = (s32) ((o = angle + 0x200) - (nextRandom() >> 5)); }
-        M2C_FIELD(enemy, s32 *, 0x20) = (s32) ((s32) (angleCos(M2C_FIELD(enemy, s16 *, 0x1E)) << 0x10) >> 0xC);
-        M2C_FIELD(enemy, s32 *, 0x24) = (s32) ((s32) (angleSin(M2C_FIELD(enemy, s16 *, 0x1E)) << 0x10) >> 0xC);
+        M2C_FIELD(enemy, s32 *, 0x20) = (s32) ((s32) (angleSin(M2C_FIELD(enemy, s16 *, 0x1E)) << 0x10) >> 0xC);
+        M2C_FIELD(enemy, s32 *, 0x24) = (s32) ((s32) (angleCos(M2C_FIELD(enemy, s16 *, 0x1E)) << 0x10) >> 0xC);
         child = allocEntity();
         if (child != NULL) {
             M2C_FIELD(enemy, void **, 0x48) = child;

@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 s32 getCop0Status();                                /* extern */
 M2C_UNK setCop0Status(s32);                         /* extern */
 
-s32 disableInterrupts(void) {
-    s32 temp_v0;
+/* Clears the interrupt-enable bit in the COP0 Status register and returns whether interrupts were enabled before. */ s32 disableInterrupts(void) {
+    s32 oldStatus;
 
-    temp_v0 = getCop0Status();
-    setCop0Status(temp_v0 & ~1);
-    return temp_v0 & 1;
+    oldStatus = getCop0Status();
+    setCop0Status(oldStatus & ~1);
+    return oldStatus & 1;
 }

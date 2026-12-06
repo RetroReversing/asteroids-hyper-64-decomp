@@ -43,7 +43,7 @@ typedef struct {
     u8 pad2[0x44 - 0x38];
     s32 outputRate;
 } ALSynth;
-extern ALSynth *D_800FD8F0;
+extern ALSynth *gAudioSynthHandle;
 typedef struct { ALDelay *delay; s16 *base; ALResampler *rs; s32 *rsState; ALLowPass *lp; s32 *lpState; } FxBuffers;
 extern FxBuffers D_800FD900;
 void alFxFillDecay(void *);
@@ -52,7 +52,7 @@ void alFxFillDecay(void *);
     ALFx *f;
     ALDelay *d;
 
-    f = &D_800FD8F0->auxBus->fx[0];
+    f = &gAudioSynthHandle->auxBus->fx[0];
     j = 0;
     f->section_count = params[j++];
     f->length = params[j++];
@@ -72,7 +72,7 @@ void alFxFillDecay(void *);
         d->gain = params[j++];
 
         if (params[j]) {
-            d->rsinc = ((((f32)params[j++]) / 1000) * 2.0) / D_800FD8F0->outputRate;
+            d->rsinc = ((((f32)params[j++]) / 1000) * 2.0) / gAudioSynthHandle->outputRate;
             d->rsgain = (((f32)params[j++]) / 173123.404906676) * (d->output - d->input);
             d->rsval = 1.0;
             d->rsdelta = 0.0;

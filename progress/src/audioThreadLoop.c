@@ -21,9 +21,9 @@ typedef struct {
 void audioDmaStart(s32, s32);
 Acmd *alAudioFrame(Acmd *, s32 *, s32, s32);
 void dmaCacheSweep(void);
-s32 func_8006DC58(u32);
-u32 func_8006D9E0(void);
-s32 func_8006D9F0(void);
+s32 getAudioBufferSpace(u32);
+u32 readAiLength(void);
+s32 readAiStatus(void);
 s32 osVirtualToPhysical(s32);
 extern u8 D_80055D60[];
 extern u8 D_80081880[];
@@ -50,15 +50,15 @@ extern Acmd *audioCmdList;
     for (;;) {
         do {
             audioDriver->wait();
-            audStatus = func_8006D9F0();
-            frameLen = func_8006D9E0() >> 2;
+            audStatus = readAiStatus();
+            frameLen = readAiLength() >> 2;
         } while (audStatus & 0x80000000);
         dmaCacheSweep();
         if (audioLastBuf != NULL && cmdBytes != 0) {
             audioDmaStart(audioLastBuf->addr, audioLastBuf->len << 2);
         }
         outBuf = &audioBufs[bufIndex];
-        outBuf->len = func_8006DC58(frameLen);
+        outBuf->len = getAudioBufferSpace(frameLen);
         cmdListEnd = alAudioFrame(audioCmdList, &cmdBytes, osVirtualToPhysical(outBuf->addr), outBuf->len);
         if (cmdBytes != 0) {
             audMsg.size = (cmdListEnd - audioCmdList) * sizeof(Acmd);

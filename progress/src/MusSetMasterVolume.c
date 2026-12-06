@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 extern s16 D_800FD89C;
 extern s16 D_800FD89E;
 
-void MusSetMasterVolume(s32 arg0, s16 arg1) {
-    if (arg0 & 1) {
-        D_800FD89C = arg1;
+/* Stores volume into the master volume slot for each bus bit set in busMask: bit 0 for D_800FD89C, bit 1 for D_800FD89E. */ void MusSetMasterVolume(s32 busMask, s16 volume) {
+    if (busMask & 1) {
+        D_800FD89C = volume;
     }
-    if (arg0 & 2) {
-        D_800FD89E = arg1;
+    if (busMask & 2) {
+        D_800FD89E = volume;
     }
 }

@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 angleSin(s16);                             /* extern */
 s32 angleCos(s16);                             /* extern */
+s32 angleSin(s16);                             /* extern */
 M2C_UNK func_80048204(void *, M2C_UNK);             /* extern */
 s32 vectorToAngle(s32, s32);                        /* extern */
 extern void *gActorTarget;
@@ -27,7 +27,7 @@ extern void *gActorTarget;
         return;
     }
     orbitAngle = vectorToAngle(M2C_FIELD(actor, s16 *, 0) - M2C_FIELD(gActorTarget, s16 *, 0), M2C_FIELD(actor, s16 *, 2) - M2C_FIELD(gActorTarget, s16 *, 2)) + 0x400;
-    M2C_FIELD(actor, s32 *, 0x20) = (s32) (M2C_FIELD(actor, s32 *, 0x20) - ((s32) (angleCos(orbitAngle) << 0x10) >> 0x13));
-    M2C_FIELD(actor, s32 *, 0x24) = (s32) (M2C_FIELD(actor, s32 *, 0x24) + ((s32) (angleSin(orbitAngle) << 0x10) >> 0x13));
+    M2C_FIELD(actor, s32 *, 0x20) = (s32) (M2C_FIELD(actor, s32 *, 0x20) - ((s32) (angleSin(orbitAngle) << 0x10) >> 0x13));
+    M2C_FIELD(actor, s32 *, 0x24) = (s32) (M2C_FIELD(actor, s32 *, 0x24) + ((s32) (angleCos(orbitAngle) << 0x10) >> 0x13));
     func_80048204(actor, 0x4000);
 }

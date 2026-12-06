@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 extern s32 sSlotBytes;
 extern s32 D_8006DFFC;
 extern s32 D_8006E000;
-extern s32 D_8006E034;
-extern s32 D_8006E038;
+extern s32 sTextureCacheValid;
+extern s32 sCachedTextureIndex;
 
-void resetPoolUsage(void) {
-    D_8006E034 = 0;
-    D_8006E038 = 0;
+/* Zeroes the pool usage counters (sSlotBytes and the D_8006DFFC/E000/E034/E038 counters). */ void resetPoolUsage(void) {
+    sTextureCacheValid = 0;
+    sCachedTextureIndex = 0;
     sSlotBytes = 0;
     D_8006DFFC = 0;
     D_8006E000 = 0;

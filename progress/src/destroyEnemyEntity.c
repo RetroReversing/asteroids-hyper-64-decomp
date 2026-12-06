@@ -1,7 +1,7 @@
 s32 stopSoundEffect(s32);
 void *allocEntity();
 s32 releaseEntity(void *);
-s32 func_80052C20(s32);
+s32 doNothingCallbackAZ(s32);
 extern s32 sEnemyCounts;
 
 /* Destroys a dying enemy: stops its sound, spawns a copy of it when its spawn flag is set, releases the entity and decrements the enemy count. */ void destroyEnemyEntity(void *enemy) {
@@ -17,7 +17,7 @@ extern s32 sEnemyCounts;
             *(u16 *)((s8 *)spawned + 0x66) = *(u16 *)((s8 *)enemy + 0x66);
         }
     }
-    func_80052C20(3);
+    doNothingCallbackAZ(3);
     releaseEntity(enemy);
     countBytes = (u8 *) &sEnemyCounts;
     countBytes[2] = countBytes[2] - 1;

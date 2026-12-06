@@ -1,6 +1,6 @@
 s32 playSoundEffect();
-s32 angleSin();
 s32 angleCos();
+s32 angleSin();
 void *allocEntity();
 /* Spawns a short-lived part beside the parent, moving 90 degrees off the parent's heading, and gives it the parent's model and serial plus one. */ void spawnSidePart(void *parent)
 {
@@ -17,8 +17,8 @@ void *allocEntity();
     *((u16 *) (((char *) part) + 0)) = (u16) (*((u16 *) (((char *) parent) + 0)));
     *((u16 *) (((char *) part) + 2)) = (u16) (*((u16 *) (((char *) parent) + 2)));
     *((s32 *) (((char *) part) + 0x1C)) = (s32) (*((s32 *) (((char *) parent) + 0x1C)));
-    *((s32 *) (((char *) part) + 0x20)) = (s32) (((s32) (angleSin((s16) ((*((u16 *) (((char *) part) + 0x1E))) - 0x400)) << 0x10)) >> 0xE);
-    *((s32 *) (((char *) part) + 0x24)) = (s32) (((s32) (angleCos((s16) ((*((u16 *) (((char *) part) + 0x1E))) - 0x400)) << 0x10)) >> 0xE);
+    *((s32 *) (((char *) part) + 0x20)) = (s32) (((s32) (angleCos((s16) ((*((u16 *) (((char *) part) + 0x1E))) - 0x400)) << 0x10)) >> 0xE);
+    *((s32 *) (((char *) part) + 0x24)) = (s32) (((s32) (angleSin((s16) ((*((u16 *) (((char *) part) + 0x1E))) - 0x400)) << 0x10)) >> 0xE);
     *((u8 *) (((char *) part) + 0x73)) = 0xC8;
     *((u8 *) (((char *) part) + 0x72)) = 0xC8;
     *((u8 *) (((char *) part) + 0x71)) = 0xC8;

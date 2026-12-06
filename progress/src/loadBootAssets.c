@@ -3,7 +3,7 @@ s32 strCompare(char *, char *);
 void loadNamedAsset(char *, s32 *, s32);
 extern Names47134 sBootAssetNames;
 extern char sBootAssetEnd[];
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern u8 D_80075FCB, D_80078F04;
 
 /* Loads each boot asset name until the END entry, then sets D_80078F04 from D_80075FCB. */ void loadBootAssets(void) {
@@ -11,7 +11,7 @@ extern u8 D_80075FCB, D_80078F04;
     Names47134 bootNames = sBootAssetNames;
     s32 loaded;
 
-    if (D_8006DF60 == 0) {
+    if (sSlotLocked == 0) {
         while (strCompare(bootNames.p[assetIndex], sBootAssetEnd) != 0) {
             if (assetIndex < 0x95) {
                 loaded = 0;

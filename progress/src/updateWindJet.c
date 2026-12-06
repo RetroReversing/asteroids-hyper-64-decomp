@@ -21,8 +21,8 @@ typedef struct {
 } Ship;
 
 s32 playSoundEffect(s16);
-s16 angleSin(s16);
 s16 angleCos(s16);
+s16 angleSin(s16);
 s16 turnActorTowardTarget(void *, s32, s32, void *);
 u32 vectorLength(s32, s32);
 extern Pos sSpriteScreenPos;
@@ -42,7 +42,7 @@ void updateWindJet(Obj *jet) {
             playSoundEffect(0x3A);
             jet->timer = 0x1E;
         }
-        gActorTarget->vx += angleCos(jet->angle) >> 2;
-        gActorTarget->vy -= angleSin(jet->angle) >> 2;
+        gActorTarget->vx += angleSin(jet->angle) >> 2;
+        gActorTarget->vy -= angleCos(jet->angle) >> 2;
     }
 }

@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006ACD0();
+s32 initAudioUnit();
 s32 alHeapDBAlloc();
 extern s32 alEnvmixerPull;
 extern s32 alEnvmixerParam;
 
 /* Initializes an envmixer: sets up its base state, allocates its 0x50-byte work buffer from the heap, and clears its mix fields to their defaults. */
 void alEnvmixerNew(void *mixer, s32 heap) {
-    func_8006ACD0(mixer, &alEnvmixerPull, &alEnvmixerParam, 4);
+    initAudioUnit(mixer, &alEnvmixerPull, &alEnvmixerParam, 4);
     M2C_FIELD(mixer, s32 *, 0x14) = alHeapDBAlloc(0, 0, heap, 1, 0x50);
     M2C_FIELD(mixer, s32 *, 0x38) = 1;
     M2C_FIELD(mixer, s32 *, 0x48) = 0;

@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 
 s32 memSet();
 
-void releaseEntity(void *arg0) {
-    void *temp_v0;
-    void *var_v1;
+/* Releases an entity: clears the back-link on each of its children, unlinks it from its parent, and zeroes its 0x88-byte record. */ void releaseEntity(void *entity) {
+    void *parent;
+    void *child;
 
-    if (arg0 != NULL) {
-        var_v1 = arg0;
-        if (M2C_FIELD(arg0, s32 *, 0x48) != 0) {
+    if (entity != NULL) {
+        child = entity;
+        if (M2C_FIELD(entity, s32 *, 0x48) != 0) {
             do {
-                var_v1 = M2C_FIELD(var_v1, void **, 0x48);
-                M2C_FIELD(var_v1, s32 *, 0x80) = 0;
-            } while (M2C_FIELD(var_v1, s32 *, 0x48) != 0);
+                child = M2C_FIELD(child, void **, 0x48);
+                M2C_FIELD(child, s32 *, 0x80) = 0;
+            } while (M2C_FIELD(child, s32 *, 0x48) != 0);
         }
-        temp_v0 = M2C_FIELD(arg0, void **, 0x4C);
-        if (temp_v0 != NULL) {
-            M2C_FIELD(temp_v0, s32 *, 0x48) = 0;
+        parent = M2C_FIELD(entity, void **, 0x4C);
+        if (parent != NULL) {
+            M2C_FIELD(parent, s32 *, 0x48) = 0;
         }
-        memSet(arg0, 0, 0x88);
+        memSet(entity, 0, 0x88);
     }
 }

@@ -57,13 +57,13 @@ s32 wrapActorAngles();
 s32 stopSoundEffect();
 s32 playSoundEffect();
 s32 nextRandom();
-s16 angleCos();
 s16 angleSin();
+s16 angleCos();
 s32 isAltActionHeld();
-s32 func_800178CC();
-s32 func_80017B40();
-s32 func_80017DC4();
-s32 func_80052C20();
+s32 isEntryAvailable();
+s32 isAltEntryAvailable();
+s32 isThirdEntryAvailable();
+s32 doNothingCallbackAZ();
 s32 lookupActorIndex();
 extern Particle sParticlePool[];
 extern Obj *gActorTarget[];
@@ -121,8 +121,8 @@ extern Obj *gActorTarget[];
                 u16 speed = (nextRandom() >> 2) + 0x800;
                 u8 shade = (nextRandom() >> 8) + 0x40;
                 particle->active = 7;
-                particle->vx = (angleCos(angle) * speed) >> 9;
-                particle->vy = -((angleSin(angle) * speed) >> 9);
+                particle->vx = (angleSin(angle) * speed) >> 9;
+                particle->vy = -((angleCos(angle) * speed) >> 9);
                 particle->x = x;
                 particle->y = y;
                 particle->r = particle->g = particle->b = shade;
@@ -145,15 +145,15 @@ extern Obj *gActorTarget[];
     if (obj->unk6E == 0) {
         trackCount = isAltActionHeld();
     } else if (obj->unk6E == 1) {
-        trackCount = func_800178CC();
+        trackCount = isEntryAvailable();
     } else if (obj->unk6E == 2) {
-        trackCount = func_80017B40();
+        trackCount = isAltEntryAvailable();
     } else if (obj->unk6E == 3) {
-        trackCount = func_80017DC4();
+        trackCount = isThirdEntryAvailable();
     }
     if (obj->unk34 >= 601 || obj->unk76 != 0 || (trackCount == 0 && altTrackCount == 0) || gActorTarget[obj->unk6E]->unk6A == 0xFFFF) {
         stopSoundEffect(0x53);
-        func_80052C20(7);
+        doNothingCallbackAZ(7);
         obj->unk78 = 2;
         obj->unk3C = 0;
         obj->unk34 = 0;

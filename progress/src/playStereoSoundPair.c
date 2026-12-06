@@ -13,7 +13,7 @@ extern volatile AudioVoice *volatile gAudioVoice;
 extern u16 gSoundIdBase;
 extern u8 sModelHandles[];
 void setSceneLighting(void);
-void func_8001A620(void *, void *, s32, s32, s32);
+void drawActorModel(void *, void *, s32, s32, s32);
 
 static inline void startPairVoice(u32 soundIndex, s32 advance, s16 posX, s16 posY) {
     if (soundIndex == 2) {
@@ -39,7 +39,7 @@ static inline void startPairVoice(u32 soundIndex, s32 advance, s16 posX, s16 pos
         gAudioVoice->sound = gSoundIdBase + 1;
     }
     if (soundIndex < 8) {
-        func_8001A620(gAudioVoice, sModelHandles, 0, 0, 1);
+        drawActorModel(gAudioVoice, sModelHandles, 0, 0, 1);
     }
 }
 

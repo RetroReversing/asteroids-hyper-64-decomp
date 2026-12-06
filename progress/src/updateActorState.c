@@ -1,5 +1,5 @@
 s32 placeEntityClearOfOverlap();
-s32 func_8004FF70();
+s32 updatePlayerShipControl();
 s32 resetPlayerShip();
 s32 updateShooterActor();
 s32 updateDeadPlayerActor();
@@ -12,7 +12,7 @@ extern Slot52898 sSpriteScreenPos[];
         resetPlayerShip(actor);
         break;
     case 1:
-        func_8004FF70(actor);
+        updatePlayerShipControl(actor);
         break;
     case 2:
         updateDeadPlayerActor(actor);

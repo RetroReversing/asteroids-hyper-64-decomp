@@ -20,9 +20,9 @@ M2C_UNK __MusIntFifoOpen(s32);                         /* extern */
 M2C_UNK resetSeqChannel(s32);                         /* extern */
 M2C_UNK func_8006D570(s32);                         /* extern */
 M2C_UNK setupAudioSynthThread(void *, s32, M2C_UNK);        /* extern */
-M2C_UNK __MusIntMemInit(s32, s32);                    /* extern */
-s32 __MusIntMemMalloc(s32);                             /* extern */
-M2C_UNK func_8006DD1C();                            /* extern */
+M2C_UNK musIntMemInit(s32, s32);                    /* extern */
+s32 musIntMemMalloc(s32);                             /* extern */
+M2C_UNK getAudioHeapUsed();                            /* extern */
 M2C_UNK alSynAddPlayer(M2C_UNK *, s32 *);            /* extern */
 M2C_UNK alSynAllocVoice(M2C_UNK *, s32, s16 *);       /* extern */
 extern s32 osTvType;
@@ -38,7 +38,7 @@ extern s32 gAudioFrameUsec;
 extern s32 gVoiceSerial;
 extern s32 sRandomSeed;
 extern s32 sSoundBankData;
-extern s32 D_800FD8AC;
+extern s32 sPendingEntry;
 extern s32 D_800FD8B4;
 extern s32 gFirstSoundBank;
 extern s32 sNextSoundBank;
@@ -73,16 +73,16 @@ void initAudioDriver(void *config) {
         D_800FD894 = 0x3C;
     }
     gAudioFrameUsec = 0xF4240 / (s32) D_800FD894;
-    __MusIntMemInit(M2C_FIELD(config, const s32 *, 0x10), M2C_FIELD(config, const s32 *, 0x14));
+    musIntMemInit(M2C_FIELD(config, const s32 *, 0x10), M2C_FIELD(config, const s32 *, 0x14));
     func_8006D570(M2C_FIELD(config, const s32 *, 8));
-    gAudioSynVoiceBase = __MusIntMemMalloc((gAudioVoiceCount - 4) * 0x1C);
-    voiceBlock = __MusIntMemMalloc(gAudioVoiceCount * 0x13C);
+    gAudioSynVoiceBase = musIntMemMalloc((gAudioVoiceCount - 4) * 0x1C);
+    voiceBlock = musIntMemMalloc(gAudioVoiceCount * 0x13C);
     gAudioVoices = voiceBlock;
     gAudioDynVoices = voiceBlock + 0x4F0;
     __MusIntFifoOpen(M2C_FIELD(config, const s32 *, 0x24));
     tableA = M2C_FIELD(config, const s32 *, 0x18);
     sSoundBankData = 0;
-    D_800FD8AC = 0;
+    sPendingEntry = 0;
     if (tableA != 0) {
         tableB = M2C_FIELD(config, const s32 *, 0x1C);
         if (tableB != 0) {
@@ -124,5 +124,5 @@ void initAudioDriver(void *config) {
             voiceOffset += 0x13C;
         } while (voiceIndex < gAudioVoiceCount);
     }
-    func_8006DD1C();
+    getAudioHeapUsed();
 }

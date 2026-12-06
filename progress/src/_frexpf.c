@@ -7536,7 +7536,7 @@ static Acmd* _pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount,
 
 
 f64
-_ldexpf(f64 in, s32 ex);
+scaleByPowerOfTwo(f64 in, s32 ex);
  
 
 

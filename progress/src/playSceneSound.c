@@ -14,7 +14,7 @@ extern volatile AudioVoice *volatile gAudioVoice;
 extern u16 gSoundIdBase;
 extern u8 sModelHandles[];
 void setSceneLighting(void);
-void func_8001A620(void *, void *, s32, s32, s32);
+void drawActorModel(void *, void *, s32, s32, s32);
 
 /* Sets up the shared audio voice for one sound effect: the level (quieter for index 1),
  * volume and position, then picks the sound id from gSoundIdBase (indices 1 and 2 swap)
@@ -42,6 +42,6 @@ void playSceneSound(u32 soundIndex) {
         gAudioVoice->sound = gSoundIdBase + 1;
     }
     if (soundIndex < 8) {
-        func_8001A620(gAudioVoice, sModelHandles, 0, 0, 1);
+        drawActorModel(gAudioVoice, sModelHandles, 0, 0, 1);
     }
 }

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004952C();                            /* extern */
+M2C_UNK moveParticle();                            /* extern */
 M2C_UNK clearParticle(void);                     /* extern */
 extern void *sParticleCursor;
 
@@ -25,5 +25,5 @@ extern void *sParticleCursor;
     if ((u8) M2C_FIELD(sParticleCursor, u8 *, 0x14) < 2U) {
         clearParticle();
     }
-    func_8004952C();
+    moveParticle();
 }

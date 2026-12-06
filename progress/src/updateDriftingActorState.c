@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK initDriftingActor(void *);                      /* extern */
 M2C_UNK updateScoringTarget(void *);                      /* extern */
-M2C_UNK func_800548A0(void *);                      /* extern */
+M2C_UNK applyDriftSteps(void *);                      /* extern */
 
 /* Runs the drifting actor's state step: mode 0 starts drift, mode 1 runs the scoring target update, and the flag at 0x80 triggers the follow-up. */ void updateDriftingActorState(void *actor) {
     u8 mode;
@@ -29,6 +29,6 @@ M2C_UNK func_800548A0(void *);                      /* extern */
         break;
     }
     if (M2C_FIELD(actor, s32 *, 0x80) != 0) {
-        func_800548A0(actor);
+        applyDriftSteps(actor);
     }
 }

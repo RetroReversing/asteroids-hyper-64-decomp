@@ -2,7 +2,7 @@ typedef struct { u8 unk0[0x68]; } PakRec;
 s32 __osMotorAccess(void *, s32);
 extern u8 D_800F0F0C[];
 extern PakRec sPfsPaks[];
-extern s32 D_800F9050[];
+extern s32 sRumbleCmdState[];
 
 /* Stops rumble on a controller slot's Pak: remaps the slot if another slot shares its controller, then sends motor-off to its Pak. */ void stopControllerRumble(s32 slot) {
     if (slot == 1) {
@@ -23,5 +23,5 @@ extern s32 D_800F9050[];
     __osMotorAccess(&sPfsPaks[slot], 0);
     __osMotorAccess(&sPfsPaks[slot], 0);
     __osMotorAccess(&sPfsPaks[slot], 0);
-    D_800F9050[slot] = 2;
+    sRumbleCmdState[slot] = 2;
 }

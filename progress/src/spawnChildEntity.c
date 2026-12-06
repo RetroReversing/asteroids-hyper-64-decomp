@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 getDifficultyLevel();                                /* extern */
 void *allocEntity();                              /* extern */
 M2C_UNK releaseEntity(void *);                      /* extern */
-M2C_UNK func_80052C20(M2C_UNK);                     /* extern */
+M2C_UNK doNothingCallbackAZ(M2C_UNK);                     /* extern */
 extern s32 D_80075F60;
 
 /* Releases an entity and, when the difficulty allows and it has no child flag set, copies its state into a newly allocated child entity. */ void spawnChildEntity(void *parent) {
@@ -33,6 +33,6 @@ extern s32 D_80075F60;
             M2C_FIELD(child, u8 *, 0x6C) = (u8) M2C_FIELD(parent, u8 *, 0x6C);
         }
     }
-    func_80052C20(3);
+    doNothingCallbackAZ(3);
     releaseEntity(parent);
 }

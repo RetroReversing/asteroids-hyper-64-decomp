@@ -1,6 +1,6 @@
 s32 stopControllerRumble(u8);                          /* extern */
 s32 releaseEntity(void *);                      /* extern */
-extern u8 D_8006DF60;
+extern u8 sSlotLocked;
 
 typedef struct { s32 v; } Field_s32;
 typedef struct { u16 v; } Field_u16;
@@ -21,7 +21,7 @@ typedef struct { u8 v; } Field_u8;
     ((Field_u16 *)((char *)arg0 + 0x6A))->v = ((Field_u16 *)((char *)arg0 + 0x3A))->v + (age >> 1);
     ((Field_u8 *)((char *)arg0 + 0x73))->v = ((Field_u8 *)((char *)arg0 + 0x73))->v - 6;
 
-    if (*(s32 *)&D_8006DF60 != 0) {
+    if (*(s32 *)&sSlotLocked != 0) {
         temp_v0 = ((Field_u8 *)((char *)arg0 + 0x85))->v + 1;
         ((Field_u8 *)((char *)arg0 + 0x85))->v = temp_v0;
         if ((u32)(temp_v0 & 0xFF) >= 4U) {

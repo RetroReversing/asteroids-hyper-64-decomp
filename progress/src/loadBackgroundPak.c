@@ -11,10 +11,10 @@ void *findAssetEntry(void *, void *);
 void decompressAsset(u32, u32);
 char *strcpy(char *, const char *);
 extern u32 D_8006DE88;
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern s32 gAssetCount;
 extern s32 gAssetIndexLoaded;
-extern s32 D_800728E4;
+extern s32 sMenuPendingFlag;
 extern s32 sSoundPage;
 extern u32 sAssetHeap;
 extern u8 D_B0096808[];
@@ -36,7 +36,7 @@ void loadBackgroundPak(void) {
     u32 size;
     AssetEntry *assetEntry;
 
-    if (D_8006DF60 == 0 && D_800728E4 == 0 && sSoundPage != 2) {
+    if (sSlotLocked == 0 && sMenuPendingFlag == 0 && sSoundPage != 2) {
         indexBuf = ALIGN16(sAssetHeap + 0x7D00);
         destBuf = D_8006DE88;
         romAddr = (u32) D_B0096808;

@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 
-/* Keeps the actor's two 16-bit angle fields inside their wrap range, using different limits when the D_8006DF60 mode flag is set. */ void wrapActorAngles(void *actor) {
+/* Keeps the actor's two 16-bit angle fields inside their wrap range, using different limits when the sSlotLocked mode flag is set. */ void wrapActorAngles(void *actor) {
     s16 angleX;
     s16 angleY;
     s32 angleZ;
@@ -24,7 +24,7 @@ extern s32 D_8006DF60;
     u16 rawY;
     u16 rawZ;
 
-    if (D_8006DF60 != 0) {
+    if (sSlotLocked != 0) {
         if (M2C_FIELD(actor, s16 *, 0) < -0x20C0) {
             M2C_FIELD(actor, s16 *, 0) += 0x4180;
         } else if (!(M2C_FIELD(actor, s16 *, 0) < 0x20C1)) {

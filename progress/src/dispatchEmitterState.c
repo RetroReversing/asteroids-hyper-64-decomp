@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initEmitterBurst();                            /* extern */
-M2C_UNK func_800384EC();                            /* extern */
+M2C_UNK doNothingEmitterState();                            /* extern */
 M2C_UNK updatePulseTimer();                            /* extern */
 M2C_UNK rampSoundEmitterLevel();                            /* extern */
 M2C_UNK updateBouncePosition();                            /* extern */
@@ -27,7 +27,7 @@ M2C_UNK updateBouncePosition();                            /* extern */
         initEmitterBurst();
         return;
     case 3:
-        func_800384EC();
+        doNothingEmitterState();
         return;
     case 4:
         updatePulseTimer();

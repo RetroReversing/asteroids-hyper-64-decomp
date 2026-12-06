@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005F020();                                /* extern */
-s32 func_8005F060();                                /* extern */
+s32 getViActiveContextWord1();                                /* extern */
+s32 getViPendingContextWord1();                                /* extern */
 
-s32 __scTaskReady(s32 arg0) {
-    s32 temp_s0;
+/* Returns the task pointer if it is non-null and both status probes report the same value, otherwise 0. */ s32 __scTaskReady(s32 task) {
+    s32 firstCheck;
 
-    if (arg0 != 0) {
-        temp_s0 = func_8005F020();
-        return arg0 & -(temp_s0 == func_8005F060());
+    if (task != 0) {
+        firstCheck = getViActiveContextWord1();
+        return task & -(firstCheck == getViPendingContextWord1());
     }
     return 0;
 }

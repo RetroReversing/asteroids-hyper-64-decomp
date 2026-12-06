@@ -5,7 +5,7 @@ extern char gPfsBuffer[];
 s32 osPfsRequestData(s32);
 void contGetPakStatus();
 void waitForPiAccess();
-void func_8005B590();
+void sendContQueueSignal();
 s32 osSiRawStartDma();
 s32 osRecvMesg(s32, s32 *, s32);
 
@@ -38,7 +38,7 @@ s32 osPfsIsPlug(s32 queue, u8 *pattern) {
     for (channel = 0; channel < gNumControllers; channel++) {
         if (data[channel].errno == 0 && (data[channel].status & 1)) plugMask |= 1 << channel;
     }
-    func_8005B590();
+    sendContQueueSignal();
     *pattern = plugMask;
     return ret;
 }

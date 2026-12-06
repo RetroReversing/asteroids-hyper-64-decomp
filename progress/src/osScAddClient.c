@@ -14,12 +14,13 @@ typedef s32 M2C_UNK32;
 
 s32 func_8005EB60(s32);                             /* extern */
 
-void osScAddClient(void *arg0, void *arg1, s32 arg2) {
-    s32 temp_v0;
+/* Adds client to the head of sched's client list (next pointer at +0, message queue at +4) with interrupts masked around the update. */
+/* Adds client to the head of sched's client list (next pointer at +0, message queue at +4), bracketed by the call to func_8005EB60 that saves and restores the interrupt state. */ void osScAddClient(void *sched, void *client, s32 msgQ) {
+    s32 savedState;
 
-    temp_v0 = func_8005EB60(1);
-    M2C_FIELD(arg1, s32 *, 4) = arg2;
-    M2C_FIELD(arg1, void **, 0) = (void *) M2C_FIELD(arg0, void **, 0x260);
-    M2C_FIELD(arg0, void **, 0x260) = arg1;
-    func_8005EB60(temp_v0);
+    savedState = func_8005EB60(1);
+    M2C_FIELD(client, s32 *, 4) = msgQ;
+    M2C_FIELD(client, void **, 0) = (void *) M2C_FIELD(sched, void **, 0x260);
+    M2C_FIELD(sched, void **, 0x260) = client;
+    func_8005EB60(savedState);
 }

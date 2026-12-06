@@ -12,19 +12,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 *strcpy(u8 *arg0, u8 *arg1) {
-    u8 *var_a1;
-    u8 *var_v1;
+/* Copies the NUL-terminated string src into dst, including the terminator, and returns dst. */ u8 *strcpy(u8 *dst, u8 *src) {
+    u8 *srcCursor;
+    u8 *dstCursor;
 
-    var_a1 = arg1;
-    var_v1 = arg0;
-    if (*var_a1 != 0) {
+    srcCursor = src;
+    dstCursor = dst;
+    if (*srcCursor != 0) {
         do {
-            *var_v1 = *var_a1;
-            var_a1 += 1;
-            var_v1 += 1;
-        } while (*var_a1 != 0);
+            *dstCursor = *srcCursor;
+            srcCursor += 1;
+            dstCursor += 1;
+        } while (*srcCursor != 0);
     }
-    *var_v1 = 0;
-    return arg0;
+    *dstCursor = 0;
+    return dst;
 }

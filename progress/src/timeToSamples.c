@@ -16,6 +16,6 @@ typedef s32 M2C_UNK32;
 extern f64 D_80009330;
 extern f64 D_80009338;
 
-s32 timeToSamples(void *arg0, s32 arg1) {
-    return (s32) (f32) (((f64) ((f32) arg1 * (f32) M2C_FIELD(arg0, s32 *, 0x44)) / D_80009330) + D_80009338) & ~0xF;
+/* Converts a time in microseconds to a sample count using the rate at synth+0x44, rounded down to a multiple of 16. */ s32 timeToSamples(void *synth, s32 microseconds) {
+    return (s32) (f32) (((f64) ((f32) microseconds * (f32) M2C_FIELD(synth, s32 *, 0x44)) / D_80009330) + D_80009338) & ~0xF;
 }

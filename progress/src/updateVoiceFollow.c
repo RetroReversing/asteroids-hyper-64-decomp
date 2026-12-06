@@ -1,7 +1,7 @@
 s32 playSoundEffect(s32);
 s32 steerToFollowTarget(void *);
-s32 angleSin(s16);
 s32 angleCos(s16);
+s32 angleSin(s16);
 u32 func_80048314(s32, s32);
 s32 applyVelocity(void *);
 void *allocEntity();
@@ -21,16 +21,16 @@ s32 nextRandom();
     steerToFollowTarget(voice);
     applyVelocity(voice);
     storage_p_pointer = *(void **)((char *)voice + 0x58);
-    temp_s0 = (*((u16 *) (((char *) storage_p_pointer) + 0))) + angleSin((s16) ((*((u16 *) (((char *) storage_p_pointer) + 0x1E))) + 0x400));
-    if (func_80048314(temp_s0 - (*(s16 *)voice), ((s16) ((*((u16 *) (((char *) storage_p_pointer) + 2))) + angleCos((s16) ((*((u16 *) (((char *) storage_p_pointer) + 0x1E))) + 0x400)))) - (*(s16 *)((char *)voice + 2))) < 0xC8U)
+    temp_s0 = (*((u16 *) (((char *) storage_p_pointer) + 0))) + angleCos((s16) ((*((u16 *) (((char *) storage_p_pointer) + 0x1E))) + 0x400));
+    if (func_80048314(temp_s0 - (*(s16 *)voice), ((s16) ((*((u16 *) (((char *) storage_p_pointer) + 2))) + angleSin((s16) ((*((u16 *) (((char *) storage_p_pointer) + 0x1E))) + 0x400)))) - (*(s16 *)((char *)voice + 2))) < 0xC8U)
     {
       *(s32 *)((char *)voice + 0x34) = 1;
     }
   }
   else
   {
-    *(s16 *)voice = (s16) ((*((u16 *) (((char *) storage_p_pointer) + 0))) + angleSin((s16) ((*((u16 *) (((char *) storage_p_pointer) + 0x1E))) + 0x400)));
-    *(s16 *)((char *)voice + 2) = (s16) ((*((u16 *) (((char *) storage_p_pointer) + 2))) + angleCos((s16) ((*((u16 *) (((char *) storage_p_pointer) + 0x1E))) + 0x400)));
+    *(s16 *)voice = (s16) ((*((u16 *) (((char *) storage_p_pointer) + 0))) + angleCos((s16) ((*((u16 *) (((char *) storage_p_pointer) + 0x1E))) + 0x400)));
+    *(s16 *)((char *)voice + 2) = (s16) ((*((u16 *) (((char *) storage_p_pointer) + 2))) + angleSin((s16) ((*((u16 *) (((char *) storage_p_pointer) + 0x1E))) + 0x400)));
     *((s32 *) (((char *) storage_p_pointer) + 0x40)) = 1;
     *((s32 *) (((char *) storage_p_pointer) + 0x44)) = 1;
   }

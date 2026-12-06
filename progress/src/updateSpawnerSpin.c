@@ -13,16 +13,16 @@ typedef s32 M2C_UNK32;
 #endif
 
 typedef struct { unsigned char pad[52]; int value; } __repair_field_34;
-void updateSpawnerSpin(void *arg0) {
-    s32 temp_a1;
-    s32 var_v0;
+/* Advances the spawner's spin counter and sets its 32-step spin angle at +0x6A from the base angle at +0x3A. */ void updateSpawnerSpin(void *spawner) {
+    s32 quarterTicks;
+    s32 quarterTicksSigned;
 
-    ((__repair_field_34 *)arg0)->value = (s32) (((__repair_field_34 *)arg0)->value + 1);
-    temp_a1 = (s32) ((__repair_field_34 *)arg0)->value >> 2;
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 1);
-    var_v0 = ((s32) ((__repair_field_34 *)arg0)->value >> 2);
-    if (((s32) ((__repair_field_34 *)arg0)->value >> 2) < 0) {
-        var_v0 = ((s32) ((__repair_field_34 *)arg0)->value >> 2) + 0x1F;
+    ((__repair_field_34 *)spawner)->value = (s32) (((__repair_field_34 *)spawner)->value + 1);
+    quarterTicks = (s32) ((__repair_field_34 *)spawner)->value >> 2;
+    M2C_FIELD(spawner, s32 *, 0x1C) = (s32) (M2C_FIELD(spawner, s32 *, 0x1C) + 1);
+    quarterTicksSigned = ((s32) ((__repair_field_34 *)spawner)->value >> 2);
+    if (((s32) ((__repair_field_34 *)spawner)->value >> 2) < 0) {
+        quarterTicksSigned = ((s32) ((__repair_field_34 *)spawner)->value >> 2) + 0x1F;
     }
-    M2C_FIELD(arg0, s16 *, 0x6A) = (s16) (M2C_FIELD(arg0, u16 *, 0x3A) + (((s32) ((__repair_field_34 *)arg0)->value >> 2) - ((var_v0 >> 5) << 5)));
+    M2C_FIELD(spawner, s16 *, 0x6A) = (s16) (M2C_FIELD(spawner, u16 *, 0x3A) + (((s32) ((__repair_field_34 *)spawner)->value >> 2) - ((quarterTicksSigned >> 5) << 5)));
 }

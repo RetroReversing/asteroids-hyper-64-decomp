@@ -19,8 +19,8 @@ typedef struct Ent {
 } Ent;
 typedef struct { u16 x, y; char pad4[4]; s32 vx, vy; char pad10[4]; u8 r, g, b, pad17; s32 active; } Particle;
 s32 nextRandom(void);
-s16 angleCos();
 s16 angleSin();
+s16 angleCos();
 void applyVelocity();
 Ent *findHitInKindRange();
 Ent *allocEntity();
@@ -108,8 +108,8 @@ void updateBurstCloud(Ent *burst) {
                     u16 speed = (nextRandom() >> 2) + 0x800;
                     u8 color = (nextRandom() >> 8) + 0x40;
                     particle->active = 7;
-                    particle->vx = (angleCos(angle) * speed) >> 9;
-                    particle->vy = -((angleSin(angle) * speed) >> 9);
+                    particle->vx = (angleSin(angle) * speed) >> 9;
+                    particle->vy = -((angleCos(angle) * speed) >> 9);
                     particle->x = spawnX;
                     particle->y = spawnY;
                     particle->r = particle->g = particle->b = color;

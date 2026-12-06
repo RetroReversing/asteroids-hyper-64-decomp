@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s16 lookupSoundPageOverride();                                /* extern */
 M2C_UNK releaseEntity(void *);                      /* extern */
 s32 nextRandom();                                /* extern */
-extern s32 D_80072800;
+extern s32 sEntryHold;
 extern s32 sSoundPage;
 extern u8 D_8007FA30;
 
@@ -35,7 +35,7 @@ typedef struct { unsigned char pad_0[12]; short field_C; short field_E; short fi
     ((__repair_record_arg0*)entity)->field_10 = startValue;
     ((__repair_record_arg0*)entity)->field_E = startValue;
     ((__repair_record_arg0*)entity)->field_C = startValue;
-    if ((D_80072800 != 0) || (sSoundPage == 5)) {
+    if ((sEntryHold != 0) || (sSoundPage == 5)) {
         releaseEntity(entity);
     }
     if ((u8) D_8007FA30 >= 3U) {

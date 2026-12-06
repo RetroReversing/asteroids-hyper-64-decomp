@@ -9,8 +9,8 @@ extern HsColor D_800038E4;
 extern u8 D_80004050[];
 extern u8 D_80004288[];
 extern HsVec D_800038E8;
-extern s32 D_8006DF60;
-extern s32 D_80072834;
+extern s32 sSlotLocked;
+extern s32 gHighScoreInserted;
 extern s32 sNewScoreRank;
 extern u8 sHighScoreNamesMain[][4];
 extern u32 sHighScoresMain[];
@@ -22,7 +22,7 @@ void sprintf();
 void drawTextString();
 void buildPositionMatrix();
 void loadModelViewMatrix();
-void func_80022BD4(u8 *, s32, s32, f32, HsColor *, s32);
+void drawFontStringSheet0(u8 *, s32, s32, f32, HsColor *, s32);
 void drawFontString(u8 *, s32, s32, f32, HsColor *, s32, s32);
 
 /* Draws the ten high score rows (rank, score, and name), highlighting the new score row when one was just set; the attract-mode version uses the alternate table. */ void drawHighScoreTable(void) {
@@ -38,7 +38,7 @@ void drawFontString(u8 *, s32, s32, f32, HsColor *, s32, s32);
     memSet(&pos, 0, sizeof(pos));
     memSet(&rot, 0, sizeof(rot));
     scale = D_800038E8;
-    if (D_8006DF60 != 0) {
+    if (sSlotLocked != 0) {
         HSCMD(gDisplayListPtr++, 0xD9C0F9FB, 0);
         HSCMD(gDisplayListPtr++, 0xFCFFFFFF, 0xFFFDF6FB);
         HSCMD(gDisplayListPtr++, 0xE200001C, 0x00507248);
@@ -52,7 +52,7 @@ void drawFontString(u8 *, s32, s32, f32, HsColor *, s32, s32);
         HSCMD(gDisplayListPtr++, 0xFA000000, 0x505050FF);
         HSCMD(gDisplayListPtr++, 0xE7000000, 0);
         for (i = 0; i < 10; i++) {
-            if (D_80072834 != 0 && i == sNewScoreRank) {
+            if (gHighScoreInserted != 0 && i == sNewScoreRank) {
                 HSCMD(gDisplayListPtr++, 0xFA000000, -1);
                 HSCMD(gDisplayListPtr++, 0xE7000000, 0);
             } else {
@@ -77,13 +77,13 @@ void drawFontString(u8 *, s32, s32, f32, HsColor *, s32, s32);
 
         for (i = 0; i < 10; i++) {
             sprintf(text, D_80004050, i + 1);
-            func_80022BD4(text, x, y, size, &color, 0);
+            drawFontStringSheet0(text, x, y, size, &color, 0);
             sprintf(text, D_80004288, sHighScoresMain[i]);
-            func_80022BD4(text, x + 0x28, y, size, &color, 0);
-            if (D_80072834 != 0 && i == sNewScoreRank) {
+            drawFontStringSheet0(text, x + 0x28, y, size, &color, 0);
+            if (gHighScoreInserted != 0 && i == sNewScoreRank) {
                 drawFontString(sHighScoreNamesMain[i], x + 0x80, y, size, &color, 1, 0);
             } else {
-                func_80022BD4(sHighScoreNamesMain[i], x + 0x80, y, 1.0f, &color, 0);
+                drawFontStringSheet0(sHighScoreNamesMain[i], x + 0x80, y, 1.0f, &color, 0);
             }
             y += 0xA;
         }

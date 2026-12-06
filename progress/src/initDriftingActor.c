@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s16 lookupActorValue();
-s16 angleSin();
 s16 angleCos();
+s16 angleSin();
 s32 nextRandom();
 
 /* Sets up a drifting actor with a random heading and speed, resets its colour and mode, and gives it its starting value. */ void initDriftingActor(void *actor) {
@@ -32,8 +32,8 @@ s32 nextRandom();
     M2C_FIELD(actor, s16 *, 0x6A) = lookupActorValue(actor);
     M2C_FIELD(actor, s8 *, 0x78) = 1;
     if (M2C_FIELD(actor, s32 *, 0x5C) == 0) {
-        temp_lo = angleSin((s16) angle) * (temp_s0_2 = ((u32) (rnd & 0xFFFF) >> 6) + 0x266);
+        temp_lo = angleCos((s16) angle) * (temp_s0_2 = ((u32) (rnd & 0xFFFF) >> 6) + 0x266);
         { M2C_FIELD(actor, s32 *, 0x20) = (s32) (temp_lo >> 8); }
-        M2C_FIELD(actor, s32 *, 0x24) = (s32) ((s32) (angleCos((s16) angle) * temp_s0_2) >> 8);
+        M2C_FIELD(actor, s32 *, 0x24) = (s32) ((s32) (angleSin((s16) angle) * temp_s0_2) >> 8);
     }
 }

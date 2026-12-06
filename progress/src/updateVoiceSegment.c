@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 void updateTargetLock(void *); /* matched callee */
-void func_8003F62C(void *); /* matched callee */
+void doNothingVoiceState(void *); /* matched callee */
 void spawnDeathEffectAndRelease(void *); /* matched callee */
 void stepChainSegment(void *); /* matched callee */
 M2C_UNK spawnEnemyChain(void *);                      /* extern */
@@ -41,7 +41,7 @@ M2C_UNK updateVoiceFollow(void *);                      /* extern */
         updateSeekingShot(segment);
         break;
     case 2:
-        func_8003F62C(segment);
+        doNothingVoiceState(segment);
         break;
     case 3:
         spawnDeathEffectAndRelease(segment);

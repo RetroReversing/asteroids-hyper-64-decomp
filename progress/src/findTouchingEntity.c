@@ -15,7 +15,7 @@ typedef struct Ent {
     char pad84[4];
 } Ent;
 u32 fixedSqrt();
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern Ent *sEntityPool;
 extern s32 sTypeSizeTable[];
 static inline s32 entityType(Ent *e) { if (e->type != 0xFFFF) { return e->type; } return 0xFFFF; }
@@ -36,7 +36,7 @@ static inline s32 entityType(Ent *e) { if (e->type != 0xFFFF) { return e->type; 
         if (type == 0xFFFF) {
             return NULL;
         }
-            if (D_8006DF60 != 0 && self->kind == 0xC8) {
+            if (sSlotLocked != 0 && self->kind == 0xC8) {
                 radius = 0x4B0;
             }
             for (slot = 0; slot < 0x64; slot++, candidate++) {
@@ -49,7 +49,7 @@ static inline s32 entityType(Ent *e) { if (e->type != 0xFFFF) { return e->type; 
                     if (kind == 0x1C2 && candidate->unk78 == 5) {
                         otherRadius = 0x1068;
                     }
-                    if (D_8006DF60 != 0) {
+                    if (sSlotLocked != 0) {
                         if (candidate->kind == 0x190) {
                             otherRadius = 0x258;
                         }

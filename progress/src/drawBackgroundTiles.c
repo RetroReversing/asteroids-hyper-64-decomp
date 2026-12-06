@@ -3,8 +3,8 @@ extern Gfx *gDisplayListPtr;
 extern s32 sRenderStateMask;
 extern char D_10000B8[];
 extern s32 D_80071F88;
-extern s32 D_8006DF60;
-extern s32 D_800728E4;
+extern s32 sSlotLocked;
+extern s32 sMenuPendingFlag;
 extern s32 sSoundPage;
 extern void *D_8006DE88;
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
@@ -41,7 +41,7 @@ extern void *D_8006DE88;
     if (D_80071F88 == 0x64) {
         D_80071F88 = 3;
     }
-    if (D_8006DF60 == 0 && D_800728E4 == 0 && (bgMode != 1 || sSoundPage != 2)) {
+    if (sSlotLocked == 0 && sMenuPendingFlag == 0 && (bgMode != 1 || sSoundPage != 2)) {
         if (bgVariant == 0) {
             gSPDisplayList(gDisplayListPtr++, D_10000B8);
             gCmd(gDisplayListPtr++, 0xD7000002, 0x80008000);

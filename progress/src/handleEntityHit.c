@@ -22,15 +22,15 @@ typedef struct { u16 x, y; char pad4[4]; s32 vx, vy; char pad10[4]; u8 r, g, b, 
 typedef struct { u16 x, y; } Point;
 
 Ent *allocEntity(void);
-s16 angleCos(s16);
 s16 angleSin(s16);
+s16 angleCos(s16);
 s32 nextRandom(void);
 u32 fixedSqrt(u32);
 extern Particle sParticlePool[];
 extern s32 sTypeSizeTable[];
 extern Ent *gActorTarget;
 extern u16 gPlayerSpawnClear;
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 
 /* Checks self against the current update target for an overlap; on a hit spawns a spark entity and a particle burst, and marks the target as hit by self. */ void handleEntityHit(Ent *self) {
     Ent *other;
@@ -52,14 +52,14 @@ extern s32 D_8006DF60;
         if (other != NULL && other->type != 0xFFFF) {
             if (other->unk78 != 0 && other->unk78 != 4 && other->unk78 != 2 && gPlayerSpawnClear == 0) {
                 radius = (u32) (sTypeSizeTable[self->type] * self->scale) >> 12;
-                if (D_8006DF60 != 0 && self->kind == 0x67) {
+                if (sSlotLocked != 0 && self->kind == 0x67) {
                     radius = 0x46;
                 }
                 if (self->kind == 0x401) {
                     radius = 0x1F40;
                 }
                 otherRadius = (u32) (sTypeSizeTable[other->type] * other->scale) >> 12;
-                if (D_8006DF60 != 0 && other->kind == 0xC8) {
+                if (sSlotLocked != 0 && other->kind == 0xC8) {
                     otherRadius = 0x96;
                 }
                 dx = (s16) self->x - (s16) other->x;
@@ -102,8 +102,8 @@ extern s32 D_8006DF60;
                             u16 speed = (nextRandom() >> 2) + 0x800;
                             u8 color = (nextRandom() >> 8) + 0x40;
                             p->active = 2;
-                            p->vx = (angleCos(angle) * speed) >> 9;
-                            p->vy = -((angleSin(angle) * speed) >> 9);
+                            p->vx = (angleSin(angle) * speed) >> 9;
+                            p->vy = -((angleCos(angle) * speed) >> 9);
                             p->x = x;
                             p->y = y;
                             p->r = p->g = p->b = color;

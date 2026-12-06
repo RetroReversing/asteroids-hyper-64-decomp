@@ -31,8 +31,8 @@ typedef struct Ent {
     u8 unk84;
 } Ent;
 
-u8 func_80027DE8(void);
-u8 func_80027E24(void);
+u8 getPageStartValue(void);
+u8 getSessionFlag1(void);
 Ent *allocEntity(void);
 s32 sprintf(char *, const char *, ...);
 extern char D_80008840[];
@@ -84,9 +84,9 @@ extern u16 D_8007FC34[];
         iconEnt->colR = iconEnt->colG = iconEnt->colB = 0xFF;
         iconEnt->scaleX = iconEnt->scaleY = iconEnt->scaleZ = 0x1400;
         if (iconEnt->player == 0) {
-            iconMode = func_80027DE8();
+            iconMode = getPageStartValue();
         } else {
-            iconMode = func_80027E24();
+            iconMode = getSessionFlag1();
         }
         if (iconMode == 2) {
             iconEnt->unk84 = 1;

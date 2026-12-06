@@ -24,10 +24,10 @@ typedef struct Actor {
     /* 0x80 */ s32 type;
 } Actor;
 
-void func_80013168();
+void unloadSlotAssets();
 s32 stopSoundEffect();
-s16 angleSin();
 s16 angleCos();
+s16 angleSin();
 s16 vectorToAngle();
 void releaseEntity();
 s32 queueRumbleCommand();
@@ -51,7 +51,7 @@ extern Actor *gActorTarget[];
         return;
     }
     if (playerActor->unk6A == D_8007FC34[player]) {
-        func_80013168();
+        unloadSlotAssets();
         queueRumbleCommand(latch->player, 1, 0);
         if (latch->player == 0) {
             stopSoundEffect(4);
@@ -84,8 +84,8 @@ extern Actor *gActorTarget[];
         playerActor->vx = latch->x - playerActor->x;
         playerActor->vy = latch->y - playerActor->y;
         angle = vectorToAngle(playerActor->vx, playerActor->vy);
-        playerActor->unk34 = playerActor->vx = angleSin(angle);
-        playerActor->unk38 = playerActor->vy = angleCos(angle);
+        playerActor->unk34 = playerActor->vx = angleCos(angle);
+        playerActor->unk38 = playerActor->vy = angleSin(angle);
         for (walk = playerActor; walk->child != 0; walk = walk->child) {
             walk->child->dx = playerActor->dx;
             walk->child->dy = playerActor->dy;

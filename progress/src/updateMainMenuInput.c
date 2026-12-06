@@ -1,15 +1,15 @@
 void reallocSoundBankVoice(s32);
-void func_80013168(void);
+void unloadSlotAssets(void);
 void setAllSoundsMutedAlt(s32);
-void func_80017238(void);
-void func_8002F00C(void);
+void stopAllSoundIds(void);
+void queueSlotAction(void);
 void startNewGame(void);
 void handleMainMenuToggle(void);
 s32 getStickDpadPresses(void);
 void setSoundPage(s32);
 void resetGameSession(s32);
-extern s32 D_80072800, D_8006DF78, D_8006DEFC, D_80075D68, D_8006DF38, D_8006DF14, D_8006DF34, D_80075D50, D_80075D54;
-extern s32 D_80075D5C, D_80075D4C, D_8007288C, D_80075D60, D_800728A4, D_80078DA0, D_8006DF60, D_8006DF28, D_8006DF24, D_80078DC4;
+extern s32 sEntryHold, D_8006DF78, D_8006DEFC, D_80075D68, D_8006DF38, D_8006DF14, D_8006DF34, D_80075D50, D_80075D54;
+extern s32 D_80075D5C, D_80075D4C, D_8007288C, D_80075D60, D_800728A4, D_80078DA0, sSlotLocked, D_8006DF28, D_8006DF24, D_80078DC4;
 extern u16 **D_800F21B0;
 extern u8 D_80075D3C[];
 
@@ -32,7 +32,7 @@ extern u8 D_80075D3C[];
     confirmPressed = 0;
     startPressed = 0;
     analogStick = getStickDpadPresses();
-    if (D_80072800 != 0) {
+    if (sEntryHold != 0) {
         itemCount = 5;
     }
     if (D_8006DF78 == 0) {
@@ -125,11 +125,11 @@ extern u8 D_80075D3C[];
             reallocSoundBankVoice(1);
             switch (D_80075D5C) {
             case 0:
-                if (D_8006DF38 != 0 && D_8006DF60 == 0) {
+                if (D_8006DF38 != 0 && sSlotLocked == 0) {
                     D_8006DF14 = 2;
                     setAllSoundsMutedAlt(0);
                     D_8006DF34 = 0;
-                    if (D_8006DF60 == 0 && D_8006DF38 != 0) {
+                    if (sSlotLocked == 0 && D_8006DF38 != 0) {
                         D_8006DF38 = 0;
                         D_80078DC4 -= 1;
                         resetGameSession(1);
@@ -137,8 +137,8 @@ extern u8 D_80075D3C[];
                 }
                 break;
             case 1:
-                if (D_8006DF60 != 0) {
-                    func_8002F00C();
+                if (sSlotLocked != 0) {
+                    queueSlotAction();
                 } else {
                     if (D_8007288C != 0) {
                         setSoundPage(D_80075D60);
@@ -149,8 +149,8 @@ extern u8 D_80075D3C[];
                             D_8006DF28 = 1;
                             D_8006DF34 = 0;
                             D_8006DF24 = 1;
-                            func_80017238();
-                            func_80013168();
+                            stopAllSoundIds();
+                            unloadSlotAssets();
                         } else {
                             handleMainMenuToggle();
                         }
@@ -160,7 +160,7 @@ extern u8 D_80075D3C[];
                 }
                 break;
             case 2:
-                if (D_8006DF60 == 0) {
+                if (sSlotLocked == 0) {
                     if (D_8007288C != 0) {
                         handleMainMenuToggle();
                     } else {

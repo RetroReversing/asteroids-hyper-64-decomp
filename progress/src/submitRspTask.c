@@ -26,12 +26,12 @@ typedef struct ScTask {
     void *msg;
 } ScTask;
 typedef struct { u64 *data; u32 size; u64 *ucode; u64 *ucode_data; } Arg;
-s32 *func_8005E230(s32);
+s32 *getSchedulerTaskQueue(s32);
 s32 osRecvMesg(s32 *, void *, s32);
 s32 osSendMesg(s32 *, void *, s32);
 extern u8 D_800549D0[];
-extern s32 D_800FD9F0;
-extern u8 *D_800FD9F4;
+extern s32 sSchedulerPtr;
+extern u8 *sSchedInstance;
 extern u8 D_800548F4[];
 
 /* Builds an RSP task from the given data and microcode, sends it to the task queue, and waits for the reply. */
@@ -41,7 +41,7 @@ void submitRspTask(Arg *args) {
     void *msg[8];
 
     task.next = 0;
-    task.msgQ = (s32 *)(D_800FD9F4 + 0x30);
+    task.msgQ = (s32 *)(sSchedInstance + 0x30);
     task.msg = msg;
     task.flags = 2;
     task.t.data_ptr = args->data;
@@ -60,6 +60,6 @@ void submitRspTask(Arg *args) {
     task.t.output_buff_size = 0;
     task.t.yield_data_ptr = 0;
     task.t.yield_data_size = 0;
-    osSendMesg(func_8005E230(D_800FD9F0), &task, 1);
-    osRecvMesg((s32 *)(D_800FD9F4 + 0x30), 0, 1);
+    osSendMesg(getSchedulerTaskQueue(sSchedulerPtr), &task, 1);
+    osRecvMesg((s32 *)(sSchedInstance + 0x30), 0, 1);
 }

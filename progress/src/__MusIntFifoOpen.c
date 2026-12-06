@@ -12,23 +12,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 __MusIntMemMalloc(s32);                             /* extern */
+s32 musIntMemMalloc(s32);                             /* extern */
 extern s32 gAudioEventHead;
 extern s32 gAudioEventTail;
 extern s32 gAudioEventCapacity;
 extern s32 gAudioEventQueue;
 
-void __MusIntFifoOpen(s32 arg0) {
-    s32 var_s0;
+/* Allocates the music event FIFO, clamping the requested entry count to 64..1024 (8 bytes each), and resets the head and tail. */ void __MusIntFifoOpen(s32 requestedEntries) {
+    s32 entries;
 
-    var_s0 = arg0;
-    if (var_s0 < 0x40) {
-        var_s0 = 0x40;
-    } else if (var_s0 >= 0x401) {
-        var_s0 = 0x400;
+    entries = requestedEntries;
+    if (entries < 0x40) {
+        entries = 0x40;
+    } else if (entries >= 0x401) {
+        entries = 0x400;
     }
-    gAudioEventQueue = __MusIntMemMalloc(var_s0 * 8);
-    gAudioEventCapacity = var_s0;
+    gAudioEventQueue = musIntMemMalloc(entries * 8);
+    gAudioEventCapacity = entries;
     gAudioEventTail = 0;
     gAudioEventHead = 0;
 }

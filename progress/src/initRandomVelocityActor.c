@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 u16 lookupActorValue();
-s16 angleSin();
 s16 angleCos();
+s16 angleSin();
 s32 nextRandom();
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern s32 sSoundPage;
 extern void *gActorTarget;
 
@@ -70,12 +70,12 @@ typedef struct {
     }
     ((Obj *) actor)->unk78 = 1;
     if (((Obj *) actor)->unk5C == 0) {
-        if (D_8006DF60 != 0) {
-            ((Obj *) actor)->unk20 = (angleSin(dir) * (s32) (((u32) (rnd & 0xFFFF) >> 8) + 0x266)) >> 9;
-            ((Obj *) actor)->unk24 = (angleCos(dir) * (s32) (((u32) (rnd & 0xFFFF) >> 8) + 0x266)) >> 9;
+        if (sSlotLocked != 0) {
+            ((Obj *) actor)->unk20 = (angleCos(dir) * (s32) (((u32) (rnd & 0xFFFF) >> 8) + 0x266)) >> 9;
+            ((Obj *) actor)->unk24 = (angleSin(dir) * (s32) (((u32) (rnd & 0xFFFF) >> 8) + 0x266)) >> 9;
         } else {
-            ((Obj *) actor)->unk20 = (angleSin(dir) * (s32) (((u32) (rnd & 0xFFFF) >> 6) + 0x266)) >> 8;
-            ((Obj *) actor)->unk24 = (angleCos(dir) * (s32) (((u32) (rnd & 0xFFFF) >> 6) + 0x266)) >> 8;
+            ((Obj *) actor)->unk20 = (angleCos(dir) * (s32) (((u32) (rnd & 0xFFFF) >> 6) + 0x266)) >> 8;
+            ((Obj *) actor)->unk24 = (angleSin(dir) * (s32) (((u32) (rnd & 0xFFFF) >> 6) + 0x266)) >> 8;
         }
     }
 }

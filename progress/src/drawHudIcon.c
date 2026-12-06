@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_8000FD00(u32); /* matched callee */
-void * func_8000FD34(u32); /* matched callee */
+void * getTextureEntry(u32); /* matched callee */
+void * getSlotEntry(u32); /* matched callee */
 M2C_UNK setRenderStateOnce(M2C_UNK);                     /* extern */
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #ifndef _SHIFTL
@@ -67,11 +67,11 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #endif
 extern Gfx *gDisplayListPtr;
 extern s32 sRenderStateMask;
-extern u32 D_80072184;
-extern u32 D_80072188;
-extern u32 D_8007218C;
-extern u32 D_80072190;
-extern u32 D_80072194;
+extern u32 sShipIconTex;
+extern u32 sShipIconRedTex;
+extern u32 sShipIconBlueTex;
+extern u32 sShipIconGreenTex;
+extern u32 sShipIconYellowTex;
 
 typedef struct {
     char pad0[0xF];
@@ -113,30 +113,30 @@ typedef struct {
     iconAsset = NULL;
     temp_a2 = iconIndex & 0xFF;
     if (temp_a2 == 0) {
-        assetId = D_80072184;
+        assetId = sShipIconTex;
         goto block_10;
     }
     if (temp_a2 == 1) {
-        assetId = D_80072188;
+        assetId = sShipIconRedTex;
         goto block_10;
     }
     if (temp_a2 == 2) {
-        assetId = D_8007218C;
+        assetId = sShipIconBlueTex;
         goto block_10;
     }
     if (temp_a2 == 3) {
-        assetId = D_80072190;
+        assetId = sShipIconGreenTex;
         goto block_10;
     }
     if (temp_a2 == 4) {
-        assetId = D_80072194;
+        assetId = sShipIconYellowTex;
 block_10:
-        iconAsset = func_8000FD00(assetId);
+        iconAsset = getTextureEntry(assetId);
     }
     if (iconAsset != NULL) {
         setRenderStateOnce(0x200);
         gSPSetOtherMode(gDisplayListPtr++, 0xe3, 19, 1, 0);
-        temp_v0 = func_8000FD34((u32) (((Rec_func_80023000_var_fp *) iconAsset)->mF));
+        temp_v0 = getSlotEntry((u32) (((Rec_func_80023000_var_fp *) iconAsset)->mF));
         gSPSetOtherMode(gDisplayListPtr++, 0xe3, 14, 2, 0x8000);
         gDPSetTextureImage(gDisplayListPtr++, 0, 2, 1, (((Rec_func_80023000_temp_v0 *) temp_v0)->m4));
         gDPTileSync(gDisplayListPtr++);

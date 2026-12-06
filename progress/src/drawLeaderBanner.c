@@ -1,7 +1,7 @@
 int sprintf(char *, const char *, ...);
 char *strcpy(char *, const char *);
 void drawFontString(u8 *text, s32 xPos, s32 yPos, f32 a3, s32 a4, s32 sheetSel, s32 centerText);
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern s32 D_8006DFA0;
 extern u8 D_8006DFA8;
 extern s32 D_80072804;
@@ -25,7 +25,7 @@ void drawLeaderBanner(s32 textColor) {
     s32 leader;
     u32 best;
 
-    if (D_8006DF60 == 0 && D_800728A4 == 0 && (D_8006DFA0 == 0 || D_8006DFA8 != 6)) {
+    if (sSlotLocked == 0 && D_800728A4 == 0 && (D_8006DFA0 == 0 || D_8006DFA8 != 6)) {
         if (sTwoPlayerMode == 0) {
             sprintf(text, "LEVEL %d", sLevelIndex + 1);
             drawFontString((u8 *) text, 0x7D, 0x5A, 1.3f, textColor, 0, 0);

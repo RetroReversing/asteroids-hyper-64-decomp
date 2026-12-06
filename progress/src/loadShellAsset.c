@@ -11,10 +11,10 @@ void *findAssetEntry(void *, void *);
 void decompressAsset(u32, u32);
 char *strcpy(char *, const char *);
 extern u32 D_8006DE88;
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern s32 D_800727F4;
 extern s32 D_800727F8;
-extern s32 D_800728E4;
+extern s32 sMenuPendingFlag;
 extern u32 D_80083AB0;
 extern u8 D_B029CB08[];
 
@@ -40,7 +40,7 @@ void loadShellAsset(s32 pakIndex) {
     romAddr = (u32) D_B029CB08;
     indexBuf = ALIGN16(headerBuf + 0x7D00);
     headerBuf = ALIGN16(headerBuf);
-            if (D_8006DF60 == 0 && D_800728E4 == 0) {
+            if (sSlotLocked == 0 && sMenuPendingFlag == 0) {
         if (D_800727F4 == 0) {
             osInvalDCache((void *) headerBuf, 0x40);
             osCreateMesgQueue(&queue, msgBuf, 1);

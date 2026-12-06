@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK applyScaledVelocity(void *);                      /* extern */
-M2C_UNK func_8003504C(void *);                      /* extern */
+M2C_UNK updateSparkPiece(void *);                      /* extern */
 M2C_UNK moveAndCullActor(void *);                      /* extern */
 M2C_UNK updateBouncingBall(void *);                      /* extern */
 M2C_UNK updateBurstEffect(void *);                      /* extern */
@@ -29,7 +29,7 @@ M2C_UNK updateSpawnerEntity(void *);                      /* extern */
     state = M2C_FIELD(actor, u8 *, 0x78);
     switch (state) {
     case 0:
-        func_8003504C(actor);
+        updateSparkPiece(actor);
         break;
     case 1:
         updateBouncingBall(actor);

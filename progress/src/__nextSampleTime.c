@@ -12,21 +12,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 __nextSampleTime(void *arg0, void **arg1) {
-    s32 var_a3;
-    void *var_a2;
+/* Finds the queued node with the smallest time offset from the queue's current time, stores it in nextNode, and returns its time. */ s32 __nextSampleTime(void *queue, void **nextNode) {
+    s32 minDelta;
+    void *node;
 
-    *arg1 = NULL;
-    var_a2 = M2C_FIELD(arg0, void **, 0);
-    var_a3 = 0x7FFFFFFF;
-    if (var_a2 != NULL) {
+    *nextNode = NULL;
+    node = M2C_FIELD(queue, void **, 0);
+    minDelta = 0x7FFFFFFF;
+    if (node != NULL) {
         do {
-            if ((M2C_FIELD(var_a2, s32 *, 0x10) - M2C_FIELD(arg0, s32 *, 0x20)) < var_a3) {
-                *arg1 = var_a2;
-                var_a3 = M2C_FIELD(var_a2, s32 *, 0x10) - M2C_FIELD(arg0, s32 *, 0x20);
+            if ((M2C_FIELD(node, s32 *, 0x10) - M2C_FIELD(queue, s32 *, 0x20)) < minDelta) {
+                *nextNode = node;
+                minDelta = M2C_FIELD(node, s32 *, 0x10) - M2C_FIELD(queue, s32 *, 0x20);
             }
-            var_a2 = M2C_FIELD(var_a2, void **, 0);
-        } while (var_a2 != NULL);
+            node = M2C_FIELD(node, void **, 0);
+        } while (node != NULL);
     }
-    return M2C_FIELD(*arg1, s32 *, 0x10);
+    return M2C_FIELD(*nextNode, s32 *, 0x10);
 }

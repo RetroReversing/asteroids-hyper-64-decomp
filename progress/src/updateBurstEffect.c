@@ -51,8 +51,8 @@ typedef struct F {
 } F;
 
 extern void playSoundEffect(s32);
-extern s16 angleSin(s16);
 extern s16 angleCos(s16);
+extern s16 angleSin(s16);
 extern F *allocEntity(void);
 extern void releaseEntity(F *);
 extern s32 nextRandom(void);
@@ -87,8 +87,8 @@ extern u16 D_80075E28[];
                 spawned->y = burst->parent->y + ((s16) D_80075E28[offsetIdx * 2 + 1] >> 1);
                 rnd = nextRandom();
                 dir = (nextRandom() >> 5) + 0x800;
-                spawned->vx = angleSin(dir) * ((rnd >> 6) + 0x733) >> 8;
-                spawned->vy = angleCos(dir) * ((rnd >> 6) + 0x733) >> 8;
+                spawned->vx = angleCos(dir) * ((rnd >> 6) + 0x733) >> 8;
+                spawned->vy = angleSin(dir) * ((rnd >> 6) + 0x733) >> 8;
                 if ((s16) spawned->x > 0) {
                     spawned->vx = -spawned->vx;
                     spawned->vy = -spawned->vy;

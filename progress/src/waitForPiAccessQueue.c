@@ -5,7 +5,7 @@ s32 osSendMesg();
 extern s32 sPiAccessQueueReady;
 extern char D_800F58F0[];
 extern char D_800F3C48[];
-extern char D_800FC3F0[];
+extern char sPiAccessQueue[];
 
 /* Blocks until the PI access queue (at D_800F3C48+0x87A8) receives a message. The first call
    creates that queue, with a one-message buffer, and posts the initial token. */
@@ -16,7 +16,7 @@ extern char D_800FC3F0[];
     if (sPiAccessQueueReady == 0) {
         sPiAccessQueueReady = 1;
         osCreateMesgQueue(D_800F3C48 + 0x87A8, D_800F58F0 + 0x6AF0, 1);
-        osSendMesg(D_800FC3F0, 0, 0);
+        osSendMesg(sPiAccessQueue, 0, 0);
     }
     osRecvMesg(D_800F3C48 + 0x87A8, &msg, 1);
 }

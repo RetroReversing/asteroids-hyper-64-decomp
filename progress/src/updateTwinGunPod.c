@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 s32 playSoundEffect();
 s32 absS32();
-s16 angleSin();
 s16 angleCos();
+s16 angleSin();
 void * allocEntity();
 s32 turnActorTowardTarget();
 extern s32 D_80075F78[];
@@ -95,8 +95,8 @@ typedef struct Actor {
                 shot->y = firing->y;
                 shot->life = 0x1C2;
                 shot->type = 0xC;
-                shot->dx = -((angleCos(firing->angle) << 0x10) >> 0xC);
-                shot->dy = (angleSin(firing->angle) << 0x10) >> 0xC;
+                shot->dx = -((angleSin(firing->angle) << 0x10) >> 0xC);
+                shot->dy = (angleCos(firing->angle) << 0x10) >> 0xC;
                 shot->layer = 2;
                 shot->kind = 0x26;
                 shot->r = 0xE6;
@@ -112,8 +112,8 @@ typedef struct Actor {
                     shot->y = pod->y;
                     shot->life = 0x1C2;
                     shot->type = 0xC;
-                    shot->dx = -((angleCos(pod->angle) << 0x10) >> 0xC);
-                    shot->dy = (angleSin(pod->angle) << 0x10) >> 0xC;
+                    shot->dx = -((angleSin(pod->angle) << 0x10) >> 0xC);
+                    shot->dy = (angleCos(pod->angle) << 0x10) >> 0xC;
                     shot->layer = 2;
                     shot->kind = 0x26;
                     shot->r = 0xCB;
@@ -128,8 +128,8 @@ typedef struct Actor {
     while (shot->next != 0) {
         shot = shot->next;
     }
-    pod->vx = (angleSin(shot->angle) * pod->turn) >> 0xC;
-    pod->vy = (angleCos(shot->angle) * pod->turn) >> 0xC;
-    pod->vx -= (angleCos(shot->angle) * absS32(pod->turn)) >> 0xD;
-    pod->vy += (angleSin(shot->angle) * absS32(pod->turn)) >> 0xD;
+    pod->vx = (angleCos(shot->angle) * pod->turn) >> 0xC;
+    pod->vy = (angleSin(shot->angle) * pod->turn) >> 0xC;
+    pod->vx -= (angleSin(shot->angle) * absS32(pod->turn)) >> 0xD;
+    pod->vy += (angleCos(shot->angle) * absS32(pod->turn)) >> 0xD;
 }

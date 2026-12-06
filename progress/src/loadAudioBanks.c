@@ -18,7 +18,7 @@ typedef struct {
 extern void dmaRomToRam(s32 romStart, s32 ramStart, s32 byteCount);
 extern void MusPtrBankInitialize();
 extern void relocateSoundBank(s32);
-extern void func_80065CCC(s32, s32);
+extern void setRecordWordAt10(s32, s32);
 extern RomEntryTable D_800014E0;
 extern RomEntryTable func_80001500;
 extern u32 gAudioHeapTop;
@@ -69,7 +69,7 @@ void loadAudioBanks(void) {
     }
     for (i = 0; i < 5; i++) {
         if (gAudioBanks[i].bank != 0) {
-            func_80065CCC(gAudioBanks[i].waves, gAudioBanks[i].bank);
+            setRecordWordAt10(gAudioBanks[i].waves, gAudioBanks[i].bank);
         }
     }
 }

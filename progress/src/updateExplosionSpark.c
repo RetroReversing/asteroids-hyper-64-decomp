@@ -1,6 +1,6 @@
 void applyVelocity(void *);
 s32 playSoundEffect(s16);
-void func_80052C20(s32);
+void doNothingCallbackAZ(s32);
 extern u8 D_8007F8B0[];
 
 typedef struct E49D44 {
@@ -18,7 +18,7 @@ typedef struct E49D44 {
     applyVelocity(spark);
     if (spark->hit != 0) {
         playSoundEffect(2);
-        func_80052C20(0);
+        doNothingCallbackAZ(0);
         spark->state = 2;
         spark->unk6A = 0xFFFF;
         if (spark->child != 0) {

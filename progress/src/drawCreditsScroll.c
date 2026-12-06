@@ -1,11 +1,11 @@
-void func_80022BD4(s32, s32, s32, f32, s32, s32);
+void drawFontStringSheet0(s32, s32, s32, f32, s32, s32);
 s32 strCompare(u8 *, u8 *);
 void drawFontString(u8 *, s32, s32, f32, u8 *, s32, s32);
-void func_80023340(u8 *, s32, s32, f32, u8 *, s32);
+void drawFontStringDefault(u8 *, s32, s32, f32, u8 *, s32);
 void loadShellAsset(s32);
 extern u8 sCreditsEndText[];
-extern s32 D_80072828;
-extern s32 D_8007282C;
+extern s32 sMenuSelection;
+extern s32 sMenuScreen;
 extern f32 sTextX;
 extern f32 sScrollOffset;
 extern s32 D_800728AC;
@@ -26,11 +26,11 @@ extern u8 *sCreditLines[];
     while (strCompare(sCreditsEndText, lines[lineIndex]) != 0) {
         if (lineY >= 0x1F && lineY < 0xD2) {
                 if (lineIndex == 0) {
-                    func_80023340(lines[0], lineX, lineY - 5, 1.0f, color, 1);
+                    drawFontStringDefault(lines[0], lineX, lineY - 5, 1.0f, color, 1);
                 } else if (lineIndex == 2 || lineIndex == 5 || lineIndex == 8 || lineIndex == 11 || lineIndex == 14 || lineIndex == 17 || lineIndex == 21 || lineIndex == 25 || lineIndex == 28 || lineIndex == 31 || lineIndex == 35 || lineIndex == 38 || lineIndex == 41 || lineIndex == 44 || lineIndex == 47 || lineIndex == 50 || lineIndex == 53 || lineIndex == 63 || lineIndex == 64 || lineIndex == 67) {
                     drawFontString(lines[lineIndex], lineX, lineY, 1.0f, color, 1, 1);
                 } else {
-                    func_80022BD4((s32) lines[lineIndex], lineX, lineY, 1.0f, (s32) color, 1);
+                    drawFontStringSheet0((s32) lines[lineIndex], lineX, lineY, 1.0f, (s32) color, 1);
                 }
         }
         lineIndex++;
@@ -44,8 +44,8 @@ extern u8 *sCreditLines[];
     } while (0);
     if ((f32) lineY < scrollLimit) {
         D_800728AC = 0;
-        D_8007282C = 0;
-        D_80072828 = 1;
+        sMenuScreen = 0;
+        sMenuSelection = 1;
         loadShellAsset(0);
     }
 }

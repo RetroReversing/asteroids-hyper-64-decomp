@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s16 lookupActorValue();                                /* extern */
-s16 angleSin(s32);                             /* extern */
-s16 angleCos(s32);                        /* extern */
+s16 angleCos(s32);                             /* extern */
+s16 angleSin(s32);                        /* extern */
 s32 nextRandom();                                /* extern */
 
 /* State-0 init: sets scale and, unless already set, a random drift velocity; then switches the entity to the pulsing state (1). */ void initPulseEntity(void *entity) {
@@ -31,9 +31,9 @@ s32 nextRandom();                                /* extern */
     if (M2C_FIELD(entity, s32 *, 0x5C) == 0) {
         randA = nextRandom();
         angle = (s32) (nextRandom() << 0xD) >> 0x10;
-        sinVelocity = angleSin(angle) * (speedScale = ((u32) (randA & 0xFFFF) >> 6) + 0x733);
+        sinVelocity = angleCos(angle) * (speedScale = ((u32) (randA & 0xFFFF) >> 6) + 0x733);
         M2C_FIELD(entity, s32 *, 0x20) = (s32) (sinVelocity >> 0xA);
-        M2C_FIELD(entity, s32 *, 0x24) = (s32) ((s32) (angleCos(angle) * speedScale) >> 0xA);
+        M2C_FIELD(entity, s32 *, 0x24) = (s32) ((s32) (angleSin(angle) * speedScale) >> 0xA);
     }
     M2C_FIELD(entity, s32 *, 0x34) = 0;
     M2C_FIELD(entity, s32 *, 0x38) = 1;

@@ -12,20 +12,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006BD14(s32, M2C_UNK, s32);           /* extern */
+M2C_UNK setFxParamIfMode(s32, M2C_UNK, s32);           /* extern */
 M2C_UNK loadSynFxParams(s32);                         /* extern */
-extern s32 D_80083A50;
-extern M2C_UNK D_80083A54;
-extern void *D_800FD8F0;
+extern s32 gSynFxCount;
+extern M2C_UNK gSynFxParamTable;
+extern void *gAudioSynthHandle;
 
-s32 playSynFx(s32 arg0) {
-    s32 temp_a2;
+/* Plays synth effect fxIndex: loads its parameters from gSynFxParamTable and starts it on the synth state. Returns 1 if the index is out of range, otherwise 0. */ s32 playSynFx(s32 fxIndex) {
+    s32 synthState;
 
-    if (arg0 >= D_80083A50) {
+    if (fxIndex >= gSynFxCount) {
         return 1;
     }
-    loadSynFxParams(*(&D_80083A54 + arg0));
-    temp_a2 = M2C_FIELD(D_800FD8F0, s32 *, 0x34);
-    func_8006BD14(temp_a2 + 0x20, 1, temp_a2);
+    loadSynFxParams(*(&gSynFxParamTable + fxIndex));
+    synthState = M2C_FIELD(gAudioSynthHandle, s32 *, 0x34);
+    setFxParamIfMode(synthState + 0x20, 1, synthState);
     return 0;
 }

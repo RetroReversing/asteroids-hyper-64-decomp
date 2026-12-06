@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void noopEffectState(void) {
+/* Effect state with no behaviour: the impact dispatcher uses it as a placeholder. */ void noopEffectState(void) {
 
 }

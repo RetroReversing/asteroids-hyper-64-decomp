@@ -23,7 +23,7 @@ M2C_UNK updateTurret();                            /* extern */
 M2C_UNK updateSeekingActor();                            /* extern */
 M2C_UNK updateEntityAnimation();                            /* extern */
 M2C_UNK updateTwinGunPod();                            /* extern */
-M2C_UNK func_80039FAC();                            /* extern */
+M2C_UNK updateChainedActor();                            /* extern */
 M2C_UNK updateFadeTimerEntity();                            /* extern */
 M2C_UNK updateShipUnlockEntity();                            /* extern */
 M2C_UNK updateFadingDebris();                            /* extern */
@@ -71,7 +71,7 @@ M2C_UNK updateFadeMoveEntity();                            /* extern */
         updateFadingDebris();
         return;
     case 13:
-        func_80039FAC();
+        updateChainedActor();
         return;
     case 15:
         updateShipUnlockEntity();

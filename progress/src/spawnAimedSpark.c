@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 
 s32 playSoundEffect(s16); /* matched callee */
 s16 vectorToAngle(s32, s32); /* matched callee */
-s32 angleSin(s16);                             /* extern */
 s32 angleCos(s16);                             /* extern */
+s32 angleSin(s16);                             /* extern */
 void *allocEntity();                              /* extern */
 extern M2C_UNK sSpriteScreenPos;
 
@@ -32,8 +32,8 @@ extern M2C_UNK sSpriteScreenPos;
         M2C_FIELD(spark, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0);
         M2C_FIELD(spark, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 2);
         M2C_FIELD(spark, s32 *, 0x1C) = (s32) (vectorToAngle((s16) M2C_FIELD(arg0, u16 *, 0) - M2C_FIELD(&sSpriteScreenPos, s16 *, 0), (s16) M2C_FIELD(arg0, u16 *, 2) - M2C_FIELD(&sSpriteScreenPos, s16 *, 2)) + 0xC00);
-        M2C_FIELD(spark, s32 *, 0x20) = (s32) ((s32) (angleSin((s16) (M2C_FIELD(spark, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xE);
-        M2C_FIELD(spark, s32 *, 0x24) = (s32) ((s32) (angleCos((s16) (M2C_FIELD(spark, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xE);
+        M2C_FIELD(spark, s32 *, 0x20) = (s32) ((s32) (angleCos((s16) (M2C_FIELD(spark, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xE);
+        M2C_FIELD(spark, s32 *, 0x24) = (s32) ((s32) (angleSin((s16) (M2C_FIELD(spark, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xE);
         M2C_FIELD(spark, u8 *, 0x73) = 0xFF;
         M2C_FIELD(spark, u8 *, 0x72) = 0xFF;
         M2C_FIELD(spark, u8 *, 0x71) = 0xFF;

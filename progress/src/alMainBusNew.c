@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006ACD0();
+s32 initAudioUnit();
 extern s32 alMainBusPull;
-extern s32 func_8006A090;
+extern s32 alMainBusAddSource;
 
-void alMainBusNew(void *arg0, s32 arg1, s32 arg2) {
-    func_8006ACD0(arg0, &alMainBusPull, &func_8006A090, 7);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+/* Initialises a main audio bus object: registers it with the main bus pull and callback as a type-7 unit, clears its link at 0x14, and stores the two caller parameters at 0x18 and 0x1C. */ void alMainBusNew(void *bus, s32 arg1, s32 arg2) {
+    initAudioUnit(bus, &alMainBusPull, &alMainBusAddSource, 7);
+    M2C_FIELD(bus, s32 *, 0x14) = 0;
+    M2C_FIELD(bus, s32 *, 0x18) = arg2;
+    M2C_FIELD(bus, s32 *, 0x1C) = arg1;
 }

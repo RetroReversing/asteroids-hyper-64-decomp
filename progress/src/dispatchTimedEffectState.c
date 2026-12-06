@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initEnemyActor();                            /* extern */
-M2C_UNK func_8004E3B0();                            /* extern */
+M2C_UNK resetTimedEffect();                            /* extern */
 M2C_UNK updateTimedPhase();                            /* extern */
 
 /* Runs the handler for the timed effect's current state byte at offset 0x78. */ void dispatchTimedEffectState(void *effect) {
@@ -28,7 +28,7 @@ M2C_UNK updateTimedPhase();                            /* extern */
         updateTimedPhase();
         return;
     case 2:
-        func_8004E3B0();
+        resetTimedEffect();
         return;
     }
 }

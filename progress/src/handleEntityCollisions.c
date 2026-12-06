@@ -29,8 +29,8 @@ typedef struct Entity {
     u8 pad84[4];
 } Entity;
 s32 playSoundEffect(s16 arg0);
-s16 angleSin(s16 arg0);
 s16 angleCos(s16 arg0);
+s16 angleSin(s16 arg0);
 u32 fixedSqrt(u32 value);
 s16 vectorToAngle(s32 x, s32 y);
 s32 applyVelocity();
@@ -94,8 +94,8 @@ s32 handleEntityCollisions(Entity *self, s32 minKind, s32 maxKind) {
                     for (spark = self; spark->prev != NULL; spark = spark->prev) {
                     }
                     self->unk7B++;
-                    spark->velX = angleSin(angle) * 2;
-                    spark->velY = angleCos(angle) * 2;
+                    spark->velX = angleCos(angle) * 2;
+                    spark->velY = angleSin(angle) * 2;
                 } else if (other->kind != 0x130 && sSoundPage != 5) {
                     if (other->next != NULL) {
                         if (other->next->kind == 0x258) {

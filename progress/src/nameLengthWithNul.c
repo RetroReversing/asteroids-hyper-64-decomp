@@ -1,12 +1,12 @@
 /* identical to func_8000B6D0 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-s32 nameLengthWithNul(u8 *arg0)
+/* Returns the length of a NUL-terminated string including the terminator; an empty string gives 1. */ s32 nameLengthWithNul(u8 *str)
 {
     u8 *p;
 
-    p = arg0 + 1;
-    if (*arg0 != 0) {
+    p = str + 1;
+    if (*str != 0) {
         do {
         } while (*p++ != 0);
     }
-    return p - arg0;
+    return p - str;
 }

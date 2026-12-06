@@ -23,7 +23,7 @@ typedef struct {
 void *allocEntity(void);
 void setRandomEntityVelocity(void *);
 void placeOnRandomOpenEdge(void *);
-extern s32 D_80072800;
+extern s32 sEntryHold;
 extern s32 D_80072804;
 extern s32 D_80072808;
 extern s32 D_8007280C;
@@ -67,7 +67,7 @@ void spawnLevelObjects(void) {
             }
             setRandomEntityVelocity(entity);
             placeOnRandomOpenEdge(entity);
-            if (D_80072800 != 0) {
+            if (sEntryHold != 0) {
                 if (D_80072804 != 0) {
                     entity->owner = ownerSlot;
                     if (ownerSlot == 0) {

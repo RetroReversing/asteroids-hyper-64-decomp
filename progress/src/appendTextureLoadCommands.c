@@ -24,8 +24,8 @@ typedef struct {
 extern char D_10000B8[];
 extern u32 sMaskImageCount;
 extern u32 sTextureEntryCount;
-extern s32 D_8006E034;
-extern s32 D_8006E038;
+extern s32 sTextureCacheValid;
+extern s32 sCachedTextureIndex;
 extern unsigned int sMaskImages[];
 extern TextureEntry sTextureEntries[];
 
@@ -71,8 +71,8 @@ Gfx *appendTextureLoadCommands(Gfx *gfx, u32 index, s32 *loaded) {
         gDPSetTileSize(gfx++, 1, 0, 0, 124, 124);
         gSPSetOtherMode(gfx++, 0xE3, 20, 2, 0x100000);
         gDPPipeSync(gfx++);
-        D_8006E034 = 0;
-        D_8006E038 = 0;
+        sTextureCacheValid = 0;
+        sCachedTextureIndex = 0;
         *loaded = 1;
         return gfx;
     }

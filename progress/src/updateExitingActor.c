@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 
 void * allocEntity(void); /* matched callee */
 s32 stopSoundEffect(s16); /* matched callee */
-void func_8002ED44(void); /* matched callee */
+void resetToShellState(void); /* matched callee */
 void releaseEntity(void *); /* matched callee */
 void initSoundVoices(void); /* matched callee */
 M2C_UNK stopControllerRumble(u8);                          /* extern */
 M2C_UNK func_80021970(s32);             /* extern */
 extern s32 D_8006DF28;
 extern s32 D_8006DF2C;
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern s32 D_8006DFA0;
 extern s32 D_80071778;
 extern s32 D_80072804;
@@ -76,7 +76,7 @@ typedef struct Obj {
     actor->xC = actor->xE = actor->x10 -= 0x80;
     fadeLevel = actor->f73 - 2;
     actor->f71 = actor->f72 = actor->f73 = fadeLevel;
-    if (fadeLevel < 0x20 || D_8006DF60 != 0) {
+    if (fadeLevel < 0x20 || sSlotLocked != 0) {
         stopSoundEffect(5);
         if (actor->f3C == 0) {
             if ((sLevelIndex != 0 || sSoundPage != 1 || D_8006DFA0 != 0) && actor->f6E == 0) {
@@ -165,7 +165,7 @@ typedef struct Obj {
                     }
                     D_8006DF28 = 1;
                     if (D_8006DF2C == 0 && sTwoPlayerMode == 0) {
-                        func_8002ED44();
+                        resetToShellState();
                     }
                     stopControllerRumble(actor->f6E);
                     return;

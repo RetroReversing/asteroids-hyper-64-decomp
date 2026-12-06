@@ -6,11 +6,13 @@
 - **Compiler:** sn-n64-281
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 1110 matching function(s), 63 best attempt(s)
-- **Completion:** 1,110 / 1,139 functions (97.5%). 83 set aside, excluded from completion.
+- **Progress:** 1139 matching function(s), 41 best attempt(s)
+- **Completion:** 1,139 / 1,142 functions (99.7%). 88 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 <!-- decompdecomp:visuals:start -->
-![Decompilation completion and function map](progress/decompdecomp-progress.svg)
+![Decompilation completion treemap](progress/decompdecomp-progress.svg)
+
+![Decompilation completion and function map](progress/decompdecomp-function-map.svg)
 
 Green: matched. Gold: attempted. Grey: open. Red: set aside.
 <!-- decompdecomp:visuals:end -->
@@ -21,10 +23,10 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 
 | Step | Status | Detail |
 | :-- | :-- | :-- |
-| The game's code in C | ⬜ in progress | 1,110 of 1,222 functions in C |
+| The game's code in C | ⬜ in progress | 1,139 of 1,230 functions in C |
 | Compiles for a PC | ⬜ in progress | 943 of 959 functions compile |
-| Links for a PC | ⬜ in progress | 209 symbols still undefined |
-| Assets extracted | ⬜ in progress | 220 resources mapped |
+| Links for a PC | ⬜ in progress | 210 symbols still undefined |
+| Assets extracted | ⬜ in progress | 219 resources mapped |
 
 **Runtimes:** WebAssembly: ready to play; libultraship: needs the game's code in c, compiles for a pc, links for a pc; N64ModernRuntime: needs the game's code in c, compiles for a pc, links for a pc
 <!-- decompdecomp:port:end -->
@@ -38,7 +40,13 @@ Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 d
 ## Build
 
 1. Put your own copy of the game here as `baserom.z64` (it is in `.gitignore`; never commit it).
-2. `python3 build.py` (it uses decompdecomp's period compiler and assembler, so decompdecomp must be installed).
+2. `python3 -m pip install -r requirements.txt` (Python 3.9 or later), unless decompdecomp is installed.
+3. `python3 build.py`. With decompdecomp installed it uses decompdecomp's period compiler and assembler; without it,
+   the first build downloads the same pinned compiler and binutils (checked against their SHA-256) into
+   `~/.cache/decompdecomp-build` (`DECOMP_TOOLS` picks another folder). On macOS the MIPS binutils are built from
+   their pinned source, which needs Xcode's command line tools; on Apple Silicon the Intel compiler runs under Rosetta.
+   A compiler that can't be downloaded (the build names it) still needs decompdecomp, and so does
+   `python3 build.py check NAME`, which uses its matcher.
 
 ## Layout
 

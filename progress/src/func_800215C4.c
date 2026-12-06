@@ -1,9 +1,0 @@
-extern unsigned long long D_80071FA8;
-extern unsigned long long D_80071FB0;
-extern unsigned long long D_80071FB8;
-
-void func_800215C4(void) {
-    D_80071FA8 = 0;
-    D_80071FB0 = 0;
-    D_80071FB8 = 0;
-}

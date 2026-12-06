@@ -34,8 +34,8 @@ typedef struct { u16 x; u16 y; } Pos;
 s32 playSoundEffect();
 s32 stopSoundEffect();
 s32 turnActorTowardTarget();
-s16 angleSin();
 s16 angleCos();
+s16 angleSin();
 u32 vectorLength();
 Obj *allocEntity();
 s32 releaseEntity();
@@ -110,8 +110,8 @@ extern u16 sWaypointPositions[];
             chainNode->unk6A = 0xFFFF;
         }
         obj->unk44 = 0xA000;
-        obj->unk20 = (angleCos(obj->angle) * obj->unk44) >> 12;
-        obj->unk24 = -(angleSin(obj->angle) * obj->unk44) >> 12;
+        obj->unk20 = (angleSin(obj->angle) * obj->unk44) >> 12;
+        obj->unk24 = -(angleCos(obj->angle) * obj->unk44) >> 12;
         obj->unk6 += obj->unk20 >> 8;
         obj->unk8 += obj->unk24 >> 8;
     } else if (obj->unk4C != NULL) {
@@ -120,8 +120,8 @@ extern u16 sWaypointPositions[];
         if (obj->unk6C == 0) {
             obj->unk44 = 0xA000;
             if (obj->unk3C < vectorLength((s16) obj->unk6 - (s16) chainNode->unk6, (s16) obj->unk8 - (s16) chainNode->unk8)) {
-                obj->unk20 = (angleCos(obj->angle) * obj->unk44) >> 12;
-                obj->unk24 = -(angleSin(obj->angle) * obj->unk44) >> 12;
+                obj->unk20 = (angleSin(obj->angle) * obj->unk44) >> 12;
+                obj->unk24 = -(angleCos(obj->angle) * obj->unk44) >> 12;
                 obj->unk6 += obj->unk20 >> 8;
                 obj->unk8 += obj->unk24 >> 8;
             }

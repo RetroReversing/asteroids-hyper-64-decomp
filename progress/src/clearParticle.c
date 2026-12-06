@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK memSet(s32, M2C_UNK, M2C_UNK);       /* extern */
 extern s32 sParticleCursor;
 
-void clearParticle(void) {
+/* Zeroes the 0x1C-byte particle record at sParticleCursor, if one is set. */ void clearParticle(void) {
     if (sParticleCursor != 0) {
         memSet(sParticleCursor, 0, 0x1C);
     }

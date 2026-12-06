@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK updateEnemyLaunchTimer(void *);                      /* extern */
 M2C_UNK updateEnemyAttackPhase(void *);                      /* extern */
-M2C_UNK func_80043728(void *);                      /* extern */
+M2C_UNK updateEntitySeekPhase(void *);                      /* extern */
 M2C_UNK updateOrbitFollower(void *);                      /* extern */
 M2C_UNK spawnChainSparks(void *);                      /* extern */
 
@@ -39,7 +39,7 @@ M2C_UNK spawnChainSparks(void *);                      /* extern */
         updateOrbitFollower(entity);
         break;
     case 2:
-        func_80043728(entity);
+        updateEntitySeekPhase(entity);
         break;
     }
     if (M2C_FIELD(entity, s32 *, 0x80) != 0) {

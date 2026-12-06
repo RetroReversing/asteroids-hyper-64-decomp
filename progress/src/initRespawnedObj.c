@@ -31,8 +31,8 @@ void stopAllSounds(void);
 u16 lookupSoundPageValue(void *);
 void respawnOnOpenEdge(void *);
 s32 randomTargetSpread(void *);
-s16 angleSin(s16);
 s16 angleCos(s16);
+s16 angleSin(s16);
 s16 vectorToAngle(s32, s32);
 s32 nextRandom(void);
 extern s32 D_8006E9D0, D_8006E9D4, sSlideReverse, bossWarningTimer, bossWarningBlinkTimer, D_8006E9E4, sShotsFired, D_8006E9EC, sShotPattern, D_8006E9F4, sBombTimer, D_8006E9FC;
@@ -66,8 +66,8 @@ void initRespawnedObj(Obj15AF0 *obj) {
     { s32 x = obj->x0; s32 y = obj->x2; obj->x78 = 5; angle = vectorToAngle(x, y); }
     
     obj->x1C = (angleAdj = angle + 0x200) - (nextRandom() >> 5);
-    obj->x20 = (angleCos(*(s16 *)((u8 *)obj + 0x1E)) << 0x10) >> 0xC;
-    obj->x24 = (angleSin(*(s16 *)((u8 *)obj + 0x1E)) << 0x10) >> 0xC;
+    obj->x20 = (angleSin(*(s16 *)((u8 *)obj + 0x1E)) << 0x10) >> 0xC;
+    obj->x24 = (angleCos(*(s16 *)((u8 *)obj + 0x1E)) << 0x10) >> 0xC;
     obj->x84 = 1;
     obj->x34 = 0x1000;
     obj->x14 = 0;

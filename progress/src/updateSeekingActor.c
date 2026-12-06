@@ -15,16 +15,16 @@ typedef s32 M2C_UNK32;
 s32 playSoundEffect();
 s32 setEntityFrameRange();
 s32 turnActorTowardTarget();
-s32 angleSin();
 s32 angleCos();
+s32 angleSin();
 s32 applyVelocity();
 s32 wrapActorAngles();
 extern s32 gActorTarget;
 
 /* Steers the actor toward its target, moves it along its heading, and handles bounce and expiry sounds. */ void updateSeekingActor(void *actor) {
     turnActorTowardTarget(actor, 4, 0x800, gActorTarget);
-    M2C_FIELD(actor, s32 *, 0x20) = (s32) ((s32) -((s32) (angleCos(M2C_FIELD(actor, s16 *, 0x1E)) << 0x10) >> 4) >> 0xB);
-    M2C_FIELD(actor, s32 *, 0x24) = (s32) ((s32) (angleSin(M2C_FIELD(actor, s16 *, 0x1E)) << 0x10) >> 0xF);
+    M2C_FIELD(actor, s32 *, 0x20) = (s32) ((s32) -((s32) (angleSin(M2C_FIELD(actor, s16 *, 0x1E)) << 0x10) >> 4) >> 0xB);
+    M2C_FIELD(actor, s32 *, 0x24) = (s32) ((s32) (angleCos(M2C_FIELD(actor, s16 *, 0x1E)) << 0x10) >> 0xF);
     applyVelocity(actor);
     wrapActorAngles(actor);
     if (M2C_FIELD(actor, u8 *, 0x76) != 0) {

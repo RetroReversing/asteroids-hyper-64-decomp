@@ -12,7 +12,7 @@ typedef struct Ent {
     u8 unk76, unk77, unk78;
 } Ent;
 void *findTouchingEntity();
-void func_8004FDB8();
+void wrapAnglePair();
 extern u16 D_8007FC34[];
 extern u16 D_8007FC68[];
 extern s32 sTypeSizeTable[];
@@ -29,7 +29,7 @@ extern s32 sTypeSizeTable[];
     while (findTouchingEntity(ent, 300, 599) != 0) {
         ent->x += stepX;
         ent->y += stepY;
-        func_8004FDB8(ent);
+        wrapAnglePair(ent);
         nudges++;
         if (nudges > 1000) {
             ent->type = 0xFFFF;

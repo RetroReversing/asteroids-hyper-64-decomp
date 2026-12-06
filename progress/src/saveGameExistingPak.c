@@ -7,7 +7,7 @@ void *memcpy(void *, const void *, u32);
 extern GameName sSaveGameName;
 extern u8 sPakReady;
 extern u8 sPfsPaks[];
-extern u8 D_8006EA00[], D_8006EA08[], D_8006EA10[], D_8006EA18[];
+extern u8 sSlotOrder[], sEntryIndex[], sAltEntryPendingIndex[], sThirdEntryPendingIndex[];
 extern u8 D_800728A3, D_8006DF5F, D_8006DF5B, D_8006DF4B, D_8006DF4F, D_8006DF53, D_8006DF57, D_800728B1, D_800728B3;
 extern u8 sHighScoreNamesMain[], sHighScoresMain[];
 extern s32 sPakFileLimitHit, sPakOutOfSpace, D_80072950, sSaveBadFlag, sSaveBadCount;
@@ -37,10 +37,10 @@ extern s32 sPakFileLimitHit, sPakOutOfSpace, D_80072950, sSaveBadFlag, sSaveBadC
             return 1;
         }
         memSet(saveBuf, 0, 0x100);
-        memcpy(saveBuf, D_8006EA00, 8);
-        memcpy(saveBuf + 8, D_8006EA08, 8);
-        memcpy(saveBuf + 16, D_8006EA10, 8);
-        memcpy(saveBuf + 24, D_8006EA18, 8);
+        memcpy(saveBuf, sSlotOrder, 8);
+        memcpy(saveBuf + 8, sEntryIndex, 8);
+        memcpy(saveBuf + 16, sAltEntryPendingIndex, 8);
+        memcpy(saveBuf + 24, sThirdEntryPendingIndex, 8);
         saveBuf[0x20] = D_800728A3;
         saveBuf[0x21] = D_8006DF5F;
         saveBuf[0x22] = D_8006DF5B;

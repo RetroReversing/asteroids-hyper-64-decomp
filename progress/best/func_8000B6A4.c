@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000B6F4();                            /* extern */
+M2C_UNK clearDepthBuffers();                            /* extern */
 extern s32 D_8006DEB4;
 
 void func_8000B6A4(s32 arg0, s32 arg4, s32 arg5) {
@@ -27,7 +27,7 @@ void func_8000B6A4(s32 arg0, s32 arg4, s32 arg5) {
 
     if (M2C_FIELD(arg0, s32 *, 0x38) != 2) { var_v0 = 2; } else { var_v0 = (*__base_D_8006DEB4); }
     (*__base_D_8006DEB4) = var_v0 + 5;
-    func_8000B6F4();
+    clearDepthBuffers();
     if (arg0 != 0) {
 loop_3:
         goto loop_3;

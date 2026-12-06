@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK updateEdgeSpawnTimer();                            /* extern */
 M2C_UNK updateEnemyShip();                            /* extern */
-M2C_UNK func_8003EAB4();                            /* extern */
+M2C_UNK doNothingEnemyState();                            /* extern */
 M2C_UNK onDeathSpawnPickup();                            /* extern */
 
 /* Runs one frame of an enemy, chosen by its state byte at +0x78; state 2 has no action. */
@@ -30,7 +30,7 @@ void updateEnemyState(void *arg0) {
         updateEnemyShip();
         return;
     case 2:
-        func_8003EAB4();
+        doNothingEnemyState();
         return;
     case 3:
         onDeathSpawnPickup();

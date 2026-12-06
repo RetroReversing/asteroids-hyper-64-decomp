@@ -1,4 +1,4 @@
-extern void func_80022BD4(char *, s32, s32, f64, s8 *, s32);
+extern void drawFontStringSheet0(char *, s32, s32, f64, s8 *, s32);
 typedef struct { s32 used; char text[0x40]; } Line;
 extern Line sMessageLog[];
 
@@ -10,7 +10,7 @@ extern Line sMessageLog[];
     while (1) {
         if (lineIndex >= 8) break;
         if (sMessageLog[lineIndex].used != 0) {
-            func_80022BD4(sMessageLog[lineIndex].text, 0x5F, lineY, 1.0, color, 0);
+            drawFontStringSheet0(sMessageLog[lineIndex].text, 0x5F, lineY, 1.0, color, 0);
         }
         lineY += 0xF;
         lineIndex++;

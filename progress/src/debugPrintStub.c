@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void debugPrintStub(void) {
+/* Empty stand-in for the debug print routine in release builds; called with its arguments and ignored. */ void debugPrintStub(void) {
 
 }

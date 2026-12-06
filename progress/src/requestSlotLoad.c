@@ -1,12 +1,12 @@
 s32 loadSlotAssets(s32);
 s32 MusStartSong(s32);
 s32 MusPtrBankSetSingle(s32);
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern s32 sSlotAssetsLoaded;
 extern s16 sRequestedSlot;
 extern s32 sSlotLoadAddrs;
 
-/* Loads slot 0x11's assets the first time it is requested, then records the requested slot id. Does nothing while D_8006DF60 is set. */
+/* Loads slot 0x11's assets the first time it is requested, then records the requested slot id. Does nothing while sSlotLocked is set. */
 void requestSlotLoad(s16 slotId)
 {
   s32 *slotBase;
@@ -15,7 +15,7 @@ void requestSlotLoad(s16 slotId)
   {
     return;
   }
-  if (!(D_8006DF60 == 0))
+  if (!(sSlotLocked == 0))
   {
     return;
   }

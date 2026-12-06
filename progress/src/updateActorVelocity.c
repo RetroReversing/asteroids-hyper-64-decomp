@@ -13,17 +13,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK updateWarningBeep(void *);                      /* extern */
-s16 angleSin(s16);                        /* extern */
-s16 angleCos(s16);                             /* extern */
+s16 angleCos(s16);                        /* extern */
+s16 angleSin(s16);                             /* extern */
 M2C_UNK applyVelocity(void *, s32);                 /* extern */
 M2C_UNK wrapActorAngles(void *);                      /* extern */
 
 /* Derives the actor's x/z velocity from its heading and speed, then applies motion, wraps angles, and updates the warning beep. */ void updateActorVelocity(void *actor) {
     s32 moveSpeed;
     
-    moveSpeed = angleCos(M2C_FIELD(actor, s16 *, 0x1E)) * M2C_FIELD(actor, s32 *, 0x34);
-    M2C_FIELD(actor, s32 *, 0x20) = (s32) (moveSpeed >> 0xB);
     moveSpeed = angleSin(M2C_FIELD(actor, s16 *, 0x1E)) * M2C_FIELD(actor, s32 *, 0x34);
+    M2C_FIELD(actor, s32 *, 0x20) = (s32) (moveSpeed >> 0xB);
+    moveSpeed = angleCos(M2C_FIELD(actor, s16 *, 0x1E)) * M2C_FIELD(actor, s32 *, 0x34);
     M2C_FIELD(actor, s32 *, 0x24) = (s32) ((s32) -moveSpeed >> 0xB);
     applyVelocity(actor, moveSpeed);
     wrapActorAngles(actor);

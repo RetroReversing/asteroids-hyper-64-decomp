@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK __scExec(void *, s32, s32);                 /* extern */
 s32 scheduleTask(void *, s32 *, s32 *, s32);        /* extern */
 M2C_UNK scTaskComplete(void *, void *);           /* extern */
-M2C_UNK func_8005EC30(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK doNothingCallbackBA(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_80009110;
 extern M2C_UNK D_80009114;
 
@@ -29,10 +29,10 @@ typedef struct { unsigned char pad[632]; void * value; } __repair_field_278;
     sp10 = 0;
     sp14 = 0;
     if (((__repair_field_278 *)arg0)->value == NULL) {
-        func_8005EC30(&D_80009110, &D_80009114, 0x13D);
+        doNothingCallbackBA(&D_80009110, &D_80009114, 0x13D);
     }
     if (M2C_FIELD(((__repair_field_278 *)arg0)->value, s32 *, 0x10) != 1) {
-        func_8005EC30(&D_80009110, &D_80009114, 0x13E);
+        doNothingCallbackBA(&D_80009110, &D_80009114, 0x13E);
     }
     task = ((__repair_field_278 *)arg0)->value;
     ((__repair_field_278 *)arg0)->value = NULL;

@@ -15,6 +15,6 @@ typedef s32 M2C_UNK32;
 M2C_UNK updateLevelFrame(s32);                         /* extern */
 extern s32 D_80078DB0;
 
-void beginPlayerChase(void) {
+/* Runs one level frame, passing the current entity-update pause flag through to updateLevelFrame. */ void beginPlayerChase(void) {
     updateLevelFrame(D_80078DB0);
 }

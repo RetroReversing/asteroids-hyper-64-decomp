@@ -1,6 +1,6 @@
 s32 playSoundEffect(s16);
-s16 angleSin(s16);
 s16 angleCos(s16);
+s16 angleSin(s16);
 void * allocEntity(void);
 s32 nextRandom(void);
 extern u32 D_8006E9FC;
@@ -36,8 +36,8 @@ typedef struct {
             spark->x = alert->x;
             spark->y = alert->y;
             spark->angle = alert->angle;
-            spark->velX = (s16) angleSin(angle) << 4;
-            spark->velY = (s16) angleCos(angle) << 4;
+            spark->velX = (s16) angleCos(angle) << 4;
+            spark->velY = (s16) angleSin(angle) << 4;
         }
     } else if (D_8006E9FC < 0xC) {
         playSoundEffect(0x7F);

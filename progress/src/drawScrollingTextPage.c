@@ -1,5 +1,5 @@
 typedef struct { u8 r, g, b; } ColorRgb;
-void func_80022BD4(u8 *, s32, s32, f32, ColorRgb *, s32);
+void drawFontStringSheet0(u8 *, s32, s32, f32, ColorRgb *, s32);
 s32 strCompare(u8 *, u8 *);
 
 extern ColorRgb D_800038E4;
@@ -45,7 +45,7 @@ extern u8 *D_80075AD4[];
     }
     while (strCompare(&sCreditsEndText, pageLines[lineIndex]) != 0) {
         if (lineY > 40 && lineY < 190) {
-            func_80022BD4(pageLines[lineIndex], textX, lineY, 1.0f, &textColour, 0);
+            drawFontStringSheet0(pageLines[lineIndex], textX, lineY, 1.0f, &textColour, 0);
         }
         lineIndex++;
         lineY += 10;

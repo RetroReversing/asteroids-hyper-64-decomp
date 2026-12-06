@@ -11,10 +11,10 @@ typedef struct {
     /* 0x84 */ u8 pad84[0x4];
 } Entity;
 
-void func_8003DDC8(s32, Entity *);
+void drawSpriteObjWrapper(s32, Entity *);
 void *memSet(void *, s32, u32);
-void func_8001A620();
-void func_8003DDA8();
+void drawActorModel();
+void doNothingSoundEntityHook();
 void setSoundPageMatrices();
 void setSoundPageParams();
 extern u8 sModelHandles[];
@@ -52,10 +52,10 @@ extern s32 sSoundPage;
     }
     if (sSoundPage == 1 || sSoundPage == 6) {
         if (sSecondEmitter != NULL) {
-            func_8001A620(sSecondEmitter, sModelHandles, 0, 1, 0);
+            drawActorModel(sSecondEmitter, sModelHandles, 0, 1, 0);
         }
         if (sFirstEmitter != NULL) {
-            func_8001A620(sFirstEmitter, sModelHandles, 0, 1, 0);
+            drawActorModel(sFirstEmitter, sModelHandles, 0, 1, 0);
         }
     }
     soundMode = 0;
@@ -74,17 +74,17 @@ extern s32 sSoundPage;
                 }
             }
             if (entity->type == 0x64 || entity->type == 0x25A || entity->type == 0x25C || entity->type == 0x25D || entity->type == 0x25E || entity->type == 0x25B) {
-                func_8003DDC8(arg0, entity);
+                drawSpriteObjWrapper(arg0, entity);
             } else {
                 if (entity->state == 3) {
-                    func_8001A620(entity, sModelHandles, 0, 1, 0);
+                    drawActorModel(entity, sModelHandles, 0, 1, 0);
                 } else if (entity->state == 2) {
-                    func_8001A620(entity, sModelHandles, 0, 1, 0);
+                    drawActorModel(entity, sModelHandles, 0, 1, 0);
                 } else if (entity->state == 1) {
-                    func_8001A620(entity, sModelHandles, 0, 1, 0);
-                    func_8003DDA8(arg0, entity);
+                    drawActorModel(entity, sModelHandles, 0, 1, 0);
+                    doNothingSoundEntityHook(arg0, entity);
                 } else {
-                    func_8001A620(entity, sModelHandles, 0, 0, 0);
+                    drawActorModel(entity, sModelHandles, 0, 0, 0);
                 }
                 if (entity->type == 0x3EB || entity->type == 0x3F1 || entity->type == 0x3E9 || entity->type == 0x3F3 || entity->type == 0x3F2) {
                     if (D_8007DB10 >= D_80078DE8) {

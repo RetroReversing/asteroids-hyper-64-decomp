@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 lookupActorValue();
-s16 angleSin();
 s16 angleCos();
+s16 angleSin();
 s32 nextRandom();
 
 /* Sets up a drifting entity: its type and state, its actor value, and, when its flag at +0x5C is clear, a random velocity in a random direction. */ void initDriftingEntity(void *arg0) {
@@ -38,8 +38,8 @@ s32 nextRandom();
     if (M2C_FIELD(arg0, s32 *, 0x5C) == 0) {
         rand = nextRandom();
         angle = (s32) (nextRandom() << 0xD) >> 0x10;
-        temp_lo = angleSin(angle) * (speed = ((u32) (rand & 0xFFFF) >> 6) + 0x733);
+        temp_lo = angleCos(angle) * (speed = ((u32) (rand & 0xFFFF) >> 6) + 0x733);
         M2C_FIELD(arg0, s32 *, 0x20) = (s32) (temp_lo >> 0xA);
-        M2C_FIELD(arg0, s32 *, 0x24) = (s32) ((s32) (angleCos(angle) * speed) >> 0xA);
+        M2C_FIELD(arg0, s32 *, 0x24) = (s32) ((s32) (angleSin(angle) * speed) >> 0xA);
     }
 }

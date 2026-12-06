@@ -16,7 +16,7 @@ s32 stopSoundEffect();
 s32 spawnEffectFromEntity();
 void *allocEntity();
 s32 releaseEntity();
-s32 func_80052C20();
+s32 doNothingCallbackAZ();
 s32 nextRandom();
 
 /* When the head is not yet split (0x6C == 0), spawns a spark at each segment of its link chain and one at the head, then runs the head's per-frame hooks. */ void spawnChainSparks(void *head) {
@@ -67,6 +67,6 @@ s32 nextRandom();
             M2C_FIELD(spark, u8 *, 0x6C) = (u8) M2C_FIELD(head, u8 *, 0x6C);
         }
     }
-    func_80052C20(3);
+    doNothingCallbackAZ(3);
     releaseEntity(head);
 }

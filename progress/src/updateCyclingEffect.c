@@ -12,28 +12,28 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void updateCyclingEffect(void *arg0) {
+/* Advances the phase at +0x34, resets the three colour bytes to 0x60, and sets the offset at +0x6A from the base at +0x3A and the step modulo 16. */ void updateCyclingEffect(void *effect) {
     s16 __repair_narrow_0;
-    s32 temp_a1;
-    s32 temp_v0;
-    s32 var_v1;
-    s32 shift_stage;
+    s32 step;
+    s32 phase;
+    s32 wrapStep;
+    s32 blockIndex;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x34) + 1;
-    temp_a1 = temp_v0 >> 2;
-    var_v1 = temp_a1;
-    M2C_FIELD(arg0, s32 *, 0x34) = temp_v0;
-    if (temp_a1 < 0) {
-        var_v1 = temp_a1 + 0xF;
+    phase = M2C_FIELD(effect, s32 *, 0x34) + 1;
+    step = phase >> 2;
+    wrapStep = step;
+    M2C_FIELD(effect, s32 *, 0x34) = phase;
+    if (step < 0) {
+        wrapStep = step + 0xF;
     }
-    M2C_FIELD(arg0, s8 *, 0x73) = 0x60;
-    M2C_FIELD(arg0, s8 *, 0x72) = 0x60;
-    M2C_FIELD(arg0, s8 *, 0x71) = 0x60;
+    M2C_FIELD(effect, s8 *, 0x73) = 0x60;
+    M2C_FIELD(effect, s8 *, 0x72) = 0x60;
+    M2C_FIELD(effect, s8 *, 0x71) = 0x60;
     do
     {
-      shift_stage = var_v1 >> 4;
+      blockIndex = wrapStep >> 4;
     }
     while (0);
-    __repair_narrow_0 = (s16) (M2C_FIELD(arg0, u16 *, 0x3A) + (temp_a1 - (shift_stage * 0x10)));
-    M2C_FIELD(arg0, s16 *, 0x6A) = __repair_narrow_0;
+    __repair_narrow_0 = (s16) (M2C_FIELD(effect, u16 *, 0x3A) + (step - (blockIndex * 0x10)));
+    M2C_FIELD(effect, s16 *, 0x6A) = __repair_narrow_0;
 }

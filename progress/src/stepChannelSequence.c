@@ -116,7 +116,7 @@ s32 alSynSetVol();
 s32 alSynStopVoice();
 void restartChannelVoice();
 void initNoteReleaseTiming();
-void func_80066D00();
+void initChannelSweep();
 
 static __inline__ void setEnvelope(Channel *cp, Envelope *envelope)
 {
@@ -227,7 +227,7 @@ loop:
         if (!chan->envFlag)
             initNoteReleaseTiming(chan);
         if (chan->sweepFlag)
-            func_80066D00(chan);
+            initChannelSweep(chan);
         waveIdx = chan->wave;
         if (chan->song)
             waveIdx = chan->song->waveList[waveIdx];

@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK triggerAltBurst(void *);                      /* extern */
-s16 angleSin(s16);                        /* extern */
-s16 angleCos(s16);                             /* extern */
+s16 angleCos(s16);                        /* extern */
+s16 angleSin(s16);                             /* extern */
 M2C_UNK applyVelocity(void *, s32);                 /* extern */
 M2C_UNK wrapActorAngles(void *);                      /* extern */
 
 /* Sets the actor's x/z velocity from its heading and alternate speed, applies the motion, wraps its angles, and triggers an alt burst. */ void setVelocityFromAltSpeed(void *actor) {
     s32 moveSpeed;
 
-    moveSpeed = angleCos(M2C_FIELD(actor, s16 *, 0x1E)) * M2C_FIELD(actor, s32 *, 0x3C);
-    M2C_FIELD(actor, s32 *, 0x20) = (s32) (moveSpeed >> 0xB);
     moveSpeed = angleSin(M2C_FIELD(actor, s16 *, 0x1E)) * M2C_FIELD(actor, s32 *, 0x3C);
+    M2C_FIELD(actor, s32 *, 0x20) = (s32) (moveSpeed >> 0xB);
+    moveSpeed = angleCos(M2C_FIELD(actor, s16 *, 0x1E)) * M2C_FIELD(actor, s32 *, 0x3C);
     M2C_FIELD(actor, s32 *, 0x24) = (s32) ((s32) -moveSpeed >> 0xB);
     applyVelocity(actor, moveSpeed);
     wrapActorAngles(actor);

@@ -3,11 +3,11 @@
 /* adapted from similar verified C in func_8003C7A0 in BATTLEZONE (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #85899348512 in project #20; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void storeWord(s32 *arg0, s32 arg1) {
+/* Waits until the PI controller is idle (PI_STATUS_REG bits 0-1 clear), then stores a 32-bit word at dest. */ void storeWord(s32 *dest, s32 value) {
     if (*(volatile s32 *)0xA4600010 & 3) {
         do {
 
         } while (*(volatile s32 *)0xA4600010 & 3);
     }
-    *arg0 = arg1;
+    *dest = value;
 }

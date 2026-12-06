@@ -1,19 +1,19 @@
 /* identical to alHeapDBAlloc in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alHeapDBAlloc in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-u32 alHeapDBAlloc(s32 arg0, s32 arg1, s32 *arg2, s32 arg3, s32 arg4)
+/* Debug-aware heap allocator: bump-allocates count * elemSize bytes (rounded up to 16) from the heap's current position, returning 0 if they don't fit. The file and line arguments are unused in this build. */ u32 alHeapDBAlloc(s32 file, s32 line, s32 *heap, s32 count, s32 elemSize)
 {
-    u32 start;
-    u32 end;
-    u32 ret;
-    u32 size;
+    u32 block;
+    u32 blockEnd;
+    u32 result;
+    u32 bytes;
 
-    size = ((arg3 * arg4) + 0xF) & -0x10;
-    start = arg2[1];
-    end = start + size;
-    ret = 0;
-    if (arg2[0] + arg2[2] >= end) {
-        ret = start;
-        arg2[1] = end;
+    bytes = ((count * elemSize) + 0xF) & -0x10;
+    block = heap[1];
+    blockEnd = block + bytes;
+    result = 0;
+    if (heap[0] + heap[2] >= blockEnd) {
+        result = block;
+        heap[1] = blockEnd;
     }
-    return ret;
+    return result;
 }

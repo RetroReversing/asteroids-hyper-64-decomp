@@ -1,9 +1,9 @@
-void *memSet(void *dst, s32 c, u32 n) {
+/* Fills count bytes starting at dst with value (the low byte) and returns dst. */ void *memSet(void *dst, s32 value, u32 count) {
     u8 frame[8];
-    s8 *p = dst;
+    s8 *cursor = dst;
 
-    while (n-- != 0) {
-        *p++ = c;
+    while (count-- != 0) {
+        *cursor++ = value;
     }
     return dst;
 }

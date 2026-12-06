@@ -31,23 +31,23 @@ void dispatchShotEffectState(void *);
 void dispatchTimedEffectState(void *);
 void dispatchTrackerState(void *);
 void func_80016B20(void *);
-void func_800378D4(void *);
-void func_80038128(void *);
-void func_80038F14(void *);
-void func_80039078(void *);
-void func_8003C458(void *);
-void func_80046D14(void *);
-void func_80048504(void *);
-void func_80048520(void *);
+void dispatchEffectUpdate(void *);
+void dispatchEmitterEffect(void *);
+void dispatchFadeBounce(void *);
+void dispatchSpawnState(void *);
+void updateShotEntity(void *);
+void doNothingEntityUpdate(void *);
+void updateEntityVelocity(void *);
+void updateEntityVelocityAlt(void *);
 void func_8004853C(void *);
-void func_8004B78C(void *);
-void func_8004B9F0(void *);
-void func_8004C498(void *);
-void func_8004E2C0(void *);
-void func_8004E5F8(void *);
-void func_8004E768(void *);
-void func_8004E97C(void *);
-void func_8004EAC0(void *);
+void dispatchSoundEntityState(void *);
+void dispatchTimerFlashState(void *);
+void dispatchRotatingBeamState(void *);
+void dispatchPulseObjectState(void *);
+void doNothingEntityUpdateC(void *);
+void dispatchRumbleState(void *);
+void dispatchSoundPageState(void *);
+void dispatchSoundOverrideState(void *);
 void updateActorLifecycle(void *);
 void updateDriftingActorState(void *);
 void updateActorBehaviour(void *);
@@ -92,10 +92,10 @@ void updateAttachedPartPositions(void);
         if (entity->kind != 0 && (entity->kind >= 0x407 || entity->kind == 3 || sParticleState != 2)) {
             switch (entity->kind) {
         case 1030:
-            func_8004E5F8(entity);
+            doNothingEntityUpdateC(entity);
             break;
         case 2:
-            func_80048520(entity);
+            updateEntityVelocityAlt(entity);
             break;
         case 301:
             updateActorBehaviour(entity);
@@ -104,7 +104,7 @@ void updateAttachedPartPositions(void);
             applyActorMotionType(entity);
             break;
         case 100:
-            func_8003C458(entity);
+            updateShotEntity(entity);
             break;
         case 200:
             updateActorState(entity);
@@ -169,7 +169,7 @@ void updateAttachedPartPositions(void);
             dispatchChainState(entity);
             break;
         case 1023:
-            func_8004E2C0(entity);
+            dispatchPulseObjectState(entity);
             break;
         case 103:
             dispatchChildEntityState(entity);
@@ -204,7 +204,7 @@ void updateAttachedPartPositions(void);
             updateActorEntity(entity);
             break;
         case 1022:
-            func_80039078(entity);
+            dispatchSpawnState(entity);
             break;
         case 1009:
             dispatchEmitterState(entity);
@@ -217,22 +217,22 @@ void updateAttachedPartPositions(void);
             dispatchEntityEffect(entity);
             break;
         case 1007:
-            func_800378D4(entity);
+            dispatchEffectUpdate(entity);
             break;
         case 1005:
             updateSoundEntityPlayback(entity);
             break;
         case 1006:
-            func_8004B78C(entity);
+            dispatchSoundEntityState(entity);
             break;
         case 1001:
             updateSpawner(entity);
             break;
         case 1002:
-            func_80038F14(entity);
+            dispatchFadeBounce(entity);
             break;
         case 1008:
-            func_80038128(entity);
+            dispatchEmitterEffect(entity);
             break;
         case 409:
             updateEdgeEntityState(entity);
@@ -253,10 +253,10 @@ void updateAttachedPartPositions(void);
             updateDebrisPiece(entity);
             break;
         case 1014:
-            func_8004B9F0(entity);
+            dispatchTimerFlashState(entity);
             break;
         case 1016:
-            func_8004C498(entity);
+            dispatchRotatingBeamState(entity);
             break;
         case 1021:
             dispatchFragmentState(entity);
@@ -267,7 +267,7 @@ void updateAttachedPartPositions(void);
             updateEnemyByState(entity);
             break;
         case 1031:
-            func_80046D14(entity);
+            doNothingEntityUpdate(entity);
             break;
         case 304:
         case 312:
@@ -309,7 +309,7 @@ void updateAttachedPartPositions(void);
             updateActorLifecycle(entity);
             break;
         case 1042:
-            func_8004E768(entity);
+            dispatchRumbleState(entity);
             break;
         case 1:
         case 1037:
@@ -318,7 +318,7 @@ void updateAttachedPartPositions(void);
         case 1040:
         case 1041:
         case 1043:
-            func_80048504(entity);
+            updateEntityVelocity(entity);
             break;
         case 414:
             dispatchEntityState(entity);
@@ -330,10 +330,10 @@ void updateAttachedPartPositions(void);
             break;
         case 1046:
         case 1047:
-            func_8004E97C(entity);
+            dispatchSoundPageState(entity);
             break;
         case 1048:
-            func_8004EAC0(entity);
+            dispatchSoundOverrideState(entity);
             break;
         case 418:
             func_80016B20(entity);

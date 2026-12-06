@@ -14,12 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK stopSoundEffect(M2C_UNK);                     /* extern */
 M2C_UNK releaseEntity(void *);                      /* extern */
-M2C_UNK func_80052C20(M2C_UNK);                     /* extern */
+M2C_UNK doNothingCallbackAZ(M2C_UNK);                     /* extern */
 
-void despawnEntity(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x3C) == 0) {
+/* Stops the entity's looping sound if it has no owner, notifies doNothingCallbackAZ, then frees the entity. */
+void despawnEntity(void *entity) {
+    if (M2C_FIELD(entity, s32 *, 0x3C) == 0) {
         stopSoundEffect(0x2C);
     }
-    func_80052C20(3);
-    releaseEntity(arg0);
+    doNothingCallbackAZ(3);
+    releaseEntity(entity);
 }

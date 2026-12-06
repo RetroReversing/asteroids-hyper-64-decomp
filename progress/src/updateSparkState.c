@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8003BDE4();                            /* extern */
-M2C_UNK func_8003BDFC();                            /* extern */
+M2C_UNK updateFallingSpark();                            /* extern */
 M2C_UNK updateProximityTrigger();                            /* extern */
 M2C_UNK updateFadingSpark();                            /* extern */
 
@@ -30,7 +30,7 @@ void updateSparkState(void *arg0) {
         updateProximityTrigger();
         return;
     case 1:
-        func_8003BDFC();
+        updateFallingSpark();
         return;
     case 3:
         updateFadingSpark();

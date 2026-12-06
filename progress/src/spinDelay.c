@@ -1,6 +1,6 @@
-extern volatile s32 D_80083AC0;
+extern volatile s32 spinCounter;
 
-void spinDelay(s32 arg0) {
-    for (D_80083AC0 = 0; D_80083AC0 < arg0; D_80083AC0++) {
+/* Burns CPU time by counting spinCounter up to count, so it can be used as a short busy-wait. */ void spinDelay(s32 count) {
+    for (spinCounter = 0; spinCounter < count; spinCounter++) {
     }
 }

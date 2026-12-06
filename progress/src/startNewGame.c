@@ -13,15 +13,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK resetObjectPools();                            /* extern */
-M2C_UNK func_80013168();                            /* extern */
-M2C_UNK func_80017238();                            /* extern */
+M2C_UNK unloadSlotAssets();                            /* extern */
+M2C_UNK stopAllSoundIds();                            /* extern */
 M2C_UNK setSoundPage(M2C_UNK);                     /* extern */
-M2C_UNK func_8002E7FC(s32);                         /* extern */
+M2C_UNK recordHighScoreEntry(s32);                         /* extern */
 extern s32 D_8006DF14;
 extern s32 D_8006DF28;
 extern s32 D_8006DF34;
 extern s32 D_8006DF38;
-extern s32 D_8007281C;
+extern s32 sSlotActionDone;
 extern s32 D_80072820;
 extern s32 D_800728A4;
 extern s32 D_80075D50;
@@ -44,7 +44,7 @@ extern s32 playerScores;
         D_8006DF38 = 0;
     }
     D_8006DF14 = 1;
-    D_8007281C = 0;
+    sSlotActionDone = 0;
     D_80072820 = 0;
     D_8006DF28 = 1;
     setSoundPage(1);
@@ -52,9 +52,9 @@ extern s32 playerScores;
     D_80075D60 = 1;
     resetObjectPools();
     if (hadScores != 0) {
-        func_8002E7FC(playerScores);
+        recordHighScoreEntry(playerScores);
     }
-    func_80017238();
-    func_80013168();
+    stopAllSoundIds();
+    unloadSlotAssets();
     D_800728A4 = 0;
 }

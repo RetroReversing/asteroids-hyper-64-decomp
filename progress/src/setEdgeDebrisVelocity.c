@@ -1,6 +1,6 @@
 s32 nextRandom(void);
-s16 angleSin(s16);
 s16 angleCos(s16);
+s16 angleSin(s16);
 s16 vectorToAngle(s32, s32);
 
 /* Sets a debris object's speed and velocity: random speed from its edge area, direction from its position with a random spread. */ void setEdgeDebrisVelocity(u8 *debris) {
@@ -16,6 +16,6 @@ s16 vectorToAngle(s32, s32);
         s32 angleSpread = (nextRandom() >> 3) / 24 - 0x455;
         angle = aimAngle - angleSpread;
     }
-    *(s32 *)(debris + 0x20) = -((angleCos(angle) * speed) >> 8);
-    *(s32 *)(debris + 0x24) = (angleSin(angle) * speed) >> 8;
+    *(s32 *)(debris + 0x20) = -((angleSin(angle) * speed) >> 8);
+    *(s32 *)(debris + 0x24) = (angleCos(angle) * speed) >> 8;
 }

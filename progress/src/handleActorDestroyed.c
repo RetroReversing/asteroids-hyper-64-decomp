@@ -9,13 +9,13 @@ typedef struct Ent {
 extern u8 sEnemyCounts[];
 s32 absS32(s32);
 void * allocEntity(void);
-s16 angleCos(s16);
 s16 angleSin(s16);
+s16 angleCos(s16);
 void applyVelocity(void *);
 s32 getDifficultyLevel();
 void setRandomEntityVelocity();
 void releaseEntity();
-void func_80052C20();
+void doNothingCallbackAZ();
 s32 nextRandom();
 s32 playSoundEffect(s16);
 s32 placeOnRandomOpenEdge();
@@ -147,8 +147,8 @@ extern s32 sSoundPage;
                 }
                 piece->size = actor->size + 1;
                 baseSpeed = 0x266;
-                piece->velX = (angleSin(launchAngle) * (piece->size * 0x199 + baseSpeed + (spread >> 6))) >> 8;
-                piece->velY = (angleCos(launchAngle) * (piece->size * 0x199 + baseSpeed + (spread >> 6))) >> 8;
+                piece->velX = (angleCos(launchAngle) * (piece->size * 0x199 + baseSpeed + (spread >> 6))) >> 8;
+                piece->velY = (angleSin(launchAngle) * (piece->size * 0x199 + baseSpeed + (spread >> 6))) >> 8;
                 piece->unk6A = actor->unk6A + 1;
                 piece->x = actor->x;
                 piece->y = actor->y;
@@ -179,7 +179,7 @@ extern s32 sSoundPage;
             playSoundEffect(6);
         }
         sEnemyCounts[actor->size]--;
-        func_80052C20(3);
+        doNothingCallbackAZ(3);
         releaseEntity(actor);
         return;
     }
@@ -193,7 +193,7 @@ extern s32 sSoundPage;
         }
         if (offscreen != 0) {
             sEnemyCounts[1]--;
-            func_80052C20(3);
+            doNothingCallbackAZ(3);
             releaseEntity(actor);
             return;
         }

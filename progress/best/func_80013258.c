@@ -1,6 +1,4 @@
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-s32 getDifficultyLevel(void); /* matched callee */
-u8 func_80027DE8(void); /* matched callee */
 extern s32 D_8006DFA0;
 extern s32 D_8006DFA4;
 extern s8 D_8006DFA8;
@@ -9,13 +7,13 @@ extern s8 D_8006DFAA;
 extern s32 D_8006DFB0;
 extern s32 D_8006DFB8;
 extern s32 D_8006DFBC;
-extern s32 sScrollActive;
 extern s32 D_80072890;
 extern s32 D_80072898;
 extern s32 D_800728AC;
 extern s32 D_800728B8;
 extern s32 D_800728C0;
 extern s32 D_80078DA0;
+extern s32 sScrollActive;
 
 s32 func_80013258(void) {
     s32 temp_v1;

@@ -18,9 +18,9 @@ typedef struct {
     s32 diagnostic;
 } musConfig;
 
-void func_8001212C(void);
+void loadSoundBanks(void);
 void loadAudioBanks(void);
-void func_80012C58(void);
+void resetSlotLoadAddrs(void);
 void initAudioDriver(void *);
 extern u32 D_8006DE94;
 extern u32 sAudioHeapStart;
@@ -49,7 +49,7 @@ extern s32 sAudioSched;
     config.syn_num_dma_bufs = 0x18;
     config.syn_dma_buf_size = 0x700;
     initAudioDriver(&config);
-    func_8001212C();
+    loadSoundBanks();
     loadAudioBanks();
-    func_80012C58();
+    resetSlotLoadAddrs();
 }

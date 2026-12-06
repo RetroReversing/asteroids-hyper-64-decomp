@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 angleSin(s16);                             /* extern */
 s32 angleCos(s16);                             /* extern */
+s32 angleSin(s16);                             /* extern */
 s32 vectorToAngle(s32, s32);                        /* extern */
 
 /* Steers an actor toward a point held at a fixed offset from its follow target, clearing the target if it has expired. */ void steerToFollowTarget(void *actor) {
@@ -30,8 +30,8 @@ s32 vectorToAngle(s32, s32);                        /* extern */
         M2C_FIELD(actor, void **, 0x58) = NULL;
         return;
     }
-    aimX = M2C_FIELD(target, u16 *, 0) + angleSin((s16) (M2C_FIELD(target, u16 *, 0x1E) + 0x400));
-    heading = vectorToAngle(M2C_FIELD(actor, s16 *, 0) - aimX, M2C_FIELD(actor, s16 *, 2) - (s16) (M2C_FIELD(target, u16 *, 2) + angleCos((s16) (M2C_FIELD(target, u16 *, 0x1E) + 0x400)))) + 0x400;
-    M2C_FIELD(actor, s32 *, 0x20) = (s32) -((s32) (angleCos(heading) << 0x10) >> 0xE);
-    M2C_FIELD(actor, s32 *, 0x24) = (s32) ((s32) (angleSin(heading) << 0x10) >> 0xE);
+    aimX = M2C_FIELD(target, u16 *, 0) + angleCos((s16) (M2C_FIELD(target, u16 *, 0x1E) + 0x400));
+    heading = vectorToAngle(M2C_FIELD(actor, s16 *, 0) - aimX, M2C_FIELD(actor, s16 *, 2) - (s16) (M2C_FIELD(target, u16 *, 2) + angleSin((s16) (M2C_FIELD(target, u16 *, 0x1E) + 0x400)))) + 0x400;
+    M2C_FIELD(actor, s32 *, 0x20) = (s32) -((s32) (angleSin(heading) << 0x10) >> 0xE);
+    M2C_FIELD(actor, s32 *, 0x24) = (s32) ((s32) (angleCos(heading) << 0x10) >> 0xE);
 }

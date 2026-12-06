@@ -16,23 +16,23 @@ extern f32 m2c_fbits;
 #endif
 
 void resetPoolUsage(void); /* matched callee */
-void func_8001A3F8(void); /* matched callee */
-void func_8001D990(void); /* matched callee */
-M2C_UNK func_8000FCB4();                            /* extern */
+void latchAssetLoadAddr(void); /* matched callee */
+void resetFrameRenderCounters(void); /* matched callee */
+M2C_UNK reserveScratchStack();                            /* extern */
 M2C_UNK resetParticleBuffers();                            /* extern */
-M2C_UNK func_80025454();                            /* extern */
-extern s32 D_8006DF60;
+M2C_UNK drawFrontEndScreen();                            /* extern */
+extern s32 sSlotLocked;
 extern s32 D_8006DFC4;
 
 /* Runs the end-of-frame cleanup: resets particle buffers when flagged, runs the per-frame draw and update hooks, and resets the pool usage. */ void endFrameCleanup(void) {
-    if (D_8006DF60 != 0) {
+    if (sSlotLocked != 0) {
         resetParticleBuffers();
     }
-    func_8001D990();
-    func_80025454();
+    resetFrameRenderCounters();
+    drawFrontEndScreen();
     if (D_8006DFC4 == 1) {
-        func_8000FCB4();
-        func_8001A3F8();
+        reserveScratchStack();
+        latchAssetLoadAddr();
         D_8006DFC4 = 0;
     }
     resetPoolUsage();

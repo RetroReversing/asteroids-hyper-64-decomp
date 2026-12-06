@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern s32 sSoundPageValue;
 
-s32 getSoundPageValue(void) {
+/* Returns the current sound page value (sSoundPageValue). */ s32 getSoundPageValue(void) {
     return sSoundPageValue;
 }

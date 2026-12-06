@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,15 +11,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 readAssetCount(void *arg0) {
-    u32 temp_v1;
-    u32 temp_a0;
-    u32 temp_v0;
+/* Reads the 32-bit word at offset 4 of an asset header and reverses its byte order, returning the value as a count. */
+s32 readAssetCount(void *header) {
+    u32 word;
+    u32 hiBytes;
+    u32 midBytes;
 
-    temp_v1 = M2C_FIELD(arg0, u32 *, 4);
-    temp_a0 = (((temp_v1 & 0xFF) << 8) + ((temp_v1 & 0xFF00) >> 8)) << 0x10;
-    temp_v1 >>= 0x10;
-    temp_v0 = (temp_v1 & 0xFF) << 8;
-    temp_v1 >>= 8;
-    return temp_a0 + (temp_v0 + temp_v1);
+    word = M2C_FIELD(header, u32 *, 4);
+    hiBytes = (((word & 0xFF) << 8) + ((word & 0xFF00) >> 8)) << 0x10;
+    word >>= 0x10;
+    midBytes = (word & 0xFF) << 8;
+    word >>= 8;
+    return hiBytes + (midBytes + word);
 }

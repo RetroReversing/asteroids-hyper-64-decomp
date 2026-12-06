@@ -1,7 +1,7 @@
 u16 lookupActorValue(void *);
 s32 nextRandom(void);
-s16 angleSin(s16);
 s16 angleCos(s16);
+s16 angleSin(s16);
 s16 vectorToAngle(s16, s16);
 
 /* Gives a new debris piece its lifetime, a random velocity aimed near the parent's facing, and its scale. */ void initDebrisMotion(u8 *debris) {
@@ -17,8 +17,8 @@ s16 vectorToAngle(s16, s16);
         u16 power = nextRandom();
         s16 direction = nextRandom() >> 3;
 
-        *(s32 *)(debris + 0x20) = (angleSin(direction) * ((power >> 6) + 0x733)) >> 10;
-        *(s32 *)(debris + 0x24) = (angleCos(direction) * ((power >> 6) + 0x733)) >> 10;
+        *(s32 *)(debris + 0x20) = (angleCos(direction) * ((power >> 6) + 0x733)) >> 10;
+        *(s32 *)(debris + 0x24) = (angleSin(direction) * ((power >> 6) + 0x733)) >> 10;
     }
     {
         s32 *area = *(s32 **)(debris + 0x5C);
@@ -30,7 +30,7 @@ s16 vectorToAngle(s16, s16);
         s32 spread = (nextRandom() >> 3) / 24 - 0x455;
         angle = facing - spread;
     }
-    *(s32 *)(debris + 0x20) = -((angleCos(angle) * speed) >> 10);
-    *(s32 *)(debris + 0x24) = (angleSin(angle) * speed) >> 10;
+    *(s32 *)(debris + 0x20) = -((angleSin(angle) * speed) >> 10);
+    *(s32 *)(debris + 0x24) = (angleCos(angle) * speed) >> 10;
     *(s16 *)(debris + 0xC) = *(s16 *)(debris + 0xE) = *(s16 *)(debris + 0x10) = 0xB33;
 }

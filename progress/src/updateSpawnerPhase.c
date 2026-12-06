@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK updateRespawnCooldown();                            /* extern */
 M2C_UNK updateTimedHomingActor();                            /* extern */
 M2C_UNK updateSpawnerDive();                            /* extern */
-M2C_UNK func_80043004();                            /* extern */
+M2C_UNK updateSpawnerSeekPhase();                            /* extern */
 M2C_UNK updateTimedDespawn();                            /* extern */
 M2C_UNK replaceEntityOnRelease();                            /* extern */
 
@@ -40,7 +40,7 @@ M2C_UNK replaceEntityOnRelease();                            /* extern */
         updateTimedHomingActor();
         return;
     case 0x2:
-        func_80043004();
+        updateSpawnerSeekPhase();
         return;
     }
 }

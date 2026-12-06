@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u32 D_800FAD90;
+extern u32 sRngSeed;
 
-s32 nextRandom(void) {
-    u32 temp_v0;
+/* Advances the RNG seed with a linear congruential step and returns a 15-bit random value. */ s32 nextRandom(void) {
+    u32 seed;
 
-    temp_v0 = (D_800FAD90 * 0x4E6D) + 0x3039;
-    D_800FAD90 = temp_v0;
-    return (temp_v0 >> 0x10) & 0x7FFF;
+    seed = (sRngSeed * 0x4E6D) + 0x3039;
+    sRngSeed = seed;
+    return (seed >> 0x10) & 0x7FFF;
 }

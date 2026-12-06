@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *findNearestEntity();
-s32 angleSin();
 s32 angleCos();
+s32 angleSin();
 s32 func_80048204();
 s32 vectorToAngle();
 
@@ -37,7 +37,7 @@ s32 vectorToAngle();
         return;
     }
     angle = vectorToAngle(M2C_FIELD(entity, s16 *, 0) - M2C_FIELD(target, s16 *, 0), M2C_FIELD(entity, s16 *, 2) - M2C_FIELD(target, s16 *, 2)) + 0x400;
-    M2C_FIELD(entity, s32 *, 0x20) -= ((s32) (angleCos(angle) << 0x10) >> 0x11);
-    M2C_FIELD(entity, s32 *, 0x24) += ((s32) (angleSin(angle) << 0x10) >> 0x11);
+    M2C_FIELD(entity, s32 *, 0x20) -= ((s32) (angleSin(angle) << 0x10) >> 0x11);
+    M2C_FIELD(entity, s32 *, 0x24) += ((s32) (angleCos(angle) << 0x10) >> 0x11);
     func_80048204(entity, 0x10000);
 }

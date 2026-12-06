@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 s32 playSoundEffect();
 s32 updateOrbitingActor();
 s32 updateHitState();
-s32 angleSin();
 s32 angleCos();
+s32 angleSin();
 s16 vectorToAngle();
 s32 applyVelocity();
 void *allocEntity();
@@ -48,8 +48,8 @@ typedef struct { unsigned char pad[52]; int value; } __repair_field_34;
             (*(u16 *)((s8 *)spawned + 0)) = (u16) (*(u16 *)((s8 *)launcher + 0));
             (*(u16 *)((s8 *)spawned + 2)) = (u16) (*(u16 *)((s8 *)launcher + 2));
             (*(s32 *)((s8 *)spawned + 0x1C)) = (s32) (*(s32 *)((s8 *)launcher + 0x1C));
-            (*(s32 *)((s8 *)spawned + 0x20)) = (s32) ((s32) (angleSin((s16) ((*(u16 *)((s8 *)spawned + 0x1E)) - 0x400)) << 0x10) >> 0xC);
-            (*(s32 *)((s8 *)spawned + 0x24)) = (s32) ((s32) (angleCos((s16) ((*(u16 *)((s8 *)spawned + 0x1E)) - 0x400)) << 0x10) >> 0xC);
+            (*(s32 *)((s8 *)spawned + 0x20)) = (s32) ((s32) (angleCos((s16) ((*(u16 *)((s8 *)spawned + 0x1E)) - 0x400)) << 0x10) >> 0xC);
+            (*(s32 *)((s8 *)spawned + 0x24)) = (s32) ((s32) (angleSin((s16) ((*(u16 *)((s8 *)spawned + 0x1E)) - 0x400)) << 0x10) >> 0xC);
         }
     }
     }

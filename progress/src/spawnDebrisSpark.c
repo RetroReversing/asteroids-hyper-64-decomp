@@ -1,5 +1,5 @@
-s16 angleSin();
 s16 angleCos();
+s16 angleSin();
 s16 vectorToAngle();
 void *allocEntity();
 s32 nextRandom();
@@ -56,8 +56,8 @@ typedef struct {
         spark->vx = -source->vx;
         dist = (u32)(((u32)(speed * size) >> 12) * scale) >> 12;
         spark->vy = -source->vy;
-        spark->x += (s32)(angleCos(angle) * dist) >> 13;
-spark->y -= (s32)(angleSin(angle) * dist) >> 13;
+        spark->x += (s32)(angleSin(angle) * dist) >> 13;
+spark->y -= (s32)(angleCos(angle) * dist) >> 13;
 color = (randomBits >> 6) + 0x30;
         spark->r = spark->g = spark->b = color;
         spark->timer = 0x25A;

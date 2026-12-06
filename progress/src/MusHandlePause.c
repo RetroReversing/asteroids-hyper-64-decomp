@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK enqueueAudioEvent(s8 *);                        /* extern */
 
-void MusHandlePause(s32 arg0) {
+/* Queues a type-0 audio event carrying the paused argument for the audio queue to handle. */ /* Queues a type-0 audio event carrying the pause state (nonzero pauses the music handle). */ void MusHandlePause(s32 paused) {
     struct {
         s8 f10;
         s32 f14;
     } __repair_frame;
 
     __repair_frame.f10 = 0;
-    __repair_frame.f14 = arg0;
+    __repair_frame.f14 = paused;
     enqueueAudioEvent(&__repair_frame);
 }

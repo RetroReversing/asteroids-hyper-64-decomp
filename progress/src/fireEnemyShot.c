@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 playSoundEffect(s32);
-s32 angleSin(s16);
 s32 angleCos(s16);
+s32 angleSin(s16);
 void *allocEntity();
 extern s32 D_80075E20;
 extern M2C_UNK sEnemyCounts;
@@ -28,8 +28,8 @@ extern M2C_UNK sEnemyCounts;
         M2C_FIELD(shot, u16 *, 0) = (u16) M2C_FIELD(shooter, u16 *, 0);
         M2C_FIELD(shot, u16 *, 2) = (u16) M2C_FIELD(shooter, u16 *, 2);
         M2C_FIELD(shot, s32 *, 0x1C) = (s32) M2C_FIELD(shooter, s32 *, 0x1C);
-        M2C_FIELD(shot, s32 *, 0x20) = (s32) ((s32) (angleSin((s16) (M2C_FIELD(shot, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xC);
-        M2C_FIELD(shot, s32 *, 0x24) = (s32) ((s32) (angleCos((s16) (M2C_FIELD(shot, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xC);
+        M2C_FIELD(shot, s32 *, 0x20) = (s32) ((s32) (angleCos((s16) (M2C_FIELD(shot, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xC);
+        M2C_FIELD(shot, s32 *, 0x24) = (s32) ((s32) (angleSin((s16) (M2C_FIELD(shot, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xC);
         M2C_FIELD(shot, u8 *, 0x73) = 0xFF;
         M2C_FIELD(shot, u8 *, 0x72) = 0xFF;
         M2C_FIELD(shot, u8 *, 0x71) = 0xFF;

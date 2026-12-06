@@ -14,8 +14,8 @@ typedef struct {
 } Obj;
 
 extern GfxCmd *gDisplayListPtr;
-extern s32 D_8006DF60;
-extern s32 D_8006DE58;
+extern s32 sSlotLocked;
+extern s32 sFrameBufferIndex;
 extern u32 sSpritesThisFrame;
 extern u32 sParticleVtxCount;
 extern Vtx *sParticleVtx;
@@ -26,7 +26,7 @@ extern Vtx *sAssetHeap;
 extern Vtx *D_80083AB4;
 extern u8 sModelHandles[];
 
-void func_8001A620(Obj *, u8 *, s32, s32, s32);
+void drawActorModel(Obj *, u8 *, s32, s32, s32);
 void *memSet(void *, s32, u32);
 void guPosition(Mtx *, f32, f32, f32, f32, f32, f32, f32);
 GfxCmd *appendTextureLoadCommands(GfxCmd *, u32, s32 *);
@@ -41,17 +41,17 @@ GfxCmd *appendTextureLoadCommands(GfxCmd *, u32, s32 *);
 
     if (obj->type == 100) {
         obj->frame = 0;
-        func_8001A620(obj, sModelHandles, 0, 0, 0);
+        drawActorModel(obj, sModelHandles, 0, 0, 0);
         return;
     }
-    if (D_8006DF60 != 0) {
+    if (sSlotLocked != 0) {
         if (obj->type == 0x25A && obj->state == 1) {
-            func_8001A620(obj, sModelHandles, 0, 0, 0);
+            drawActorModel(obj, sModelHandles, 0, 0, 0);
         }
     } else if (sSpritesThisFrame < 8) {
         sSpritesThisFrame++;
         if (sSceneMatrixIndex < 0x80) {
-            if (D_8006DE58 == 0) {
+            if (sFrameBufferIndex == 0) {
                 sParticleVtx = sAssetHeap;
             } else {
                 sParticleVtx = D_80083AB4;

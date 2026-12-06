@@ -13,14 +13,14 @@ typedef struct {
 extern s32 gAudioVoiceCount;
 extern Ent *gAudioVoices;
 
-/* Returns the value of the voice channel with the given id, taken from its primary source or its fallback when the primary is NULL; returns 0 if no channel matches. */ /* Returns the value of the voice channel with the given id (primary source, or fallback if primary is NULL), or 0 if none matches. */ s32 findVoiceChannelValue(s32 id) {
-    s32 i;
+/* Returns the value of the voice channel with the given id, taken from its primary source or its fallback when the primary is NULL; returns 0 if no channel matches. */ /* Returns the value of the voice channel with the given id, taken from its primary source or its fallback when the primary is NULL; returns 0 if no channel matches. */ /* Returns the value of the voice channel with the given id (primary source, or fallback if primary is NULL), or 0 if none matches. */ s32 findVoiceChannelValue(s32 id) {
+    s32 index;
     Ent *channel;
     Inner *q;
 
     if (id != 0) {
         channel = gAudioVoices;
-        for (i = 0; i < gAudioVoiceCount; i++, channel++) {
+        for (index = 0; index < gAudioVoiceCount; index++, channel++) {
             if (channel->id == id) {
                 if (channel->a == NULL) {
                     return channel->b->val;

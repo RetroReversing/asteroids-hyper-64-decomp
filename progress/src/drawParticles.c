@@ -10,13 +10,13 @@ typedef struct {
 } Particle;
 
 extern GfxCmd *gDisplayListPtr;
-extern s32 D_8006DF60;
-extern s32 D_8006DE58;
+extern s32 sSlotLocked;
+extern s32 sFrameBufferIndex;
 extern u32 sParticleVtxCount;
 extern Vtx *sParticleVtx;
 extern s32 sRenderStateMask;
 extern u32 sSceneMatrixIndex;
-extern s32 D_80072800;
+extern s32 sEntryHold;
 extern Particle sParticlePool[];
 extern Vtx *sAssetHeap;
 extern Vtx *D_80083AB4;
@@ -32,10 +32,10 @@ void drawParticles(void) {
     Vtx *vtx;
     u8 red, green, blue, alpha;
 
-    if (D_8006DF60 == 0 && sParticleVtxCount < 0x176C && D_80072800 == 0) {
+    if (sSlotLocked == 0 && sParticleVtxCount < 0x176C && sEntryHold == 0) {
         particle = sParticlePool;
         if (sSceneMatrixIndex < 0x80) {
-            if (D_8006DE58 == 0) {
+            if (sFrameBufferIndex == 0) {
                 sParticleVtx = sAssetHeap;
             } else {
                 sParticleVtx = D_80083AB4;

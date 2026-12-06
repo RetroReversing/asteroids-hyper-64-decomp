@@ -19,10 +19,10 @@ typedef struct OSMesgQueue_s {
     OSMesg *msg;
 } OSMesgQueue;
 
-extern OSThread *sRunningThread;
+extern OSThread *__osRunningThread;
 extern u32 osDisableInt(void);
 extern void osRestoreInt(u32);
-extern void func_800643BC(OSThread **);
+extern void __osEnqueueAndYield(OSThread **);
 extern OSThread *__osPopThread(OSThread **);
 extern void osStartThread(OSThread *);
 
@@ -37,8 +37,8 @@ s32 osRecvMesg(OSMesgQueue *queue, OSMesg *outMsg, s32 blockIfEmpty) {
             osRestoreInt(savedInt);
             return -1;
         } else {
-            sRunningThread->state = (1 << 3);
-            func_800643BC(&queue->mtqueue);
+            __osRunningThread->state = (1 << 3);
+            __osEnqueueAndYield(&queue->mtqueue);
         }
     }
 

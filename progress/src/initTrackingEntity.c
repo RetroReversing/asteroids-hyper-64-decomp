@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 playSoundEffect();
 s32 findNearestEntity();
-extern s32 D_80075FA4;
+extern s32 sTrackingShotCount;
 
 /* Sets up an entity to track its nearest matching entity: stores the target, sets its state and size, plays the spawn sound and bumps a counter. */ void initTrackingEntity(void *entity) {
     M2C_FIELD(entity, s32 *, 0x54) = findNearestEntity(entity, 0xC9, 0x1F3, 0x8000);
@@ -25,5 +25,5 @@ extern s32 D_80075FA4;
     M2C_FIELD(entity, s16 *, 0xE) = 0xC00;
     M2C_FIELD(entity, s16 *, 0xC) = 0xC00;
     playSoundEffect(0x38);
-    D_80075FA4 += 1;
+    sTrackingShotCount += 1;
 }

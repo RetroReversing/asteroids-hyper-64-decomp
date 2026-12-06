@@ -37,8 +37,8 @@ typedef struct Obj {
 } Obj;
 
 s32 playSoundEffect(s16);
-s16 angleSin(s16);
 s16 angleCos(s16);
+s16 angleSin(s16);
 void * allocEntity(void);
 extern u32 sShotsFired;
 extern s32 sShotPattern;
@@ -71,8 +71,8 @@ extern s32 sSoundPage;
             shot->angle += 0xB5C;
             shot->f86 = 0x33;
         }
-        shot->velX = angleSin(shot->angle - 0x400) << 2;
-        shot->velY = angleCos(shot->angle - 0x400) << 2;
+        shot->velX = angleCos(shot->angle - 0x400) << 2;
+        shot->velY = angleSin(shot->angle - 0x400) << 2;
         shot->f40 = 1;
         shot->f44 = 0;
         shot->x += (s16) (shot->velX >> 8) * 0x50;
@@ -103,8 +103,8 @@ extern s32 sSoundPage;
                 } else if (sShotPattern == 2) {
                     trail->angle += 0xB99;
                 }
-                trail->velX = angleSin(trail->angle - 0x400) << 2;
-                trail->velY = angleCos(trail->angle - 0x400) << 2;
+                trail->velX = angleCos(trail->angle - 0x400) << 2;
+                trail->velY = angleSin(trail->angle - 0x400) << 2;
                 trail->x += (s16) (trail->velX >> 8) * 0x50;
                 trail->y += (s16) (trail->velY >> 8) * 0x50;
                 trail->z += (s16) (trail->velZ >> 8) * 0x50;

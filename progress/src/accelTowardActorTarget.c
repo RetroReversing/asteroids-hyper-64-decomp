@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 angleSin(s16);                             /* extern */
 s16 angleCos(s16);                             /* extern */
+s16 angleSin(s16);                             /* extern */
 M2C_UNK func_80048204(void *, M2C_UNK);             /* extern */
 s32 vectorToAngle(s32, s32, s16);                   /* extern */
 extern M2C_UNK sSpriteScreenPos;
@@ -26,8 +26,8 @@ extern void *gActorTarget;
     if (M2C_FIELD(gActorTarget, u16 *, 0x6A) != 0xFFFF) {
         objX = M2C_FIELD(obj, s16 *, 0);
         angle = vectorToAngle(objX - M2C_FIELD(&sSpriteScreenPos, s16 *, 0), M2C_FIELD(obj, s16 *, 2) - M2C_FIELD(&sSpriteScreenPos, s16 *, 2), objX) + 0x400;
-        M2C_FIELD(obj, s32 *, 0x20) = (s32) (M2C_FIELD(obj, s32 *, 0x20) - angleCos(angle));
-        M2C_FIELD(obj, s32 *, 0x24) = (s32) (M2C_FIELD(obj, s32 *, 0x24) + angleSin(angle));
+        M2C_FIELD(obj, s32 *, 0x20) = (s32) (M2C_FIELD(obj, s32 *, 0x20) - angleSin(angle));
+        M2C_FIELD(obj, s32 *, 0x24) = (s32) (M2C_FIELD(obj, s32 *, 0x24) + angleCos(angle));
         func_80048204(obj, 0x10000);
     }
 }

@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s16 lookupActorValue();                                /* extern */
-s16 angleSin(s32);                             /* extern */
-s16 angleCos(s32);                        /* extern */
+s16 angleCos(s32);                             /* extern */
+s16 angleSin(s32);                        /* extern */
 s32 nextRandom();                                /* extern */
 
 /* Initializes an entity at scale 0x800 and, when its field at 0x5C is zero, gives it a random drift velocity. */ void initRandomDriftEntity(void *entity) {
@@ -32,9 +32,9 @@ s32 nextRandom();                                /* extern */
     if (M2C_FIELD(entity, s32 *, 0x5C) == 0) {
         randBits = nextRandom();
         angle = (s32) (nextRandom() << 0xD) >> 0x10;
-        speedX = angleSin(angle) * (speed = ((u32) (randBits & 0xFFFF) >> 6) + 0x733);
+        speedX = angleCos(angle) * (speed = ((u32) (randBits & 0xFFFF) >> 6) + 0x733);
         M2C_FIELD(entity, s32 *, 0x20) = (s32) (speedX >> 0xA);
-        M2C_FIELD(entity, s32 *, 0x24) = (s32) ((s32) (angleCos(angle) * speed) >> 0xA);
+        M2C_FIELD(entity, s32 *, 0x24) = (s32) ((s32) (angleSin(angle) * speed) >> 0xA);
     }
     M2C_FIELD(entity, s32 *, 0x34) = 0;
     M2C_FIELD(entity, s32 *, 0x38) = 1;

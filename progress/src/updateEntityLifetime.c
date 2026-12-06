@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK releaseEntity();                            /* extern */
 
-void updateEntityLifetime(void *arg0) {
-    s16 temp_v1;
-    s32 temp_v0;
+/* Advances the entity's frame counter, updates its scaled time from a rate field, and releases the entity once that time passes its limit. */ void updateEntityLifetime(void *arg0) {
+    s16 scaledTime;
+    s32 frameCount;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x34) + 1;
-    M2C_FIELD(arg0, s32 *, 0x34) = temp_v0;
-    temp_v1 = M2C_FIELD(arg0, u16 *, 0x3A) + (temp_v0 >> 1);
-    M2C_FIELD(arg0, s16 *, 0x6A) = temp_v1;
-    if ((M2C_FIELD(arg0, s32 *, 0x38) + 0x21) < (temp_v1 & 0xFFFF)) {
+    frameCount = M2C_FIELD(arg0, s32 *, 0x34) + 1;
+    M2C_FIELD(arg0, s32 *, 0x34) = frameCount;
+    scaledTime = M2C_FIELD(arg0, u16 *, 0x3A) + (frameCount >> 1);
+    M2C_FIELD(arg0, s16 *, 0x6A) = scaledTime;
+    if ((M2C_FIELD(arg0, s32 *, 0x38) + 0x21) < (scaledTime & 0xFFFF)) {
         releaseEntity();
     }
 }

@@ -4,7 +4,7 @@ s32 absS32(s32);
 void applyVelocity(void *);
 void releaseEntity(void *);
 void wrapActorAngles(void *);
-void func_80052C20(s32);
+void doNothingCallbackAZ(s32);
 extern u16 sScoreTable[];
 extern u8 sEnemyCounts[];
 extern s32 sActorUpdateTag;
@@ -68,7 +68,7 @@ typedef struct {
             if (e->unk85 == maxHits) {
                 playSoundEffect(6);
                 sEnemyCounts[0]--;
-                func_80052C20(3);
+                doNothingCallbackAZ(3);
                 releaseEntity(e);
             }
         }
@@ -85,7 +85,7 @@ typedef struct {
         }
         if (outOfBounds != 0) {
             sEnemyCounts[1]--;
-            func_80052C20(3);
+            doNothingCallbackAZ(3);
             releaseEntity(e);
             return;
         }

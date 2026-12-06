@@ -18,8 +18,8 @@ typedef s32 M2C_UNK32;
 
 u32 readRomWord(s32);                             /* extern */
 
-s32 readRomByte(s32 arg0) {
-  s32 temp;
-    temp = (~arg0 & 3) * 8;
-    return (readRomWord(arg0 & ~3) >> temp) & 0xFF;
+/* Reads one byte from ROM by fetching the aligned word and shifting out the requested byte. */ s32 readRomByte(s32 romAddr) {
+  s32 shift;
+    shift = (~romAddr & 3) * 8;
+    return (readRomWord(romAddr & ~3) >> shift) & 0xFF;
 }

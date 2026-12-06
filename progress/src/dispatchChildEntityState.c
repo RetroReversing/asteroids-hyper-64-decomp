@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK initLinkedChildEntity();                            /* extern */
 M2C_UNK updateBurstCloud();                            /* extern */
-M2C_UNK func_8003D2C4();                            /* extern */
+M2C_UNK updateChildFadeState();                            /* extern */
 
 /* Dispatches an entity to its update for its current state: 0 initialises the linked child, 1 updates the burst cloud, 2 runs the third state handler. */ void dispatchChildEntityState(void *entity) {
     u8 state;
@@ -28,7 +28,7 @@ M2C_UNK func_8003D2C4();                            /* extern */
         updateBurstCloud();
         return;
     case 2:
-        func_8003D2C4();
+        updateChildFadeState();
         return;
     }
 }

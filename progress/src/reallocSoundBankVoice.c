@@ -13,19 +13,19 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 allocSoundBankVoice(M2C_UNK);                         /* extern */
-M2C_UNK func_80065CB4(s32);                         /* extern */
-extern s32 D_8006DF60;
+M2C_UNK setNextSoundBank(s32);                         /* extern */
+extern s32 sSlotLocked;
 extern M2C_UNK gAudioBanks;
 
 /* For a sound bank index below 5 (when no pause is set), frees the bank's current voice and allocates a new one into its voice slot. */ void reallocSoundBankVoice(s16 bankIndex) {
     M2C_UNK *__base_D_800F9230;
     void *bank;
 
-    if ((bankIndex < 5) && (D_8006DF60 == 0)) {
+    if ((bankIndex < 5) && (sSlotLocked == 0)) {
         __base_D_800F9230 = &gAudioBanks;
         bank = (void *) (((bankIndex * 0x10)) + (s32) __base_D_800F9230);
         if (M2C_FIELD(bank, s32 *, 0) != 0) {
-            func_80065CB4(M2C_FIELD(bank, s32 *, 4));
+            setNextSoundBank(M2C_FIELD(bank, s32 *, 4));
             M2C_FIELD(bank, s32 *, 8) = allocSoundBankVoice(0);
         }
     }

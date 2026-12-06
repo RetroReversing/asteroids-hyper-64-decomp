@@ -3,7 +3,7 @@ s32 releaseEntity(void *);
 s32 memSet(s32 *, s32, s32);
 extern s32 D_80075E20;
 extern s32 D_80075EDC;
-extern s8 D_80075FA8;
+extern s8 sOrbitSpriteCount;
 extern void *sEntityPool;
 extern s32 sEnemyCounts;
 extern s32 sParticlePool;
@@ -33,7 +33,7 @@ extern s8 sSpawnLock;
   D_80075E20 = 0;
   *((s8 *) (((char *) (&sEnemyCounts)) + 3)) = 0;
   D_80075EDC = 0;
-  D_80075FA8 = 0;
+  sOrbitSpriteCount = 0;
   sSpawnLock = 0;
   stopAllSounds();
 }

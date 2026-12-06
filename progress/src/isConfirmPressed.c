@@ -3,7 +3,7 @@ extern s32 D_8006DFA0;
 extern u16 sPadIndex;
 extern u8 D_8006E080[];
 extern u8 D_8006EA01;
-extern s32 D_80075D70;
+extern s32 sEntryBlocked;
 extern u32 sPadButtons[];
 extern u16 **D_800F2120;
 
@@ -17,10 +17,10 @@ static inline s32 held(s32 mask) {
     if (D_8006DFA0 != 0) {
         return held(2);
     }
-    if ((**D_800F2120 & 0x100) && D_80075D70 == 0) {
+    if ((**D_800F2120 & 0x100) && sEntryBlocked == 0) {
         return 1;
     }
-    if (D_8006E080[D_8006EA01] != 0 && D_80075D70 == 0) {
+    if (D_8006E080[D_8006EA01] != 0 && sEntryBlocked == 0) {
         return 1;
     }
     return 0;

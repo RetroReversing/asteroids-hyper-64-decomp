@@ -32,8 +32,8 @@ typedef struct Actor {
     /* 0x86 */ u8 mode;
 } Actor;
 
-s16 angleSin(s16);
 s16 angleCos(s16);
+s16 angleSin(s16);
 void *allocEntity();
 extern u8 sSpriteSlotUsed[];
 
@@ -65,8 +65,8 @@ void updateShooterActor(Actor *self) {
                 } else {
                     shot->life = 0x66;
                 }
-                shot->velX = angleCos(self->angle) << 4;
-                shot->velY = -(angleSin(self->angle) << 4);
+                shot->velX = angleSin(self->angle) << 4;
+                shot->velY = -(angleCos(self->angle) << 4);
                 shot->x = self->x;
                 shot->y = self->y;
                 shot->z = self->z;

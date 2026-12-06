@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playSoundEffect(M2C_UNK);                     /* extern */
 M2C_UNK updateHitState(void *);                      /* extern */
-s32 angleSin(s16);                             /* extern */
 s32 angleCos(s16);                             /* extern */
+s32 angleSin(s16);                             /* extern */
 M2C_UNK applyVelocity();                            /* extern */
 void *allocEntity(void);                            /* extern */
 M2C_UNK wrapActorAngles(void *);                      /* extern */
@@ -46,8 +46,8 @@ extern M2C_UNK sEnemyCounts;
                     M2C_FIELD(spark, u16 *, 0) = (u16) M2C_FIELD(emitter, u16 *, 0);
                     M2C_FIELD(spark, u16 *, 2) = (u16) M2C_FIELD(emitter, u16 *, 2);
                     do { M2C_FIELD(spark, s32 *, 0x1C) = (s32) (M2C_FIELD(emitter, s32 *, 0x1C) + childAngle); } while (0);
-                    M2C_FIELD(spark, s32 *, 0x20) = (s32) ((s32) (angleSin((s16) (M2C_FIELD(spark, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xC);
-                    M2C_FIELD(spark, s32 *, 0x24) = (s32) ((s32) (angleCos((s16) (M2C_FIELD(spark, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xC);
+                    M2C_FIELD(spark, s32 *, 0x20) = (s32) ((s32) (angleCos((s16) (M2C_FIELD(spark, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xC);
+                    M2C_FIELD(spark, s32 *, 0x24) = (s32) ((s32) (angleSin((s16) (M2C_FIELD(spark, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xC);
                 }
             }
             i += 1;

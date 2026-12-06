@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 M2C_UNK MusSetMasterVolume(M2C_UNK, s32);           /* extern */
 M2C_UNK loadBootDataBlock();                            /* extern */
 M2C_UNK initControllers(M2C_UNK);                     /* extern */
-M2C_UNK func_80010A50();                            /* extern */
+M2C_UNK initRumbleState();                            /* extern */
 M2C_UNK initAudioSystem();                            /* extern */
-s32 func_8005E230(M2C_UNK *);                       /* extern */
+s32 getSchedulerTaskQueue(M2C_UNK *);                       /* extern */
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osCreateScheduler(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK osScAddClient(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
@@ -54,11 +54,11 @@ extern s32 D_80091B9C;
         osCreateScheduler(&sAudioSched, &D_80091908, 0x7F, 0x1E, 2);
     }
     osScAddClient(&sAudioSched, &D_80091B90, &D_8008F630);
-    D_80091B9C = func_8005E230(&sAudioSched);
+    D_80091B9C = getSchedulerTaskQueue(&sAudioSched);
     loadBootDataBlock();
     initControllers(4);
     initAudioSystem();
     MusSetMasterVolume(2, D_800728B0 * D_800728B4);
     MusSetMasterVolume(1, D_800728B2 * D_800728B4);
-    func_80010A50();
+    initRumbleState();
 }

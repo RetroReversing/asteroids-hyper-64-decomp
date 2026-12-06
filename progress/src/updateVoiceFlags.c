@@ -16,22 +16,22 @@ extern s32 gAudioVoiceCount;
 extern void *gAudioVoices;
 
 typedef struct { int value; } __repair_field_0;
-void updateVoiceFlags(s32 arg0, s32 arg1, s32 arg2) {
-    s32 *__base_D_800FD884;
+/* For every audio voice whose id matches voiceId, sets flags to (flags & clearMask) | setBits. */ void updateVoiceFlags(s32 voiceId, s32 clearMask, s32 setBits) {
+    s32 *voiceCountPtr;
     u8 __repair_frame[8];
-    s32 var_a3;
-    void *var_v1;
+    s32 voiceIndex;
+    void *voice;
 
-    var_v1 = gAudioVoices;
-    var_a3 = 0;
-    __base_D_800FD884 = &gAudioVoiceCount;
-    if ((*__base_D_800FD884) > 0) {
+    voice = gAudioVoices;
+    voiceIndex = 0;
+    voiceCountPtr = &gAudioVoiceCount;
+    if ((*voiceCountPtr) > 0) {
         do {
-            var_a3 += 1;
-            if (M2C_FIELD(var_v1, s32 *, 0x44) == arg0) {
-                ((__repair_field_0 *)var_v1)->value = (s32) ((((__repair_field_0 *)var_v1)->value & arg1) | arg2);
+            voiceIndex += 1;
+            if (M2C_FIELD(voice, s32 *, 0x44) == voiceId) {
+                ((__repair_field_0 *)voice)->value = (s32) ((((__repair_field_0 *)voice)->value & clearMask) | setBits);
             }
-            var_v1 += 0x13C;
-        } while (var_a3 < (*(&gAudioVoiceCount)));
+            voice += 0x13C;
+        } while (voiceIndex < (*(&gAudioVoiceCount)));
     }
 }

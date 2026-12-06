@@ -1,13 +1,13 @@
 typedef struct { s16 x; s16 y; s16 z; } ScreenPos;
 extern ScreenPos sSpriteScreenPos[];
 extern s16 gPlayerSpawnClear[];
-u8 func_80027DE8();
-u8 func_80027E24();
-u8 func_80027E34();
-u8 func_80027E44();
+u8 getPageStartValue();
+u8 getSessionFlag1();
+u8 getSessionFlag2();
+u8 getSessionFlag3();
 void initAutoShieldLabel();
 s32 handleEntityCollisions();
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern s32 D_80072804;
 extern s32 D_80072808;
 extern s32 D_8007280C;
@@ -29,7 +29,7 @@ typedef struct {
     s32 isClear;
     s32 isClearP2;
 
-    if (D_8006DF60 != 0) {
+    if (sSlotLocked != 0) {
         gPlayerSpawnClear[0] = 0;
         gPlayerSpawnClear[1] = 0;
         return;
@@ -39,13 +39,13 @@ typedef struct {
     }
     nearbyCount = 0;
     if (obj->player == 0) {
-        nearbyCount = func_80027DE8();
+        nearbyCount = getPageStartValue();
     } else if (obj->player == 1) {
-        nearbyCount = func_80027E24();
+        nearbyCount = getSessionFlag1();
     } else if (obj->player == 2) {
-        nearbyCount = func_80027E34();
+        nearbyCount = getSessionFlag2();
     } else if (obj->player == 3) {
-        nearbyCount = func_80027E44();
+        nearbyCount = getSessionFlag3();
     }
     if ((obj->timer < 300 && nearbyCount < 8) || (obj->timer < 600 && (u8) (nearbyCount - 2) < 2)) {
         if (sTwoPlayerMode == 0) {

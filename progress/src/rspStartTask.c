@@ -24,8 +24,8 @@ extern RspTask D_800FAEE0;
 void bcopy(void *, void *, s32);
 u32 osVirtualToPhysical(void *);
 void osWritebackDCache(void *, s32);
-void func_8005EF60(s32);
-s32 rsp_set_pc_if_halted(u32);
+void writeSpStatus(s32);
+s32 rspSetPcIfHalted(u32);
 s32 __osSpRawStartDma(s32, u32, void *, u32);
 s32 __osSpDeviceBusy(void);
 
@@ -64,9 +64,9 @@ s32 __osSpDeviceBusy(void);
         }
     }
     osWritebackDCache(task, 0x40);
-    func_8005EF60(0x2B00);
+    writeSpStatus(0x2B00);
     do {
-    } while (rsp_set_pc_if_halted(0x04001000) == -1);
+    } while (rspSetPcIfHalted(0x04001000) == -1);
     do {
     } while (__osSpRawStartDma(1, 0x04000FC0, task, 0x40) == -1);
     do {

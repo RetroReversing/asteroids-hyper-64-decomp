@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 
 f32 sinRadians(f32);                             /* extern */
 
-f32 __MusIntProcessVibrato(void *arg0) {
-    f32 ret;
-    f32 temp_fv0;
-    s32 temp_v1;
+/* Computes the vibrato pitch offset for a voice from its delta counter and depth; returns 0 when the delta is not positive, and stores the offset in the voice. */ f32 __MusIntProcessVibrato(void *voice) {
+    f32 vibratoResult;
+    f32 pitchOffset;
+    s32 delta;
 
-    temp_v1 = M2C_FIELD(arg0, u16 *, 0xAA) - M2C_FIELD(arg0, u8 *, 0xB6);
-    if (temp_v1 <= 0) {
-        ret = 0.0f; } else {
-        temp_fv0 = sinRadians((f32) temp_v1 * M2C_FIELD(arg0, f32 *, 0xDC)) * M2C_FIELD(arg0, f32 *, 0x20);
-        M2C_FIELD(arg0, f32 *, 0x68) = temp_fv0;
-        ret = temp_fv0;
+    delta = M2C_FIELD(voice, u16 *, 0xAA) - M2C_FIELD(voice, u8 *, 0xB6);
+    if (delta <= 0) {
+        vibratoResult = 0.0f; } else {
+        pitchOffset = sinRadians((f32) delta * M2C_FIELD(voice, f32 *, 0xDC)) * M2C_FIELD(voice, f32 *, 0x20);
+        M2C_FIELD(voice, f32 *, 0x68) = pitchOffset;
+        vibratoResult = pitchOffset;
     }
-    return ret;
+    return vibratoResult;
 }

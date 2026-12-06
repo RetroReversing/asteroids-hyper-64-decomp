@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void advanceFirstSoundEmitter(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) + 2);
+/* Steps the emitter's counter at +0x14 up by 2 (the first child emitter's state step). */ void advanceFirstSoundEmitter(void *emitter) {
+    M2C_FIELD(emitter, s32 *, 0x14) = (s32) (M2C_FIELD(emitter, s32 *, 0x14) + 2);
 }

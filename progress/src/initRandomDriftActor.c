@@ -1,6 +1,6 @@
 s16 lookupActorValue();
-s16 angleSin();
 s16 angleCos();
+s16 angleSin();
 s32 nextRandom();
 /* Initializes a new actor with a random heading and speed, gray tint and state 1; unless its velocity was preset, it sets dx/dy from that heading, and model 0x13F is made bright white. */ /* Initializes a new actor with a random heading and speed, gray tint and state 1; unless its velocity was preset, it sets dx/dy from that heading, and model 0x13F is made bright white. */ void initRandomDriftActor(void *actor)
 {
@@ -14,7 +14,7 @@ s32 nextRandom();
     *((s8 *) (((char *) actor) + 0x78)) = 1;
     if (velocityPreset == 0)
   {
-    { scaledSpeed = angleSin((s16) angle) * (speed = (((u32) (roll & 0xFFFF)) >> 6) + 0x266); }
+    { scaledSpeed = angleCos((s16) angle) * (speed = (((u32) (roll & 0xFFFF)) >> 6) + 0x266); }
     loop_goto_1:
     {
       *((s32 *) (((char *) actor) + 0x20)) = (s32) (scaledSpeed >> 8);
@@ -23,7 +23,7 @@ s32 nextRandom();
     {
         goto loop_goto_1;
     }
-    *((s32 *) (((char *) actor) + 0x24)) = (s32) (((s32) (angleCos((s16) angle) * speed)) >> 8);
+    *((s32 *) (((char *) actor) + 0x24)) = (s32) (((s32) (angleSin((s16) angle) * speed)) >> 8);
   }
   }
   if ((*((s32 *) (((char *) actor) + 0x80))) == 0x13F)

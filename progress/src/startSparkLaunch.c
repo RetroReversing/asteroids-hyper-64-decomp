@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void startSparkLaunch(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x6A) = 0xC;
-    M2C_FIELD(arg0, s8 *, 0x78) = 1;
-    M2C_FIELD(arg0, s8 *, 0x75) = 1;
+/* Switches a spark to state 1 (falling), sets its +0x6A launch value to 12, and raises its +0x75 flag. */ void startSparkLaunch(void *spark) {
+    M2C_FIELD(spark, s16 *, 0x6A) = 0xC;
+    M2C_FIELD(spark, s8 *, 0x78) = 1;
+    M2C_FIELD(spark, s8 *, 0x75) = 1;
 }

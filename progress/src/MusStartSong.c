@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 M2C_UNK MusHandleUnPause(s32);                         /* extern */
 s32 startSeqBank();                                /* extern */
 
-s32 MusStartSong(void) {
-    s32 temp_v0;
+/* Starts the sequence bank, unpauses its handle, and returns that handle. */ s32 MusStartSong(void) {
+    s32 seqHandle;
 
-    temp_v0 = startSeqBank();
-    MusHandleUnPause(temp_v0);
-    return temp_v0;
+    seqHandle = startSeqBank();
+    MusHandleUnPause(seqHandle);
+    return seqHandle;
 }

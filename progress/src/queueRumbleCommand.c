@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void stopControllerRumble(s32);
 s32 osSendMesg(void *, void *, s32);
 typedef struct { s16 type; s32 slot; } RumbleMsg;
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern s32 D_8006DFA0;
 extern RumbleMsg D_8006E040;
 extern s32 sRumbleDuration[];
@@ -29,7 +29,7 @@ extern u8 D_80072933;
 extern u8 D_80072937;
 extern u8 D_8007293B;
 extern u8 D_800F0F0C[];
-extern s32 D_800F9050[];
+extern s32 sRumbleCmdState[];
 extern u8 D_800F9EB8[];
 extern u8 sRumbleMsgQueue[];
 extern u8 sRumbleReady[];
@@ -41,7 +41,7 @@ void queueRumbleCommand(s32 padSlot, s16 rumbleCmd, s32 duration) {
     s32 var_a3;
 
     var_a3 = 1;
-    if (D_8006DF60 == 0) {
+    if (sSlotLocked == 0) {
         if (padSlot == 1) {
             if (D_800F0F0C[1] == 0) {
                 if (D_800F0F0C[2] == padSlot) {
@@ -63,8 +63,8 @@ void queueRumbleCommand(s32 padSlot, s16 rumbleCmd, s32 duration) {
             temp_a0 = rumbleCmd & 0xFFFF;
             if (D_8006DFA0 == 0) {
                 if (temp_a0 == 1) {
-                    if (D_800F9050[padSlot] != temp_a0) {
-                        D_800F9050[padSlot] = temp_a0;
+                    if (sRumbleCmdState[padSlot] != temp_a0) {
+                        sRumbleCmdState[padSlot] = temp_a0;
                     } else {
                         goto block_20;
                     }

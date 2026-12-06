@@ -27,8 +27,8 @@ typedef struct Ent {
 } Ent;
 extern u8 sEnemyCounts[];
 s32 lookupActorValue(Ent *);
-s16 angleSin();
 s16 angleCos();
+s16 angleSin();
 void applyVelocity();
 Ent *allocEntity();
 void releaseEntity();
@@ -80,8 +80,8 @@ void updateSpawnerEntity(Ent *entity)
                 rnd = nextRandom();
                 angle = (nextRandom() << 0xD) >> 0x10;
                 enemy->mode = 0;
-                enemy->dx = (angleSin(angle) * (enemy->mode * 0x199 + (0x266 + (baseSpeed = rnd >> 6)))) >> 8;
-                enemy->dy = (angleCos(angle) * (enemy->mode * 0x199 + (0x266 + baseSpeed))) >> 8;
+                enemy->dx = (angleCos(angle) * (enemy->mode * 0x199 + (0x266 + (baseSpeed = rnd >> 6)))) >> 8;
+                enemy->dy = (angleSin(angle) * (enemy->mode * 0x199 + (0x266 + baseSpeed))) >> 8;
                 enemy->type = lookupActorValue(enemy) + (rnd % 3) * 3;
                 enemy->x = entity->x;
                 enemy->y = entity->y;

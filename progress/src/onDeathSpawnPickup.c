@@ -16,7 +16,7 @@ M2C_UNK stopSoundEffect(M2C_UNK);                     /* extern */
 void *allocEntity();                              /* extern */
 M2C_UNK releaseEntity(void *);                      /* extern */
 s32 nextRandom();                                /* extern */
-extern s32 D_8006DF60;
+extern s32 sSlotLocked;
 extern u32 sLevelIndex;
 
 typedef struct { unsigned char pad_0[64]; int field_40; int field_44; unsigned char pad_48[20]; int field_5C; unsigned char pad_60[6]; unsigned short field_66; unsigned char pad_68[20]; unsigned char field_7C; unsigned char field_7D; unsigned char field_7E; unsigned char pad_7F[1]; int field_80; } __repair_record_temp_v0;
@@ -35,7 +35,7 @@ typedef struct { unsigned char pad_0[64]; int field_40; int field_44; unsigned c
         if (pickup != NULL) {
             ((__repair_record_temp_v0*)pickup)->field_80 = 0x190;
             ((__repair_record_temp_v0*)pickup)->field_66 = (u16) M2C_FIELD(dying, u16 *, 0x66);
-            if (D_8006DF60 != 0) {
+            if (sSlotLocked != 0) {
                 if ((u32) sLevelIndex < 3U) {
                     ((__repair_record_temp_v0*)pickup)->field_40 = 0;
                 } else {

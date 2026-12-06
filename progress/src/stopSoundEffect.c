@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK stopSound(s16);                         /* extern */
 
-s32 stopSoundEffect(s16 arg0) {
-    stopSound(arg0);
+/* Stops a sound effect by id; always returns 0. */ s32 stopSoundEffect(s16 soundId) {
+    stopSound(soundId);
     return 0;
 }

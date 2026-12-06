@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 playSoundEffect();
-s16 angleSin();
 s16 angleCos();
+s16 angleSin();
 s16 vectorToAngle();
 s32 releaseEntity();
-s32 func_80052C20();
+s32 doNothingCallbackAZ();
 extern s32 sSoundPage;
 extern u8 sEnemyCounts;
 extern char playerScores[];
@@ -49,8 +49,8 @@ block_4:
     M2C_FIELD(voice, s8 *, 0x71) = temp_v0;
     if (sSoundPage == 5) {
         temp_v0_2 = vectorToAngle(M2C_FIELD(voice, s16 *, 0), M2C_FIELD(voice, s16 *, 2) - 0x4000);
-        M2C_FIELD(voice, s32 *, 0x20) = (s32) -((s32) (angleCos(temp_v0_2) * M2C_FIELD(voice, s32 *, 0x44)) >> 8);
-        M2C_FIELD(voice, s32 *, 0x24) = (s32) ((s32) (angleSin(temp_v0_2) * M2C_FIELD(voice, s32 *, 0x44)) >> 8);
+        M2C_FIELD(voice, s32 *, 0x20) = (s32) -((s32) (angleSin(temp_v0_2) * M2C_FIELD(voice, s32 *, 0x44)) >> 8);
+        M2C_FIELD(voice, s32 *, 0x24) = (s32) ((s32) (angleCos(temp_v0_2) * M2C_FIELD(voice, s32 *, 0x44)) >> 8);
         if (M2C_FIELD(voice, s16 *, 2) >= 0x4E21) {
             M2C_FIELD(voice, s8 *, 0x78) = 2;
             return;
@@ -68,7 +68,7 @@ block_4:
                 temp_v1_2 = (M2C_FIELD(voice, u8 *, 0x6E) * 4) + playerScores;
                 *temp_v1_2 += 0x32;
                 playSoundEffect(6);
-                func_80052C20(3);
+                doNothingCallbackAZ(3);
                 releaseEntity(voice);
             } else if (M2C_FIELD(voice, s16 *, 0x64) == 0) {
                 playSoundEffect(0x3D);
