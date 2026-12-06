@@ -2187,7 +2187,7 @@
   "score_after": 390
  },
  {
-  "function": "func_80016B20",
+  "function": "runActorStateHandler",
   "text": "Small-model attempt at func_80016B20: 12 tries.\n  best 300 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 905 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 905 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 905 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 1065 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 300 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 5f72920cc625e082c7e2 (not applied).\nBody matches under twin profile; only tail differs: code after the epilogue (lui/bnez/sb with s3, s3 not saved in prologue, bnez to an out-of-function label) looks like a split boundary, not reachable C. 12 tries: case order variants (ascending 320, break vs fallthrough, 8 permutations) did not improve the 300 score.",
   "by": "manual-1068006a3ca8408a",
   "created_at": 1795778918.068948,
@@ -2195,7 +2195,7 @@
   "score_after": 905
  },
  {
-  "function": "func_80016B20",
+  "function": "runActorStateHandler",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80016B20: 12 tries.\n  best 300 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64\n  best 905 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 905 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 905 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns\n  best 1065 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\nNear-miss 300 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 kept as compiler trial 5f72920cc625e082c7e2 (not applied).\nBody matches under twin profile; only tail differs: code after the epilogue (lui/bnez/sb with s3, s3 not saved in prologue, bnez to an out-of-function label) looks like a split boundary, not reachable C. 12 tries: case order variants (ascending 320, break vs fallthrough, 8 permutations) did not improve the 300 score.",
   "by": "manual-1068006a3ca8408a",
   "created_at": 1795778918.185576,
@@ -2727,7 +2727,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:03c3751eaa65958d2c8870b2de338b394aa5a05c901d2dc4556196d48ef10579"
  },
  {
-  "function": "func_80016B20",
+  "function": "runActorStateHandler",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary verdict: the extent ends with 3 instructions after jr ra/addiu sp (lui v0 D_80078DC4; bnez v1; sb s3) that are the head of the next function. The body is the plain 9-case switch (scores 300 = those 3 missing rows under sn-n64-281). Fix the boundary; no C change will.",
   "by": "manual-0612ef10c6f84317",
   "created_at": 1795793078.838145,
@@ -3335,7 +3335,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:aa0faf273c221fc34f83c0592f299c5852ba79dc8348d5080ccef5597ef9b8a2"
  },
  {
-  "function": "func_80016B20",
+  "function": "runActorStateHandler",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary reported: real end 0x80016BE4; 3 trailing instructions (lui/bnez/sb) belong to decompressAsset. Body is a 9-case switch; trailing 3 rows caused 300 score. Pending user approval of boundary. No C change needed once boundary fixed.",
   "by": "opencode-beam-free-4",
   "created_at": 1795887094.6489952,
@@ -3394,7 +3394,7 @@
   "score_after": 24200
  },
  {
-  "function": "func_80016B20",
+  "function": "runActorStateHandler",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary-limited: nominal extent [0x80016B20,0x80016BF0) includes 3 trailing words at 0x80016BE4/8/C (lui v0,0x8008; bnez v1 -> 0x80016C5C inside decompressAsset; sb s3,-0x723C(v0)) AFTER the function's `jr ra; addiu sp,0x18` at 0x80016BDC/E0. Those words use v1/s3, appear unreachable from the 9-case switch, branch into decompressAsset's body, and no edge targets 0x80016BE4. Body itself is a plain 9-case switch; best score 300 = exactly those 3 missing rows. 68 compiles/64 diffs by prior agents never improved; no plausible C emits unreachable post-return words that jump into the next function. Boundary was already reported once; re-review needed before any C can match.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795960927.187522,
@@ -3614,7 +3614,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:aa0faf273c221fc34f83c0592f299c5852ba79dc8348d5080ccef5597ef9b8a2"
  },
  {
-  "function": "func_80016B20",
+  "function": "runActorStateHandler",
   "text": "Rejudged score 300: all 49 instructions through the 0x80016BDC return plus delay slot are exact. Only the three words at 0x80016BE4\u20130x80016BEF differ. Verified all nine original table entries at 0x80001830 target 0x80016B50\u20130x80016BD0, not the trailing words; no mapped direct edge targets them. Existing boundary report should be reviewed; decompressAsset independently matches from 0x80016BF0, so don't treat these words as its prologue.\nFresh compile of equivalent switch source and original jump-table inspection\nScore 300; only three bytestring instructions after the return (12 bytes) are target-only",
   "by": "api-gpt-6.2-sol-1",
   "created_at": 1796175077.188245,
@@ -3666,7 +3666,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:d7279cb5f70b6f2e5528d7fcacb2d70245ca1bfca8922bc42af876926d8a1e67"
  },
  {
-  "function": "func_80016B20",
+  "function": "runActorStateHandler",
   "text": "Typed actor calls reproduce the same exact 49-instruction body; score 300 solely from three unreachable words after the return delay slot. Proposed adjusting the mapped end to 0x80016BE4; next function decompressAsset starts at 0x80016BF0 and already matches.\nCompile explicit typed calls passing actor to all switch handlers.\nUnchanged score 300; instructions through 0x80016BE0 match exactly.",
   "by": "api-gpt-6.2-sol-1",
   "created_at": 1796177131.730983,
@@ -3725,7 +3725,7 @@
   "score_after": 280
  },
  {
-  "function": "func_80016B20",
+  "function": "runActorStateHandler",
   "text": "Typed actor calls reproduce the same exact 49-instruction body; score 300 solely from three unreachable words after the return delay slot. Proposed adjusting the mapped end to 0x80016BE4; next function decompressAsset starts at 0x80016BF0 and already matches.\nCompile explicit typed calls passing actor to all switch handlers.\nUnchanged score 300; instructions through 0x80016BE0 match exactly.\n\n[Released without compiling it once; notes not checked by a compile.] Reassigned before boundary review. No new compile needed: this session already confirmed a typed C variant matches all 49 true body instructions; extra 12 bytes after return are the sole score-300 difference. Adjust-end proposal is pending.",
   "by": "api-gpt-6.2-sol-1",
   "created_at": 1796177131.730983,
@@ -4090,7 +4090,7 @@
   "handoff_inputs": "18e6d3360d6b7ea2957b38b38eabaf6820a7a298e53f37a52efa530dcb1b7576:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:f6c91c47acd123f85623dfc9e0cdc66e79587050107f31ca1c34d9eb09e7eb99"
  },
  {
-  "function": "func_80016B20",
+  "function": "runActorStateHandler",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary review still needed. Score 300 already verifies all instructions through 0x80016BE0; three trailing words have no verified entry and none of the nine jump-table slots targets them. Rejudge unchanged C after the end is trimmed to 0x80016BE4.",
   "by": "api-gpt-6.2-sol-1",
   "created_at": 1796179608.093175,
@@ -4124,7 +4124,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:1e6d69c710d31a6c1668bc1b08340c8cb0b798fd4c1815c6ed3331a73bc70fcb"
  },
  {
-  "function": "func_80016B20",
+  "function": "runActorStateHandler",
   "text": "Reverified score 300: all 49 instructions match through the return delay slot at 0x80016BE0. The only mismatch is the three trailing instructions at 0x80016BE4\u20130x80016BEF. Boundary evidence shows no mapped incoming edge, and the nine switch entries were previously checked. The stray bnez targets 0x80016D0C inside the independently matched decompressAsset, whose verified entry is 0x80016BF0. Existing boundary report awaits user review; no source workaround warranted.",
   "by": "api-gpt-6.2-sol-1",
   "created_at": 1796181528.604063,
@@ -4167,7 +4167,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:1e6d69c710d31a6c1668bc1b08340c8cb0b798fd4c1815c6ed3331a73bc70fcb"
  },
  {
-  "function": "func_80016B20",
+  "function": "runActorStateHandler",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary review is already pending; no fresh C trial. Rechecked mapped evidence: jr at 0x80016BDC, delay slot 0x80016BE0, no mapped direct edge to trailing words before decompressAsset at 0x80016BF0. Prior score 300 matches through the delay slot. Next step: rejudge unchanged C after approved exclusive end 0x80016BE4.",
   "by": "api-gpt-6.2-sol-1",
   "created_at": 1796182501.011914,
@@ -4237,7 +4237,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:f6a5ac2ccc72e03ac1e7a0fecb4aebb72e2c51e57ab6fce3283fc61c97c396e0"
  },
  {
-  "function": "func_80016B20",
+  "function": "runActorStateHandler",
   "text": "[Released without compiling it once; notes not checked by a compile.] Existing boundary review pending. Rechecked mapping; prior judged C matches through 0x80016BE0, and no mapped edge enters the three stray words at 0x80016BE4\u20130x80016BEF. No new C trial until boundary changes.",
   "by": "api-gpt-6.2-sol-1",
   "created_at": 1796183752.788618,
@@ -4316,7 +4316,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ee245f28c997a799582370804e56799bca21434985a80837987e1d11bc1c38ae:c489569c40b0a2324deea3de59c63fef8fd80c3e0aa29894f1675025082748b4"
  },
  {
-  "function": "func_80016B20",
+  "function": "runActorStateHandler",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary proposal already pending. Mapped evidence again shows the return/delay at 0x80016BDC/0x80016BE0, three words without a mapped inbound direct edge, and a confirmed caller to the next prologue at 0x80016BF0. Prior C matches through the return. Next step: rejudge after boundary review; a fresh source trial would not account for the stray words.",
   "by": "api-gpt-6.2-sol-1",
   "created_at": 1796184742.338424,
@@ -4471,7 +4471,7 @@
   "score_after": 300
  },
  {
-  "function": "func_80016B20",
+  "function": "runActorStateHandler",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary: body exact through 0x80016BE0; 3 stray words after the return. Awaiting boundary review; skipped.",
   "by": "manual-572a106a35b34bf0",
   "created_at": 1796204663.8282518,
@@ -5366,7 +5366,7 @@
   "score_after": 3970
  },
  {
-  "function": "func_80016B20",
+  "function": "runActorStateHandler",
   "text": "Boundary (ahAS): the function ends at 0x80016BE4 (jr ra; addiu sp,sp,0x18 at 0x80016BDC/E0). The 3 words at 0x80016BE4-0x80016BEC (lui v0; bnez v1 into decompressAsset; sb s3) are unreachable stale padding before the 16-byte-aligned decompressAsset at 0x80016BF0; the jump table D_80001830 reaches only 0x80016B50-0x80016BD0. adjust end=0x80016BE4 proposed (2 agents agree). The saved best is exact for the body (300 = the 3 words): 0 once approved.",
   "by": "manual-fbc496d5956b42e1",
   "created_at": 1796348400.2976189,
@@ -5382,7 +5382,7 @@
   "score_after": 200
  },
  {
-  "function": "func_8001337C",
+  "function": "startAttractStep",
   "text": "Boundary (ahAS): this piece holds two functions: a void leaf 0x8001337C-0x80013404 (ends jr ra; nop at 0x800133FC) and, after 3 stray words (0x80013404 lw v0,0x34(s0); ori v1,0x6667; addiu v0,1), a function at the 16-byte-aligned 0x80013410 (lui v0,D_800728D4; lw; addiu sp,-0x20; jal initPakDevices ...) ending at 0x800135A0. split_gap end=0x80013404 entry=0x80013410 proposed; match both pieces after it is approved.",
   "by": "manual-fbc496d5956b42e1",
   "created_at": 1796348400.465666,
@@ -5463,7 +5463,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8001337C",
+  "function": "startAttractStep",
   "text": "Boundary (ahAT): the saved m2c draft (sn-n64-281 own profile) matches all 34 instructions of the first function up to 0x80013404 exactly (fast_judge diff: only the 103 trailing rows missing). The score of 10300 is the second function at 0x80013410 plus 3 leftover words (0x80013404-0x8001340C). split_function at 0x80013410 is refused (it would leave the 3 words in this function); the split_gap proposal (end 0x80013404, entry 0x80013410) needs approval. Once applied, the first half is 0 with the saved C; then match the new function at 0x80013410 (calls initPakDevices/checkPakSpaceForSave).",
   "by": "manual-0f2c3688723344dd",
   "created_at": 1796349138.3906848,

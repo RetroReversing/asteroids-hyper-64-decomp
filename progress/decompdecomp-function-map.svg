@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img" aria-labelledby="title desc">
-<title id="title">1,139 / 1,142 functions matched (99.7%)</title>
+<title id="title">1,142 / 1,142 functions matched (100.0%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="340" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">n64</text>
-<text x="20" y="59" font-size="16">1,139 / 1,142 functions matched (99.7%)</text>
+<text x="20" y="59" font-size="16">1,142 / 1,142 functions matched (100.0%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="797.898" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="800.000" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 1,139</text>
+<text x="36" y="118" font-size="13">Matched: 1,142</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 3</text>
+<text x="236" y="118" font-size="13">Attempt: 0</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 0</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -134,8 +134,8 @@
 <g><title>initAudioScheduler: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000B6A4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="410.000" y="160" width="8.000" height="8" fill="#bf8700"/>
+<g><title>clearDepthBuffersFrame: {&#x27;matched&#x27;: 1}</title>
+<rect x="410.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>clearDepthBuffers: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="160" width="8.000" height="8" fill="#238636"/>
@@ -419,13 +419,13 @@
 <g><title>loadRequestedSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80013258: {&#x27;attempt&#x27;: 1}</title>
-<rect x="560.000" y="170" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateIdleAttractTimer: {&#x27;matched&#x27;: 1}</title>
+<rect x="560.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001337C: {&#x27;matched&#x27;: 1}</title>
+<g><title>startAttractStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80013410: {&#x27;matched&#x27;: 1}</title>
+<g><title>writeMessageLogEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>takeMessageLogEntry: {&#x27;matched&#x27;: 1}</title>
@@ -443,7 +443,7 @@
 <g><title>drawMessageLog: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80013880: {&#x27;matched&#x27;: 1}</title>
+<g><title>findAndLoadSaveFile: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>saveSaveBlockToPak: {&#x27;matched&#x27;: 1}</title>
@@ -539,7 +539,7 @@
 <g><title>updatePhaseCounters: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80016B20: {&#x27;matched&#x27;: 1}</title>
+<g><title>runActorStateHandler: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>pad_80016BE4: {&#x27;aside&#x27;: 1}</title>
@@ -755,8 +755,8 @@
 <g><title>classifyAssetName: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800214C4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="80.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateLevelClock: {&#x27;matched&#x27;: 1}</title>
+<rect x="80.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>clearLevelStateWords: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="190" width="8.000" height="8" fill="#238636"/>

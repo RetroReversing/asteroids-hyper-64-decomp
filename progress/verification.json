@@ -14507,7 +14507,7 @@
    "unit": "local_source_103079215273",
    "mode": "rom"
   },
-  "func_80016B20": {
+  "runActorStateHandler": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -14517,10 +14517,10 @@
     "platform": "n64",
     "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
    },
-   "symbols_sha256": "f762f9e395da6dfc9a9dc3b61c4dd8bf2a3825176cef6498863cca330388d85f",
-   "recorded_at": 1796598687.102174,
-   "attempt_id": 103079248450,
-   "source_sha256": "4f62dc35b2f71710f4d5a6ce8a014c84c29ad985e1cef3e571751364d3fe9703",
+   "symbols_sha256": "2feccacf77f167b998e4f5fd7d397f4e1fd30ed47dae51cc8bbfd2610c671bd9",
+   "recorded_at": 1796600127.6711621,
+   "attempt_id": 103079248461,
+   "source_sha256": "7e633b3fc96f21b0b74a5243c5ab5c52fb5513129ed77b18471fbcb9232e9ed1",
    "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
    "context_version": 1,
    "compiler": {
@@ -14562,7 +14562,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -14571,32 +14571,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
-     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
     "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
@@ -97150,7 +97124,7 @@
    "unit": "code_8000F114",
    "mode": "rom"
   },
-  "func_8001337C": {
+  "startAttractStep": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -97160,10 +97134,10 @@
     "platform": "n64",
     "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
    },
-   "symbols_sha256": "f762f9e395da6dfc9a9dc3b61c4dd8bf2a3825176cef6498863cca330388d85f",
-   "recorded_at": 1796598621.191328,
-   "attempt_id": 103079248440,
-   "source_sha256": "555379fd3293351f7726f1722512f072393ce634766ca52f5a9a37bfc9f1fc24",
+   "symbols_sha256": "d09dc6d101f46aa6a63670c52aa1d73eae2b3428adcdd23b81bf537c5d4e24b0",
+   "recorded_at": 1796600132.336816,
+   "attempt_id": 103079248462,
+   "source_sha256": "037ffe47a0610adcaa91daacba83f189afb6d4d74d195b59298b158343cafd0a",
    "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
    "context_version": 1,
    "compiler": {
@@ -97205,7 +97179,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -97214,32 +97188,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
-     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
     "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
@@ -97250,7 +97198,7 @@
    "unit": "code_8000F114",
    "mode": "rom"
   },
-  "func_80013880": {
+  "findAndLoadSaveFile": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -97260,10 +97208,10 @@
     "platform": "n64",
     "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
    },
-   "symbols_sha256": "ef7458682d879f2499b46c2668f1d5efe15065360ae945f80d5950b4ef9e9c19",
-   "recorded_at": 1796598807.852984,
-   "attempt_id": 103079248451,
-   "source_sha256": "8518406a337140acbe243c7b0cffc2c94258f9d0999101a6f8a7271447a1fe4a",
+   "symbols_sha256": "46575ce33724c2310a289745bfb0f430d0ab1265a463be032c1dc0c5b2a0d77c",
+   "recorded_at": 1796599983.935651,
+   "attempt_id": 103079248457,
+   "source_sha256": "10df575f01d87f57aeefe1bd57b85439f1f9d338c9a4d8709447a337cc793b04",
    "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
    "context_version": 1,
    "compiler": {
@@ -97305,7 +97253,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -97314,32 +97262,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
-     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
     "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
@@ -97350,7 +97272,7 @@
    "unit": "code_8000F114",
    "mode": "rom"
   },
-  "func_80013410": {
+  "writeMessageLogEntry": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -97360,10 +97282,10 @@
     "platform": "n64",
     "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
    },
-   "symbols_sha256": "f8c1af3c26f74355bed454a60094ba22159123c02282b0c1f51aa8ec3de44a8f",
-   "recorded_at": 1796598919.241099,
-   "attempt_id": 103079248453,
-   "source_sha256": "2402fd8be95b5b9f192968e9ab1bc389406115b182c49720c7c7d97f36c89179",
+   "symbols_sha256": "a69b27f89c31a635045215fd843f96f7c7793fe036ca3c95df7ffb364f65905c",
+   "recorded_at": 1796599995.329032,
+   "attempt_id": 103079248458,
+   "source_sha256": "41ceb2ab2c6ecb520eb351174d8b5d6e91de5b59380ccba3a3badeb23cbcf33d",
    "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
    "context_version": 1,
    "compiler": {
@@ -97405,7 +97327,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -97414,22 +97336,109 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
-     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
+    "context_unit": "",
+    "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
+    "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
+   },
+   "target_sha256": "922a55318a02af221ee3b9423b1247b5ea26302def04f7fe9a703bd75731a157",
+   "relocations_sha256": "2c0be3459211bc7eea3269cce4a8d09b6062ec07c02def6736fb234cb20c13a4",
+   "vram": 2147562512,
+   "unit": "code_8000F114",
+   "mode": "rom"
+  },
+  "clearDepthBuffersFrame": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
+   },
+   "symbols_sha256": "f6e05f5e668e7ff547ca2256d72311168be76ca8ba0f798a6e87b752c1cf8d74",
+   "recorded_at": 1796600137.790956,
+   "attempt_id": 103079248463,
+   "source_sha256": "7c306f94019f649fa6e6b1a99f60b56969f2354d4d86e9019bd5eb28ab86d464",
+   "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
+   "context_version": 235,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp32"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "7ea637845d987eaa6612e8034716688410ad6b28c72555db0e2b267cbd99821b",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp32"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe",
+     "game_code": "NAHE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "local_source_103079216353",
+    "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
+    "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
+   },
+   "target_sha256": "9e6c907ab484aa3699dc4b8fdb39fef464c618dbb533395c2ca0cbc1abada5f8",
+   "relocations_sha256": "e2a6c5a913216a9fa8eecd5b8a68e3b14910eb946fa069fa598f491d9db98d79",
+   "vram": 2147530416,
+   "unit": "local_source_103079216353",
+   "mode": "rom"
+  },
+  "updateIdleAttractTimer": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
+   },
+   "symbols_sha256": "3ef19581d46c4802a91c1316e7bb7b90b4903869e0a97a91b87901fd370dfbea",
+   "recorded_at": 1796600015.948192,
+   "attempt_id": 103079248459,
+   "source_sha256": "0ca66ac6fdb7caa809c4e9a379e72c41bd58433bf66cc0ffc02569a1099e9bca",
+   "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
      "-G0",
      "-mips3",
      "-O2",
@@ -97439,15 +97448,124 @@
      "-mhard-float",
      "-mfp64"
     ],
-    "language": "c",
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "7ea637845d987eaa6612e8034716688410ad6b28c72555db0e2b267cbd99821b",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe",
+     "game_code": "NAHE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
     "context_unit": "",
     "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
     "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
    },
-   "target_sha256": "922a55318a02af221ee3b9423b1247b5ea26302def04f7fe9a703bd75731a157",
-   "relocations_sha256": "2c0be3459211bc7eea3269cce4a8d09b6062ec07c02def6736fb234cb20c13a4",
-   "vram": 2147562512,
+   "target_sha256": "c0cf5844235205c5638cce2d0b5dc45c2f320e8783eed439122f6b5ae8dbeb46",
+   "relocations_sha256": "996bb9e529d4d0c74a2e1da98961e7920e89ed6f2ea590582222da2c1410beff",
+   "vram": 2147562080,
    "unit": "code_8000F114",
+   "mode": "rom"
+  },
+  "updateLevelClock": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe"
+   },
+   "symbols_sha256": "eaa322b682d88398734d6fa93171c7012d3d5bf200b655940d6d18f2e60d5e51",
+   "recorded_at": 1796600120.4634209,
+   "attempt_id": 103079248460,
+   "source_sha256": "535cd8f47c903009079b745d19b958088122cb100439c3a48d62703ebf9baca4",
+   "header_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-281",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mcpu=VR4300",
+     "-mhard-float",
+     "-mfp64"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-281",
+    "registry_sha256": "7ea637845d987eaa6612e8034716688410ad6b28c72555db0e2b267cbd99821b",
+    "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
+    "executables": {
+     "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-281",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mcpu=VR4300",
+      "-mhard-float",
+      "-mfp64"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "329f4d560b0ba7da622edd9b84523e86e265fffe",
+     "game_code": "NAHE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
+    "context_sha256": "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643"
+   },
+   "target_sha256": "0da879844835d3f87aa952a2d0afdece7f4294046334832fbbef5290e570c94a",
+   "relocations_sha256": "041432e7ffaa87646a05870a889881ebbc19fd5294445484d1e83bed8fdf3599",
+   "vram": 2147620048,
+   "unit": "code_800214C4",
    "mode": "rom"
   }
  },
@@ -97610,7 +97728,7 @@
   "038bf09d7cd75326e4b3a7c47e157e5e2802ebdf39d57e7556c878f32d303f95": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Empty actor mode step; does nothing. Used for the idle mode 6 in the actor mode dispatch (func_80016B20). */ void doNothingActorStep(void) {\n\n}\n",
   "ec78f1ce311e40f6880f8e3eb9431c0665433ba4dfe87a85f3fc0aedbea92d0d": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n\n/* Moves the object to its next pattern position; after three steps it wraps back to the base position. */ void advancePatternStep(void *obj) {\n    u16 pos;\n    u8 step;\n\n    pos = (*(u16 *)((char *)(obj) + 0x3A)) + (*(u8 *)((char *)(obj) + 0x6E));\n    (*(u16 *)((char *)(obj) + 0x6A)) = pos;\n    step = (*(u8 *)((char *)(obj) + 0x6E)) + 1;\n    (*(u8 *)((char *)(obj) + 0x6E)) = step;\n    if ((u32) (step & 0xFF) >= 3U) {\n        (*(u8 *)((char *)(obj) + 0x6E)) = 0U;\n        (*(u16 *)((char *)(obj) + 0x6A)) = (u16) (*(u16 *)((char *)(obj) + 0x3A));\n    }\n}\n",
   "f6b7ec763b29b027a0578359f60a3597d730f2db3c4782c885eafda7f34b57a0": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK releaseEntity(void *);                      /* extern */\n\n/* Advances the entity's frame counter (0x86) and cycle counter (0x6E) and updates its position at 0x6A; when the cycle wraps, it resets the counters and releases the entity. */ void updatePhaseCounters(void *entity) {\n    u16 __repair_narrow_0;\n  s32 wide_sum;\n    s32 frameCount;\n    u8 cycleCount;\n    u8 savedAlpha;\n    u8 savedBeta;\n\n    frameCount = M2C_FIELD(entity, u8 *, 0x86) + 1;\n    M2C_FIELD(entity, u8 *, 0x86) = frameCount;\n    __repair_narrow_0 = (u16) (M2C_FIELD(entity, u16 *, 0x3A) + M2C_FIELD(entity, u8 *, 0x6E));\n    M2C_FIELD(entity, u16 *, 0x6A) = __repair_narrow_0;\n    if ((u32) (frameCount & 0xFF) >= 3U) {\n        M2C_FIELD(entity, u8 *, 0x86) = 0U;\n        cycleCount = M2C_FIELD(entity, u8 *, 0x6E) + 1;\n        M2C_FIELD(entity, u8 *, 0x6E) = cycleCount;\n        if ((u32) (cycleCount & 0xFF) >= 4U) {\n            M2C_FIELD(entity, u8 *, 0x6E) = 0U;\n            M2C_FIELD(entity, u16 *, 0x6A) = (u16) M2C_FIELD(entity, u16 *, 0x3A);\n            releaseEntity(entity);\n        }\n        savedAlpha = M2C_FIELD(entity, u8 *, 0x73);\n        M2C_FIELD(entity, u8 *, 0x71) -= 0x32;\n        do {\n        savedBeta = M2C_FIELD(entity, u8 *, 0x72);\n        M2C_FIELD(entity, u8 *, 0x73) = (u8) (savedAlpha - 0x32);\n        } while (0);\n        M2C_FIELD(entity, u8 *, 0x72) = (u8) (savedBeta - 0x32);\n    }\n}\n",
-  "4f62dc35b2f71710f4d5a6ce8a014c84c29ad985e1cef3e571751364d3fe9703": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK initRespawnedObj();                            /* extern */\nM2C_UNK updateLaunchingActor();                            /* extern */\nM2C_UNK updateAlertActor();                            /* extern */\nM2C_UNK updateTimedBomb();                            /* extern */\nM2C_UNK advanceSlideCycle();                            /* extern */\nM2C_UNK updateBossWarningPhase();                            /* extern */\nM2C_UNK doNothingActorStep();                            /* extern */\nM2C_UNK advancePatternStep();                            /* extern */\nM2C_UNK updatePhaseCounters();                            /* extern */\n\nvoid func_80016B20(void *arg0) {\n    u8 temp_v1;\n\n    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);\n    switch (temp_v1) {\n    case 0:\n        initRespawnedObj();\n        return;\n    case 2:\n        updateTimedBomb();\n        return;\n    case 1:\n        updateAlertActor();\n        return;\n    case 3:\n        advanceSlideCycle();\n        return;\n    case 4:\n        updateLaunchingActor();\n        return;\n    case 5:\n        updateBossWarningPhase();\n        return;\n    case 6:\n        doNothingActorStep();\n        return;\n    case 7:\n        advancePatternStep();\n        return;\n    case 8:\n        updatePhaseCounters();\n        /* fallthrough */\n    default:\n        return;\n    }\n}\n",
+  "7e633b3fc96f21b0b74a5243c5ab5c52fb5513129ed77b18471fbcb9232e9ed1": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK initRespawnedObj();                            /* extern */\nM2C_UNK updateLaunchingActor();                            /* extern */\nM2C_UNK updateAlertActor();                            /* extern */\nM2C_UNK updateTimedBomb();                            /* extern */\nM2C_UNK advanceSlideCycle();                            /* extern */\nM2C_UNK updateBossWarningPhase();                            /* extern */\nM2C_UNK doNothingActorStep();                            /* extern */\nM2C_UNK advancePatternStep();                            /* extern */\nM2C_UNK updatePhaseCounters();                            /* extern */\n\n/* Runs the per-frame handler for an actor's current state (byte at offset 0x78); unknown states do nothing. */ void runActorStateHandler(void *arg0) {\n    u8 state;\n\n    state = M2C_FIELD(arg0, u8 *, 0x78);\n    switch (state) {\n    case 0:\n        initRespawnedObj();\n        return;\n    case 2:\n        updateTimedBomb();\n        return;\n    case 1:\n        updateAlertActor();\n        return;\n    case 3:\n        advanceSlideCycle();\n        return;\n    case 4:\n        updateLaunchingActor();\n        return;\n    case 5:\n        updateBossWarningPhase();\n        return;\n    case 6:\n        doNothingActorStep();\n        return;\n    case 7:\n        advancePatternStep();\n        return;\n    case 8:\n        updatePhaseCounters();\n        /* fallthrough */\n    default:\n        return;\n    }\n}\n",
   "67260133d264c745b0c0f86bc4225bb7710dedd3fbe6645ee1e4e40a1d909fdb": "s32 readBits();\ns32 readVarLength();\ns32 readLzDistance();\n\n/* LZ-style decompressor for packed assets: reads a 12-byte header for the output size, then copies literals and back-references driven by a bit stream until the output is full. */ s32 decompressAsset(u8 *compressed, u8 *output) {\n    u8 *inPtr;\n    s32 bitBuffer;\n    s32 bitCount;\n    u32 header;\n    u8 *outEnd;\n    u8 *copySrc;\n    s32 copyLen;\n    s32 copyDist;\n    s32 lengthCode;\n    u32 lowSize;\n    u8 **inPtrRef;\n    s32 *bitBufferRef;\n    s32 *bitCountRef;\n\n    bitBuffer = 0;\n    bitCount = 0;\n    header = *(u32 *)(compressed + 4);\n    inPtr = compressed + 0xC;\n    lowSize = ((header & 0xFF) << 8) + ((header & 0xFF00) >> 8);\n    lowSize <<= 16;\n    header >>= 16;\n    outEnd = output + (lowSize + (((header & 0xFF) << 8) + (header >> 8)));\n    inPtrRef = &inPtr;\n    readBits(inPtrRef, &bitBuffer, &bitCount, 2);\n    if (output < outEnd) {\n        bitBufferRef = &bitBuffer;\n        bitCountRef = &bitCount;\n        do { } while (0);\n    loop:\n        if (readBits(inPtrRef, bitBufferRef, bitCountRef, 1) == 0) {\n            *output++ = *inPtr++;\n            goto loop;\n        }\n        if (readBits(inPtrRef, bitBufferRef, bitCountRef, 1) != 0) {\n            if (readBits(inPtrRef, bitBufferRef, bitCountRef, 1) == 0) {\n                copyLen = 2;\n                copyDist = *inPtr++ + 1;\n            } else {\n                lengthCode = readBits(inPtrRef, bitBufferRef, bitCountRef, 1);\n                copyLen = 3;\n                if (lengthCode != 0) {\n                    lengthCode = *inPtr;\n                    inPtr++;\n                    copyLen = lengthCode + 8;\n                    if (lengthCode == 0) {\n                        goto end_block;\n                    }\n                }\n                copyDist = readLzDistance(&inPtr, &bitBuffer, &bitCount);\n            }\n            copySrc = output - copyDist;\n            while (--copyLen != -1) {\n                *output++ = *copySrc++;\n            }\n            goto loop;\n        }\n        copyLen = readVarLength(inPtrRef, bitBufferRef, bitCountRef);\n        if (copyLen == 9) {\n            for (copyLen = (readBits(inPtrRef, bitBufferRef, bitCountRef, 4) << 2) + 11; copyLen != -1; copyLen--) {\n                *output++ = *(*inPtrRef)++;\n            }\n            goto loop;\n        }\n        copySrc = output - readLzDistance(inPtrRef, bitBufferRef, bitCountRef);\n        while (--copyLen != -1) {\n            *output++ = *copySrc++;\n        }\n        goto loop;\n    end_block:\n        readBits(&inPtr, &bitBuffer, &bitCount, 1);\n        if (output < outEnd) {\n            goto loop;\n        }\n    }\n    return 0;\n}\n",
   "3f2f4a68cbcfe5dccfccd8fed3f91f2c0008d8af04ec0fa94d25ecc7d81180f8": "/* Reads numBits bits MSB-first from a byte stream, keeping the partial byte in bitBuf/bitCount between calls. */ s32 readBits(u8 **srcPtr, s32 *bitBuf, s32 *bitCount, s32 numBits) {\n    s32 buf;\n    s32 bitsLeft;\n    s32 result;\n    u8 remaining = numBits;\n\n    result = 0;\n    buf = *bitBuf;\n    bitsLeft = *bitCount;\n    while (1) {\n        if ((u8)--remaining == 0xFF) break;\n        if (bitsLeft == 0) {\n            u8 *p = *srcPtr;\n            bitsLeft = 8;\n            buf = *p;\n            *srcPtr = p + 1;\n        }\n        result *= 2;\n        if (buf & 0x80) {\n            result += 1;\n        }\n        buf *= 2;\n        bitsLeft -= 1;\n    }\n    *bitBuf = buf;\n    *bitCount = bitsLeft;\n    return result;\n}\n",
   "f1ed93f6f28f73bf4e55bcc9d2920329a8561ef57cb8ce82905cc612226c405b": "s32 readBits();\n/* Reads a variable-length code from the bit stream used by decompressAsset: one bit picks a base of 4 or 5; if a second bit is 0 that base is the length, otherwise one more bit selects a length of 6-9. */ /* Reads a variable-length code from the bit stream used by decompressAsset: one bit picks a base of 4 or 5, a second bit either returns that length or adds 6-9 from one more bit. */ /* Reads a variable-length code from the bit stream used by decompressAsset: one bit selects a short length (4 or 5), otherwise a second bit chooses an even length from 6 up. */ s32 readVarLength(s32 arg0_in_in, s32 arg1, s32 arg2_in_in)\n{\n  s32 arg2_in;\n  s32 arg0_in;\n  s32 arg2;\n  s32 arg0;\n  s32 length;\n  s32 firstBit;\n  arg2_in = arg2_in_in;\n  length = arg0_in_in;\n  arg2 = arg2_in;\n  arg2_in = 0;\n  arg0 = length;\n  arg0_in = 0;\n  firstBit = readBits(arg0, arg1, arg2, 1);\n  length = firstBit + 4;\n  if (readBits(arg0, arg1, arg2, 1) == 0)\n  {\n do { return length; } while (0);\n  }\n  return ((firstBit + 3) * 2) + readBits(arg0, arg1, arg2, 1);\n}\n",
@@ -98588,9 +98706,12 @@
   "a119bc9d440d2e26ba94c091ee4495dbbc7d40667a686d719fa4a6bf3078df43": "extern s32 D_80078DC4;\nextern s32 D_8007F90C;\nextern s32 playerScores[];\nextern s32 sLevelIndex;\nextern s32 sSoundPage;\ns32 getPageStartValue(void);\ns32 getDifficultyLevel(void);\n\n/* Packs seven session words into save[4..10]: a counter, player 1's score, sound page, level index,\n   a counter, the page start value and the difficulty level. */\nvoid packSessionState(s32 *save) {\n    save[4] = D_8007F90C;\n    save[5] = playerScores[0];\n    save[6] = sSoundPage;\n    save[7] = sLevelIndex;\n    save[8] = D_80078DC4;\n    save[9] = getPageStartValue();\n    save[10] = getDifficultyLevel();\n}",
   "6c9752f91ff264a8d634cb6e57299df9670678e2e82df832b1a418bad2caa623": "typedef struct {\n    s32 active;\n    s8 kind;\n    s8 unk5;\n    s8 pad6[2];\n    s32 unk8[2];\n    s32 data[7];\n    s32 unk2C[6];\n} MessageLogEntry;\n\nextern MessageLogEntry sMessageLog[];\nextern s32 *D_8006E0F0;\nextern s32 D_8006E0F4;\nextern s32 D_800728C8;\nextern s32 sMessageLogIndex;\nextern s8 D_800728D0;\n\n/* Starts a new message log entry: copies seven words from the source block D_8006E0F0 (words 4..10)\n   into the entry at D_8006E0F4 and marks it inactive. */\nvoid startMessageLogEntry(void) {\n    D_800728C8 = 1;\n    D_800728D0 = 0;\n    sMessageLogIndex = D_8006E0F4;\n    sMessageLog[sMessageLogIndex].kind = 0x41;\n    sMessageLog[sMessageLogIndex].unk5 = 0;\n    sMessageLog[sMessageLogIndex].data[0] = D_8006E0F0[4];\n    sMessageLog[sMessageLogIndex].data[1] = D_8006E0F0[5];\n    sMessageLog[sMessageLogIndex].data[2] = D_8006E0F0[6];\n    sMessageLog[sMessageLogIndex].data[3] = D_8006E0F0[7];\n    sMessageLog[sMessageLogIndex].data[4] = D_8006E0F0[8];\n    sMessageLog[sMessageLogIndex].data[5] = D_8006E0F0[9];\n    sMessageLog[sMessageLogIndex].data[6] = D_8006E0F0[10];\n    sMessageLog[sMessageLogIndex].active = 0;\n}",
   "5aeb14fb60ba78d175ab0da5c2b7401ac1012efa5428aabb99946eec4b4f05f9": "typedef struct {\n    s32 active;\n    s32 unk4[3];\n    s32 data[7];\n    s32 unk2C[6];\n} MessageLogEntry;\n\nextern MessageLogEntry sMessageLog[];\nextern s32 sMessageLogTaken;\n\n/* Takes message log entry `index` if it is active: copies its seven data words into dst[4..10],\n   sets sMessageLogTaken and returns 1; otherwise returns 0. */\ns32 takeMessageLogEntry(s32 *dst, s32 index) {\n    MessageLogEntry *log = sMessageLog;\n    MessageLogEntry *entry;\n\n    entry = &log[index];\n\n    if (entry->active != 0) {\n        dst[4] = entry->data[0];\n        dst[5] = entry->data[1];\n        dst[6] = entry->data[2];\n        dst[7] = entry->data[3];\n        dst[8] = entry->data[4];\n        dst[9] = entry->data[5];\n        dst[10] = entry->data[6];\n        sMessageLogTaken = 1;\n        return 1;\n    }\n    return 0;\n}",
-  "555379fd3293351f7726f1722512f072393ce634766ca52f5a9a37bfc9f1fc24": "extern s32 D_8006DFA0;\nextern s8 D_8006DFA8;\nextern s8 D_8006DFA9;\nextern s8 D_8006DFAA;\nextern s32 D_8006DFB0;\nextern s32 D_8006DFB8;\nextern s32 D_8006DFBC;\nextern s32 D_80078DA0;\n\nvoid func_8001337C(void) {\n    s32 temp_a0;\n\n    D_8006DFB0 = 0;\n    temp_a0 = D_80078DA0;\n    D_80078DA0 = 0;\n    D_8006DFA0 = 1;\n    D_8006DFB8 = temp_a0;\n    if (D_8006DFBC == 0) {\n        D_8006DFA8 = 1;\n        D_8006DFA9 = 0;\n        D_8006DFAA = 4;\n        D_8006DFBC = 1;\n    } else if (D_8006DFBC == 1) {\n        D_8006DFA8 = 6;\n        D_8006DFA9 = 0xB;\n        D_8006DFAA = 6;\n        D_8006DFBC = 0;\n    }\n}\n",
-  "8518406a337140acbe243c7b0cffc2c94258f9d0999101a6f8a7271447a1fe4a": "typedef struct { char c[16]; } GameName;\ntypedef struct { s32 w[17]; } Record;\ntypedef struct { s32 w[0x220 / 4]; } SaveBlock;\nvoid *memSet(void *, s32, u32);\ns32 osPfsFindFile(void *, u16, u32, void *, void *, s32 *);\ns32 readWritePakFile(void *, s32, u8, s32, s32, void *);\nextern GameName D_800017C0;\nextern u8 sPakReady;\nextern u8 sPfsPaks[];\nextern SaveBlock sMessageLog;\nextern s32 sPakFileLimitHit, sPakOutOfSpace, D_80072950, D_80072954, sSaveBadFlag, sSaveBadCount, sSaveFileFound;\n\ns32 func_80013880(void) {\n    u8 saveBuf[0x300];\n    GameName name;\n    u8 ext[4];\n    s32 fileNo = 0;\n    s32 err;\n    u32 i;\n    Record *record;\n\n    name = D_800017C0;\n    memSet(ext, 0, 4);\n    if (sPakReady == 1) {\n        err = osPfsFindFile(sPfsPaks, 0x345A, 0x4E414845, &name, ext, &fileNo);\n        if (err != 5) { if (err == 0) {\n            i = 0;\n            record = (Record *) &sMessageLog;\n        loop:\n            if (i < 8) {\n                memSet(record, 0, 0x44);\n                record++;\n                i++;\n                goto loop;\n            }\n            err = readWritePakFile(sPfsPaks, fileNo, 0, 0, 0x300, saveBuf);\n            if (err != 0) {\n                if (err == 4) {\n                    sSaveBadFlag = 1;\n                    sSaveBadCount = 0;\n                } else if (err == 3) {\n                    sSaveBadFlag = 1;\n                    sSaveBadCount = 0;\n                }\n                return 1;\n            }\n            sMessageLog = *(SaveBlock *) saveBuf;\n            sSaveFileFound = 1;\n            return 1;\n        } }\n        if (err == 8) {\n            sPakFileLimitHit = 1;\n            D_80072950 = 0;\n        } else if (err == 7) {\n            sPakOutOfSpace = 1;\n            D_80072950 = 0;\n        } else if (err == 4) {\n            D_80072954 = 1;\n            sSaveBadCount = 0;\n        } else if (err == 3) {\n            sSaveBadFlag = 1;\n            sSaveBadCount = 0;\n        }\n        sSaveFileFound = 0;\n        return 0;\n    }\n    return 1;\n}\n",
-  "2402fd8be95b5b9f192968e9ab1bc389406115b182c49720c7c7d97f36c89179": "typedef struct { s32 used; u8 kind; u8 b5; u8 pad6[10]; s32 data[7]; s32 rest[6]; } LogRec;\ns32 checkPakSpaceForSave(s32);\ns32 initPakDevices(s32);\nextern LogRec *D_8006E0F0;\nextern s32 D_8006E0F4;\nextern s32 D_800728C8;\nextern s8 D_800728D0;\nextern s32 D_800728D4;\nextern s32 D_800728DC;\nextern s32 D_800728E0;\nextern s32 D_80072954;\nextern s32 D_80072974;\nextern LogRec sMessageLog[];\nextern s32 sMessageLogIndex;\nextern s32 sSaveBadCount;\nextern s32 sSaveBadFlag;\n\ns32 func_80013410(LogRec *src, s32 idx) {\n    s32 err;\n\n    if (D_800728D4 == 0) {\n        err = initPakDevices(1);\n        if (err == 0) {\n            D_80072974 = 1;\n            sSaveBadCount = 0;\n            return 0;\n        }\n        if (err == 1) {\n            D_80072954 = 1;\n            sSaveBadCount = 0;\n            sSaveBadFlag = 0;\n            return 0;\n        }\n        if (err == 2) {\n            sSaveBadFlag = 1;\n            sSaveBadCount = 0;\n            return 0;\n        }\n        if (err == 3 && checkPakSpaceForSave(1) == 0) {\n            return 0;\n        }\n        if (sMessageLog[idx].used != 0) {\n            D_800728DC = 1;\n            D_800728E0 = 0;\n            D_8006E0F0 = src;\n            D_8006E0F4 = idx;\n        } else {\n            D_800728C8 = 1;\n            sMessageLogIndex = idx;\n            D_800728D0 = 0;\n            sMessageLog[idx].kind = 0x41;\n            sMessageLog[sMessageLogIndex].b5 = 0;\n            sMessageLog[sMessageLogIndex].data[0] = src->data[0];\n            sMessageLog[sMessageLogIndex].data[1] = src->data[1];\n            sMessageLog[sMessageLogIndex].data[2] = src->data[2];\n            sMessageLog[sMessageLogIndex].data[3] = src->data[3];\n            sMessageLog[sMessageLogIndex].data[4] = src->data[4];\n            sMessageLog[sMessageLogIndex].data[5] = src->data[5];\n            sMessageLog[sMessageLogIndex].data[6] = src->data[6];\n        }\n    }\n    return 0;\n}\n"
+  "037ffe47a0610adcaa91daacba83f189afb6d4d74d195b59298b158343cafd0a": "extern s32 D_8006DFA0;\nextern s8 D_8006DFA8;\nextern s8 D_8006DFA9;\nextern s8 D_8006DFAA;\nextern s32 D_8006DFB0;\nextern s32 D_8006DFB8;\nextern s32 D_8006DFBC;\nextern s32 D_80078DA0;\n\n/* Starts the next attract-mode step: resets the idle counter, takes the pending value and alternates between the two step settings. */ void startAttractStep(void) {\n    s32 pendingValue;\n\n    D_8006DFB0 = 0;\n    pendingValue = D_80078DA0;\n    D_80078DA0 = 0;\n    D_8006DFA0 = 1;\n    D_8006DFB8 = pendingValue;\n    if (D_8006DFBC == 0) {\n        D_8006DFA8 = 1;\n        D_8006DFA9 = 0;\n        D_8006DFAA = 4;\n        D_8006DFBC = 1;\n    } else if (D_8006DFBC == 1) {\n        D_8006DFA8 = 6;\n        D_8006DFA9 = 0xB;\n        D_8006DFAA = 6;\n        D_8006DFBC = 0;\n    }\n}\n",
+  "10df575f01d87f57aeefe1bd57b85439f1f9d338c9a4d8709447a337cc793b04": "typedef struct { char c[16]; } GameName;\ntypedef struct { s32 w[17]; } Record;\ntypedef struct { s32 w[0x220 / 4]; } SaveBlock;\nvoid *memSet(void *, s32, u32);\ns32 osPfsFindFile(void *, u16, u32, void *, void *, s32 *);\ns32 readWritePakFile(void *, s32, u8, s32, s32, void *);\nextern GameName sSaveFileName;\nextern u8 sPakReady;\nextern u8 sPfsPaks[];\nextern SaveBlock sMessageLog;\nextern s32 sPakFileLimitHit, sPakOutOfSpace, D_80072950, D_80072954, sSaveBadFlag, sSaveBadCount, sSaveFileFound;\n\n/* Looks up the game's save file on the controller pak; clears the message log and loads the save block if found. Returns nonzero when a save is available to load. */ s32 findAndLoadSaveFile(void) {\n    u8 saveBuf[0x300];\n    GameName fileName;\n    u8 fileExt[4];\n    s32 fileNo = 0;\n    s32 pfsErr;\n    u32 entryIndex;\n    Record *logEntry;\n\n    fileName = sSaveFileName;\n    memSet(fileExt, 0, 4);\n    if (sPakReady == 1) {\n        pfsErr = osPfsFindFile(sPfsPaks, 0x345A, 0x4E414845, &fileName, fileExt, &fileNo);\n        if (pfsErr != 5) { if (pfsErr == 0) {\n            entryIndex = 0;\n            logEntry = (Record *) &sMessageLog;\n        loop:\n            if (entryIndex < 8) {\n                memSet(logEntry, 0, 0x44);\n                logEntry++;\n                entryIndex++;\n                goto loop;\n            }\n            pfsErr = readWritePakFile(sPfsPaks, fileNo, 0, 0, 0x300, saveBuf);\n            if (pfsErr != 0) {\n                if (pfsErr == 4) {\n                    sSaveBadFlag = 1;\n                    sSaveBadCount = 0;\n                } else if (pfsErr == 3) {\n                    sSaveBadFlag = 1;\n                    sSaveBadCount = 0;\n                }\n                return 1;\n            }\n            sMessageLog = *(SaveBlock *) saveBuf;\n            sSaveFileFound = 1;\n            return 1;\n        } }\n        if (pfsErr == 8) {\n            sPakFileLimitHit = 1;\n            D_80072950 = 0;\n        } else if (pfsErr == 7) {\n            sPakOutOfSpace = 1;\n            D_80072950 = 0;\n        } else if (pfsErr == 4) {\n            D_80072954 = 1;\n            sSaveBadCount = 0;\n        } else if (pfsErr == 3) {\n            sSaveBadFlag = 1;\n            sSaveBadCount = 0;\n        }\n        sSaveFileFound = 0;\n        return 0;\n    }\n    return 1;\n}\n",
+  "41ceb2ab2c6ecb520eb351174d8b5d6e91de5b59380ccba3a3badeb23cbcf33d": "typedef struct { s32 used; u8 kind; u8 b5; u8 pad6[10]; s32 data[7]; s32 rest[6]; } LogRec;\ns32 checkPakSpaceForSave(s32);\ns32 initPakDevices(s32);\nextern LogRec *D_8006E0F0;\nextern s32 D_8006E0F4;\nextern s32 D_800728C8;\nextern s8 D_800728D0;\nextern s32 D_800728D4;\nextern s32 D_800728DC;\nextern s32 D_800728E0;\nextern s32 D_80072954;\nextern s32 D_80072974;\nextern LogRec sMessageLog[];\nextern s32 sMessageLogIndex;\nextern s32 sSaveBadCount;\nextern s32 sSaveBadFlag;\n\n/* Writes a message log entry into a slot, or queues it as pending when the slot is already in use. Handles pak init failures by setting the matching save error flags. */ s32 writeMessageLogEntry(LogRec *entry, s32 slot) {\n    s32 pakStatus;\n\n    if (D_800728D4 == 0) {\n        pakStatus = initPakDevices(1);\n        if (pakStatus == 0) {\n            D_80072974 = 1;\n            sSaveBadCount = 0;\n            return 0;\n        }\n        if (pakStatus == 1) {\n            D_80072954 = 1;\n            sSaveBadCount = 0;\n            sSaveBadFlag = 0;\n            return 0;\n        }\n        if (pakStatus == 2) {\n            sSaveBadFlag = 1;\n            sSaveBadCount = 0;\n            return 0;\n        }\n        if (pakStatus == 3 && checkPakSpaceForSave(1) == 0) {\n            return 0;\n        }\n        if (sMessageLog[slot].used != 0) {\n            D_800728DC = 1;\n            D_800728E0 = 0;\n            D_8006E0F0 = entry;\n            D_8006E0F4 = slot;\n        } else {\n            D_800728C8 = 1;\n            sMessageLogIndex = slot;\n            D_800728D0 = 0;\n            sMessageLog[slot].kind = 0x41;\n            sMessageLog[sMessageLogIndex].b5 = 0;\n            sMessageLog[sMessageLogIndex].data[0] = entry->data[0];\n            sMessageLog[sMessageLogIndex].data[1] = entry->data[1];\n            sMessageLog[sMessageLogIndex].data[2] = entry->data[2];\n            sMessageLog[sMessageLogIndex].data[3] = entry->data[3];\n            sMessageLog[sMessageLogIndex].data[4] = entry->data[4];\n            sMessageLog[sMessageLogIndex].data[5] = entry->data[5];\n            sMessageLog[sMessageLogIndex].data[6] = entry->data[6];\n        }\n    }\n    return 0;\n}\n",
+  "7c306f94019f649fa6e6b1a99f60b56969f2354d4d86e9019bd5eb28ab86d464": "/* machine-generated by m2c: a starting point, not a match */\nvoid clearDepthBuffers(void); /* matched callee */\nextern s32 D_8006DEB4;\n\n/* Adds 5 to a frame counter and clears the depth buffers; a nonzero argument then halts in an infinite loop. */ void clearDepthBuffersFrame(s32 hangForever) {\n    D_8006DEB4 += 5;\n    clearDepthBuffers();\n    if (hangForever != 0) {\nloop_1:\n        goto loop_1;\n    }\n}",
+  "0ca66ac6fdb7caa809c4e9a379e72c41bd58433bf66cc0ffc02569a1099e9bca": "/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\nextern s32 D_8006DFA0;\nextern s32 D_8006DFA4;\nextern s8 D_8006DFA8;\nextern s8 D_8006DFA9;\nextern s8 D_8006DFAA;\nextern s32 D_8006DFB0;\nextern s32 D_8006DFB8;\nextern s32 D_8006DFBC;\nextern s32 D_80072890;\nextern s32 D_80072898;\nextern s32 D_800728AC;\nextern s32 D_800728B8;\nextern s32 D_800728C0;\nextern s32 D_80078DA0;\nextern s32 sScrollActive;\n\n/* Counts idle frames on the front end; after 400 idle frames it starts the next attract/demo step (alternating two states) and returns 1. Any menu or transition activity resets the count. */ s32 updateIdleAttractTimer(void) {\n    s32 pendingValue;\n\n    if ((sScrollActive != 0) || (D_80072890 != 0) || (D_800728C0 != 0) || (D_800728AC != 0) || (D_800728B8 != 0) || (D_80072898 != 0)) {\n        D_8006DFB0 = 0;\n        /* Duplicate return node #7. Try simplifying control flow for better match */\n        return 0;\n    }\n    if (D_8006DFB0 == 0x190) {\n        D_8006DFB0 = 0;\n        if (D_8006DFA4 == 0) {\n            pendingValue = D_80078DA0;\n            D_80078DA0 = 0;\n            D_8006DFA0 = 1;\n            D_8006DFB8 = pendingValue;\n            if (D_8006DFBC == 0) {\n                D_8006DFA8 = 1;\n                D_8006DFA9 = 0;\n                D_8006DFAA = 4;\n                D_8006DFBC = 1;\n            } else if (D_8006DFBC == 1) {\n                D_8006DFA8 = 6;\n                D_8006DFA9 = 0xB;\n                D_8006DFAA = 6;\n                D_8006DFBC = 0;\n            }\n            return 1;\n        }\n        return 0;\n    }\n    D_8006DFB0 += 1;\n    return 0;\n}\n",
+  "535cd8f47c903009079b745d19b958088122cb100439c3a48d62703ebf9baca4": "u64 osGetTime(void);\nextern u64 sPrevTimeStamp;\nextern u64 sElapsedTime;\nextern u64 sTimeStamp;\nextern s32 sSlotLocked;\n\n/* Samples the OS clock once per frame and adds the frame time to sElapsedTime while the level clock is running. Returns 1 when the slot is locked, otherwise 2. */ s32 updateLevelClock(void) {\n    sPrevTimeStamp = sTimeStamp;\n    sTimeStamp = (osGetTime() * 64) / 3;\n    if (sPrevTimeStamp != 0) {\n        sElapsedTime += sTimeStamp - sPrevTimeStamp;\n    }\n    if (sSlotLocked != 0) {\n        return 1;\n    }\n    return 2;\n}\n"
  },
  "headers": {
   "0c0071d933ba70e1d2936eb7d8fc22eb9822e95500bcf9eaadba4ede03261643": "/* context.h for Asteroids Hyper 64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

@@ -18,7 +18,7 @@ M2C_UNK playSoundEffect(M2C_UNK);                     /* extern */
 M2C_UNK stopSoundEffect(M2C_UNK);                     /* extern */
 M2C_UNK setLevelUpdateFlag();                            /* extern */
 M2C_UNK drawDamageBar(s32, M2C_UNK);                /* extern */
-s32 func_800214D0();
+s32 updateLevelClock();
 M2C_UNK drawLeaderBanner(s8 *);                        /* extern */
 M2C_UNK drawWeaponLabel(s8 *);                        /* extern */
 M2C_UNK drawHudOverlay();                            /* extern */
@@ -94,7 +94,7 @@ extern s32 D_8007FC8C;
         D_80078EA0 = 0xFA;
         D_80078EB2++;
     }
-    D_80078DC8 = func_800214D0();
+    D_80078DC8 = updateLevelClock();
     for (tick = 0; tick < D_80078DC8; tick++) {
         sActorUpdateTag++;
         if (sActorUpdateTag == 0) {

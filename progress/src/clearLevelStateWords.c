@@ -1,9 +1,9 @@
-extern unsigned long long D_80071FA8;
-extern unsigned long long D_80071FB0;
-extern unsigned long long D_80071FB8;
+extern unsigned long long sPrevTimeStamp;
+extern unsigned long long sElapsedTime;
+extern unsigned long long sTimeStamp;
 
 /* Clears three 64-bit level state words so the next level starts from zero. */ void clearLevelStateWords(void) {
-    D_80071FA8 = 0;
-    D_80071FB0 = 0;
-    D_80071FB8 = 0;
+    sPrevTimeStamp = 0;
+    sElapsedTime = 0;
+    sTimeStamp = 0;
 }

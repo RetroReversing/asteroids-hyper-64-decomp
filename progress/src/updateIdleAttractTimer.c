@@ -15,8 +15,8 @@ extern s32 D_800728C0;
 extern s32 D_80078DA0;
 extern s32 sScrollActive;
 
-s32 func_80013258(void) {
-    s32 temp_v1;
+/* Counts idle frames on the front end; after 400 idle frames it starts the next attract/demo step (alternating two states) and returns 1. Any menu or transition activity resets the count. */ s32 updateIdleAttractTimer(void) {
+    s32 pendingValue;
 
     if ((sScrollActive != 0) || (D_80072890 != 0) || (D_800728C0 != 0) || (D_800728AC != 0) || (D_800728B8 != 0) || (D_80072898 != 0)) {
         D_8006DFB0 = 0;
@@ -26,10 +26,10 @@ s32 func_80013258(void) {
     if (D_8006DFB0 == 0x190) {
         D_8006DFB0 = 0;
         if (D_8006DFA4 == 0) {
-            temp_v1 = D_80078DA0;
+            pendingValue = D_80078DA0;
             D_80078DA0 = 0;
             D_8006DFA0 = 1;
-            D_8006DFB8 = temp_v1;
+            D_8006DFB8 = pendingValue;
             if (D_8006DFBC == 0) {
                 D_8006DFA8 = 1;
                 D_8006DFA9 = 0;

@@ -22,11 +22,11 @@ M2C_UNK doNothingActorStep();                            /* extern */
 M2C_UNK advancePatternStep();                            /* extern */
 M2C_UNK updatePhaseCounters();                            /* extern */
 
-void func_80016B20(void *arg0) {
-    u8 temp_v1;
+/* Runs the per-frame handler for an actor's current state (byte at offset 0x78); unknown states do nothing. */ void runActorStateHandler(void *arg0) {
+    u8 state;
 
-    temp_v1 = M2C_FIELD(arg0, u8 *, 0x78);
-    switch (temp_v1) {
+    state = M2C_FIELD(arg0, u8 *, 0x78);
+    switch (state) {
     case 0:
         initRespawnedObj();
         return;

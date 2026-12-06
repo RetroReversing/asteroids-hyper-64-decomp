@@ -6,8 +6,8 @@
 - **Compiler:** sn-n64-281
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 1139 matching function(s), 41 best attempt(s)
-- **Completion:** 1,139 / 1,142 functions (99.7%). 88 set aside, excluded from completion.
+- **Progress:** 1142 matching function(s), 38 best attempt(s)
+- **Completion:** 1,142 / 1,142 functions (100.0%). 88 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 <!-- decompdecomp:visuals:start -->
 ![Decompilation completion treemap](progress/decompdecomp-progress.svg)
@@ -23,7 +23,7 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 
 | Step | Status | Detail |
 | :-- | :-- | :-- |
-| The game's code in C | ⬜ in progress | 1,139 of 1,230 functions in C |
+| The game's code in C | ⬜ in progress | 1,142 of 1,230 functions in C |
 | Compiles for a PC | ⬜ in progress | 943 of 959 functions compile |
 | Links for a PC | ⬜ in progress | 210 symbols still undefined |
 | Assets extracted | ⬜ in progress | 219 resources mapped |

@@ -7,14 +7,14 @@ extern s32 D_8006DFB8;
 extern s32 D_8006DFBC;
 extern s32 D_80078DA0;
 
-void func_8001337C(void) {
-    s32 temp_a0;
+/* Starts the next attract-mode step: resets the idle counter, takes the pending value and alternates between the two step settings. */ void startAttractStep(void) {
+    s32 pendingValue;
 
     D_8006DFB0 = 0;
-    temp_a0 = D_80078DA0;
+    pendingValue = D_80078DA0;
     D_80078DA0 = 0;
     D_8006DFA0 = 1;
-    D_8006DFB8 = temp_a0;
+    D_8006DFB8 = pendingValue;
     if (D_8006DFBC == 0) {
         D_8006DFA8 = 1;
         D_8006DFA9 = 0;

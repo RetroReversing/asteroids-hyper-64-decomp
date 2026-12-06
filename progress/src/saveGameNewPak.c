@@ -5,7 +5,7 @@ void *memSet(void *, s32, u32);
 s32 func_8005FCD0(void *, u16, u32, void *, void *, s32, s32 *);
 s32 osPfsFindFile(void *, u16, u32, void *, void *, s32 *);
 s32 readWritePakFile(void *, s32, u8, s32, s32, void *);
-extern GameName D_800017C0;
+extern GameName sSaveFileName;
 extern u8 sPakReady;
 extern u8 sPfsPaks[];
 extern SaveBlock sMessageLog;
@@ -21,7 +21,7 @@ s32 saveGameNewPak(void) {
     s32 err;
     u32 i;
 
-    name = D_800017C0;
+    name = sSaveFileName;
     memSet(ext, 0, 4);
     if (sPakReady != 1) {
         return 1;
