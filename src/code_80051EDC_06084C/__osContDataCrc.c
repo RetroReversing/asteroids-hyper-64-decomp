@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __osContDataCrc in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osContDataCrc in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* CRC-8 over the 32 data bytes of a controller pak block (polynomial 0x85), followed
@@ -37,4 +37,3 @@
 
     return checksum;
 }
-

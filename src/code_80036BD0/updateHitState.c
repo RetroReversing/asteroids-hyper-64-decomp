@@ -1,7 +1,7 @@
 #include "common_local_source_103079215604.h"
 
 s32 playSoundEffect(s32);
-s32 func_800170B4(s32);
+s32 stopSoundEffect(s32);
 void *allocEntity(void);
 s32 nextRandom(void);
 extern s32 playerScores[];
@@ -37,7 +37,7 @@ extern s32 playerScores[];
         state = ent[0x78];
         switch (state) {
         case 1:
-            func_800170B4(0x2C);
+            stopSoundEffect(0x2C);
             playSoundEffect(0x2E);
             ent[0x78] = 4;
             return;

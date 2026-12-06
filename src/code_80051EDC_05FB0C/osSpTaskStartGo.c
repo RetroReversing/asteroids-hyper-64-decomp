@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osSpTaskStartGo in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008D12C in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B9CEC in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -17,4 +17,3 @@ void writeSpStatus(u32 value);
     } while (__osSpDeviceBusy() != 0);
     writeSpStatus(0x125);
 }
-

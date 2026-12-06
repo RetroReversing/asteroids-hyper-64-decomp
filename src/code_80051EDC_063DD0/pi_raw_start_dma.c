@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80091FA0 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to pi_raw_start_dma in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to pi_raw_start_dma in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -36,4 +36,3 @@ extern s32 osVirtualToPhysical(void *);
     *lengthReg = length - 1;
     return 0;
 }
-

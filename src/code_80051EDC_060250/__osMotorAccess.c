@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __osMotorAccess in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osMotorAccess in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef struct OSMesgQueue_s OSMesgQueue;
@@ -67,4 +67,3 @@ static OSPifRam __MotorDataBuf[4] __attribute__((aligned(8)));
 
     return result;
 }
-

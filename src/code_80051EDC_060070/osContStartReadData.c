@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osContStartReadData in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContStartReadData in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 extern char D_800FAE20[];
@@ -28,4 +28,3 @@ s32 osSiRawStartDma(s32, void *);
     sendContQueueSignal();
     return result;
 }
-

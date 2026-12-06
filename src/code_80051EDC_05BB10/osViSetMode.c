@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 osDisableInt();
 s32 osRestoreInt();
 extern void *viPendingContext;
@@ -20,4 +20,3 @@ void osViSetMode(void *mode) {
     *((s32 *) (ctx + 0xC)) = (s32) (*((s32 *) (((char *) (*modeSlot)) + 4)));
     osRestoreInt(savedInt, modePtr);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to pfsInitInodeCache in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to pfsInitInodeCache in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* identical to pfsInitInodeCache in V-RALLY (matched), with its names changed by decompdecomp */
@@ -5421,4 +5421,3 @@ s32 pfsCountInodePageCopies(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cac
     }
     return 0;
 }
-

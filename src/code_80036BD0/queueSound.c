@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 ids[61]; } SoundIds45D10;
 typedef struct { u8 counts[51]; } SoundCounts45D10;
 extern SoundIds45D10 D_800063DC;
@@ -55,4 +55,3 @@ void queueSound(s32 soundId) {
         }
     }
 }
-

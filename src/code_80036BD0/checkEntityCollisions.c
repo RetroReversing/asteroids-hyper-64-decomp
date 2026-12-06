@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Ent {
     u16 x, y;
     char pad4[8];
@@ -30,8 +30,8 @@ typedef struct Ent {
 typedef struct { u16 x, y; char pad4[4]; s32 vx, vy; char pad10[4]; u8 r, g, b, pad17; s32 active; } Particle;
 s32 nextRandom(void);
 u32 fixedSqrt();
-s16 angleSin();
 s16 angleCos();
+s16 angleSin();
 void playSoundEffect();
 Ent *allocEntity();
 void handleEntityHit();
@@ -125,8 +125,8 @@ extern Ent *sEntityPool;
                                     u16 speed = (nextRandom() >> 2) + 0x800;
                                     u8 color = (nextRandom() >> 8) + 0x40;
                                     particle->active = 7;
-                                    particle->vx = (angleCos(angle) * speed) >> 9;
-                                    particle->vy = -((angleSin(angle) * speed) >> 9);
+                                    particle->vx = (angleSin(angle) * speed) >> 9;
+                                    particle->vy = -((angleCos(angle) * speed) >> 9);
                                     particle->x = x;
                                     particle->y = y;
                                     particle->r = particle->g = particle->b = color;
@@ -146,4 +146,3 @@ extern Ent *sEntityPool;
         }
     }
 }
-

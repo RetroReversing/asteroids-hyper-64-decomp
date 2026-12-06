@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 playerScores[];
 extern s32 D_80075E20;
 void playSoundEffect(s32);
@@ -39,4 +39,3 @@ void releaseEntity(u8 *);
         *(s32 *)(item + 0x3C) = 0;
     }
 }
-

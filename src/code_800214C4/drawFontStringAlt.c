@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 w0; u32 w1; } Gfx;
 typedef struct { char pad0[4]; void *tlut; } PalFD34;
 typedef struct { char pad0[0xF]; u8 pal; void *image; } SheetFD00;
@@ -88,4 +88,3 @@ extern u32 D_80072180;
     }
     sRenderStateMask = 0;
 }
-

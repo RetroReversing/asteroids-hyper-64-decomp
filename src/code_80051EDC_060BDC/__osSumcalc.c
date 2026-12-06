@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* Returns the 16-bit byte sum of length bytes starting at data (used for header checksums). */
 u16 __osSumcalc(u8* data, int length) {
     int index;

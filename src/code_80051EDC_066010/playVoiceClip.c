@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in playVoiceClip in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct Entry {
     u8 pad00[0x78];
@@ -54,4 +54,3 @@ s32 allocSeqSlotVoice(u8 *obj, s32 a, s32 b, s32 c, s32 d);
     sSoundBankData = 0;
     return result;
 }
-

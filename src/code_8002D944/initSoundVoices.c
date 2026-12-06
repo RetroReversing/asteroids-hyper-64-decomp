@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Voice {
     u8 pad0[0x3C];
     s32 f3C;
@@ -77,4 +77,3 @@ extern s32 sLevelIndex;
         spawnLevelObjects();
     }
 }
-

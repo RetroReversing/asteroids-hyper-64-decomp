@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { char c[16]; } GameName;
 
 void *memSet(void *, s32, u32);
@@ -77,4 +77,3 @@ extern s32 sPakFileLimitHit, sPakOutOfSpace, D_80072950, sSaveBadFlag, sSaveBadC
     }
     return 0;
 }
-

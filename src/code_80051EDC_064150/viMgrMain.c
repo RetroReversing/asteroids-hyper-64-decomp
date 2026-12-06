@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to viMgrMain in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* VI manager thread: waits on the retrace message queue, applies the VI context every frame,
  * posts the vertical-retrace message every few frames, and tracks frame counts. */

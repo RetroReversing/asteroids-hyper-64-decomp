@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 b[34]; } Anim34880;
 extern Anim34880 D_80005D9C;
 void playSoundEffect(s32);
@@ -38,4 +38,3 @@ void playSoundEffect(s32);
         *(s32 *)(voice + 0x3C) = 0;
     }
 }
-

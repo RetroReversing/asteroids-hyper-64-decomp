@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* Reads numBits bits MSB-first from a byte stream, keeping the partial byte in bitBuf/bitCount between calls. */ s32 readBits(u8 **srcPtr, s32 *bitBuf, s32 *bitCount, s32 numBits) {
     s32 buf;
     s32 bitsLeft;
@@ -28,4 +28,3 @@
     *bitCount = bitsLeft;
     return result;
 }
-

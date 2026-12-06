@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_8008B470 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80068930 in Gex 3 Deep Cover Gec (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80099C30 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
@@ -73,4 +73,3 @@ extern char gAudioSynth[];
     osCreateThread(D_800FDA00, 3, audioThreadLoop, 0, (void *)(D_800FDBB0 + 0x2000), config->fC);
     osStartThread(D_800FDA00);
 }
-

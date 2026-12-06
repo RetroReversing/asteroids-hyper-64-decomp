@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to initViManagerContexts in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003F210 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { s32 unk0; s32 unk4; } R8;
@@ -40,4 +40,3 @@ extern void bzero(void *, s32);
     *(volatile u32 *)0xA4400000 = 0;
     vi_apply_context();
 }
-

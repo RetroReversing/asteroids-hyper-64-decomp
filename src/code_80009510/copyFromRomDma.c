@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 u8 readRomByteAlt(u32);
 u32 readRomWord(u32);
 s32 func_8005B8A0(void *, s32, s32, u32, void *, u32, void *);
@@ -40,4 +40,3 @@ extern u8 piMsgQueue[], piIoMsg[];
         len--;
     }
 }
-

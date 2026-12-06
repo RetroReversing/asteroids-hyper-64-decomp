@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 void storeByte(u32, u8);
 void storeWord(u32, u32);
 s32 osPiStartDma(void *, s32, s32, u32, void *, u32, void *);

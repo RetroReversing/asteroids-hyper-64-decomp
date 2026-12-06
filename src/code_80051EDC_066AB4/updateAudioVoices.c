@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 alSynStopVoice(s32 *, s32);
 s32 processAudioEvent(s32);
 s32 stepChannelSequence(s32 *, s32);
@@ -168,5 +168,3 @@ inline static int inline_fn(int arg0)
   }
   return gAudioFrameUsec;
 }
-
-

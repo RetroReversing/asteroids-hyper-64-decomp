@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { char name[0x28]; } AssetEntry;
 typedef struct { u32 magic; u32 count; AssetEntry entries[1]; } AssetDir;
 s32 strCompare(u8 *, u8 *);
@@ -18,4 +18,3 @@ s32 strCompare(u8 *, u8 *);
     }
     return NULL;
 }
-

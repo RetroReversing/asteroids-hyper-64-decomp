@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osContGetReadData in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContGetReadData in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u16 button; s8 stick_x; s8 stick_y; u8 errno; } OSContPad;
@@ -28,4 +28,3 @@ extern u8 gNumControllers;
         pad->stick_y = response.stick_y;
     }
 }
-

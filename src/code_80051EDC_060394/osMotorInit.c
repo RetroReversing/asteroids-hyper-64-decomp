@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osMotorInit in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct OSMesgQueue_s OSMesgQueue;
 typedef struct { u32 ramarray[15]; u32 pifstatus; } OSPifRam;

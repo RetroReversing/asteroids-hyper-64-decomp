@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -39,12 +39,12 @@ M2C_UNK drawBackgroundTiles(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK updateSceneLightsForPage();
 M2C_UNK clearLevelStateWords();                            /* extern */
 M2C_UNK setSoundPage(u8);                          /* extern */
-M2C_UNK func_80022310();                            /* extern */
+M2C_UNK initHudGlyphsAndAssets();                            /* extern */
 M2C_UNK initPageState(u8, M2C_UNK, s32);            /* extern */
 M2C_UNK osInvalDCache(s32, M2C_UNK);                /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK osViBlack(M2C_UNK);                         /* extern */
-extern s32 D_8006DE5C;
+extern s32 sMaxFramesInFlight;
 extern s32 D_8006DF14;
 typedef union { s32 word; u8 b[4]; } W24;
 extern W24 D_8006DF24;
@@ -82,7 +82,7 @@ extern M2C_UNK D_B02D2B10;
     dmaSource = NULL;
     if (D_8006DF28 == 1) {
         initAllRumblePaks();
-        D_8006DE5C = 1;
+        sMaxFramesInFlight = 1;
         if ((u8) D_8006DF30 < 2U) {
             appendFillScreenToDlist(1);
             D_8006DF30 += 1;
@@ -120,7 +120,7 @@ extern M2C_UNK D_B02D2B10;
         }
         initPageState(D_8006DF24.b[3], 1, getEntryHold());
         D_8006DF24.word = 0;
-        func_80022310();
+        initHudGlyphsAndAssets();
         if (sEntryBlocked != 0) {
             func_80031040();
         }
@@ -129,7 +129,7 @@ extern M2C_UNK D_B02D2B10;
         D_8006DF28 = 0;
         D_8006DF30 = 0;
         clearLevelStateWords();
-        D_8006DE5C = 2;
+        sMaxFramesInFlight = 2;
         return;
     }
     if (sSlotLocked != 0) {
@@ -151,5 +151,3 @@ extern M2C_UNK D_B02D2B10;
     setEntityPauseAndBeginChase(D_8006DF34);
     resetPoolUsage();
 }
-
-

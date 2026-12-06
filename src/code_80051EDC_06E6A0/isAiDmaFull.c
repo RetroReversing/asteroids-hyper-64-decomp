@@ -1,0 +1,11 @@
+#include "common.h"
+
+inline static long inline_fn(int arg0)
+{
+  return (long) arg0;
+}
+
+/* Returns nonzero when the AI status register (0xA450000C) has its DMA-full bit (bit 31) set. */ s32 isAiDmaFull(void)
+{
+  return (*((volatile s32 *) 0xA450000C)) < inline_fn(0);
+}

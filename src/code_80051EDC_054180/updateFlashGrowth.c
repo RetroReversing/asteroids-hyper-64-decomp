@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Particle {
     char pad0[6]; u16 x; u16 y; char padA[2]; u16 scaleX; u16 scaleY; u16 scaleZ; char pad12[2];
     s32 angleA; s32 angleB; s32 spin; s32 velX; s32 velY; char pad28[0x24]; s32 timer; char pad50[0x30]; s32 lifetime;

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Obj {
     /* 0x00 */ u16 x;
     /* 0x02 */ u16 y;
@@ -98,4 +98,3 @@ drift:
     flare->unk18 -= flare->vx >> 10;
     flare->unk14 += flare->vy >> 10;
 }
-

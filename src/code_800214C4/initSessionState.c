@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,7 +24,7 @@ s32 initPakDevices(M2C_UNK);                         /* extern */
 M2C_UNK initPlayerShip();                            /* extern */
 s32 func_80013880();                                /* extern */
 M2C_UNK loadSaveBlockFromPak();                            /* extern */
-M2C_UNK func_80022310();                            /* extern */
+M2C_UNK initHudGlyphsAndAssets();                            /* extern */
 M2C_UNK loadShellAsset(M2C_UNK);                     /* extern */
 M2C_UNK initPageState(u8, M2C_UNK, s32);            /* extern */
 extern s32 D_8006DEEC;
@@ -132,7 +132,7 @@ extern M2C_UNK *D_800FA198[];
     D_8006DFD0 = 0;
     initPageState(M2C_FIELD(&D_8006DF24, u8 *, 3), 0, getEntryHold());
     initPlayerShip();
-    func_80022310();
+    initHudGlyphsAndAssets();
     if ((D_800728B8 == 0) && (D_80072890 == 0)) {
         if (gHighScoreInserted != 0) {
             sMenuScreen = 7;
@@ -172,4 +172,3 @@ block_20:
         requestSlotLoad(0x11);
     }
 }
-

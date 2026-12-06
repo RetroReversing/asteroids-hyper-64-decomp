@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alLoadNew in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alLoadNew in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 initAudioUnit(void *a0, void *fn2, void *fn3, s32 n4);
@@ -16,4 +16,3 @@ extern void *alLoadParam;
     *(s32 *)((s8 *)load + 0x40) = 1;
     *(s32 *)((s8 *)load + 0x44) = 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Actor {
     /* 0x00 */ u16 x;
     /* 0x02 */ u16 y;
@@ -34,8 +34,8 @@ typedef struct Actor {
     /* 0x86 */ u8 mode;
 } Actor;
 
-s16 angleSin(s16);
 s16 angleCos(s16);
+s16 angleSin(s16);
 void *allocEntity();
 extern u8 sSpriteSlotUsed[];
 
@@ -67,8 +67,8 @@ void updateShooterActor(Actor *self) {
                 } else {
                     shot->life = 0x66;
                 }
-                shot->velX = angleCos(self->angle) << 4;
-                shot->velY = -(angleSin(self->angle) << 4);
+                shot->velX = angleSin(self->angle) << 4;
+                shot->velY = -(angleCos(self->angle) << 4);
                 shot->x = self->x;
                 shot->y = self->y;
                 shot->z = self->z;

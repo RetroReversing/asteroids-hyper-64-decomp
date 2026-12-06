@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common_local_source_103079215754.h"
+
 s32 stopAllSounds();
 s32 releaseEntity(void *);
 s32 memSet(s32 *, s32, s32);
@@ -39,5 +39,3 @@ extern s8 sSpawnLock;
   sSpawnLock = 0;
   stopAllSounds();
 }
-
-

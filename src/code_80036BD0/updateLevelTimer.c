@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 pad0[0x6A]; u16 unk6A; u8 pad6C[0x14]; s32 unk80; } ActorParam;
 s32 playSoundEffect();
 u16 lookupSoundPageOverride();
@@ -47,4 +47,3 @@ extern void *gActorTarget;
             *(s32 *)((u8 *)self + 0x24) = -0x2000;
         }
 }
-

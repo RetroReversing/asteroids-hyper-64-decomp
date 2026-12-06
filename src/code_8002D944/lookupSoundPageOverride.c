@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 key; u16 value; } Entry32B8C;
 extern Entry32B8C sSoundPageOverrideEntries[];
 
@@ -13,4 +13,3 @@ extern Entry32B8C sSoundPageOverrideEntries[];
     }
     return sSoundPageOverrideEntries[index].value;
 }
-

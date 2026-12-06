@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8003F570(void *); /* matched callee */
-void func_8003F62C(void *); /* matched callee */
-void func_8003F810(void *); /* matched callee */
-void func_8003F88C(void *); /* matched callee */
-M2C_UNK func_8003EC4C(void *);                      /* extern */
-M2C_UNK func_8003F1D4(void *);                      /* extern */
+void updateTargetLock(void *); /* matched callee */
+void doNothingVoiceState(void *); /* matched callee */
+void spawnDeathEffectAndRelease(void *); /* matched callee */
+void stepChainSegment(void *); /* matched callee */
+M2C_UNK spawnEnemyChain(void *);                      /* extern */
+M2C_UNK updateSeekingShot(void *);                      /* extern */
 M2C_UNK updateVoiceFollow(void *);                      /* extern */
 
 /* Runs this segment's state handler, then copies its heading down the next few links of the chain and advances the tail's counter. */ void updateVoiceSegment(void *segment) {
@@ -37,22 +37,22 @@ M2C_UNK updateVoiceFollow(void *);                      /* extern */
     state = M2C_FIELD(segment, u8 *, 0x78);
     switch (state) {
     case 0:
-        func_8003EC4C(segment);
+        spawnEnemyChain(segment);
         break;
     case 1:
-        func_8003F1D4(segment);
+        updateSeekingShot(segment);
         break;
     case 2:
-        func_8003F62C(segment);
+        doNothingVoiceState(segment);
         break;
     case 3:
-        func_8003F810(segment);
+        spawnDeathEffectAndRelease(segment);
         break;
     case 4:
-        func_8003F570(segment);
+        updateTargetLock(segment);
         break;
     case 5:
-        func_8003F88C(segment);
+        stepChainSegment(segment);
         break;
     case 6:
         updateVoiceFollow(segment);

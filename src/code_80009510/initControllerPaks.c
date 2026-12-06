@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common_local_source_103079215157.h"
+
 s32 osMotorInit();
 s32 osPfsInitPak();
 s32 osPfsIsPlug();
@@ -52,4 +52,3 @@ extern u8 sRumbleReady[];
   flagAlt = sRumbleReady;
   return (*((*(arg0 + D_800F10C0)) + flagAlt)) == 1;
 }
-

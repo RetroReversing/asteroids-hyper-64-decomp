@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 s16 fixedRatioToAngle(s32);                             /* extern */
 
 /* Returns the angle of the vector (x, y) on a scale of 0x1000 per turn, from an arctangent of y/x with quadrant and axis cases handled explicitly. */ s16 vectorToAngle(s32 x, s32 y) {
@@ -16,4 +16,3 @@ s16 fixedRatioToAngle(s32);                             /* extern */
     }
     return angle;
 }
-

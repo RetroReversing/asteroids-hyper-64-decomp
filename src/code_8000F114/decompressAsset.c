@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 readBits();
 s32 readVarLength();
 s32 readLzDistance();
@@ -81,4 +81,3 @@ s32 readLzDistance();
     }
     return 0;
 }
-

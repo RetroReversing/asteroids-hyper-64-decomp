@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,8 +17,8 @@ typedef s32 M2C_UNK32;
 s16 lookupSoundPageValue(void *);                          /* extern */
 M2C_UNK respawnOnOpenEdge(void *);                      /* extern */
 s32 randomTargetSpread(void *);                          /* extern */
-s32 angleSin(s16);                             /* extern */
 s32 angleCos(s16);                             /* extern */
+s32 angleSin(s16);                             /* extern */
 s16 vectorToAngle(s16, s16);                        /* extern */
 void *allocEntity();                              /* extern */
 s32 nextRandom();                                /* extern */
@@ -56,8 +56,8 @@ s32 nextRandom();                                /* extern */
     M2C_FIELD(actor, s8 *, 0x78) = 1;
     spawnAngle = vectorToAngle(M2C_FIELD(actor, s16 *, 0), M2C_FIELD(actor, s16 *, 2));
     M2C_FIELD(actor, s32 *, 0x1C) = (s32) (spawnAngle - ((nextRandom() >> 5) - 0x200));
-    M2C_FIELD(actor, s32 *, 0x20) = (s32) ((s32) (angleCos(M2C_FIELD(actor, s16 *, 0x1E)) << 0x10) >> 0xC);
-    M2C_FIELD(actor, s32 *, 0x24) = (s32) ((s32) (angleSin(M2C_FIELD(actor, s16 *, 0x1E)) << 0x10) >> 0xC);
+    M2C_FIELD(actor, s32 *, 0x20) = (s32) ((s32) (angleSin(M2C_FIELD(actor, s16 *, 0x1E)) << 0x10) >> 0xC);
+    M2C_FIELD(actor, s32 *, 0x24) = (s32) ((s32) (angleCos(M2C_FIELD(actor, s16 *, 0x1E)) << 0x10) >> 0xC);
     actorType = M2C_FIELD(actor, s32 *, 0x80);
     M2C_FIELD(actor, s8 *, 0x84) = 1;
     M2C_FIELD(actor, s32 *, 0x14) = 0;
@@ -92,4 +92,3 @@ s32 nextRandom();                                /* extern */
         }
     }
 }
-

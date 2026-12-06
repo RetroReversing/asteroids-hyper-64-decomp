@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __osContAddressCrc in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osContAddressCrc in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* 5-bit CRC of the 16-bit controller pak address (polynomial 0x15), as used by the
@@ -53,4 +53,3 @@
   } while (bit != 0);
   return crc & 0x1F;
 }
-

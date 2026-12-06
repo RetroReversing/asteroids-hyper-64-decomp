@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_e4df60a9d409958455db.h"
-#line 1 "func.c"
+#include "common_local_source_103079216247.h"
+
 /* identical to alSynSetPitch in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 void *allocParam();
 
@@ -25,4 +25,3 @@ void *allocParam();
     }
   }
 }
-

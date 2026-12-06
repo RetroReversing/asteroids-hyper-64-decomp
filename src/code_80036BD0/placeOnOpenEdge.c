@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 nextRandom(void);
 s32 absS32(s32);
 typedef struct { s32 low; s32 high; } Range49860;

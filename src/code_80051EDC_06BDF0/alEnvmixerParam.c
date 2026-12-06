@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alEnvmixerParam in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alEnvmixerParam in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* Sets one parameter on an envmixer: stores the value, or forwards the command to the attached handler. */ s32 alEnvmixerParam(char *envmixer, s32 paramId, s32 *value)
@@ -52,4 +52,3 @@
     }
     return 0;
 }
-

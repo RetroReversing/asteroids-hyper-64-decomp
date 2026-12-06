@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __osCheckPackId in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osCheckPackId in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* Checksums a 14-word block: sum of the words and sum of their complements. */
@@ -105,4 +105,3 @@ s32 __osContRamWrite(s32, s32, u16, u16 *, s32);
   }
   return ret;
 }
-

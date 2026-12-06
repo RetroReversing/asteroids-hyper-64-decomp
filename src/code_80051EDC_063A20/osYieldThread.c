@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osYieldThread in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osYieldThread in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osYieldThread in V-RALLY-PAL (matched), with its names changed by decompdecomp */
@@ -26,4 +26,3 @@ static inline char *inline_fn()
   __osEnqueueAndYield(&__osRunQueue, 2);
   osRestoreInt(savedInt);
 }
-

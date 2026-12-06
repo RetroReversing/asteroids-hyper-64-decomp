@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to guMtxXFMF in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,4 +20,3 @@ typedef s32 M2C_UNK32;
     *outY = (M2C_FIELD(m, f32 *, 4) * x) + (M2C_FIELD(m, f32 *, 0x14) * y) + (M2C_FIELD(m, f32 *, 0x24) * z) + M2C_FIELD(m, f32 *, 0x34);
     *outZ = (M2C_FIELD(m, f32 *, 8) * x) + (M2C_FIELD(m, f32 *, 0x18) * y) + (M2C_FIELD(m, f32 *, 0x28) * z) + M2C_FIELD(m, f32 *, 0x38);
 }
-

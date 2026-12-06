@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 b[0x18]; } OSMesgQueueX;
 typedef struct { u8 b[0x18]; } OSIoMesgX;
 typedef struct { u8 pad[0x20]; u32 offset; u32 size; } AssetEntry;
@@ -74,4 +74,3 @@ void loadRomAsset(s32 assetName) {
         drawBackgroundTiles(0, 0);
     }
 }
-

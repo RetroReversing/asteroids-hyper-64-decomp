@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Ent {
     s16 x, y;
     char pad4[8];
@@ -26,7 +26,7 @@ typedef struct Ent {
 } Ent;
 Ent *checkPlayerHit();
 Ent *allocEntity(void);
-s32 func_80031390(void *, void *, void *, void *);
+s32 projectModelScreenBox(void *, void *, void *, void *);
 s16 buildModelTriangles(void *, void *, void *, void *, s32);
 s32 checkGroupCollision(void *, void *);
 u32 fixedSqrt(s32);
@@ -80,7 +80,7 @@ extern s32 sThirdEntryCooldown, sThirdEntryCooldownFrames, sCooldownActive, sCoo
                 radius = 0x96;
             }
         }
-        func_80031390(self, &D_80075FDC, &sModelHandles, &D_8007855C);
+        projectModelScreenBox(self, &D_80075FDC, &sModelHandles, &D_8007855C);
         D_80075FAA = buildModelTriangles(self, &D_80075FDC, &D_8007693C, &sModelHandles, 0);
         sizes = sTypeSizeTable;
         for (i = 0; ; i++, candidate++) {
@@ -261,4 +261,3 @@ extern s32 sThirdEntryCooldown, sThirdEntryCooldownFrames, sCooldownActive, sCoo
     }
     return NULL;
 }
-

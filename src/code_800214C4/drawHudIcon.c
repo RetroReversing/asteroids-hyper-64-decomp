@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -69,11 +69,11 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #endif
 extern Gfx *gDisplayListPtr;
 extern s32 sRenderStateMask;
-extern u32 D_80072184;
-extern u32 D_80072188;
-extern u32 D_8007218C;
-extern u32 D_80072190;
-extern u32 D_80072194;
+extern u32 sShipIconTex;
+extern u32 sShipIconRedTex;
+extern u32 sShipIconBlueTex;
+extern u32 sShipIconGreenTex;
+extern u32 sShipIconYellowTex;
 
 typedef struct {
     char pad0[0xF];
@@ -115,23 +115,23 @@ typedef struct {
     iconAsset = NULL;
     temp_a2 = iconIndex & 0xFF;
     if (temp_a2 == 0) {
-        assetId = D_80072184;
+        assetId = sShipIconTex;
         goto block_10;
     }
     if (temp_a2 == 1) {
-        assetId = D_80072188;
+        assetId = sShipIconRedTex;
         goto block_10;
     }
     if (temp_a2 == 2) {
-        assetId = D_8007218C;
+        assetId = sShipIconBlueTex;
         goto block_10;
     }
     if (temp_a2 == 3) {
-        assetId = D_80072190;
+        assetId = sShipIconGreenTex;
         goto block_10;
     }
     if (temp_a2 == 4) {
-        assetId = D_80072194;
+        assetId = sShipIconYellowTex;
 block_10:
         iconAsset = getTextureEntry(assetId);
     }
@@ -159,5 +159,3 @@ block_10:
     }
     sRenderStateMask = 0;
 }
-
-

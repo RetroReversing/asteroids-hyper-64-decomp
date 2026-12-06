@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { char c[16]; } GameName;
 typedef struct { s32 w[17]; } Record;
 typedef struct { s32 w[0x220 / 4]; } SaveBlock;

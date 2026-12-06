@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 key; u16 value; } SoundPageEntry;
 typedef struct { s32 ids[36]; } SoundIdTable;
 typedef struct { u16 a; u16 b; } SoundVolumePair;

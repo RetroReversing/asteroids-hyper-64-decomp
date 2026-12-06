@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 void *allocParam();
 /* Queues a pan change for a voice. If the voice's entry has a handler and a parameter block
  * can be allocated, the block gets type 0xC, the pan byte, a time (the synth clock plus the

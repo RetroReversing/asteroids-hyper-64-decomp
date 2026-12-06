@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common_local_source_103079215699.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK updateChargeBurst(void *);                      /* extern */
-s16 angleSin(s16);                        /* extern */
-s16 angleCos(s16);                             /* extern */
+s16 angleCos(s16);                        /* extern */
+s16 angleSin(s16);                             /* extern */
 M2C_UNK applyVelocity(void *, s32);                 /* extern */
 M2C_UNK wrapActorAngles(void *);                      /* extern */
 
@@ -24,9 +24,9 @@ M2C_UNK wrapActorAngles(void *);                      /* extern */
     s32 component;
 
     if ((M2C_FIELD(self, s32 *, 0x80) != 0x1A0) || (M2C_FIELD(self, u8 *, 0x74) != 1)) {
-        component = angleCos(M2C_FIELD(self, s16 *, 0x1E)) * M2C_FIELD(self, s32 *, 0x34);
-        M2C_FIELD(self, s32 *, 0x20) = (s32) (component >> 0xB);
         component = angleSin(M2C_FIELD(self, s16 *, 0x1E)) * M2C_FIELD(self, s32 *, 0x34);
+        M2C_FIELD(self, s32 *, 0x20) = (s32) (component >> 0xB);
+        component = angleCos(M2C_FIELD(self, s16 *, 0x1E)) * M2C_FIELD(self, s32 *, 0x34);
         M2C_FIELD(self, s32 *, 0x24) = (s32) ((s32) -component >> 0xB);
         applyVelocity(self, component);
         wrapActorAngles(self);
@@ -41,4 +41,3 @@ M2C_UNK wrapActorAngles(void *);                      /* extern */
         }
     }
 }
-

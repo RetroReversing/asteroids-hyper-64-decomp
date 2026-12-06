@@ -1,21 +1,21 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 b[14]; } Anim34608;
 extern Anim34608 D_80005D8C;
 extern u32 D_80075E20;
 void playSoundEffect(s32);
 u8 *allocEntity(void);
 s32 nextRandom(void);
-s16 angleSin(s16);
 s16 angleCos(s16);
+s16 angleSin(s16);
 
 /* Gives the effect a random outward velocity: a random angle with a speed that falls off with the random speed value. */
 static inline void scatter34608(u8 *effect) {
     u16 speed = nextRandom();
     s16 angle = nextRandom() >> 3;
 
-    *(s32 *)(effect + 0x20) = (angleSin(angle) * ((speed >> 6) + 0x733)) >> 7;
-    *(s32 *)(effect + 0x24) = (angleCos(angle) * ((speed >> 6) + 0x733)) >> 7;
+    *(s32 *)(effect + 0x20) = (angleCos(angle) * ((speed >> 6) + 0x733)) >> 7;
+    *(s32 *)(effect + 0x24) = (angleSin(angle) * ((speed >> 6) + 0x733)) >> 7;
 }
 
 /* Advances an effect's frame-based animation. When the table reaches its end marker, the effect

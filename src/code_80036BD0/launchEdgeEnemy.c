@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common_local_source_103079215638.h"
+
 s32 playSoundEffect(s32);
 s16 lookupSoundPageValue(void *);
 s32 respawnOnOpenEdge(void *, s32 *);
 s32 randomTargetSpread(void *);
-s32 angleSin(s16);
 s32 angleCos(s16);
+s32 angleSin(s16);
 s16 vectorToAngle(s16, s16);
 s32 nextRandom();
 extern u32 D_80075E20;
@@ -45,10 +45,9 @@ extern s32 sEnemyCounts;
         rollValue = nextRandom();
         basePos = targetAngle + 0x200;
         (*(s32 *)((char *)(enemy) + 0x1C)) = (s32) (basePos - (rollValue >> 5));
-        (*(s32 *)((char *)(enemy) + 0x20)) = (s32) ((s32) (angleCos((*(s16 *)((char *)(enemy) + 0x1E))) << 0x10) >> 0xC);
-        (*(s32 *)((char *)(enemy) + 0x24)) = (s32) ((s32) (angleSin((*(s16 *)((char *)(enemy) + 0x1E))) << 0x10) >> 0xC);
+        (*(s32 *)((char *)(enemy) + 0x20)) = (s32) ((s32) (angleSin((*(s16 *)((char *)(enemy) + 0x1E))) << 0x10) >> 0xC);
+        (*(s32 *)((char *)(enemy) + 0x24)) = (s32) ((s32) (angleCos((*(s16 *)((char *)(enemy) + 0x1E))) << 0x10) >> 0xC);
         (*(s8 *)((char *)(enemy) + 0x84)) = 1;
         playSoundEffect(0x44);
     }
 }
-

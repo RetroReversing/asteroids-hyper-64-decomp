@@ -4174,12 +4174,12 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
 void            _collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  
@@ -7521,7 +7521,7 @@ static  Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount,
                             s32 sampleOffset, Acmd *p) ;
 static  s16 getEnvelopeRate(f64 vol, f64 tgt, s32 count, u16* ratel);
 
-static  f32 _getVol(f32 ivol, s32 samples, s16 ratem, u16 ratel);
+static  f32 getDecayedVolume(f32 ivol, s32 samples, s16 ratem, u16 ratel);
 
  
 
@@ -7538,7 +7538,7 @@ static Acmd* _pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount,
 
 
 f64
-_ldexpf(f64 in, s32 ex);
+scaleByPowerOfTwo(f64 in, s32 ex);
  
 
 
@@ -7553,7 +7553,7 @@ _ldexpf(f64 in, s32 ex);
 static
 s16 getEnvelopeRate(f64 vol, f64 tgt, s32 count, u16* ratel);
 static
-f32 _getVol(f32 ivol, s32 samples, s16 ratem, u16 ratel);
+f32 getDecayedVolume(f32 ivol, s32 samples, s16 ratem, u16 ratel);
 
 
 
@@ -7561,7 +7561,7 @@ f32 _getVol(f32 ivol, s32 samples, s16 ratem, u16 ratel);
 
 
 
-f64
+/* Splits value into a mantissa in [0.5, 1) and a power of two stored in *eptr (C frexpf). */ f64
 _frexpf(f64 value, s32 *eptr)
 {
     f64 absvalue;

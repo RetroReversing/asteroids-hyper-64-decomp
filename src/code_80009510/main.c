@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_e631314279c1c2c19aef.h"
-#line 1 "func.c"
+#include "common_local_source_103079215139.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -28,4 +28,3 @@ void main(void) {
     osCreateThread(&sBootThread, 1, &bootThreadMain, 0, &sBootThreadStack, 0xA);
     osStartThread(&sBootThread);
 }
-

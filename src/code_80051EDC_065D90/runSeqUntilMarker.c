@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800871B0 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007CF10 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80095970 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 sShotsFired;
 extern s32 gActorTarget;
 /* Per-frame update for an actor in its launch phase. For the first 0x15 frames it only counts up. After that it
@@ -19,8 +19,8 @@ void updateLaunchingActor(void *actor) {
         (*(s32 *)((char *)(actor) + 0x34)) = 0x1000;
         (*(s32 *)((char *)((*(void **)((char *)(actor) + 0x48))) + 0x34)) = 0x1000;
         turnActorTowardTarget(actor, (*(u8 *)((char *)(actor) + 0x86)), 0, gActorTarget);
-        (*(s32 *)((char *)(actor) + 0x20)) = (s32) ((s32) ((s16) angleCos((*(s16 *)((char *)(actor) + 0x1E))) * (*(s32 *)((char *)(actor) + 0x34))) >> 9);
-        (*(s32 *)((char *)(actor) + 0x24)) = (s32) ((s32) -((s16) angleSin((*(s16 *)((char *)(actor) + 0x1E))) * (*(s32 *)((char *)(actor) + 0x34))) >> 9);
+        (*(s32 *)((char *)(actor) + 0x20)) = (s32) ((s32) ((s16) angleSin((*(s16 *)((char *)(actor) + 0x1E))) * (*(s32 *)((char *)(actor) + 0x34))) >> 9);
+        (*(s32 *)((char *)(actor) + 0x24)) = (s32) ((s32) -((s16) angleCos((*(s16 *)((char *)(actor) + 0x1E))) * (*(s32 *)((char *)(actor) + 0x34))) >> 9);
     }
     applyVelocity(actor);
     wrapActorAngles(actor);

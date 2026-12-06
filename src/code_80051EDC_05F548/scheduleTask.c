@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005F020();                                /* extern */
-s32 func_8005F060();                                /* extern */
+s32 getViActiveContextWord1();                                /* extern */
+s32 getViPendingContextWord1();                                /* extern */
 
 /* Scheduler step: moves the head of the pending task list to the running or next slot in
  * outRunning/outNext, depending on the task's type and flags. Returns the flags still pending;
@@ -56,8 +56,8 @@ s32 scheduleTask(void *sched, s32 **outRunning, s32 **outNext, s32 flags) {
         }
     } else {
         if (headTask != NULL) {
-            temp_s0 = func_8005F020();
-            var_v0 = (s32) headTask & -(temp_s0 == func_8005F060());
+            temp_s0 = getViActiveContextWord1();
+            var_v0 = (s32) headTask & -(temp_s0 == getViPendingContextWord1());
         } else {
             var_v0 = 0;
         }

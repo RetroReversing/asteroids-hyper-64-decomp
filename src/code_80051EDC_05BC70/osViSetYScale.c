@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osViSetYScale in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetYScale in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 osDisableInt();
@@ -16,4 +16,3 @@ extern void *viPendingContext;
     *(u16 *)((s8 *)viPendingContext + 0) = (u16)(*(u16 *)((s8 *)viPendingContext + 0) | 4);
     osRestoreInt(savedIntState);
 }
-

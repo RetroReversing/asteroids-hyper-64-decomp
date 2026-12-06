@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common_local_source_103079215642.h"
+
 s32 playSoundEffect();
 s16 turnActorTowardTarget();
 s32 setVelocityFromAngle();
@@ -67,4 +67,3 @@ extern s32 gActorTarget;
     }
   }
 }
-

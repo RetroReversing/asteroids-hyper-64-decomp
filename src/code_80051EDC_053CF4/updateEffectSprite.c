@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -122,5 +122,3 @@ block_20:
         ((P3 *)sSpriteScreenPos)[M2C_FIELD(temp_a1_3, u8 *, 0x6E)].y = M2C_FIELD(temp_a1_3, u16 *, 8);
     }
 }
-
-

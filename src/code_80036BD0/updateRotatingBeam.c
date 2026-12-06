@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Obj {
     u16 x;
     u16 y;
@@ -61,13 +61,13 @@ s32 wrapActorAngles();
 s32 stopSoundEffect();
 s32 playSoundEffect();
 s32 nextRandom();
-s16 angleCos();
 s16 angleSin();
+s16 angleCos();
 s32 isAltActionHeld();
-s32 func_800178CC();
-s32 func_80017B40();
-s32 func_80017DC4();
-s32 func_80052C20();
+s32 isEntryAvailable();
+s32 isAltEntryAvailable();
+s32 isThirdEntryAvailable();
+s32 doNothingCallbackAZ();
 s32 lookupActorIndex();
 extern Particle sParticlePool[];
 extern Obj *gActorTarget[];
@@ -108,8 +108,8 @@ s32 releaseEntity();
     if (obj->unk48 != NULL && obj->unk48->unk48 != NULL) {
         obj->unk48->unk48->unk6A = 2;
         tipRadius = sTypeSizeTable[obj->unk6A] >> 3;
-        tipDx = (angleCos(obj->u1C.half.angle) * tipRadius) >> 12;
-        tipDy = (angleSin(obj->u1C.half.angle) * tipRadius) >> 12;
+        tipDx = (angleSin(obj->u1C.half.angle) * tipRadius) >> 12;
+        tipDy = (angleCos(obj->u1C.half.angle) * tipRadius) >> 12;
         step = 0;
         while (1) {
             if (step >= 8) {
@@ -161,8 +161,8 @@ s32 releaseEntity();
                             u16 speed = (nextRandom() >> 2) + 0x800;
                             u8 shade = (nextRandom() >> 8) + 0x40;
                             particle->active = 7;
-                            particle->vx = (angleCos(angle) * speed) >> 9;
-                            particle->vy = -((angleSin(angle) * speed) >> 9);
+                            particle->vx = (angleSin(angle) * speed) >> 9;
+                            particle->vy = -((angleCos(angle) * speed) >> 9);
                             particle->x = x;
                             particle->y = y;
                             particle->r = particle->g = particle->b = shade;
@@ -184,4 +184,3 @@ s32 releaseEntity();
         target->u1C.word += 0x28;
     }
 }
-

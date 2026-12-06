@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80094E10 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osPfsSelectBank in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osPfsSelectBank in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -19,4 +19,3 @@ int __osContRamWrite(int a, int b, int c, char *d, int e);
         pakState[0x65] = bankNumber;
     }
 }
-

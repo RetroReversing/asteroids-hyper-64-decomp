@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common_local_source_103079215627.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,8 +17,8 @@ s32 playSoundEffect(s16);
 void updateHeadingVelocity(void *);
 void spawnEffectFromEntity(void *);
 void turnActorTowardTarget(void *, s32, s32, s32);
-s32 angleSin(s16);
 s32 angleCos(s16);
+s32 angleSin(s16);
 void *allocEntity(void);
 extern s32 D_80075E20;
 extern s32 gActorTarget;
@@ -47,10 +47,9 @@ extern u8 sEnemyCounts[4];
             M2C_FIELD(shot, u16 *, 0) = (u16) M2C_FIELD(obj, u16 *, 0);
             M2C_FIELD(shot, u16 *, 2) = (u16) M2C_FIELD(obj, u16 *, 2);
             M2C_FIELD(shot, s32 *, 0x1C) = (s32) M2C_FIELD(obj, s32 *, 0x1C);
-            M2C_FIELD(shot, s32 *, 0x20) = (s32) ((s32) (angleSin((s16) (M2C_FIELD(shot, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xC);
-            M2C_FIELD(shot, s32 *, 0x24) = (s32) ((s32) (angleCos((s16) (M2C_FIELD(shot, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xC);
+            M2C_FIELD(shot, s32 *, 0x20) = (s32) ((s32) (angleCos((s16) (M2C_FIELD(shot, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xC);
+            M2C_FIELD(shot, s32 *, 0x24) = (s32) ((s32) (angleSin((s16) (M2C_FIELD(shot, u16 *, 0x1E) - 0x400)) << 0x10) >> 0xC);
         }
         M2C_FIELD(obj, s32 *, 0x40) = 0;
     }
 }
-

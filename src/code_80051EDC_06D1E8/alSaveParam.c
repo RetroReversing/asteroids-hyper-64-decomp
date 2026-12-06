@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* Stores a synth parameter: id 1 goes to word 0 and id 6 to word 5. Returns 0. */
 int alSaveParam(int *synth, int paramId, int value) {
     switch (paramId) {
@@ -12,4 +12,3 @@ int alSaveParam(int *synth, int paramId, int value) {
     }
     return 0;
 }
-

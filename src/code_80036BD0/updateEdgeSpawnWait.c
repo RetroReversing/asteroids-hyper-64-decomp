@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common_local_source_103079215656.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,8 +18,8 @@ s16 vectorToAngle(s32, s32); /* matched callee */
 s32 nextRandom(void); /* matched callee */
 M2C_UNK respawnOnOpenEdge(void *, M2C_UNK *);           /* extern */
 s32 randomTargetSpread(void *);                          /* extern */
-s32 angleSin(s16);                             /* extern */
 s32 angleCos(s16);                             /* extern */
+s32 angleSin(s16);                             /* extern */
 extern u32 D_80075E20;
 extern M2C_UNK sEnemyCounts;
 
@@ -54,9 +54,8 @@ extern M2C_UNK sEnemyCounts;
         jitter = nextRandom();
         baseAngle = aimAngle + 0x200;
         M2C_FIELD(obj, s32 *, 0x1C) = (s32) (baseAngle - (jitter >> 5));
-        M2C_FIELD(obj, s32 *, 0x20) = (s32) ((s32) (angleCos(M2C_FIELD(obj, s16 *, 0x1E)) << 0x10) >> 0xC);
-        M2C_FIELD(obj, s32 *, 0x24) = (s32) ((s32) (angleSin(M2C_FIELD(obj, s16 *, 0x1E)) << 0x10) >> 0xC);
+        M2C_FIELD(obj, s32 *, 0x20) = (s32) ((s32) (angleSin(M2C_FIELD(obj, s16 *, 0x1E)) << 0x10) >> 0xC);
+        M2C_FIELD(obj, s32 *, 0x24) = (s32) ((s32) (angleCos(M2C_FIELD(obj, s16 *, 0x1E)) << 0x10) >> 0xC);
         playSoundEffect(0x18);
     }
 }
-

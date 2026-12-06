@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 void reallocSoundBankVoice(s32);
 void unloadSlotAssets(void);
 void setAllSoundsMutedAlt(s32);
@@ -177,4 +177,3 @@ extern u8 D_80075D3C[];
         }
     }
 }
-

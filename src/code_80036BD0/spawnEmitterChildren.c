@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 void *allocEntity(void);
 void releaseEntity(void *);
 extern s32 sEntryHold;
@@ -76,4 +76,3 @@ typedef struct Emitter {
     self->serial = 0xFFFF;
     releaseEntity(self);
 }
-

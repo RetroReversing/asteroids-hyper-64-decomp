@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to rspStartTask in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80039820 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 typedef struct RspTask {
@@ -76,4 +76,3 @@ s32 __osSpDeviceBusy(void);
     do {
     } while (__osSpRawStartDma(1, 0x04001000, (void *)task->boot, task->bootSize) == -1);
 }
-

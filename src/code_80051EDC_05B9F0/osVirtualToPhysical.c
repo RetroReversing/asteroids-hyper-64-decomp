@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osVirtualToPhysical in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osVirtualToPhysical in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osVirtualToPhysical in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -19,4 +19,3 @@ s32 translateTlbAddress(s32);
   }
   return virtualAddr & 0x1FFFFFFF;
 }
-

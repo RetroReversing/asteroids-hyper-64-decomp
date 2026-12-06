@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800893DC in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007F13C in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80097B9C in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
@@ -55,4 +55,3 @@ extern s32 sPendingEntry;
     *(s32 *) (channel + 0x7C) = bankId;
     channel[0xC9] = keptByte;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 handle; s32 unk4; s32 voice; u8 playing; u8 paused; u8 pad[2]; } Sound12F1C;
 extern Sound12F1C sSoundSlots[];
 extern s32 sSlotLocked;
@@ -33,4 +33,3 @@ void stopOwnerVoices(s32, s32);
         }
     }
 }
-

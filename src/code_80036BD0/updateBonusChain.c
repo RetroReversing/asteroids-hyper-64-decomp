@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Obj {
     u8 pad0[0x14];
     s32 unk14;
@@ -111,4 +111,3 @@ void updateBonusChain(Obj *head) {
         head->unk6A = 0x12;
     }
 }
-

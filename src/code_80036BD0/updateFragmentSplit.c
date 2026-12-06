@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 lookupActorIndex(void *);
 void *allocEntity(void);
 extern void *gActorTarget;
@@ -39,4 +39,3 @@ extern void *gActorTarget;
         }
     }
 }
-

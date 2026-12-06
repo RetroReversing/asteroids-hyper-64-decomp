@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alSynSetVol in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 void *allocParam();
 s32 timeToSamples(void *, s32, s32);
@@ -34,4 +34,3 @@ s32 timeToSamples(void *, s32, s32);
         }
     }
 }
-

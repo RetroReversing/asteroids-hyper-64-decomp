@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8008AE70 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80080BD0 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80099630 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
@@ -49,4 +49,3 @@ extern s32 sRomPiHandle;
     osCreateMesgQueue(sDmaMsgQueue, D_800FD930, blockCount * 2);
     return getDmaRomToRamAddrPtr;
 }
-

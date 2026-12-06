@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_80059640 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 s32 func_8005EB60(s32);
 /* Unlinks the given client from the scheduler's client list (with interrupts disabled around the walk). */ void osScRemoveClient(void *sched, s32 client)
@@ -37,5 +37,3 @@ s32 func_8005EB60(s32);
   }
   func_8005EB60(savedIntMask);
 }
-
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0c0071d933ba70e1d293.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Obj {
     char pad0[0xC];
     u16 scaleX;
@@ -67,4 +67,3 @@ extern s32 gActiveEffectCount;
     }
     gActiveEffectCount++;
 }
-
