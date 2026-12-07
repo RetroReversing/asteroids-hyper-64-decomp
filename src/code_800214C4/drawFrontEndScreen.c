@@ -22,7 +22,7 @@ M2C_UNK drawFontString(void *, s32, s32, f32, ...); /* extern */
 M2C_UNK func_80010FC0(u8);                          /* extern */
 M2C_UNK playStereoSoundPair(u8, u8);                      /* extern */
 M2C_UNK requestSlotLoad(M2C_UNK);                     /* extern */
-s32 func_80013260();                         /* extern */
+s32 updateIdleAttractTimer();                         /* extern */
 M2C_UNK drawMessageLog();                            /* extern */
 M2C_UNK drawTextString(M2C_UNK, M2C_UNK *, f32 *);   /* extern */
 M2C_UNK buildPositionMatrix(f32 *, f32 *, s32 *); /* extern */
@@ -374,7 +374,7 @@ extern M2C_UNK playerScores;
         sSlotActionDone = 1;
     }
     if ((D_8006DF08 == 0) && (D_8006DEF4 == 0) && (D_8006DEF8 == 0)) {
-        if (func_80013260() != 0) {
+        if (updateIdleAttractTimer() != 0) {
             setSoundPage(D_8006DFA8);
             D_8006DF3C = 1;
             D_8006DF14 = 2;
@@ -659,7 +659,7 @@ j4:
 do { k4 = 0; } while (0); if (k4) goto j4;
         } else {
             if (sMenuScreen == 0) {
-                if (func_80013260() != 0) {
+                if (updateIdleAttractTimer() != 0) {
                     setSoundPage(D_8006DFA8);
                     D_8006DF3C = 1;
                     D_8006DF14 = 2;

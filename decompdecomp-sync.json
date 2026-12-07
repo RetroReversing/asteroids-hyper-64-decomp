@@ -143,7 +143,7 @@
     "src/code_80036BD0/doNothingCallbackY.c": "c68f8b3ee9407b35dde91f7e7a6e6201365c19709c3a5db30869bd244797866f",
     "src/code_80036BD0/handleActorKilled.c": "93ea1a7594079d09f669f0934c992fed08f832ec5d86a8e4c397d9e95309b23a",
     "src/code_8000F114/checkThirdEntryReady.c": "b56abc2164a449787a4e0b6c2ad264495b1b7925f2f3539abaa039738364ab6c",
-    "src/code_80027A58/updateFrontEndMenuState.c": "efb2bb550b9f52203a0b689bcb7733c00f7699939eb6b0bd9a6bac50a25f63b0",
+    "src/code_80027A58/updateFrontEndMenuState.c": "79c6b7184715b5e6525cb0e11dac129320d4f49f58b533fa720a9923ca5e9896",
     "src/code_8000F114/checkFireInput.c": "a6d68e7a4a182679ed017a5c7a87beb8f7b09051468e3a1379c095c8a38cda10",
     "src/code_80009510/initControllerPaks.c": "8fc73da3dd4e2149040537a9063d40abd0109638e14046fe629dadd78ad1cd26",
     "src/code_80051EDC_0628C0/pfsInitInodeCache.c": "24d10ff7c9e9033df1f26ea196e8938f58e19daedf6faddb24b49c1ad940607a",
@@ -272,7 +272,7 @@
     "src/code_8002D944/drawLatestMessageLine.c": "5884883e05e0a901abf5c51673ef695a31aea5405fac81e882d1d15e62aee304",
     "src/code_80051EDC_067900/initChannelSweep.c": "9a57ad8114c1ba2177a9451bc0bd87961cd95b6daf8ae8e20f4ddc9921d18386",
     "src/code_80036BD0/loadPageAssets.c": "389e0b0e8e82d73a97b14fa9d6ad894e7f267c206430590c1e3b214a33141325",
-    "src/code_80036BD0/updateEntityPool.c": "7609d7149715b862caec9dd5afa49bb518039bc62a4d5fc123a835ee59e57a79",
+    "src/code_80036BD0/updateEntityPool.c": "5ca98e4dee32c91d82e939143fee39a54300cdbfdba8852f5707b2a3adf68448",
     "src/code_80051EDC_068828/readVarIndexEntry.c": "aa32a940de7acc2e7cacecf85f786a8ac8112680c1e68224be0007d44cdde5ba",
     "src/code_80036BD0/applyVelocity.c": "b2b1315f553c024e96da92e16b7aaedba0b41879bb0156b2cef91083c78a1f1f",
     "src/code_80036BD0/spawnCopyAndRelease.c": "78fd7f519893f2b98dc1a8ad7854c98c58ee2afd2a2fbb4ff31685e8fff44a3c",
@@ -291,7 +291,7 @@
     "src/code_80027A58/getDifficultyLevel.c": "e9ade88ccd7951409d86ce0e1b8f3cca5ee0e3c6e452fc9f743bdc08f2bf170b",
     "src/code_80036BD0/updateHoldPhase.c": "df37f62fd0887670d9ba6747c2f28baf6daa9338beafb30be1208af147791f77",
     "src/code_8002D944/updateBurstEffect.c": "c9b8216cecd3745676db6544316e1d31ff35e7b12a67813b8dc8c4460caee517",
-    "src/code_800214C4/initSessionState.c": "3583f4eab1142c3caae3dd07f11b0e1ab567ae934d446f42cd39dc2db427980a",
+    "src/code_800214C4/initSessionState.c": "36e13d2981285212c48be8e05e473844048adcfdced43ed95b9e524b3b0ba89c",
     "src/code_80036BD0/updateSeekingShot.c": "a458bf245cbf753c6168d26529ffb00ddd9040437f963c5e691ba23e0109681a",
     "src/code_80036BD0/destroyOrbitingSprite.c": "6479fa1a7699e0593d94a3ef659fde5c7b1c21f2a8b36c9d68832371a786e240",
     "src/code_8000F114/readLzDistance.c": "56dfd8b8234f358f743e3b7beed3657411fa13d1ab2713d0907997950dccff97",
@@ -317,7 +317,7 @@
     "src/code_80036BD0/updateEntitySeekPhase.c": "f60dd0696d1e5863a87162379439830255f6c56dcb089d3e47fba2df3fa6f3d9",
     "src/code_8000F114/resetEntryIndex.c": "df24dc5248186e94b1d0b0acd55ead9fa27dd6c596701c01b08799780fbaa2f3",
     "src/code_80009510/storeWord.c": "fde3ca3d1d256ce3ce000f09a19bd32f4b10b67eb3fadf40725e63e3b8efb093",
-    "src/code_8000F114/saveGameNewPak.c": "4aa5c057caaf51cc87ac129aaf77076bc8529022425ab824702319918ae9c993",
+    "src/code_8000F114/saveGameNewPak.c": "d73c3953318174051420f82469844878d5ea5dc96360ead6c27abcc0157749ac",
     "src/code_80036BD0/doNothingCallbackAR.c": "0fef8d568603beac821b34e9159a663937b0ed5bbaf88f86f38ea030c5045134",
     "src/code_8002D944/setSavedLevelIndex.c": "75b5541817e55a8f3bed13b5bfeeae1dc7c44342eb48225b0c1da1244fa6e332",
     "src/code_8000F114/doNothingCallbackI.c": "8d07905b13991f4f1dd614cf8897199a27b0f1e1e47d29937adba53e384f672c",
@@ -433,7 +433,7 @@
     "src/code_80036BD0/doNothingCallbackAO.c": "6a598ba255a5a5f04e4d2a6e74ccfa2b7e81cb692ad456b5b7675219c915e745",
     "src/code_80036BD0/spawnReplacementAndRelease.c": "84a0e2d9c69a801342351bb0015b334361a329be53daa1ba2f68cbf4e4d2b161",
     "src/code_8002D944/initShellState.c": "5535deccaa1185fc579abb5211f30b4406dfbe7cb451b53b0354c6c447c09a2f",
-    "src/code_800214C4/drawFrontEndScreen.c": "c7a5261e1d46a473ec2227247f095500451a7dd909f4d49da5ce5034be4cef5e",
+    "src/code_800214C4/drawFrontEndScreen.c": "ec1049e7d852c2f7ee9e96d18d362abcc0c990ecb373b5294f9f680ceabb3745",
     "src/code_80051EDC_068828/clearByteCEAndReturnArg.c": "ebd8c2948221a32dabe1e2145474290d1be522aaf550af908a5edf96b379abc0",
     "src/code_80051EDC_05C1C0/osPfsIsPlug.c": "049a33ac2a5eefe68933a7081e483b6591b152e9502ba60540a7f73301ea34c2",
     "src/code_80036BD0/fixedRatioToAngle.c": "7f84fdf9b78e95732395488915ab9f50d3e7bd64a5d3241e1347881e89ac8af6",
@@ -522,7 +522,7 @@
     "src/code_8000F114/advanceSlideCycle.c": "e21a07f6e70ff352f3a900e91930815ba3b64c4078989383c3288b441412c44a",
     "src/code_800214C4/drawScoreAndStatusHud.c": "c277e88650aff7b2d652b599721ef1b37e2fbd4290ce7448a46c0a3f1f9ff871",
     "src/code_80036BD0/updateSoundEntityFade.c": "64d339f9fff3ac5e9d4cc9da3da739232f81aa090bcf63ce86570c234c94c7c0",
-    "src/code_800214C4/clearLevelStateWords.c": "6cc2d6be8f4b0a446e89c8fc4b1af98f2c16d4701ac49855e8bd9cb227ec7bb4",
+    "src/code_800214C4/clearLevelStateWords.c": "c206e3e90ec6c12aee54803c5bd61349679cf357e4143891b7c4e674bc8ef733",
     "src/code_80051EDC_05FCA0/osViSetEvent.c": "59040dc3a185309ecfe7d21c0cd3a575c023c60d71ce82f8c3f4ff6a9fdb8814",
     "src/code_80051EDC_0694EC/alLink.c": "372b1a413e44b54fdf53452d4ca5e5578e192634f9550781a57ab5c71a990112",
     "src/code_8000F114/queueRumbleCommand.c": "ab7cb91812e2cdc78a0cc03627675bcaac1ec03a9901936c361435fce62d49ec",
@@ -693,7 +693,7 @@
     "src/code_80051EDC_0658D0/loadEnvelopeByIndex.c": "916dc255757daf7e014e360459a34b03633f81493f8cd42d134d4e2663f12e13",
     "src/code_80036BD0/updateWindJet.c": "23de5af18f34ca4b61b65d838723886fb397ce7ab399bfbd373f4f04c1497c8f",
     "src/code_80051EDC_06950C/alUnlink.c": "8dc4eb2b29d2912cb5ee224ab980cbe33f2bb7b4db0022c249756a2902fa39e1",
-    "src/code_8000F114/doNothingActorStep.c": "52cfab10524f9bada0248930d58afabbba690a104838c778a3ecf88e5fcac2e3",
+    "src/code_8000F114/doNothingActorStep.c": "16ed5067972a979bba7fdc9b4388986e076a2cb6647adc36440f784930fa28d2",
     "src/code_80051EDC_0695D0/alSynStartVoice.c": "af4d3e0e26af1ca47089771ad3795dac04f8f2fc49df8af6d029a9a24358d220",
     "src/code_80051EDC_06832C/musAddOffsetToEntries.c": "c686ab8ce5998c4d9cc735065d6b9626b7791a5ee1bb4d4c79f03ff1207436db",
     "src/code_80051EDC_05FC10/readSpStatus.c": "5a1becae8a40010ce14caaf83d6efab4acf7bf2a30d93f4a68d02180402bc063",
@@ -778,7 +778,7 @@
     "src/code_8002D944/initEdgeParticlePosition.c": "45dfe316acc5e41aa8243fd0e3a59a818e44df6e11e4f432e06ebab6f270c82f",
     "src/code_80009510/readRomWord.c": "889a2139ba359494642c14b42a36b0ebb611bc13ce8f265e95f54ebe3a1fb79a",
     "src/code_80051EDC_068364/setupVoiceClip.c": "2ed0e9a568cd61bc034898acd389fb36a90f25a07b2790d9ddc2a611a125a9c5",
-    "src/code_8000F114/checkPakSpaceForSave.c": "05ce24ab70075f37deb4d62b2475d72162d3e52b8605adf2605a5dc71538a6f7",
+    "src/code_8000F114/checkPakSpaceForSave.c": "96606265e59393400679a9242d4a05742d97d63cc16ee63334ffca0cc4c82414",
     "src/code_80051EDC_068828/setStateFlagBAAndReturnArg.c": "3d60d99fc33e7da87615a78d4b38f1c22a576811ef171b1156546d426712a6fe",
     "src/code_80051EDC_05C750/proutSprintf.c": "c317c3870d4b98eb2ee3a5b401e9b88ea1fdf0cf8f149d1e3f89937d8dd737a4",
     "src/code_8002D944/drawCreditsScroll.c": "a7adac34977fcd3e3694373fdb5fdcbfeb9fb4aa97a811413228ff74b58324de",
@@ -968,7 +968,7 @@
     "src/code_80051EDC_05A900/guScaleF.c": "f1b2b1ab3fc9e76a818755f82b9acdd9706d3ffc1dc804fb2f3a36235d578d69",
     "src/code_80051EDC_0697C0/alSynSetPan.c": "9cc640a30b0fa5f5a3eeb8355dac874774b818dcd119dce192886ff381106424",
     "src/code_80019FCC/multiplyFixedMatrices.c": "c3f5bf9ae285fbb00392f842efdef73735c198cd10f31d3617b1a8760b3baf79",
-    "src/code_8000F114/saveSaveBlockToPak.c": "4a287a9988b795799108b5650a2fd73562690fad1250c9fb9b3944c302aa73f4",
+    "src/code_8000F114/saveSaveBlockToPak.c": "06627cbea51636df558c22933875b8452ba944f6887f1bdcd3c0af1b45e6b1eb",
     "src/code_80051EDC_068828/readBigEndianU16Field.c": "86fdede5833e18c369e166bae62c2a95d6c7311f7b11b4ca4dcea94a5efa612d",
     "src/code_80036BD0/doNothingCallbackAQ.c": "65c87b0fe5fc01118e51c4c564fa9ec86df9213923f25ca66ed3f9bf364050ea",
     "src/code_80019FCC/getAssetSlot6.c": "457fbfdcbffa01554200ad8487747837ef0e5c3682392307642742329c7dfafd",
@@ -1083,7 +1083,7 @@
     "src/code_80009510/appendZBufferClearDlist.c": "a71ee58ba00237a3996aaa7fd91dd797de1b66b38a57cb24a8ba025594f1f997",
     "src/code_8000F114/rumbleThreadMain.c": "98fdbbc43958dbbb41221bc005364e459d0c6265f272d8b45a7c89e24796b339",
     "src/code_80051EDC_054B28/handleActorDestroyed.c": "55ca0ca57a5c701eae2204bc01de5d899a631381be788a81a0d0c25a95c985f1",
-    "src/code_8000F114/loadSaveBlockFromPak.c": "0718968c1b9670f31ed50b70865510fcf2cc378d50197125f9b76503f3407f24",
+    "src/code_8000F114/loadSaveBlockFromPak.c": "b4b834ab9344fd555c5978b9baa9d6125fab91415e351f56a984bf1fef857789",
     "src/code_80036BD0/updateFlashingEntity.c": "909c6c8e9c0e8cdba19a8c96e4bb70b947244fa1c0e1687b2739b70a61c2bf92",
     "src/code_80051EDC_0634E0/initPiAccessQueue.c": "feab0b846d1ba7316193a0ccd3e6beec998be747b6b75de46fa3e168cb939c30",
     "src/code_80051EDC_05F900/rspStartTask.c": "54329d7652abe117df90aa3c4a36e1d449a4630ab5fff616eace8d332a5b9b20",
@@ -1096,7 +1096,7 @@
     "src/code_80051EDC_05B0E0/osCreateThread.c": "86bc39f347e09df67fff4ee8ddba247e775a0c48c1d0f2ab53751a234e697287",
     "src/code_80051EDC_068828/writeByteFieldAndAdvance.c": "7fe82923779293b4113d7977e114728a0187eb5f8f42248d6b2b568458908517",
     "src/code_8002D944/initControllerState.c": "867f58561f0f6090f3f137c84a4758bb9f00b8a1c3e2cf34f1a3ba75d2372aa9",
-    "src/code_80036BD0/updateLevelFrame.c": "6d62e11d77c62a6e9f017333b15cd49cbba32788e22b818fe993d717212aafed",
+    "src/code_80036BD0/updateLevelFrame.c": "4aff619fcabc0a547d7129d2a006c8865384b94f657809b3ff0b6864f01ad69a",
     "src/code_800214C4/initHudGlyphsAndAssets.c": "92a751153557aecb9747e240e4c0b62c964295b31fd4515e3588f253405b34d5",
     "src/code_80036BD0/launchEdgeHazard.c": "0306f299cf762e097ec85a02e3c052129a24c7b170041db0e19cc67a8282de60",
     "src/code_80036BD0/updateSparkEmitter.c": "b7638dff0d8062da38e28a13b59350d204d0d991de7cc33695728d88dcdec2d6",
@@ -2582,7 +2582,60 @@
     "writeRamByte",
     "writeSpStatus"
   ],
-  "skipped": [],
+  "skipped": [
+    {
+      "function": "clearDepthBuffersFrame",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "updateIdleAttractTimer",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "writeMessageLogEntry",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "findAndLoadSaveFile",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "updateLevelClock",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "osPfsRequestData",
+      "reason": "The object also emits tentative COMMON storage (__osPfsPifRam). Verify its original addresses or use correct extern declarations before standalone export; the focal function verdict is unchanged."
+    },
+    {
+      "function": "_decodeChunk",
+      "reason": "Extra function bodies could not be isolated safely; preserve assembly and review helper linkage."
+    },
+    {
+      "function": "alResampleParam",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
+      "function": "alFxParamHdl",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
+      "function": "startAttractStep",
+      "reason": "func_8001337C: not identical yet"
+    },
+    {
+      "function": "runActorStateHandler",
+      "reason": "func_80016B20: not identical yet"
+    },
+    {
+      "function": "osCreateViManager",
+      "reason": "osCreateViManager: not identical yet\n  - unverified constant at 0x800822E0 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x800822E4 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x800822E8 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x800822EC (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x800822F0 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x800822F4 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x800822F8 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x800822FC (4 bytes); add a reviewed data mapping"
+    }
+  ],
   "verified_build": true,
-  "matched_app": 1135
+  "matched_app": 1142,
+  "build_tools": {
+    "build.py": "8a3f2756d2e3770001a76a3098394b10ee1d695fe876a5870c69edf6f003b697",
+    "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"
+  }
 }

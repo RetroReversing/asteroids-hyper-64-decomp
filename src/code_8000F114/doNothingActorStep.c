@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-/* Empty actor mode step; does nothing. Used for the idle mode 6 in the actor mode dispatch (func_80016B20). */ void doNothingActorStep(void) {
+/* Empty actor mode step; does nothing. Used for the idle mode 6 in the actor mode dispatch (runActorStateHandler). */ void doNothingActorStep(void) {
 
 }
 

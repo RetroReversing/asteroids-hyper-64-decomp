@@ -22,7 +22,7 @@ void requestSlotLoad(s16); /* matched callee */
 s32 getEntryHold(void); /* matched callee */
 s32 initPakDevices(M2C_UNK);                         /* extern */
 M2C_UNK initPlayerShip();                            /* extern */
-s32 func_80013880();                                /* extern */
+s32 findAndLoadSaveFile();                                /* extern */
 M2C_UNK loadSaveBlockFromPak();                            /* extern */
 M2C_UNK initHudGlyphsAndAssets();                            /* extern */
 M2C_UNK loadShellAsset(M2C_UNK);                     /* extern */
@@ -158,7 +158,7 @@ extern M2C_UNK *D_800FA198[];
 block_20:
                 sSaveBadCount = 0;
             } else if (pakStatus == 3) {
-                if (func_80013880() != 0) {
+                if (findAndLoadSaveFile() != 0) {
                     D_800728C4 = 0;
                     loadSaveBlockFromPak();
                 } else {

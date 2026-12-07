@@ -3,7 +3,7 @@
 typedef struct { char c[16]; } GameName;
 void *memSet(void *, s32, u32);
 s32 osPfsFindFile(void *, u16, u32, void *, void *, s32 *);
-extern GameName D_800017C0;
+extern GameName sSaveFileName;
 extern GameName sSaveGameName;
 extern u8 sPakReady;
 extern u8 sPfsPaks[];
@@ -25,7 +25,7 @@ s32 checkPakSpaceForSave(s32 isNewFile) {
     pfsGetFileCount(sPfsPaks, &maxFiles, &usedFiles);
     if (isNewFile != 0) {
         s32 fileNo = 0;
-        fileName = D_800017C0;
+        fileName = sSaveFileName;
         memSet(newFileExt, 0, 4);
         if (sPakReady == 1) {
             if (osPfsFindFile(sPfsPaks, 0x345A, 0x4E414845, &fileName, newFileExt, &fileNo) == 5) {

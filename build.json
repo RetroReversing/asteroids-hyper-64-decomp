@@ -35219,7 +35219,18 @@
   "func_80013404": 2147562500,
   "func_80013410": 2147562512,
   "func_80013880": 2147563648,
-  "pad_80016BE4": 2147576804
+  "pad_80016BE4": 2147576804,
+  "sSaveFileName": 2147489728,
+  "clearDepthBuffersFrame": 2147530416,
+  "updateIdleAttractTimer": 2147562080,
+  "startAttractStep": 2147562364,
+  "writeMessageLogEntry": 2147562512,
+  "findAndLoadSaveFile": 2147563648,
+  "runActorStateHandler": 2147576608,
+  "updateLevelClock": 2147620048,
+  "sPrevTimeStamp": 2147950504,
+  "sElapsedTime": 2147950512,
+  "sTimeStamp": 2147950520
  },
  "tools": {
   "gcc-2.7.2-kmc": {

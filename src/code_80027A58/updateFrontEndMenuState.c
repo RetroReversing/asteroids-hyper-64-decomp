@@ -36,11 +36,11 @@ void loadShellAsset(s32); /* matched callee */
 void osViBlack(s32); /* matched callee */
 s32 pakRepairFailed(s32 *); /* matched callee */
 void reallocSoundBankVoice(s16); /* matched callee */
-s32 func_80013410(s32 *, s32);          /* extern */
+s32 writeMessageLogEntry(s32 *, s32);          /* extern */
 s32 takeMessageLogEntry(s32 *, s32); /* extern */
 s32 startMessageLogEntry();                            /* extern */
 s32 packSessionState(s32 *); /* extern */
-s32 func_80013880();                                /* extern */
+s32 findAndLoadSaveFile();                                /* extern */
 s32 osPfsDeleteFile(s32 *, u16, s32, void *, void *); /* extern */
 s32 recordHighScoreEntry(s32);        /* extern */
 s32 requestSlotLoad(s32);                   /* extern */
@@ -739,7 +739,7 @@ struct __rows_sHighScoreNamesMain_4 { struct { char p0[0x3]; s8 m3; } e[1]; };
                     reallocSoundBankVoice(1);
                     D_80072964 = 0;
                     if (D_800728C0 != 0) {
-                        if (func_80013880() != 0) {
+                        if (findAndLoadSaveFile() != 0) {
 block_144:
                             D_800728C4 = 0;
                             loadSaveBlockFromPak();
@@ -786,7 +786,7 @@ block_144:
                                 }
                                 if (temp_s0 == 3) {
                                     if (sMenuScreen == 1) {
-                                        if (func_80013880() != 0) {
+                                        if (findAndLoadSaveFile() != 0) {
                                             if (loadSaveBlockFromPak() == 0) {
                                                 sMenuScreen = 0xF;
                                                 { sMenuSelection = 1; return; }
@@ -862,7 +862,7 @@ if (loadGameFromPak() != 0) {
                             if (temp_s0 != 1) {
                                 if (temp_s0 != 2) {
                                     if (temp_s0 == 3) {
-                                        if (func_80013880() != 0) {
+                                        if (findAndLoadSaveFile() != 0) {
                                             if (loadSaveBlockFromPak() == 0) {
                                                 sMenuScreen = 0xF;
                                                 sMenuSelection = 1;
@@ -1283,7 +1283,7 @@ block_316:
                                 if (temp_s0 == 3) {
                                     if (D_800728C0 != 0) {
                                         sPakFileLimitHit = 0;
-{ if (func_80013880() != 0) {
+{ if (findAndLoadSaveFile() != 0) {
                                             D_800728C4 = 0;
                                             loadSaveBlockFromPak();
                                             return;
@@ -1376,7 +1376,7 @@ block_316:
                                 if (temp_s0 == 3) {
                                     if (D_800728C0 != 0) {
                                         sPakOutOfSpace = 0;
-                                        { if (func_80013880() != 0) {
+                                        { if (findAndLoadSaveFile() != 0) {
                                             D_800728C4 = 0;
                                             loadSaveBlockFromPak();
                                             return;
@@ -1464,7 +1464,7 @@ block_316:
                                     if (temp_s0 == 3) {
                                         if (D_800728C0 != 0) {
                                             D_80072954 = 0;
-                                            { if (func_80013880() != 0) {
+                                            { if (findAndLoadSaveFile() != 0) {
                                             D_800728C4 = 0;
                                             loadSaveBlockFromPak();
                                             return;
@@ -1549,7 +1549,7 @@ block_316:
                                 sSaveBadFlag = 0;
                                 if (temp_s0 == 1) {
                                     if (D_800728C0 == 0) {
-                                        if ((func_80013880() != 0) && (loadSaveBlockFromPak() == 0)) {
+                                        if ((findAndLoadSaveFile() != 0) && (loadSaveBlockFromPak() == 0)) {
                                             sMenuScreen = 0xF;
                                             { sMenuSelection = (u32) temp_s0; return; }
                                         }
@@ -1574,7 +1574,7 @@ block_546:
                                     } else {
                                         if (D_800728C0 != 0) {
 block_552:
-                                            if (func_80013880() == 0) {
+                                            if (findAndLoadSaveFile() == 0) {
                                                 D_800728C4 = 1;
                                                 sMenuSelection = 3;
                                             } else {
@@ -1623,7 +1623,7 @@ block_552:
                                     D_800728C4 = 1;
                                     sSaveBadFlag = 0;
                                     if (sMenuScreen == 1) {
-                                        if (func_80013880() != 0) {
+                                        if (findAndLoadSaveFile() != 0) {
                                             if (loadSaveBlockFromPak() == 0) {
                                                 sMenuScreen = 0xF;
                                                 sMenuSelection = 1;
@@ -1760,7 +1760,7 @@ block_552:
                                     D_80072940 = 0;
                                     D_80072944 = 0;
                                     if (D_800728C0 != 0) {
-                                        if (func_80013880() != 0) {
+                                        if (findAndLoadSaveFile() != 0) {
                                             D_800728C4 = 0;
                                             loadSaveBlockFromPak();
                                             return;
@@ -2583,7 +2583,7 @@ block_1370:
                                                     D_80072954 = 0;
                                                     sSaveBadFlag = 1;
                                                 } else if (temp_s0 == 3) {
-                                                    if (func_80013880() != 0) {
+                                                    if (findAndLoadSaveFile() != 0) {
                                                         if (loadSaveBlockFromPak() == 0) {
                                                             sMenuScreen = 0xF;
                                                             sMenuSelection = 1;
@@ -2916,35 +2916,35 @@ block_1370:
                                             switch (sMenuSelection) {
                                             case 1:
                                                 packSessionState(&D_800F9F10);
-                                                func_80013410(&D_800F9F10, 0);
+                                                writeMessageLogEntry(&D_800F9F10, 0);
                                                 break;
                                             case 2:
                                                 packSessionState(&D_800F9F10);
-                                                func_80013410(&D_800F9F10, 1);
+                                                writeMessageLogEntry(&D_800F9F10, 1);
                                                 break;
                                             case 3:
                                                 packSessionState(&D_800F9F10);
-                                                func_80013410(&D_800F9F10, 2);
+                                                writeMessageLogEntry(&D_800F9F10, 2);
                                                 break;
                                             case 4:
                                                 packSessionState(&D_800F9F10);
-                                                func_80013410(&D_800F9F10, 3);
+                                                writeMessageLogEntry(&D_800F9F10, 3);
                                                 break;
                                             case 5:
                                                 packSessionState(&D_800F9F10);
-                                                func_80013410(&D_800F9F10, 4);
+                                                writeMessageLogEntry(&D_800F9F10, 4);
                                                 break;
                                             case 6:
                                                 packSessionState(&D_800F9F10);
-                                                func_80013410(&D_800F9F10, 5);
+                                                writeMessageLogEntry(&D_800F9F10, 5);
                                                 break;
                                             case 7:
                                                 packSessionState(&D_800F9F10);
-                                                func_80013410(&D_800F9F10, 6);
+                                                writeMessageLogEntry(&D_800F9F10, 6);
                                                 break;
                                             case 8:
                                                 packSessionState(&D_800F9F10);
-                                                func_80013410(&D_800F9F10, 7);
+                                                writeMessageLogEntry(&D_800F9F10, 7);
                                                 break;
                                             case 9:
                                                 if (D_800728D4 == 0) {

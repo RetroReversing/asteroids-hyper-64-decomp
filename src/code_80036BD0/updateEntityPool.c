@@ -32,7 +32,7 @@ void dispatchSaucerMode(void *);
 void dispatchShotEffectState(void *);
 void dispatchTimedEffectState(void *);
 void dispatchTrackerState(void *);
-void func_80016B20(void *);
+void runActorStateHandler(void *);
 void dispatchEffectUpdate(void *);
 void dispatchEmitterEffect(void *);
 void dispatchFadeBounce(void *);
@@ -338,7 +338,7 @@ void updateAttachedPartPositions(void);
             dispatchSoundOverrideState(entity);
             break;
         case 418:
-            func_80016B20(entity);
+            runActorStateHandler(entity);
             break;
         case 4:
         case 104:
